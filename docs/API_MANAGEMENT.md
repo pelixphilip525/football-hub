@@ -78,6 +78,10 @@ Adding keys to a **shared** group does **not** increase allowance.
 
 Production and isolated integration scripts must use `createSqlStore(postgresClient)` (`src/lib/api-management/sql-store.ts`) against `system.*` tables. `createMemoryStore()` is **Vitest-only**; `createIngestionEngine({ mode: "production", store: memory })` fails closed.
 
+Phase 5.1/5.2: `tryReserveDailyAndMinute` performs daily + minute reservation in one transaction with `pg_advisory_xact_lock`. Minute exhaustion rolls back the daily bump. `reserveQuota` prefers this method when present. Duplicate `requestKey` locks still block a second HTTP authorization.
+
+**Primary schema sufficiency:** non-unique `rate_limit_windows_group_start_idx` is sufficient while production exclusively uses SqlStore advisory transactions. UNIQUE on `(quota_group_id, window_start, window_seconds)` is **recommended defense-in-depth**, not mandatory for 6.1 — see `drizzle/proposals/0002_rate_limit_windows_unique.md` (standings/transfers kept separate). Integrity rehearsal: `npm run db:phase52-quota-integrity` (TEST; does not require TEST-only UNIQUE).
+
 ## Quota reservation lifecycle
 
 - Idempotent lock: `quota:reserve:{requestKey}` in `distributed_locks` (memory store in unit tests)  

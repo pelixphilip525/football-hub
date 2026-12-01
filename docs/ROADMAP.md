@@ -12,7 +12,9 @@
 | 4 | API management engine | **Complete** |
 | 4.1 | API engine final validation + live smoke | **Complete** |
 | 5 | Data ingestion and reconciliation | **Complete** (library + isolated TEST gates; no workers) |
-| 6 | Representative initial data import and benchmarking | **Next** |
+| 5.1 | Production ingestion readiness / integrity validation | **Complete** (writers + atomic quota + preflight; no live import) |
+| 5.2 | Backup, quota integrity, initial import preparation | **Complete** (prep only; pg clients / dump / restore / import not executed) |
+| 6 | Representative initial data import and benchmarking | **Next** (blocked on owner approvals + recoverable backup or waiver) |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

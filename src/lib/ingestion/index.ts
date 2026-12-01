@@ -170,7 +170,11 @@ export {
 } from "./persistence/match-identity";
 
 export { runImportPreflight, type ImportPreflightResult } from "./import-preflight";
-export { buildPhase6InitialImportPlan, type ImportPlan } from "./import-planner";
+export {
+  buildPhase6InitialImportPlan,
+  PHASE61_REPRESENTATIVE_FIXTURES,
+  type ImportPlan,
+} from "./import-planner";
 
 export {
   BACKUP_RESTORE_REQUIREMENTS,
@@ -180,6 +184,15 @@ export {
   type ArchiveManifest,
   type BackupManifest,
 } from "./backup";
+
+export { checkPgTools, requirePgTools, type PgToolsReport } from "./pg-tools";
+export {
+  prepareDatabaseBackup,
+  buildIsolatedRestorePlan,
+  cleanupBackupTemp,
+  buildPgDumpArgs,
+  buildPgRestoreArgs,
+} from "./backup-ops";
 
 export {
   buildMediaObjectKey,

@@ -91,8 +91,41 @@ Write `ingestion.source_provenance` only when `shouldWriteProvenance` detects a 
 
 `buildEventKey` in `normalizers/shared.ts`: prefer provider `stableId` when present; otherwise deterministic derived keys (`api_football:h:…`). DB uniqueness on `(match_id, event_key)` — verified in Phase 3.2 integration; Phase 5 unit tests cover builder semantics.
 
+## Phase 5.1 production readiness (initial-import scope)
+
+| Entity | Writer status |
+| --- | --- |
+| country, region | Production (`createProductionPersistCanonical`) |
+| competition, competition_season | Production |
+| club / national_team / team | Production |
+| stadium | Production |
+| match (+ scores/status history) | Production; concurrent soft-identity via `pg_advisory_xact_lock` **on the same postgres.js transaction** as the upsert |
+| participation | Production |
+| standings, transfers, events, lineups, media, player, coach | **Unsupported** — explicit reject (standings/transfers await uniqueness migration) |
+
+Default production engine path wires `createProductionPersistCanonical` (no silent synthetic IDs).
+
+### Match identity guarantees
+
+1. Provider `external_entity_ids` mapping is authoritative when present.
+2. Soft fixture merge: same competition season + home + away + kickoff **hour** window (not a UNIQUE constraint on home/away/season).
+3. Missing kickoff → lock key `unknown`; no unsafe auto-merge with timed fixtures.
+4. Ambiguous window (≥2 rows) → conflict / no silent merge.
+5. Advisory lock alone is insufficient across Neon HTTP vs postgres.js — locked path must write inside the locked transaction.
+
+### Import safety
+
+- Dry-run planner: `buildPhase6InitialImportPlan()` — countries, seven primary leagues, seasons, clubs, stadiums, **OpenFootball PL 2024–25** representative fixtures (`PHASE61_REPRESENTATIVE_FIXTURES`).
+- Fail-closed preflight: `runImportPreflight()` — owner approval, DB target, durable SqlStore, schema/quota path, writers, dependencies, storage protection, request/record budgets, **backup recoverability or explicit waiver token** (never silent).
+- Standings/transfers/players/coaches/events/lineups excluded for 6.1.
+- Rate-limit UNIQUE: recommended, not mandatory when SqlStore advisory path is exclusive (`drizzle/proposals/0002_rate_limit_windows_unique.md`).
+
+### Phase 6.1 exact plan (dry-run only)
+
+See planner steps: `countries_scope` → `af_countries` / `competitions_primary` → `af_leagues_fill` → `teams_clubs_current` (+ `af_saudi_clubs`) → `stadiums_wikidata` → `openfootball_pl_2024_25`. Historical participants must be resolved independently of current season clubs. **Do not execute** without owner approval.
+
 ## Planned (Phase 6+)
 
-- Bulk conditional upserts into core/matches/statistics tables
-- Representative imports via approved static/open datasets
+- Execute approved import plan under preflight after verified backup/restore (or waiver)
 - Continuous sync workers in `workers/` (adaptive intervals)
+- Standings/transfers writers after additive UNIQUE migrations

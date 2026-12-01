@@ -172,8 +172,49 @@ describe("phase51 import planner and preflight", () => {
       backupRecoverable: true,
       providerCapabilityVerified: true,
       quotaAvailable: true,
+      schemaConstraintsSatisfied: true,
+      storageProtectionOk: true,
+      dependenciesReady: true,
     });
     expect(blocked.ok).toBe(false);
     expect(blocked.checks.some((c) => c.code === "owner_approval" && !c.ok)).toBe(true);
+  });
+
+  it("fail-closes silent backup waiver", () => {
+    const store = createMemoryStore();
+    const blocked = runImportPreflight({
+      ownerApprovalToken: "YES",
+      expectedApprovalToken: "YES",
+      databaseTarget: "primary",
+      store,
+      durableSqlStore: true,
+      providerCode: "openfootball",
+      entityKinds: ["match"],
+      estimatedApiRequests: 2,
+      maxApiRequests: 20,
+      estimatedRecords: 400,
+      maxRecords: 1000,
+      batchSize: 50,
+      maxBatchSize: 100,
+      backupRecoverable: false,
+      backupWaiverApproved: true,
+      backupWaiverToken: null,
+      expectedBackupWaiverToken: "WAIVE-BACKUP",
+      providerCapabilityVerified: true,
+      quotaAvailable: true,
+      schemaConstraintsSatisfied: true,
+      storageProtectionOk: true,
+      dependenciesReady: true,
+    });
+    expect(blocked.ok).toBe(false);
+    expect(blocked.checks.some((c) => c.code === "backup_or_waiver" && !c.ok)).toBe(true);
+  });
+
+  it("plans OpenFootball 2024-25 representative fixtures", () => {
+    const plan = buildPhase6InitialImportPlan();
+    const of = plan.steps.find((s) => s.id === "openfootball_pl_2024_25");
+    expect(of?.season).toBe("2024-25");
+    expect(of?.endpointOrDataset).toContain("2024-25");
+    expect(plan.exclusions).toContain("transfers");
   });
 });

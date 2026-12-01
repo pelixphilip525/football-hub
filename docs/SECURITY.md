@@ -39,7 +39,7 @@
 - `system.api_credential_refs` stores env var **names** only — never plaintext API keys
 - Credential env discovery (`credential-env.ts`) fingerprints secrets for duplicate detection without logging values
 
-## Ingestion (Phase 5)
+## Ingestion (Phase 5 / 5.2)
 
 - Do not log raw provider payloads or credential material in import errors (`import_errors.payload` must stay redacted/summary-only in production paths)
 - Synthetic integration uses `synth:` external IDs on TEST branch only (`npm run db:phase5-integration`)
@@ -48,6 +48,8 @@
 - Process cache/usage snapshots must never include secrets or fingerprints
 - Phase 4.1 live smoke: secrets never printed; only env var names reported; fingerprints omitted; budgets enforced in harness
 - Credential counts are dynamic (`*_KEY_N`); never hardcode key limits in application code
+- Backup scripts never print connection strings or passwords; R2 backup uploads stay on private `football-hub-backups`
+- Import preflight backup waiver requires explicit token match — never silent
 
 ## Compliance
 

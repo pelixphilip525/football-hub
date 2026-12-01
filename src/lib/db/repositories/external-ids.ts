@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { dataConflicts, externalEntityIds } from "@/lib/db/schema";
 import { providerLookupSchema, uuidSchema } from "@/lib/db/validation/common";
@@ -18,6 +18,28 @@ export async function findCanonicalByExternalId(input: unknown) {
     )
     .limit(1);
   return rows[0] ?? null;
+}
+
+/** Batched lookup for one provider + entity kind — single round trip. */
+export async function findCanonicalByExternalIds(input: {
+  providerCode: string;
+  entityKind: string;
+  externalIds: string[];
+}) {
+  if (input.externalIds.length === 0) return [] as (typeof externalEntityIds.$inferSelect)[];
+  const unique = [...new Set(input.externalIds)];
+  const db = getDb();
+  return db
+    .select()
+    .from(externalEntityIds)
+    .where(
+      and(
+        eq(externalEntityIds.providerCode, input.providerCode),
+        eq(externalEntityIds.entityKind, input.entityKind),
+        inArray(externalEntityIds.externalId, unique),
+      ),
+    )
+    .limit(unique.length);
 }
 
 export async function listExternalIdsForEntity(canonicalEntityId: string) {

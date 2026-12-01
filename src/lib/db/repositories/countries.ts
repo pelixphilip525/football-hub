@@ -1,8 +1,16 @@
-import { asc, eq, gt } from "drizzle-orm";
+import { asc, eq, gt, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { countries, regions } from "@/lib/db/schema";
 import { cursorPageSchema, uuidSchema } from "@/lib/db/validation/common";
 import { buildCursorPage } from "./pagination";
+
+/** Batched ISO2 lookup — one round trip. */
+export async function findCountriesByIso2List(iso2List: string[]) {
+  if (iso2List.length === 0) return [] as (typeof countries.$inferSelect)[];
+  const db = getDb();
+  const unique = [...new Set(iso2List.map((c) => c.toUpperCase()))];
+  return db.select().from(countries).where(inArray(countries.iso2, unique)).limit(unique.length);
+}
 
 export async function findCountryById(id: string) {
   const parsed = uuidSchema.parse(id);

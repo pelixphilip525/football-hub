@@ -56,6 +56,13 @@
 | Normalizers, merge, resolver, validation | `tests/phase5-ingestion.test.ts` | Offline; `synth:` fixture namespace |
 | SqlStore + ingestion DB gates | `npm run db:phase5-integration` | TEST branch; fail-closed gate; cleans up |
 | Throughput benchmark | `npm run db:phase5-benchmark` | In-memory; optional TEST checkpoint microbench |
+| Phase 5.1 readiness unit tests | `tests/phase51-readiness.test.ts` | Quota atomicity, writers unsupported, preflight |
+| Phase 5.2 prep unit tests | `tests/phase52-prep.test.ts` | PG tools probe, backup builders, waiver preflight, OF plan |
+| Phase 5.1 isolated gates | `npm run db:phase51-integration` | Concurrent quota, writers, match lock, preflight |
+| Phase 5.2 quota integrity | `npm run db:phase52-quota-integrity` | TEST; primary-like schema |
+| Phase 5.1 DB benchmark | `npm run db:phase51-db-benchmark` | TEST only |
+| Phase 5.2 DB benchmark | `npm run db:phase52-db-benchmark` | TEST; club-only rates |
+| Backup dry-run / prepare | `db:phase51-backup-dryrun`, `db:phase52-backup-prepare`, `db:phase52-pg-tools` | Prepared ≠ recoverable |
 | Live bulk import / workers | — | **Not started** (Phase 6+) |
 | Primary verify | `npm run db:verify` | Production `DATABASE_*` (read-only) |
 

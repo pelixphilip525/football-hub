@@ -48,7 +48,7 @@ export function buildBackupObjectKey(input: {
       ? "sql.gz"
       : input.format === "pg_dump_directory"
         ? "dir.tgz"
-        : "dump.gz";
+        : "dump";
   return `postgres/${y}/${safe}.${ext}`;
 }
 

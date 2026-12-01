@@ -41,7 +41,20 @@ History and backups must never be configured as public buckets. Private access u
 
 ## Backup readiness
 
-Phase 5 documents backup hooks in `src/lib/ingestion/backup.ts` (private `football-hub-backups` bucket). Execution remains operator-triggered — not automated in Phase 5.
+| Piece | Location |
+| --- | --- |
+| Manifest types | `src/lib/ingestion/backup.ts` |
+| `pg_dump` / restore builders | `src/lib/ingestion/backup-ops.ts`, `pg-tools.ts` |
+| Private R2 put/get | `src/lib/storage/backup-upload.ts` (not image MIME path) |
+| Tool check | `npm run db:phase52-pg-tools` |
+| Prepare / preview | `npm run db:phase52-backup-prepare` |
+| Synthetic dry-run | `npm run db:phase51-backup-dryrun` |
+
+**Format:** PostgreSQL custom (`pg_dump -Fc`) with `--no-owner --no-acl`, all application schemas + `drizzle` migration history, SHA-256 checksum, versioned manifest (size, migration hashes, createdAt). Object keys: `postgres/YYYY-MM-DD/{label}.dump`.
+
+**Bucket:** `football-hub-backups` must stay **private**. Upload requires `OWNER_BACKUP_UPLOAD_APPROVAL=YES`. Never commit dump files. Never auto-delete existing backup objects.
+
+**Status:** implementation ready; **not verified recoverable** until PG18 clients are installed, dump/upload approved, and restore succeeds on a disposable non-primary target (`buildIsolatedRestorePlan`). Do not substitute plain SQL exports.
 
 ## Testing
 

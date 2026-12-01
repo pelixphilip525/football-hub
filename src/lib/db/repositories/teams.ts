@@ -1,4 +1,4 @@
-import { and, asc, eq, gt } from "drizzle-orm";
+import { and, asc, eq, gt, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { teams } from "@/lib/db/schema";
 import { cursorPageSchema, uuidSchema } from "@/lib/db/validation/common";
@@ -53,6 +53,14 @@ export async function listTeams(input: unknown & { teamKind?: string }) {
     .orderBy(asc(teams.id))
     .limit(page.limit + 1);
   return buildCursorPage(rows, page.limit);
+}
+
+/** Batched slug lookup — one round trip for many slugs. */
+export async function findTeamsBySlugs(slugs: string[]) {
+  if (slugs.length === 0) return [] as (typeof teams.$inferSelect)[];
+  const db = getDb();
+  const unique = [...new Set(slugs)];
+  return db.select().from(teams).where(inArray(teams.slug, unique)).limit(unique.length);
 }
 
 export async function upsertTeam(input: {

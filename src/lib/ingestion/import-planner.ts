@@ -1,15 +1,18 @@
 /**
- * Phase 6 dry-run import planner — does not execute requests or writes.
+ * Phase 6.1 dry-run import planner — does not execute requests or writes.
  */
 
 export type PlannedImportStep = {
   id: string;
   provider: "api_football" | "football_data" | "openfootball" | "wikidata";
   operation: string;
+  endpointOrDataset: string;
   competition?: string;
   season?: string;
   dependencies: string[];
   estimatedApiRequests: number;
+  expectedRecords: number;
+  maximumRecords: number;
   expectedRecordCategories: string[];
   estimatedStorageBytes: number;
   coverageRestrictions: string[];
@@ -24,9 +27,12 @@ export type ImportPlan = {
   steps: PlannedImportStep[];
   totals: {
     estimatedApiRequests: number;
+    expectedRecords: number;
+    maximumRecords: number;
     estimatedStorageBytes: number;
   };
   notes: string[];
+  exclusions: string[];
 };
 
 const PRIMARY_LEAGUES = [
@@ -39,6 +45,21 @@ const PRIMARY_LEAGUES = [
   { code: "SPL", name: "Saudi Pro League", country: "Saudi Arabia", afIdHint: "307", fdCode: null },
 ] as const;
 
+/** Preferred representative historical fixture dataset (identity + licensing checked at import time). */
+export const PHASE61_REPRESENTATIVE_FIXTURES = {
+  provider: "openfootball" as const,
+  dataset: "england/1-premierleague/2024-25",
+  competition: "Premier League",
+  season: "2024-25",
+  expectedMatches: 380,
+  maximumMatches: 400,
+  notes: [
+    "Prefer validated OpenFootball 2024–25 English league dataset",
+    "Historical participants may differ from current season clubs — resolve per fixture",
+    "Missing kickoff must not unsafe-merge distinct fixtures",
+  ],
+};
+
 export function buildPhase6InitialImportPlan(input?: {
   seasonLabel?: string;
   representativeCompetitionCode?: string;
@@ -47,14 +68,18 @@ export function buildPhase6InitialImportPlan(input?: {
   const representative =
     PRIMARY_LEAGUES.find((l) => l.code === (input?.representativeCompetitionCode ?? "PL")) ??
     PRIMARY_LEAGUES[0]!;
+  const of = PHASE61_REPRESENTATIVE_FIXTURES;
 
   const steps: PlannedImportStep[] = [
     {
       id: "countries_scope",
       provider: "wikidata",
       operation: "country_identity_bootstrap",
+      endpointOrDataset: "SPARQL country ISO2 within Football Hub geography",
       dependencies: [],
       estimatedApiRequests: 1,
+      expectedRecords: 40,
+      maximumRecords: 80,
       expectedRecordCategories: ["country"],
       estimatedStorageBytes: 50_000,
       coverageRestrictions: ["Approved project geography only"],
@@ -70,8 +95,11 @@ export function buildPhase6InitialImportPlan(input?: {
       id: "af_countries",
       provider: "api_football",
       operation: "countries",
+      endpointOrDataset: "GET /countries",
       dependencies: ["countries_scope"],
       estimatedApiRequests: 1,
+      expectedRecords: 40,
+      maximumRecords: 250,
       expectedRecordCategories: ["country"],
       estimatedStorageBytes: 30_000,
       coverageRestrictions: ["Map into approved ISO2 set; do not expand regions"],
@@ -80,15 +108,18 @@ export function buildPhase6InitialImportPlan(input?: {
       requiredQuota: {
         provider: "api_football",
         sharedGroupHint: "api_football-shared",
-        dailyBudgetHint: 20,
+        dailyBudgetHint: 25,
       },
     },
     {
       id: "competitions_primary",
       provider: "football_data",
       operation: "competitions",
+      endpointOrDataset: "GET /v4/competitions",
       dependencies: ["countries_scope"],
       estimatedApiRequests: 1,
+      expectedRecords: 7,
+      maximumRecords: 20,
       expectedRecordCategories: ["competition"],
       estimatedStorageBytes: 40_000,
       coverageRestrictions: ["Seven primary domestic leagues; FD may lack Saudi"],
@@ -104,35 +135,46 @@ export function buildPhase6InitialImportPlan(input?: {
       id: "af_leagues_fill",
       provider: "api_football",
       operation: "leagues_by_country",
+      endpointOrDataset: "GET /leagues?country={name}",
+      competition: "primary_seven",
+      season: seasonLabel,
       dependencies: ["af_countries", "competitions_primary"],
       estimatedApiRequests: 7,
+      expectedRecords: 14,
+      maximumRecords: 40,
       expectedRecordCategories: ["competition", "competition_season"],
       estimatedStorageBytes: 80_000,
       coverageRestrictions: [
         "Free plan: do not assume historical season filters (last/next may be plan-restricted)",
-        "Prefer current/most recent permitted season only",
+        "Prefer current/most recent permitted season only for live providers",
       ],
       licensingRestrictions: ["API-Football ToS"],
       requiredWriters: ["competition", "competition_season"],
       requiredQuota: {
         provider: "api_football",
         sharedGroupHint: "api_football-shared",
-        dailyBudgetHint: 20,
+        dailyBudgetHint: 25,
       },
     },
     {
-      id: "teams_clubs",
+      id: "teams_clubs_current",
       provider: "football_data",
       operation: "teams_for_competition",
+      endpointOrDataset: "GET /v4/competitions/{code}/teams",
       competition: "primary_seven",
       season: seasonLabel,
       dependencies: ["competitions_primary"],
       estimatedApiRequests: 6,
-      expectedRecordCategories: ["club", "team", "competition_participant"],
+      expectedRecords: 140,
+      maximumRecords: 220,
+      expectedRecordCategories: ["club", "team", "participation"],
       estimatedStorageBytes: 400_000,
-      coverageRestrictions: ["Participating clubs only; include Saudi via AF if FD missing"],
+      coverageRestrictions: [
+        "Current participating clubs only for this step",
+        "Include Saudi via AF if FD missing",
+      ],
       licensingRestrictions: ["Football-Data.org"],
-      requiredWriters: ["club", "team", "competition_participant"],
+      requiredWriters: ["club", "team", "participation"],
       requiredQuota: {
         provider: "football_data",
         sharedGroupHint: "football_data-shared",
@@ -140,11 +182,36 @@ export function buildPhase6InitialImportPlan(input?: {
       },
     },
     {
+      id: "af_saudi_clubs",
+      provider: "api_football",
+      operation: "teams_for_league",
+      endpointOrDataset: "GET /teams?league=307&season={year}",
+      competition: "Saudi Pro League",
+      season: seasonLabel,
+      dependencies: ["af_leagues_fill"],
+      estimatedApiRequests: 1,
+      expectedRecords: 18,
+      maximumRecords: 30,
+      expectedRecordCategories: ["club", "participation"],
+      estimatedStorageBytes: 60_000,
+      coverageRestrictions: ["Only if Football-Data lacks Saudi coverage"],
+      licensingRestrictions: ["API-Football ToS"],
+      requiredWriters: ["club", "participation"],
+      requiredQuota: {
+        provider: "api_football",
+        sharedGroupHint: "api_football-shared",
+        dailyBudgetHint: 25,
+      },
+    },
+    {
       id: "stadiums_wikidata",
       provider: "wikidata",
       operation: "stadium_identity_for_clubs",
-      dependencies: ["teams_clubs"],
+      endpointOrDataset: "SPARQL stadium bindings for club Q-ids",
+      dependencies: ["teams_clubs_current"],
       estimatedApiRequests: 2,
+      expectedRecords: 120,
+      maximumRecords: 200,
       expectedRecordCategories: ["stadium"],
       estimatedStorageBytes: 100_000,
       coverageRestrictions: ["Available stadium metadata only — no media binaries"],
@@ -157,47 +224,29 @@ export function buildPhase6InitialImportPlan(input?: {
       },
     },
     {
-      id: "openfootball_history_optional",
+      id: "openfootball_pl_2024_25",
       provider: "openfootball",
       operation: "dataset_fixtures_results",
-      competition: representative.name,
-      season: seasonLabel,
-      dependencies: ["teams_clubs"],
+      endpointOrDataset: of.dataset,
+      competition: of.competition,
+      season: of.season,
+      dependencies: ["teams_clubs_current"],
       estimatedApiRequests: 2,
-      expectedRecordCategories: ["match"],
-      estimatedStorageBytes: 250_000,
+      expectedRecords: of.expectedMatches + 20,
+      maximumRecords: of.maximumMatches + 40,
+      expectedRecordCategories: ["club", "competition_season", "participation", "match"],
+      estimatedStorageBytes: 450_000,
       coverageRestrictions: [
-        "Prefer OpenFootball for historical results where kickoff may be missing",
-        "Missing kickoff must not unsafe-merge distinct fixtures",
+        ...of.notes,
+        "Resolve historical participating clubs separately from current season clubs",
+        "Create/resolve 2024-25 competition_season before fixtures",
       ],
-      licensingRestrictions: ["OpenFootball public datasets"],
-      requiredWriters: ["match"],
+      licensingRestrictions: ["OpenFootball public datasets — verify license at import time"],
+      requiredWriters: ["club", "competition_season", "participation", "match"],
       requiredQuota: {
         provider: "openfootball",
         sharedGroupHint: "openfootball-default",
         dailyBudgetHint: 100,
-      },
-    },
-    {
-      id: "representative_fixtures",
-      provider: "api_football",
-      operation: "fixtures_by_date_or_league_current",
-      competition: representative.name,
-      season: seasonLabel,
-      dependencies: ["teams_clubs", "af_leagues_fill"],
-      estimatedApiRequests: 3,
-      expectedRecordCategories: ["match"],
-      estimatedStorageBytes: 300_000,
-      coverageRestrictions: [
-        "One representative competition-season fixture dataset only",
-        "Use date queries if season last/next blocked on free plan",
-      ],
-      licensingRestrictions: ["API-Football ToS"],
-      requiredWriters: ["match"],
-      requiredQuota: {
-        provider: "api_football",
-        sharedGroupHint: "api_football-shared",
-        dailyBudgetHint: 20,
       },
     },
   ];
@@ -205,23 +254,43 @@ export function buildPhase6InitialImportPlan(input?: {
   const totals = steps.reduce(
     (acc, s) => {
       acc.estimatedApiRequests += s.estimatedApiRequests;
+      acc.expectedRecords += s.expectedRecords;
+      acc.maximumRecords += s.maximumRecords;
       acc.estimatedStorageBytes += s.estimatedStorageBytes;
       return acc;
     },
-    { estimatedApiRequests: 0, estimatedStorageBytes: 0 },
+    {
+      estimatedApiRequests: 0,
+      expectedRecords: 0,
+      maximumRecords: 0,
+      estimatedStorageBytes: 0,
+    },
   );
 
   return {
     version: 1,
-    scope: "Phase 6.1 initial — countries + 7 primary leagues + clubs + stadiums + one fixture set",
+    scope:
+      "Phase 6.1 initial — countries + 7 primary leagues + seasons + clubs + stadiums + OpenFootball PL 2024–25 fixtures",
     steps,
     totals,
+    exclusions: [
+      "standings",
+      "transfers",
+      "players",
+      "coaches",
+      "events",
+      "lineups",
+      "live odds",
+      "media binaries",
+    ],
     notes: [
       "Dry-run only — do not execute without owner approval + import preflight.",
       "Standings and transfers are DISABLED until uniqueness migrations/writers are approved.",
-      "StatsBomb / Wikimedia advanced paths are not mandatory for first import.",
+      "Do not assume historical participants equal current participants.",
       "Additional API keys may share one quota group — do not assume independent allowances.",
-      `Representative fixture competition default: ${representative.name}.`,
+      `Representative historical fixtures: ${of.dataset} (${of.competition} ${of.season}).`,
+      `Primary leagues: ${PRIMARY_LEAGUES.map((l) => l.code).join(", ")}.`,
+      `Default live-season label hint: ${seasonLabel}; representative competition: ${representative.name}.`,
     ],
   };
 }

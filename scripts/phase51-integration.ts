@@ -48,8 +48,6 @@ async function main() {
 
   const groupId = crypto.randomUUID();
   const runTag = crypto.randomUUID().slice(0, 8);
-  const iso = `T${runTag.slice(0, 1)}`; // invalid on purpose? use synthetic GB-like
-  // Use unique iso2-like codes within allowed char set — use X0.. style not valid ISO; prefer ZX/ZY random
   const countryIso = `Z${runTag[0]!}`.toUpperCase().slice(0, 2);
   const countryIso2 = /^[A-Z]{2}$/.test(countryIso) ? countryIso : "ZZ";
 
@@ -305,6 +303,9 @@ async function main() {
       backupRecoverable: false,
       providerCapabilityVerified: true,
       quotaAvailable: true,
+      schemaConstraintsSatisfied: true,
+      storageProtectionOk: true,
+      dependenciesReady: true,
     });
     mark("preflight_blocks_without_approval", pre.ok === false);
 
@@ -325,6 +326,9 @@ async function main() {
       backupRecoverable: true,
       providerCapabilityVerified: true,
       quotaAvailable: true,
+      schemaConstraintsSatisfied: true,
+      storageProtectionOk: true,
+      dependenciesReady: true,
     });
     mark("preflight_blocks_memory_store", memBlocked.ok === false);
 

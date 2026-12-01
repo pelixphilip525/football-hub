@@ -168,6 +168,14 @@ Configurable via `NEON_STORAGE_BUDGET_BYTES` (default 1 GiB). Evaluated by `src/
 
 No automatic deletion. No additional Neon projects. No paid infrastructure.
 
+## Backup / restore (Phase 5.2)
+
+- Neon primary is **PostgreSQL 18** — require matching client tools (`pg_dump`, `pg_restore`, `psql`).
+- Recoverable backup: custom format (`-Fc`), `--no-owner --no-acl`, schemas `app,core,matches,statistics,history,ingestion,system,drizzle`.
+- Commands: `npm run db:phase52-pg-tools`, `npm run db:phase52-backup-prepare` (preview; `--execute-local` / `--primary` / `--upload` gated).
+- Restore only onto a disposable non-primary target after endpoint inequality checks; never reset TEST without approval.
+- Proposed additive UNIQUE on `system.rate_limit_windows` — see `drizzle/proposals/0002_rate_limit_windows_unique.md` (not applied).
+
 ## Hot / cold archive strategy (design only)
 
 1. Keep hot seasons in Postgres

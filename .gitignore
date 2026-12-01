@@ -36,6 +36,12 @@ yarn-error.log*
 !.env.example
 !.env*.example
 
+# Local PostgreSQL backups (never commit)
+*.dump
+*.dump.gz
+*.manifest.json
+fh-pg-backup-*/
+
 # vercel
 .vercel
 

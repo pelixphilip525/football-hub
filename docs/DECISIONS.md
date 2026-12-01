@@ -2,6 +2,48 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-030 — Backup recoverability gate before Phase 6.1
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Production import preflight requires verified `pg_dump` custom-format backup + isolated restore, or an **explicit** owner waiver token. Missing PG clients fail closed — never substitute incomplete SQL exports. R2 uploads to private `football-hub-backups` need separate owner approval.
+- **Consequences:** Phase 6.1 cannot authorize silently when backups are unverified.
+
+## ADR-029 — Rate-limit UNIQUE recommended, not mandatory for 6.1
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Keep primary on 0001 non-unique `rate_limit_windows` index while SqlStore advisory TX path is exclusive. Prepare smallest additive UNIQUE migration separately from standings/transfers; apply only with owner approval after duplicate check + isolated rehearsal.
+- **Consequences:** No unapproved primary migration; defense-in-depth available when approved.
+
+## ADR-028 — OpenFootball PL 2024–25 as representative historical fixtures
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Phase 6.1 representative historical fixture dataset is OpenFootball England Premier League 2024–25, subject to identity and licensing checks at import time. Historical participants are resolved independently of current season clubs.
+- **Consequences:** Planner defaults to this dataset; live AF fixture fill is not required for the representative set.
+
+## ADR-027 — Disable standings/transfers until uniqueness exists
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Phase 6.1 does not import standings or transfers. `standing_rows` has `(standings_id, team_id)` uniqueness but parent `standings` lacks season/stage/scope uniqueness; transfers lack a natural UNIQUE. Writers return `unsupported`.
+- **Consequences:** Avoid duplicate boards/transfers; additive migration proposed, not applied to primary.
+
+## ADR-026 — Match soft-identity lock must share the write transaction
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Concurrent fixture upserts use `pg_advisory_xact_lock` and perform find/insert on the **same** postgres.js transaction. Drizzle/Neon HTTP `getDb()` is not used inside that critical section.
+- **Consequences:** Prevents duplicate matches under concurrent workers; callers should pass `sql` into production writers for match-heavy jobs.
+
+## ADR-025 — Atomic daily+minute quota reservation
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** `createSqlStore.tryReserveDailyAndMinute` reserves both windows in one transaction with advisory locks; minute failure rolls back daily. Unique index on rate windows proposed for TEST/primary approval (`0002` proposal). No silent memory quota in production.
+- **Consequences:** Shared allowance cannot be exceeded by racing workers; uncertain HTTP outcomes still do not refund reserved units.
+
 ## ADR-024 — Match registry UUID alignment
 
 - **Date:** 2026-12-01

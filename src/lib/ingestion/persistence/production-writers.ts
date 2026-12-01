@@ -399,6 +399,10 @@ async function persistCompetitionSeason(
 async function persistTeamKind(
   input: PersistCanonicalInput,
   defaultKind: "club" | "national",
+  cache: PersistSessionCache = {
+    countryIdByIso2: new Map(),
+    registryByCanonicalKey: new Map(),
+  },
 ): Promise<PersistCanonicalResult> {
   const name = asString(input.merged.name);
   if (!name) {
@@ -410,7 +414,11 @@ async function persistTeamKind(
     teamKindRaw === "national" || defaultKind === "national" ? "national" : "club";
   const entityKind = teamKind === "national" ? "national_team" : "club";
   const canonicalKey = `${entityKind}:${slug}`;
-  const existingRegistry = await findEntityByCanonicalKey(canonicalKey);
+  let existingRegistry = cache.registryByCanonicalKey.get(canonicalKey);
+  if (existingRegistry === undefined) {
+    existingRegistry = await findEntityByCanonicalKey(canonicalKey);
+    cache.registryByCanonicalKey.set(canonicalKey, existingRegistry);
+  }
   const registry = existingRegistry
     ? await upsertEntityRegistryByCanonicalKey({
         entityKind,
@@ -428,13 +436,19 @@ async function persistTeamKind(
         }),
         action: "insert" as const,
       };
+  cache.registryByCanonicalKey.set(canonicalKey, registry.row);
+  const countryId = await resolveCountryIdCached(
+    cache,
+    isUuid(input.merged.countryId) ? input.merged.countryId : null,
+    asString(input.merged.countryIso2),
+  );
   const team = await upsertTeam({
     entityId: registry.row.id,
     teamKind,
     slug,
     name,
     shortName: asString(input.merged.shortName),
-    countryId: isUuid(input.merged.countryId) ? input.merged.countryId : null,
+    countryId,
     confederationId: isUuid(input.merged.confederationId) ? input.merged.confederationId : null,
     status: asString(input.merged.status) ?? "active",
     foundedDate: asString(input.merged.foundedDate),
@@ -450,7 +464,13 @@ async function persistTeamKind(
   };
 }
 
-async function persistStadium(input: PersistCanonicalInput): Promise<PersistCanonicalResult> {
+async function persistStadium(
+  input: PersistCanonicalInput,
+  cache: PersistSessionCache = {
+    countryIdByIso2: new Map(),
+    registryByCanonicalKey: new Map(),
+  },
+): Promise<PersistCanonicalResult> {
   const name = asString(input.merged.name);
   if (!name) {
     return { ok: false, reason: "invalid", message: "stadium requires name" };
@@ -475,12 +495,17 @@ async function persistStadium(input: PersistCanonicalInput): Promise<PersistCano
         }),
         action: "insert" as const,
       };
+  const countryId = await resolveCountryIdCached(
+    cache,
+    isUuid(input.merged.countryId) ? input.merged.countryId : null,
+    asString(input.merged.countryIso2),
+  );
   const stadium = await upsertStadium({
     entityId: registry.row.id,
     slug,
     name,
     city: asString(input.merged.city),
-    countryId: isUuid(input.merged.countryId) ? input.merged.countryId : null,
+    countryId,
     capacity: asInt(input.merged.capacity),
     openedDate: asString(input.merged.openedDate),
     latitude:
@@ -802,11 +827,39 @@ async function persistParticipation(
   };
 }
 
-export function createProductionPersistCanonical(options?: { sql?: postgres.Sql }): {
+export type PersistSessionCache = {
+  countryIdByIso2: Map<string, string | null>;
+  /** Avoids repeated registry SELECT by canonical key within one import session. */
+  registryByCanonicalKey: Map<string, Awaited<ReturnType<typeof findEntityByCanonicalKey>>>;
+};
+
+async function resolveCountryIdCached(
+  cache: PersistSessionCache,
+  countryId: string | null,
+  countryIso2: string | null,
+): Promise<string | null> {
+  if (countryId) return countryId;
+  if (!countryIso2) return null;
+  const key = countryIso2.toUpperCase();
+  if (cache.countryIdByIso2.has(key)) return cache.countryIdByIso2.get(key) ?? null;
+  const row = await countriesRepo.findCountryByIso2(key);
+  const id = row?.id ?? null;
+  cache.countryIdByIso2.set(key, id);
+  return id;
+}
+
+export function createProductionPersistCanonical(options?: {
+  sql?: postgres.Sql;
+  /** Reuse across a batch to avoid repeated country ISO2 lookups. */
+  cache?: PersistSessionCache;
+}): {
   persistCanonical: (input: PersistCanonicalInput) => Promise<PersistCanonicalResult>;
   supportedEntityKinds: readonly string[];
+  cache: PersistSessionCache;
 } {
   const sql = options?.sql;
+  const cache: PersistSessionCache =
+    options?.cache ?? { countryIdByIso2: new Map(), registryByCanonicalKey: new Map() };
 
   async function persistCanonical(input: PersistCanonicalInput): Promise<PersistCanonicalResult> {
     const kind = input.entityKind;
@@ -827,13 +880,13 @@ export function createProductionPersistCanonical(options?: { sql?: postgres.Sql 
       case "competition_season":
         return persistCompetitionSeason(input);
       case "club":
-        return persistTeamKind(input, "club");
+        return persistTeamKind(input, "club", cache);
       case "national_team":
-        return persistTeamKind(input, "national");
+        return persistTeamKind(input, "national", cache);
       case "team":
-        return persistTeamKind(input, "club");
+        return persistTeamKind(input, "club", cache);
       case "stadium":
-        return persistStadium(input);
+        return persistStadium(input, cache);
       case "match":
         return persistMatch(input, sql);
       case "participation":
@@ -846,5 +899,6 @@ export function createProductionPersistCanonical(options?: { sql?: postgres.Sql 
   return {
     persistCanonical,
     supportedEntityKinds: SUPPORTED_ENTITY_KINDS,
+    cache,
   };
 }

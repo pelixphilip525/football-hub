@@ -44,6 +44,40 @@ Phase 4.1 observed API-Football free-plan headers: 100 requests/day and 10/minut
 Run `npm run db:phase5-benchmark` for in-memory normalize/hash/resolve/merge throughput (100 / 1000 / 5000 records) and hash-skip verification on reprocess. When `TEST_DATABASE_*` is gated, includes a small checkpoint upsert microbench on the isolated branch only. Results are printed to stdout (not persisted).
 
 **Sample Phase 5 run (local, not a production SLA):** ~15k–43k records/sec in-memory across 100/1k/5k; `hashSkipUnchanged: true`; TEST checkpoint microbench ~12s for small cursor advances. Do not extrapolate to live provider import.
+
+### Phase 5.1 PostgreSQL-backed benchmark (isolated TEST) — clarified
+
+Command: `npm run db:phase51-db-benchmark` (`PHASE51_BENCH_MAX` defaults to 500; n=100 measured).
+
+| Metric | Value |
+| --- | --- |
+| Input clubs | 100 |
+| Dependent matches inserted | 50 |
+| Wall clock (clubs + matches) | ~241 s |
+| Club-only throughput | 100 / 241 ≈ **0.415 clubs/s** |
+| Mixed throughput (clubs+matches) | 150 / 241 ≈ **0.62 rows/s** (prior report used this mixed figure) |
+| Unchanged reprocess | ~1.43/s |
+| Storage Δ | ~393 KiB |
+
+Bottleneck: Neon HTTP/pooled round trips per entity (registry find + upsert + domain upsert + country lookup), not CPU. Match path adds transaction + advisory lock round trips.
+
+### Phase 5.2 low-risk optimizations
+
+- Session cache: country ISO2 → id; entity registry by canonical key
+- Batched lookups: `findTeamsBySlugs`, `findCountriesByIso2List`, `findCanonicalByExternalIds`, `findEntitiesByCanonicalKeys`
+- Re-benchmark: `npm run db:phase52-db-benchmark` (`PHASE52_BENCH_N`, default 40)
+
+**Measured Phase 5.2 (TEST, n=40 clubs, session caches on):**
+
+| Metric | Value |
+| --- | --- |
+| Club insert wall | ~57.4 s |
+| Club insert throughput | **~0.697 clubs/s** |
+| Unchanged reprocess | ~2.25/s |
+| Storage Δ | ~120 KiB |
+| vs Phase 5.1 clubs-only (~0.415/s) | ~1.7× faster on this bounded run (Neon RTT still dominates) |
+
+Round-trip heavy (registry + domain per entity via Neon). Not a production SLA.
 - Future partition candidates: `match_events`, `player_match_statistics`, `team_match_statistics` (documented only)
 - Free-tier: monitor `system.storage_metrics` + `evaluateStorageUsage()` against `NEON_STORAGE_BUDGET_BYTES`; archive cold seasons to R2 Parquet before multi‑GB growth
 - Phase 3.2 rehearsal measures actual `pg_database_size` / relation sizes on the isolated branch before and after migrate (never auto-delete)

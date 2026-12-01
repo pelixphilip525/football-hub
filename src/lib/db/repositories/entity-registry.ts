@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { entityRegistry } from "@/lib/db/schema";
 import { uuidSchema } from "@/lib/db/validation/common";
@@ -22,6 +22,18 @@ export async function findEntityByCanonicalKey(canonicalKey: string) {
     .where(eq(entityRegistry.canonicalKey, canonicalKey))
     .limit(1);
   return rows[0] ?? null;
+}
+
+/** Batched canonical-key lookup — one round trip. */
+export async function findEntitiesByCanonicalKeys(canonicalKeys: string[]) {
+  if (canonicalKeys.length === 0) return [] as (typeof entityRegistry.$inferSelect)[];
+  const unique = [...new Set(canonicalKeys)];
+  const db = getDb();
+  return db
+    .select()
+    .from(entityRegistry)
+    .where(inArray(entityRegistry.canonicalKey, unique))
+    .limit(unique.length);
 }
 
 export async function upsertEntityRegistryByCanonicalKey(input: {

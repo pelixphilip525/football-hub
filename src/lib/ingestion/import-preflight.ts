@@ -20,11 +20,24 @@ export type ImportPreflightInput = {
   maxRecords: number;
   batchSize: number;
   maxBatchSize: number;
+  /**
+   * True only when a recoverable pg_dump backup was uploaded and restore was
+   * verified on an isolated disposable target (or owner explicitly waived).
+   */
   backupRecoverable: boolean;
+  /** Explicit owner waiver — never implied. Requires matching waiver token. */
   backupWaiverApproved?: boolean;
+  backupWaiverToken?: string | null;
+  expectedBackupWaiverToken?: string;
   providerCapabilityVerified: boolean;
   quotaAvailable: boolean;
   durableSqlStore: boolean;
+  /** Primary schema constraints required for the import path (or SqlStore advisory path). */
+  schemaConstraintsSatisfied: boolean;
+  storageProtectionOk: boolean;
+  dependenciesReady: boolean;
+  /** PostgreSQL client tools available when claiming backupRecoverable without waiver. */
+  pgToolsAvailable?: boolean;
 };
 
 export type PreflightCheck = {
@@ -44,6 +57,33 @@ const READY_NORMALIZERS = new Set([
   "openfootball",
   "wikidata",
 ]);
+
+function backupGateOk(input: ImportPreflightInput): {
+  recoverableOrWaiver: boolean;
+  waiverExplicit: boolean;
+  message: string;
+} {
+  if (input.backupRecoverable) {
+    return {
+      recoverableOrWaiver: true,
+      waiverExplicit: true,
+      message: "Recoverable backup + restore verification accepted",
+    };
+  }
+  const expected = input.expectedBackupWaiverToken;
+  const waiverExplicit =
+    Boolean(input.backupWaiverApproved) &&
+    Boolean(expected) &&
+    Boolean(input.backupWaiverToken) &&
+    input.backupWaiverToken === expected;
+  return {
+    recoverableOrWaiver: waiverExplicit,
+    waiverExplicit,
+    message: waiverExplicit
+      ? "Explicit owner backup waiver accepted"
+      : "Recoverable backup required, or explicit owner waiver token — never silent",
+  };
+}
 
 export function runImportPreflight(input: ImportPreflightInput): ImportPreflightResult {
   const checks: PreflightCheck[] = [];
@@ -69,6 +109,11 @@ export function runImportPreflight(input: ImportPreflightInput): ImportPreflight
   );
   push("quota_available", input.quotaAvailable, "Authorized quota must be available");
   push(
+    "schema_constraints",
+    input.schemaConstraintsSatisfied,
+    "Required schema constraints / SqlStore advisory path must be satisfied",
+  );
+  push(
     "provider_capability",
     input.providerCapabilityVerified,
     "Provider capability must be verified",
@@ -88,6 +133,16 @@ export function runImportPreflight(input: ImportPreflightInput): ImportPreflight
       ? `Unsupported entity kinds: ${unsupported.join(", ")}`
       : "All requested entity writers are production-ready",
   );
+  push(
+    "dependencies_ready",
+    input.dependenciesReady,
+    "Dependency readiness required (countries → competitions → seasons → clubs → matches)",
+  );
+  push(
+    "storage_protection",
+    input.storageProtectionOk,
+    "Storage protection / guard must pass",
+  );
 
   push(
     "batch_size",
@@ -104,11 +159,21 @@ export function runImportPreflight(input: ImportPreflightInput): ImportPreflight
     input.estimatedRecords <= input.maxRecords,
     `Estimated records ${input.estimatedRecords} exceed max ${input.maxRecords}`,
   );
+
+  const backup = backupGateOk(input);
+  push("backup_or_waiver", backup.recoverableOrWaiver, backup.message);
   push(
-    "backup_or_waiver",
-    input.backupRecoverable || Boolean(input.backupWaiverApproved),
-    "Recoverable backup required (or explicit owner waiver)",
+    "backup_waiver_not_silent",
+    input.backupRecoverable || backup.waiverExplicit || !input.backupWaiverApproved,
+    "Backup waiver must not be silent — token match required when approved",
   );
+  if (input.backupRecoverable && input.pgToolsAvailable === false) {
+    push(
+      "pg_tools_for_recoverable_claim",
+      false,
+      "Cannot claim backupRecoverable when pg_dump/pg_restore/psql are unavailable",
+    );
+  }
 
   return { ok: checks.every((c) => c.ok), checks };
 }
