@@ -1,0 +1,17 @@
+---
+description: Football Hub global project rules for every session
+alwaysApply: true
+---
+
+# Football Hub — project rules
+
+- Implement **only** the requested phase; do not build the whole platform at once.
+- Inspect existing code and `docs/` before adding files or packages.
+- Reuse existing modules; avoid duplicate services/components.
+- Preserve working behavior; prefer minimal diffs.
+- Never fabricate football data; label mocks clearly.
+- Never commit or log secrets; use `.env.example` placeholders only.
+- Do not provision paid cloud resources without approval.
+- Update `docs/PROGRESS.md` (and touched docs) when status changes.
+- Report blockers and assumptions honestly.
+- After substantive changes: run lint/typecheck (and tests when present).

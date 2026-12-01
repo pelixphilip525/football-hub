@@ -1,0 +1,15 @@
+---
+description: PostgreSQL routing and schema discipline
+globs: src/lib/db/**/*.ts,drizzle/**/*.*,**/schema*.ts
+alwaysApply: false
+---
+
+# Database
+
+- Follow logical roles: core, matches, statistics, history, system.
+- Use `resolveDatabaseRole` — do not invent ad-hoc connections.
+- No destructive migrations without explicit approval.
+- Unique constraints + conditional upserts for ingestion.
+- Never load full tables into JS for duplicate detection.
+- JSONB for flexible attrs; hot fields as columns.
+- Images: metadata in DB, files in R2 — never Base64 blobs.

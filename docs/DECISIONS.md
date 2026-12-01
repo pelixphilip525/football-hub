@@ -1,0 +1,167 @@
+# Architecture decisions
+
+Format: short ADR-style entries. Newest first.
+
+## ADR-024 — Match registry UUID alignment
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** When matches participate in the canonical registry, `matches.matches.id` may equal the corresponding `entity_registry.id` UUID. Provider maps always target registry IDs.
+- **Consequences:** Simpler FK graph for events/lineups; ingestion must not mint duplicate match identities.
+
+## ADR-023 — Dual checkpoint stores
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Provider coverage cursors live in `ingestion.sync_checkpoints`. Job lease/resume metadata lives in `system.sync_jobs.checkpoint_json`. Advance provider checkpoints only after successful persistence.
+- **Consequences:** Workers can resume orchestration without overwriting provider coverage; integration tests validate both paths separately.
+
+## ADR-022 — SqlStore required for durable quota/jobs
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Production ingestion and isolated integration use `createSqlStore` against `system.*`. Memory store is unit-test only; production ingestion engine rejects memory fallback.
+- **Consequences:** No silent quota drift in production; Phase 5 integration proves concurrent reservation + skip-locked claims on TEST branch.
+
+## ADR-021 — No primary migration for Phase 5 MVP
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Phase 5 delivers application-layer ingestion on existing Phase 3 schema. No new Drizzle migration to primary for ingestion MVP.
+- **Consequences:** Bulk import and worker wiring deferred to Phase 6; schema changes require explicit approval.
+
+## ADR-020 — Phase 4.1 limited live smoke with unverified spare keys
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Authorize bounded live smoke (≤18 requests; retries off) through the central engine. Mark only the exercised credential env vars as smoke-tested; leave additional keys **unverified**. Treat API-Football free-plan season filters that return `errors.plan` as restricted, not as engine failure. Fix static-provider JSON parsing for GitHub `text/plain` responses.
+- **Consequences:** Live contracts partially verified. No primary schema change. Phase 5 may start when requested.
+
+## ADR-019 — Phase 4 API engine on existing system tables
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Implement the multi-provider request engine against existing `system.api_*`, `sync_jobs`, and `distributed_locks` without a primary schema migration. Use process-local cache/dedupe (documented as non-distributed). Place executable adapters under `src/lib/providers/` (not a parallel `data-providers/` tree). Default authenticated providers to a conservative **shared** quota group.
+- **Consequences:** No Phase 4 Neon migration. Live provider calls remain blocked until owner approval. Optional additive columns for cooldown/reservation ledger deferred.
+
+## ADR-018 — Primary Phase 3 migrate via standard drizzle-kit only
+
+- **Date:** 2026-12-01
+- **Status:** Accepted (executed)
+- **Decision:** Apply Phase 3 to primary with `npm run db:migrate` (`drizzle.config.ts` → `DATABASE_DIRECT_URL`). Preflight fail-closed on host identity and Phase 2 baseline. Recovery relies on Neon Instant Restore (Free history window) without paid upgrades; do not auto-reset primary on failure.
+- **Consequences:** Primary now has Phase 2 + Phase 3. Temporary rehearsal branch retained until owner deletes it. Phase 4 may start when requested.
+
+## ADR-017 — Clean standard drizzle-kit migrate is the production path
+
+- **Date:** 2026-12-01
+- **Status:** Accepted (Phase 3.3 proven; Phase 3.4 executed)
+- **Decision:** Primary apply must follow the Phase 3.3 path only: clean Phase 2 baseline → `npm run db:phase32-migrate` / primary `db:migrate` via drizzle-kit. Do not use `db:phase32-apply` SQL fallback or manual history inserts for production.
+- **Consequences:** Phase 3.2 recovery validated schema correctness; Phase 3.3 validated the real apply command; Phase 3.4 applied it to primary.
+
+## ADR-016 — Isolated Neon branch for Phase 3 migration rehearsal
+
+- **Date:** 2026-12-01
+- **Status:** Accepted (rehearsal executed; clean path re-proven in 3.3)
+- **Decision:** Rehearse Phase 3 on Neon branch `phase3-migration-test` using `TEST_DATABASE_URL` / `TEST_DATABASE_DIRECT_URL` and `drizzle.config.rehearsal.ts`. Fail closed when TEST endpoints are missing or equal production, or when the branch is not a clean Phase 2 baseline. Never overwrite primary `DATABASE_*` or apply Phase 3 to primary without owner approval.
+- **Consequences:** Production stayed Phase-2-only during rehearsal. Pending `0001` omits Phase 2 UNIQUE index recreations so standard migrate succeeds.
+
+## ADR-015 — Dynamic credential env discovery
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Discover `*_KEY_N` credentials dynamically (nonconsecutive, empty ignored, SHA-256 duplicate fingerprints). Register future provider prefixes without schema changes. DB holds env-var refs + health/`is_enabled` + quota groups only. Full request engine remains Phase 4.
+- **Consequences:** Operators can add keys via env alone; three template keys are initial config, not a limit.
+
+## ADR-014 — Storage budget gates without auto-deletion
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Use configurable `NEON_STORAGE_BUDGET_BYTES` with 60/75/85/90% planning thresholds for future ingestion controls. Never auto-delete; never add Neon projects for free-tier pressure.
+- **Consequences:** Operators can restrict bulk/nonessential ingest before hitting hard limits.
+
+## ADR-013 — Bigint identity as JS bigint
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** High-volume identity columns use Drizzle `bigint({ mode: "bigint" })` plus `serializeForJson` / string helpers — never `Number()`.
+- **Consequences:** Safe beyond `Number.MAX_SAFE_INTEGER`; APIs must stringify before JSON.
+
+## ADR-012 — Drizzle snapshot baseline for incremental generates
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context:** Missing `0000_snapshot.json` caused Phase 3 generate to recreate Phase 2 tables.
+- **Decision:** Treat `drizzle/meta/0001_snapshot.json` as the authoritative generate baseline. Keep applied `0000` SQL immutable. Do not hide CREATE TABLE drift with `IF NOT EXISTS`. Verify no-change generates via `npm run db:check-generate`.
+- **Consequences:** Future `db:generate` is incremental; sanitize script is historical bootstrap only.
+
+## ADR-011 — Additive Phase 3 migration only
+
+- **Status:** Accepted (refined in Phase 3.1)
+- **Decision:** Keep `0000_phase2_schemas.sql` immutable; ship additive `0001_phase3_football_schema.sql`. Phase 2 extensions use `ADD COLUMN IF NOT EXISTS`; new tables/indexes are exact creates. Never `drizzle-kit push` to primary.
+- **Consequences:** Safe review/apply path on existing `neondb` without masking schema drift on new objects.
+
+## ADR-010 — Shared teams model + extended entity registry
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Single `core.teams` with `team_kind` club/national; extend `entity_registry` instead of a second identity system; high-volume children use `bigint identity`.
+- **Consequences:** Unified match FKs; provider maps attach to canonical registry IDs.
+
+## ADR-009 — Health endpoint deep-probe auth
+
+- **Status:** Accepted
+- **Decision:** `/api/health/infrastructure` returns cheap booleans by default; live Neon/R2 probes require `SYNC_WORKER_SECRET` bearer auth.
+- **Consequences:** Prevents unauthorized expensive cloud operations via a public URL.
+
+## ADR-008 — Next.js 16 proxy convention
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Replace deprecated `middleware.ts` with `src/proxy.ts` exporting `proxy`, using Supabase `getClaims()` for session refresh and protected-route gating.
+- **Consequences:** Aligns with Next.js 16 + current Supabase SSR guidance; Edge runtime config is not used.
+
+## ADR-007 — Supabase Auth + Neon app data split
+
+- **Status:** Accepted
+- **Decision:** Supabase owns auth cookies/sessions; Neon `app` schema stores user-linked application rows keyed by `supabase_user_id`. Server must validate session before access.
+- **Consequences:** No reliance on Supabase RLS for Neon tables.
+
+## ADR-006 — Single Neon DB with PostgreSQL schemas (Phase 2)
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context:** Phase 2 forbids creating additional Neon projects; Phase 1 allowed logical multi-DB roles.
+- **Decision:** Use one Neon database with schemas `core`, `matches`, `statistics`, `history`, `ingestion`, `system`, `app`. Keep `DATABASE_URL` (pooled) + `DATABASE_DIRECT_URL` (migrations). Retain optional role URLs for a future split.
+- **Consequences:** Simpler FKs and migrations now; routing code still names logical roles.
+
+## ADR-005 — Design token set
+
+- **Status:** Accepted
+- **Decision:** Brand dark navy + electric lime tokens in CSS variables + TS mirror; Geist + Oswald.
+- **Consequences:** Phase 7 UI builds on these tokens; light mode overrides provided.
+
+## ADR-004 — Credential quota groups
+
+- **Status:** Accepted
+- **Decision:** Multiple API keys may share one account allowance via quota groups; never assume 1 key = 1 independent quota.
+- **Consequences:** Exhausted groups defer work; live traffic prioritized.
+
+## ADR-003 — Logical multi-database routing
+
+- **Status:** Accepted
+- **Decision:** Define core/matches/statistics/history/system roles with deterministic routing; physically co-locate when practical until scale requires split.
+- **Consequences:** No random sharding; owner approval required before new DB projects.
+
+## ADR-002 — Modular monolith + workers
+
+- **Status:** Accepted
+- **Decision:** Single Next.js deployable for web/API; independently executable sync workers for high-frequency jobs.
+- **Consequences:** Avoid microservices early; cron alone is insufficient for 15s live targets.
+
+## ADR-001 — Greenfield Next.js scaffold
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Context:** `Football Hub` workspace was empty (no package.json, no git).
+- **Decision:** Initialize Next.js App Router + TS + Tailwind in-repo (`football-hub` package name) rather than waiting for an external template.
+- **Consequences:** Phase 1 owns baseline tooling; later phases add Drizzle, shadcn, workers, etc.

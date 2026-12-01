@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Football Hub design tokens — see docs/UI_DESIGN.md */
+:root {
+  /* Dark theme (default brand) */
+  --background: #0b1018;
+  --card: #111827;
+  --elevated: #17212e;
+  --border: #263244;
+  --primary: #c5f82a;
+  --success: #22c55e;
+  --live: #ef4444;
+  --gold: #f59e0b;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --ring: #c5f82a;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --gap-content: 16px;
+  --gap-content-lg: 24px;
+}
+
+html.light {
+  --background: #f1f5f9;
+  --card: #ffffff;
+  --elevated: #ffffff;
+  --border: #e2e8f0;
+  --primary: #84cc16;
+  --success: #16a34a;
+  --live: #dc2626;
+  --gold: #d97706;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --ring: #84cc16;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-success: var(--success);
+  --color-live: var(--live);
+  --color-gold: var(--gold);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-brand-glow {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(197 248 42 / 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(23 33 46 / 0.9), transparent),
+      linear-gradient(180deg, #0b1018 0%, #111827 100%);
+  }
+}

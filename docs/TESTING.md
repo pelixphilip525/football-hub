@@ -1,0 +1,90 @@
+# Testing
+
+## Tools
+
+- **Vitest** — unit + conditional integration (`tests/`)
+- **ESLint** + **TypeScript strict**
+- **`npm run infra:check`** — live Neon/R2 probes
+- **`npm run auth:check`** — live Supabase auth + Neon profile checks
+- **`npm run db:verify`** — distinguishes Phase 2 applied vs Phase 3 pending
+- **`npm run db:check-generate`** — isolated no-change migration generate proof
+
+## Phase 2 coverage
+
+| Area | Command / file | Live? |
+| --- | --- | --- |
+| Env schema | `tests/env.test.ts` | no |
+| Drizzle routing + Neon `select now()` | `tests/db.test.ts` | yes when `DATABASE_URL` set |
+| R2 validation + upload/retrieve/private | `tests/r2.test.ts` | yes when R2 set |
+| Supabase config / unauthenticated getUser | `tests/supabase.test.ts` | partial |
+| Health endpoint hardening | `tests/health-endpoint.test.ts` | no (local handler) |
+| Private bucket invariants | `tests/auth-security.test.ts` | no |
+| Auth register/login/logout/recovery/profile | `npm run auth:check` | **yes** |
+| Protected route redirect | browser `/profile` | **yes** (verified) |
+| Session persistence after refresh | browser manual | owner follow-up |
+
+## Phase 3 / 3.1 coverage
+
+| Area | File / command | Notes |
+| --- | --- | --- |
+| Schema shapes | `tests/phase3-schema.test.ts` | Offline |
+| Match SQL filters, cursors, bigint, storage gates, bounds | `tests/phase3-1-optimization.test.ts` | Offline |
+| Migration journal/snapshot consistency | `tests/migration-generate.test.ts` | Offline |
+| Dynamic credential discovery (0–100 slots, duplicates, future provider) | `tests/credential-discovery.test.ts` | Offline — **no real API calls** |
+| Phase 4 API engine (quota, cache, breaker, mocks, SSRF redaction) | `tests/phase4-api-engine.test.ts` | Offline mocks |
+| Phase 4 concurrent reservation + job claim | `npm run db:phase4-integration` | Isolated TEST branch only |
+| Phase 4.1 live smoke (budgeted) | `scripts/phase41-live-smoke.ts` (+ residual) | Live — owner-authorized; retries off |
+| Integrity contracts (registry, FKs, quotas, nullable stats) | `tests/db-integrity-contracts.test.ts` | Offline |
+| No-change generate | `npm run db:check-generate` | Isolated `.tmp` workspace |
+| Apply Phase 2+3 on disposable Postgres | — | **Not available** in this environment |
+| Primary Neon Phase 3 migrate | `npm run db:migrate` + `db:verify` | **Applied** (Phase 3.4) |
+
+## Phase 3.2 isolated branch rehearsal
+
+| Step | Command | Target |
+| --- | --- | --- |
+| Gate unit tests | `tests/test-branch-gate.test.ts` | Offline |
+| Preflight | `npm run db:phase32-preflight` | `TEST_DATABASE_*` only |
+| Migrate | `npm run db:phase32-migrate` | `drizzle.config.rehearsal.ts` |
+| Verify | `npm run db:phase32-verify` | Isolated branch |
+| Synthetic integration | `npm run db:phase32-integration` | Isolated branch only; cleans up |
+
+## Phase 5 coverage
+
+| Area | Command / file | Notes |
+| --- | --- | --- |
+| Normalizers, merge, resolver, validation | `tests/phase5-ingestion.test.ts` | Offline; `synth:` fixture namespace |
+| SqlStore + ingestion DB gates | `npm run db:phase5-integration` | TEST branch; fail-closed gate; cleans up |
+| Throughput benchmark | `npm run db:phase5-benchmark` | In-memory; optional TEST checkpoint microbench |
+| Live bulk import / workers | — | **Not started** (Phase 6+) |
+| Primary verify | `npm run db:verify` | Production `DATABASE_*` (read-only) |
+
+Fail closed if TEST endpoints are missing or match production. Never print connection strings.
+
+Phase 3.2 rehearsal (2026-12-01): integration **19/19** passed after controlled SQL recovery; primary remained Phase 2 only.
+
+Phase 3.3 clean rehearsal (2026-12-01): fresh branch from primary → preflight (4 tables / history 1) → standard `db:phase32-migrate` only → verify (78 tables / history 2) → integration **19/19** → remigrate idempotent → `db:check-generate` no-change.
+
+Phase 3.4 primary migrate (2026-12-01): target `ep-blue-frog` via `DATABASE_DIRECT_URL` → recovery point recorded (Neon Instant Restore) → `db:migrate` → verify 78 tables / history 2 / matching hashes → infra + auth regression → remigrate idempotent → quality gates. No synthetic football data on primary; no isolated integration against primary.
+
+## Commands
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run db:check-generate
+npm run db:phase32-preflight
+npm run db:phase4-integration
+npm run infra:check
+npm run auth:check
+npm run db:verify
+```
+
+## Distinguishing result types
+
+- **Live automated:** executed against real Neon/Supabase/R2 with credentials
+- **Offline automated:** pure unit/handler tests without cloud side effects
+- **Manual owner:** browser refresh persistence / inbox delivery confirmation
+- **Pending migrate:** `db:verify` must report Phase 3 as `pending`, not applied

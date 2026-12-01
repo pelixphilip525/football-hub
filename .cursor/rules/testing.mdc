@@ -1,0 +1,13 @@
+---
+description: Testing and verification expectations
+globs: **/*.{test,spec}.{ts,tsx},e2e/**/*.{ts,tsx},vitest.config.*
+alwaysApply: false
+---
+
+# Testing
+
+- Prefer Vitest for unit tests; Playwright for e2e when introduced.
+- Cover env health (no secrets), routing, normalization, quota logic.
+- After substantive changes run `npm run lint` and `npm run typecheck`.
+- Do not claim infra tests passed unless executed.
+- Keep fixtures free of real credentials.

@@ -1,0 +1,15 @@
+---
+description: Modular monolith architecture constraints
+alwaysApply: true
+---
+
+# Architecture
+
+- Modular monolith + independent `workers/` for high-frequency sync.
+- No unnecessary microservices; no D1 unless later approved.
+- Layers: `app` → modules/services → `lib/*` → DB/R2/providers.
+- UI must not import provider SDKs or call external football APIs.
+- Canonical IDs only; map provider IDs separately.
+- Deterministic DB routing via `src/lib/db`; never random sharding.
+- Cross-database integrity is application-level; FKs stay in-DB.
+- Keep background ingestion independently executable.

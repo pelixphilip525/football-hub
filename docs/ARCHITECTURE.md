@@ -1,0 +1,93 @@
+# Architecture
+
+## Style
+
+**Modular monolith** (Next.js) with separately executable **ingestion workers**.
+
+```
+┌─────────────────────────────────────────────┐
+│                 Next.js App                  │
+│  App Router · Server Components · Route API  │
+├──────────────┬──────────────┬───────────────┤
+│ UI modules   │ Domain svcs  │ Admin / Auth  │
+├──────────────┴──────────────┴───────────────┤
+│ lib: db · auth · storage · env · cache       │
+├─────────────────────────────────────────────┤
+│ providers + api-management + ingestion       │
+└───────────┬───────────────────┬─────────────┘
+            │                   │
+     PostgreSQL (Neon)    Cloudflare R2
+            │
+     Supabase Auth (users)
+```
+
+## Infrastructure (Phase 2)
+
+| Concern | Service |
+| --- | --- |
+| Football / app data | Neon PostgreSQL + Drizzle ORM |
+| Authentication | Supabase Auth (`@supabase/ssr` cookie sessions) |
+| Media / archives | Cloudflare R2 (S3-compatible) |
+| Live/stats providers | API-Football, Football-Data.org (adapters later) |
+
+Supabase owns authentication. Neon owns Football Hub application data. **Supabase RLS does not protect Neon tables** — validate identity on the server before reading/writing private user-linked Neon rows.
+
+## Layering
+
+1. **Presentation** — `src/app`, `src/components`, feature modules
+2. **Application services** — server-only domain APIs (no provider SDKs in UI)
+3. **Auth** — `src/lib/auth` (browser/server clients, session helpers, middleware)
+4. **Ingestion / sync** — `src/lib/ingestion`, `workers/`
+5. **Providers** — adapters normalizing external APIs
+6. **Persistence** — Drizzle + Neon pooled HTTP client; direct URL for migrations
+7. **Object storage** — R2 upload/retrieve/delete + signed private URLs
+
+## Folder map
+
+```
+src/
+  app/                 # routes + /api/health/infrastructure
+  proxy.ts             # Next.js 16 proxy: Supabase session refresh + protected paths
+  lib/
+    auth/              # Supabase clients, session, services, Neon profiles
+    db/                # Drizzle client, schemas, health, routing
+    storage/           # R2 client + object services
+    env/               # Zod env validation
+  ...
+drizzle/               # SQL migrations
+tests/                 # Vitest
+scripts/infra-check.ts # Live infrastructure probe (no secret printing)
+```
+
+## Database topology
+
+**One Neon project** with logical PostgreSQL schemas:
+
+`core` · `matches` · `statistics` · `history` · `ingestion` · `system` · `app`
+
+Phase 3 (complete) applied the full football relational model + repositories under `src/lib/db/` on primary Neon. Phase 4 adds the server-only API management engine under `src/lib/api-management/` with provider adapters in `src/lib/providers/`. Phase 5 adds **`src/lib/ingestion/`** — normalization, resolution, merge policy, conditional upsert helpers, checkpoints, and storage guard — invoked from server code/scripts; **no worker processes yet**. Optional `DATABASE_*_URL` role overrides remain for a future physical split. Do not create additional Neon projects without approval.
+
+Connections:
+
+- `DATABASE_URL` — pooled, app runtime
+- `DATABASE_DIRECT_URL` — direct/unpooled, migrations (`drizzle-kit`)
+
+Domain reads/writes go through repositories — never provider SDKs from UI.
+
+Match listing and other high-volume reads filter/sort/paginate in SQL. Bigint identities use JS `bigint` with explicit JSON serialization helpers.
+
+Storage pressure is gated by configurable `NEON_STORAGE_BUDGET_BYTES` thresholds (informational → stop nonessential ingest). No automatic deletion; single Neon project remains.
+
+## Identity
+
+Every football entity has one **canonical ID**. External IDs live in provider mapping tables with uniqueness + FK to `entity_registry`. Conflicting maps require review (`data_conflicts` / merges) — no silent remaps. Cross-schema FKs stay inside the same Neon database.
+
+## Data flow (read path)
+
+Visitor → Server Component / Route Handler → domain service → PostgreSQL / cache snapshot → UI.
+
+Never: Visitor → external football API.
+
+## Out of scope until later phases
+
+Microservices, Cloudflare D1 (optional later), bulk imports, continuous provider polling workers (Phase 5+).

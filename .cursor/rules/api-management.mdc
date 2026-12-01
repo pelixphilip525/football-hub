@@ -1,0 +1,15 @@
+---
+description: Multi-credential football API usage rules
+globs: src/lib/api-management/**/*.ts,src/lib/providers/**/*.ts
+alwaysApply: false
+---
+
+# API management
+
+- Credential count is dynamic (`API_FOOTBALL_KEY_NN`, `FOOTBALL_DATA_KEY_NN`).
+- Keys sharing an account **must** share a quota group.
+- On exhaustion: defer — do not hammer upstream.
+- Prioritize live football over backfill.
+- Dedupe requests; honor `Retry-After`; use circuit breakers.
+- Never log or return raw API keys.
+- Normalize provider responses before domain/UI use.

@@ -1,0 +1,329 @@
+{
+  "providers": ["synth_af", "synth_fd", "synth_wd"],
+  "countries": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:country:eng",
+      "iso2": "GB",
+      "name": "England",
+      "observedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "providerCode": "football_data",
+      "externalId": "synth:country:eng-fd",
+      "iso2": "EN",
+      "name": "England",
+      "observedAt": "2024-01-02T00:00:00.000Z"
+    },
+    {
+      "providerCode": "wikidata",
+      "externalId": "synth:wd:Q21",
+      "iso2": "GB",
+      "name": "England",
+      "observedAt": "2024-01-03T00:00:00.000Z"
+    }
+  ],
+  "competitions": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:comp:pl",
+      "name": "Premier League",
+      "slug": "premier-league",
+      "competitionType": "league",
+      "countryIso2": "GB",
+      "observedAt": "2024-06-01T00:00:00.000Z"
+    },
+    {
+      "providerCode": "football_data",
+      "externalId": "synth:comp:pl-fd",
+      "name": "Premier League",
+      "slug": "premier-league",
+      "competitionType": "league",
+      "countryIso2": "GB",
+      "observedAt": "2024-06-02T00:00:00.000Z"
+    }
+  ],
+  "seasons": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:season:pl:2023",
+      "label": "2023/24",
+      "startYear": 2023,
+      "endYear": 2024,
+      "competitionExternalId": "synth:comp:pl"
+    }
+  ],
+  "clubs": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:club:ars",
+      "teamKind": "club",
+      "name": "Arsenal FC",
+      "shortName": "Arsenal",
+      "countryIso2": "GB",
+      "observedAt": "2024-07-01T00:00:00.000Z"
+    },
+    {
+      "providerCode": "football_data",
+      "externalId": "synth:club:ars-fd",
+      "teamKind": "club",
+      "name": "Arsenal",
+      "shortName": "Arsenal",
+      "countryIso2": "GB",
+      "observedAt": "2024-07-02T00:00:00.000Z"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:club:che",
+      "teamKind": "club",
+      "name": "Chelsea FC",
+      "shortName": "Chelsea",
+      "countryIso2": "GB"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:club:ars-women",
+      "teamKind": "club",
+      "name": "Arsenal Women",
+      "shortName": "Arsenal W",
+      "countryIso2": "GB",
+      "gender": "female"
+    }
+  ],
+  "nationalTeams": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:nt:eng",
+      "teamKind": "national",
+      "name": "England",
+      "countryIso2": "GB"
+    }
+  ],
+  "stadiums": [
+    {
+      "providerCode": "wikidata",
+      "externalId": "synth:stad:emirates",
+      "name": "Emirates Stadium",
+      "city": "London",
+      "capacity": 60704
+    }
+  ],
+  "players": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:player:smith-a",
+      "fullName": "Alex Smith",
+      "dateOfBirth": "1995-04-12",
+      "nationalityIso2": "GB",
+      "observedAt": "2024-08-01T00:00:00.000Z"
+    },
+    {
+      "providerCode": "football_data",
+      "externalId": "synth:player:smith-a-fd",
+      "fullName": "Alexander Smith",
+      "dateOfBirth": "1995-04-12",
+      "nationalityIso2": "GB",
+      "observedAt": "2024-08-02T00:00:00.000Z"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:player:smith-b",
+      "fullName": "Alex Smith",
+      "dateOfBirth": "2001-11-03",
+      "nationalityIso2": "BR",
+      "observedAt": "2024-08-01T00:00:00.000Z"
+    },
+    {
+      "providerCode": "wikidata",
+      "externalId": "synth:player:ambiguous",
+      "fullName": "Alex Smith",
+      "dateOfBirth": null,
+      "nationalityIso2": null
+    }
+  ],
+  "coaches": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:coach:arteta",
+      "fullName": "Mikel Arteta",
+      "dateOfBirth": "1982-03-26",
+      "nationalityIso2": "ES"
+    }
+  ],
+  "matches": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:match:1",
+      "competitionExternalId": "synth:comp:pl",
+      "seasonLabel": "2023/24",
+      "homeTeamExternalId": "synth:club:ars",
+      "awayTeamExternalId": "synth:club:che",
+      "kickoffAt": "2024-03-10T16:30:00.000Z",
+      "status": "scheduled",
+      "homeScoreFt": null,
+      "awayScoreFt": null,
+      "observedAt": "2024-03-01T00:00:00.000Z"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:match:1",
+      "competitionExternalId": "synth:comp:pl",
+      "seasonLabel": "2023/24",
+      "homeTeamExternalId": "synth:club:ars",
+      "awayTeamExternalId": "synth:club:che",
+      "kickoffAt": "2024-03-11T19:45:00.000Z",
+      "status": "postponed",
+      "note": "rescheduled_same_fixture",
+      "observedAt": "2024-03-10T12:00:00.000Z"
+    },
+    {
+      "providerCode": "football_data",
+      "externalId": "synth:match:1-fd",
+      "competitionExternalId": "synth:comp:pl-fd",
+      "seasonLabel": "2023/24",
+      "homeTeamExternalId": "synth:club:ars-fd",
+      "awayTeamExternalId": "synth:club:che",
+      "kickoffAt": "2024-03-11T19:45:00.000Z",
+      "status": "finished",
+      "homeScoreFt": 2,
+      "awayScoreFt": 1,
+      "observedAt": "2024-03-11T21:30:00.000Z"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:match:1",
+      "status": "finished",
+      "homeScoreFt": 2,
+      "awayScoreFt": 1,
+      "observedAt": "2024-03-11T21:40:00.000Z",
+      "note": "legitimate_final"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:match:1",
+      "status": "finished",
+      "homeScoreFt": 1,
+      "awayScoreFt": 1,
+      "observedAt": "2024-03-11T20:00:00.000Z",
+      "note": "stale_cached_should_reject"
+    },
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:match:1",
+      "status": "finished",
+      "homeScoreFt": 2,
+      "awayScoreFt": 2,
+      "observedAt": "2024-03-12T10:00:00.000Z",
+      "note": "verified_correction_score_change",
+      "verifiedCorrection": true
+    }
+  ],
+  "events": [
+    {
+      "providerCode": "api_football",
+      "matchExternalId": "synth:match:1",
+      "stableId": "e1",
+      "eventType": "goal",
+      "minute": 23,
+      "playerExternalId": "synth:player:smith-a",
+      "teamExternalId": "synth:club:ars",
+      "sequence": 1
+    },
+    {
+      "providerCode": "api_football",
+      "matchExternalId": "synth:match:1",
+      "stableId": "e1",
+      "eventType": "goal",
+      "minute": 23,
+      "playerExternalId": "synth:player:smith-a",
+      "teamExternalId": "synth:club:ars",
+      "sequence": 1,
+      "note": "duplicate_same_event_key"
+    },
+    {
+      "providerCode": "api_football",
+      "matchExternalId": "synth:match:1",
+      "stableId": "e2",
+      "eventType": "yellow_card",
+      "minute": 23,
+      "playerExternalId": "synth:player:smith-b",
+      "teamExternalId": "synth:club:che",
+      "sequence": 2,
+      "note": "same_minute_distinct_event"
+    }
+  ],
+  "lineups": [
+    {
+      "providerCode": "statsbomb",
+      "matchExternalId": "synth:match:1",
+      "teamExternalId": "synth:club:ars",
+      "formation": "4-3-3",
+      "players": [
+        { "playerExternalId": "synth:player:smith-a", "shirtNumber": 8, "position": "CM" }
+      ]
+    }
+  ],
+  "statistics": [
+    {
+      "providerCode": "api_football",
+      "matchExternalId": "synth:match:1",
+      "teamExternalId": "synth:club:ars",
+      "shots": 12,
+      "possession": 58
+    }
+  ],
+  "standings": [
+    {
+      "providerCode": "football_data",
+      "competitionExternalId": "synth:comp:pl-fd",
+      "seasonLabel": "2023/24",
+      "rows": [
+        { "teamExternalId": "synth:club:ars-fd", "played": 28, "points": 64, "rank": 1 },
+        { "teamExternalId": "synth:club:che", "played": 28, "points": 50, "rank": 4 }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "providerCode": "api_football",
+      "externalId": "synth:transfer:1",
+      "playerExternalId": "synth:player:smith-a",
+      "fromTeamExternalId": "synth:club:che",
+      "toTeamExternalId": "synth:club:ars",
+      "transferType": "permanent",
+      "feeAmount": 40000000,
+      "currency": "EUR",
+      "announcedOn": "2023-07-15"
+    }
+  ],
+  "media": [
+    {
+      "providerCode": "wikimedia_commons",
+      "externalId": "synth:media:arsenal-crest",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/synth-arsenal.svg",
+      "license": "CC-BY-SA",
+      "attribution": "Synthetic Test",
+      "mimeType": "image/svg+xml",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "providerCode": "wikimedia_commons",
+      "externalId": "synth:media:bad-license",
+      "sourceUrl": "https://example.com/x.png",
+      "license": "all-rights-reserved",
+      "mimeType": "image/png"
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "field",
+      "entity": "player",
+      "field": "heightCm",
+      "left": 180,
+      "right": 182,
+      "leftProvider": "api_football",
+      "rightProvider": "football_data"
+    }
+  ]
+}

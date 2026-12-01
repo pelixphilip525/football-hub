@@ -1,0 +1,38 @@
+# Development roadmap
+
+| Phase | Name | Status |
+| --- | --- | --- |
+| 1 | Project foundation and architecture | Complete |
+| 2 | Infrastructure validation | Complete |
+| 3 | Database schema and repository architecture | **Complete** |
+| 3.1 | Database optimization and migration validation | Complete |
+| 3.2 | Database migration rehearsal and live verification | Complete (recovery path; not production path) |
+| 3.3 | Final clean migration rehearsal (standard drizzle-kit only) | Complete |
+| 3.4 | Primary database migration and final verification | Complete |
+| 4 | API management engine | **Complete** |
+| 4.1 | API engine final validation + live smoke | **Complete** |
+| 5 | Data ingestion and reconciliation | **Complete** (library + isolated TEST gates; no workers) |
+| 6 | Representative initial data import and benchmarking | **Next** |
+| 7 | Shared UI foundation | Not started |
+| 8 | Dashboard | Not started |
+| 9 | Matches | Not started |
+| 10 | Competitions | Not started |
+| 11 | Clubs and national teams | Not started |
+| 12 | Players and coaches | Not started |
+| 13 | Remaining football modules | Not started |
+| 14 | Advanced analytics and interactive features | Not started |
+| 15 | Administration and data-quality management | Not started |
+| 16 | Automation, optimization and production deployment | Not started |
+
+## Phase 3 exit criteria (met)
+
+- Normalized football model across existing logical schemas
+- Repositories for core domains with SQL-level filters and bounded queries
+- Reliable incremental Drizzle generate (no-change proven)
+- Additive migration reviewed (no DROP/TRUNCATE; Phase 2 preserved)
+- Clean isolated rehearsal via standard `drizzle-kit migrate` (Phase 3.3)
+- Primary migrate via standard `drizzle-kit migrate` (Phase 3.4) — no SQL fallback
+- Storage budget gates documented (no auto-delete)
+- Tests/docs updated
+- Phase 5 complete (ingestion library + TEST gates) — **Phase 6 next**
+- Further live/bulk provider traffic requires explicit approval

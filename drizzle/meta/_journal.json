@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1733068800000,
+      "tag": "0000_phase2_schemas",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796141775021,
+      "tag": "0001_phase3_football_schema",
+      "breakpoints": true
+    }
+  ]
+}

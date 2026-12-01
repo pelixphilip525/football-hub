@@ -1,0 +1,98 @@
+# Data ingestion & reconciliation
+
+## Pipeline stages
+
+1. Schedule  
+2. Retrieve  
+3. Validate response  
+4. Normalize  
+5. Resolve entities  
+6. Detect duplicates  
+7. Reconcile  
+8. Quality validation  
+9. Conditional batch upsert  
+10. Storage routing  
+11. Cache invalidation  
+12. Sync reporting  
+
+Orchestrator: `src/lib/ingestion/ingestion-engine.ts` (in-process library). Stage list still documented in `pipeline.ts`.
+
+Phase 4 delivers **retrieve** (API engine + adapters). Phase 5 implements normalize → resolve → merge → conditional upsert helpers, checkpoints, provenance, and conflict routing. **Workers are not started in Phase 5** — call sites remain server scripts/tests only.
+
+Phase 3 DB foundations (ingestion tables exist; live fetch still gated):
+
+- `ingestion.providers`, `external_entity_ids`, `entity_aliases`, `source_provenance`
+- `provider_coverage`, `data_conflicts`, `entity_merges`
+- `import_batches`, `import_errors`, extended `sync_checkpoints`
+
+## Workloads
+
+### Initial ingestion
+
+Resumable imports, checkpoints, bulk batches, dependency-aware order, coverage tracking, storage monitoring.
+
+### Continuous sync
+
+Adaptive intervals targeting (when capacity allows):
+
+| Data | Target |
+| --- | --- |
+| Live scores / events | 15–30s |
+| Team match stats | 60s |
+| Player match stats | 60–120s |
+| Lineups near KO | 5–10m |
+| Fixtures | 30–60m |
+| Transfers | 1–6h |
+| News | 15–30m |
+
+High-frequency work runs in `workers/`, not assumed Vercel Cron.
+
+## Entity resolution
+
+- One canonical entity per real-world football object
+- Indexed candidate matching with entity-specific rules
+- **Never** match players solely by name
+- Uncertain matches → review queue
+- Reversible merges + audit history
+
+## Upserts
+
+- Content hashes skip unchanged rows
+- Preserve valid values when incoming fields are null
+- Reject stale updates
+- Allow verified corrections / explicit deletions
+- Unique constraints enforce integrity in PostgreSQL — do not load full tables into JS for comparisons
+
+## Phase 5 module map (implemented)
+
+| Concern | Path |
+| --- | --- |
+| Normalizers + contracts | `src/lib/ingestion/normalizers/`, `contracts/` |
+| Content hash | `content-hash.ts` |
+| Entity resolution | `entity-resolver.ts`, `candidate-matcher.ts` |
+| Merge + validation | `merge-policy.ts`, `validation/` |
+| Upsert decisions | `persistence/upsert-helpers.ts` |
+| External ID upsert + conflicts | `src/lib/db/repositories/external-ids.ts` |
+| Checkpoints (dual) | `checkpoints.ts` + `ingestion.sync_checkpoints` |
+| Job orchestration cursor | `system.sync_jobs.checkpoint_json` via `createSqlStore` |
+| Storage pressure | `storage-guard.ts` + `NEON_STORAGE_BUDGET_BYTES` |
+| Synthetic dataset | `tests/fixtures/phase5-synthetic/` |
+
+## Checkpoints bridge
+
+- **`ingestion.sync_checkpoints`** — provider/workload coverage cursor (`coverage_json`, `last_success_at`). Advanced only after durable writes (`advanceCheckpointAfterCommit`).
+- **`system.sync_jobs.checkpoint_json`** — lease/resume metadata for workers (max attempts, resume token). Not a substitute for provider coverage cursors.
+
+## Provenance granularity
+
+Write `ingestion.source_provenance` only when `shouldWriteProvenance` detects a new `content_hash` (skip identical hashes). Payloads stay small; never store full raw provider polls by default.
+
+## Event keys
+
+`buildEventKey` in `normalizers/shared.ts`: prefer provider `stableId` when present; otherwise deterministic derived keys (`api_football:h:…`). DB uniqueness on `(match_id, event_key)` — verified in Phase 3.2 integration; Phase 5 unit tests cover builder semantics.
+
+## Planned (Phase 6+)
+
+- Bulk conditional upserts into core/matches/statistics tables
+- Representative imports via approved static/open datasets
+- Continuous sync workers in `workers/` (adaptive intervals)

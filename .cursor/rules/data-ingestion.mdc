@@ -1,0 +1,15 @@
+---
+description: Ingestion, reconciliation, and entity resolution
+globs: src/lib/ingestion/**/*.ts,workers/**/*.{ts,js}
+alwaysApply: false
+---
+
+# Data ingestion
+
+- Follow pipeline stages in `docs/DATA_INGESTION.md`.
+- One canonical entity per real-world object.
+- Never match players solely by name.
+- Uncertain matches → review queue; merges must be reversible.
+- Preserve non-null existing values when incoming fields are missing.
+- Reject stale updates; track provenance.
+- Initial import is resumable with checkpoints; continuous sync is adaptive.

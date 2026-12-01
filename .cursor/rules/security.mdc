@@ -1,0 +1,14 @@
+---
+description: Security and secret-handling requirements
+alwaysApply: true
+---
+
+# Security
+
+- Keep secrets server-side only (`.env.local`, host env).
+- Never commit `.env.local` or real keys.
+- Do not print secret values in logs, errors, or admin UI.
+- Validate env with Zod without echoing values.
+- Protect `/admin` and worker triggers.
+- No paid infrastructure without owner approval.
+- Respect provider ToS and media publication rights.

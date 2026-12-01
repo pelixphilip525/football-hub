@@ -1,0 +1,14 @@
+---
+description: Cloudflare R2 and media handling rules
+globs: src/lib/storage/**/*.ts,scripts/**/*.{ts,js}
+alwaysApply: false
+---
+
+# Storage
+
+- Use existing buckets only: media, assets, history, backups.
+- `history` and `backups` remain private.
+- Server-side S3-compatible access; Sharp for images.
+- Default WebP q85; featured q90–95; hash with SHA-256.
+- Verify licenses before downloading external media.
+- Enforce URL allowlisting, size, and timeout limits (SSRF-safe).

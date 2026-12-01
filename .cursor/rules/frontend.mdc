@@ -1,0 +1,16 @@
+---
+description: Frontend UI and Next.js App Router conventions
+globs: src/app/**/*.{ts,tsx},src/components/**/*.{ts,tsx},src/**/*.css
+alwaysApply: false
+---
+
+# Frontend
+
+- Server Components by default; `"use client"` only when needed.
+- Follow design tokens in `globals.css` / `design-tokens.ts` (navy + lime).
+- Use `cn()` for class merging; prefer existing layout patterns.
+- shadcn/ui primitives live under `components/ui` (add when Phase 7 starts).
+- No provider API calls from client components.
+- Respect `prefers-reduced-motion`; use skeletons for loading.
+- Dynamic entity routes; do not SSG all historical pages at build time.
+- Keep football components in `components/football`.

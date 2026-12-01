@@ -1,0 +1,53 @@
+# UI / UX design
+
+## Identity
+
+Premium sports editorial: metallic black / dark navy, electric lime accents, cinematic photography, strong hierarchy, restrained motion.
+
+## Tokens
+
+| Token | Value |
+| --- | --- |
+| Background | `#0B1018` |
+| Card | `#111827` |
+| Elevated | `#17212E` |
+| Border | `#263244` |
+| Primary | `#C5F82A` |
+| Success | `#22C55E` |
+| Live | `#EF4444` |
+| Gold | `#F59E0B` |
+| Text | `#F8FAFC` |
+| Secondary text | `#94A3B8` |
+| Light background | `#F1F5F9` |
+| Light card | `#FFFFFF` |
+
+Implemented in `src/app/globals.css` and `src/config/design-tokens.ts`.
+
+## Typography
+
+- UI: Geist Sans
+- Code: Geist Mono
+- Display headings: Oswald (`--font-display`)
+
+## Layout
+
+- Desktop: collapsible sidebar, global header/search, 12-column grid, 16–24px gaps
+- Mobile: compact column, bottom nav, horizontal tabs, touch-friendly match cards
+- Dark default + light mode via `next-themes`
+
+## Motion
+
+- Skeleton loaders for ordinary loading
+- Optional SIUUU loading asset when available under branding assets
+- Respect `prefers-reduced-motion`
+
+## Component policy
+
+- shadcn/ui for primitives (Phase 7)
+- Football-specific components under `src/components/football`
+- Cards for interactive containers; avoid dashboard clutter in heroes
+- Label mock data clearly until integration
+
+## Dashboard (future)
+
+Compose from reusable sections; data only via server services / caches — never direct provider calls from the client.

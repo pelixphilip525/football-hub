@@ -1,0 +1,63 @@
+# Data providers
+
+## Adapter rule
+
+Provider payloads must be fetched through the Phase 4 API engine and normalized into Football Hub domain models before UI use. Provider SDKs never run in the browser.
+
+## Runtime registry
+
+Executable config: `src/lib/api-management/provider-registry.ts`  
+Static documentation meta: `src/lib/providers/registry.ts`  
+Typed clients: `src/lib/providers/<provider>/operations.ts`
+
+| Code | Kind | Auth | Phase 4 notes |
+| --- | --- | --- | --- |
+| `api_football` | Authenticated REST | API key header | Mocked ops; live plan coverage unverified |
+| `football_data` | Authenticated REST | API key header | Mocked ops; free-tier restrictions documented |
+| `wikidata` | SPARQL | None | Bounded LIMIT queries + User-Agent |
+| `wikimedia_commons` | Public REST | None | Metadata only — no R2 upload |
+| `openfootball` | Static dataset | None | Not a live score source |
+| `statsbomb` | Static dataset | None | Open competitions only |
+| `rss` / `manual` | — | — | Meta only (not Phase 4 adapters) |
+
+## Capability matrix (summary)
+
+Statuses: supported / unsupported / restricted / unknown / temporarily_unavailable.
+
+- Live scores: restricted or unsupported on most free contexts  
+- StatsBomb events/lineups: supported for open data only  
+- Wikidata: enrichment, not live  
+- Do not invent coverage; prefer `unknown` / `restricted` when unverified  
+
+See `provider-capabilities.ts` for the full matrix.
+
+## Fallback
+
+Capability-aware ordering via `listFallbackProviders` / `canFallbackTo`.  
+Refuses blind substitution of incompatible player/team statistics definitions.  
+Every success returns `source` metadata (provider, operation, credential env var name).
+
+## Source priority (ingestion)
+
+Field-level merge precedence: `src/lib/ingestion/source-priority.ts` (lower rank = higher trust). Ingestion uses the same ordering when reconciling multi-provider canonical records — not the raw fallback chain used for live HTTP.
+
+## Attribution
+
+Public attribution must credit providers and media licenses. Respect each provider’s usage and publication terms.
+
+## Documented vs observed (Phase 4.1)
+
+| Provider | Documented | Observed in smoke |
+| --- | --- | --- |
+| API-Football | `v3.football.api-sports.io`, `x-apisports-key`, free 100/day + 10/min, seasons limited on free | Auth OK; headers matched 100/10; `/status`, `/leagues`, `/fixtures?date=` OK; `/fixtures` with season `last`/`next` returned plan error |
+| Football-Data.org | `api.football-data.org/v4`, `X-Auth-Token`, free ~12 competitions, 10/min, delayed scores | Auth OK; 13 competitions listed; PL metadata + standings OK |
+| Wikidata | `query.wikidata.org/sparql`, User-Agent required | Bounded SPARQL OK for Q18656 |
+| Wikimedia Commons | MediaWiki API + etiquette/User-Agent | Metadata for `File:Flag_of_FIFA.svg` OK (Public domain); wrong titles may yield empty imageinfo |
+| OpenFootball | GitHub raw JSON, CC0 | Season file OK (name + matches) |
+| StatsBomb | GitHub open-data JSON, attribution required | `competitions.json` OK (80 rows) |
+
+## Phase boundary
+
+- Phase 4 / 4.1: typed adapters + mocked tests + limited live smoke  
+- Phase 5: canonical normalization, entity matching, persistence  
+- No bulk historical import or live polling  

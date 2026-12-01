@@ -1,0 +1,14 @@
+---
+description: Server routes, services, and worker conventions
+globs: src/app/api/**/*.{ts,tsx},src/lib/**/*.ts,workers/**/*.{ts,js}
+alwaysApply: false
+---
+
+# Backend
+
+- Route Handlers and server modules are trusted boundaries for secrets.
+- Validate inputs with Zod; return safe error messages.
+- Protect admin and sync endpoints; require auth/secrets.
+- Prefer batch DB operations and explicit caching/invalidation.
+- Workers use `SYNC_WORKER_SECRET`; never expose it to the browser.
+- Do not store every raw provider poll permanently.
