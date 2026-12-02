@@ -186,6 +186,12 @@ export {
 } from "./persistence/bulk-player-persist";
 
 export {
+  bulkPersistMatches,
+  type BulkMatchInput,
+  type BulkMatchPersistResult,
+} from "./persistence/bulk-match-persist";
+
+export {
   PLAYER_COACH_CAPABILITY_MATRIX,
   capabilityFor,
   type CapabilityRow,

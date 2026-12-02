@@ -1,0 +1,786 @@
+{
+  "allPlayersBefore": {
+    "identities": 951,
+    "with_name": 951,
+    "with_display": 951,
+    "with_dob": 141,
+    "with_birthplace": 141,
+    "with_height": 141,
+    "with_weight": 141,
+    "with_foot": 0,
+    "distinct_with_nationality": 121,
+    "nationality_rows": 121,
+    "distinct_with_position": 944,
+    "position_rows": 944,
+    "distinct_with_membership": 951,
+    "memberships_with_shirt": 745,
+    "distinct_with_shirt": 745,
+    "distinct_season_memberships": 0,
+    "distinct_mapped_players": 951,
+    "player_media_rows": 0,
+    "players_missing_position": 7
+  },
+  "allPlayersAfter": {
+    "with_dob": 352,
+    "with_birthplace": 146,
+    "with_height": 146,
+    "with_weight": 146,
+    "with_foot": 0,
+    "distinct_with_nationality": 300,
+    "distinct_with_position": 944,
+    "players_missing_position": 7
+  },
+  "featuredClubCoverage": [
+    {
+      "slug": "ac-milan",
+      "name": "AC Milan",
+      "members": 34,
+      "with_dob": 4,
+      "with_birthplace": 4,
+      "with_height": 4,
+      "with_nationality": 2,
+      "with_position": 34,
+      "with_shirt": 34
+    },
+    {
+      "slug": "as-monaco-fc",
+      "name": "AS Monaco FC",
+      "members": 27,
+      "with_dob": 27,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 19,
+      "with_position": 26,
+      "with_shirt": 0
+    },
+    {
+      "slug": "as-roma",
+      "name": "AS Roma",
+      "members": 29,
+      "with_dob": 6,
+      "with_birthplace": 6,
+      "with_height": 6,
+      "with_nationality": 4,
+      "with_position": 29,
+      "with_shirt": 29
+    },
+    {
+      "slug": "al-ahli-jeddah",
+      "name": "Al-Ahli Jeddah",
+      "members": 36,
+      "with_dob": 6,
+      "with_birthplace": 6,
+      "with_height": 6,
+      "with_nationality": 4,
+      "with_position": 36,
+      "with_shirt": 36
+    },
+    {
+      "slug": "al-hilal-saudi-fc",
+      "name": "Al-Hilal Saudi FC",
+      "members": 32,
+      "with_dob": 7,
+      "with_birthplace": 7,
+      "with_height": 7,
+      "with_nationality": 5,
+      "with_position": 32,
+      "with_shirt": 32
+    },
+    {
+      "slug": "al-ittihad-fc",
+      "name": "Al-Ittihad FC",
+      "members": 31,
+      "with_dob": 5,
+      "with_birthplace": 5,
+      "with_height": 5,
+      "with_nationality": 3,
+      "with_position": 31,
+      "with_shirt": 31
+    },
+    {
+      "slug": "al-nassr",
+      "name": "Al-Nassr",
+      "members": 31,
+      "with_dob": 7,
+      "with_birthplace": 7,
+      "with_height": 7,
+      "with_nationality": 6,
+      "with_position": 31,
+      "with_shirt": 31
+    },
+    {
+      "slug": "arsenal-fc",
+      "name": "Arsenal FC",
+      "members": 35,
+      "with_dob": 5,
+      "with_birthplace": 5,
+      "with_height": 5,
+      "with_nationality": 5,
+      "with_position": 35,
+      "with_shirt": 35
+    },
+    {
+      "slug": "bayer-04-leverkusen",
+      "name": "Bayer 04 Leverkusen",
+      "members": 29,
+      "with_dob": 29,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 21,
+      "with_position": 28,
+      "with_shirt": 0
+    },
+    {
+      "slug": "borussia-dortmund",
+      "name": "Borussia Dortmund",
+      "members": 29,
+      "with_dob": 7,
+      "with_birthplace": 7,
+      "with_height": 7,
+      "with_nationality": 4,
+      "with_position": 29,
+      "with_shirt": 29
+    },
+    {
+      "slug": "cr-flamengo",
+      "name": "CR Flamengo",
+      "members": 25,
+      "with_dob": 25,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 24,
+      "with_position": 25,
+      "with_shirt": 0
+    },
+    {
+      "slug": "chelsea-fc",
+      "name": "Chelsea FC",
+      "members": 30,
+      "with_dob": 4,
+      "with_birthplace": 4,
+      "with_height": 4,
+      "with_nationality": 4,
+      "with_position": 30,
+      "with_shirt": 30
+    },
+    {
+      "slug": "club-atl-tico-de-madrid",
+      "name": "Club Atlético de Madrid",
+      "members": 28,
+      "with_dob": 4,
+      "with_birthplace": 4,
+      "with_height": 4,
+      "with_nationality": 3,
+      "with_position": 28,
+      "with_shirt": 28
+    },
+    {
+      "slug": "fc-barcelona",
+      "name": "FC Barcelona",
+      "members": 36,
+      "with_dob": 10,
+      "with_birthplace": 10,
+      "with_height": 10,
+      "with_nationality": 10,
+      "with_position": 36,
+      "with_shirt": 36
+    },
+    {
+      "slug": "fc-bayern-m-nchen",
+      "name": "FC Bayern München",
+      "members": 33,
+      "with_dob": 10,
+      "with_birthplace": 10,
+      "with_height": 10,
+      "with_nationality": 10,
+      "with_position": 33,
+      "with_shirt": 33
+    },
+    {
+      "slug": "fc-internazionale-milano",
+      "name": "FC Internazionale Milano",
+      "members": 30,
+      "with_dob": 9,
+      "with_birthplace": 9,
+      "with_height": 9,
+      "with_nationality": 7,
+      "with_position": 30,
+      "with_shirt": 30
+    },
+    {
+      "slug": "juventus-fc",
+      "name": "Juventus FC",
+      "members": 41,
+      "with_dob": 7,
+      "with_birthplace": 7,
+      "with_height": 7,
+      "with_nationality": 6,
+      "with_position": 41,
+      "with_shirt": 41
+    },
+    {
+      "slug": "liverpool-fc",
+      "name": "Liverpool FC",
+      "members": 32,
+      "with_dob": 9,
+      "with_birthplace": 9,
+      "with_height": 9,
+      "with_nationality": 9,
+      "with_position": 32,
+      "with_shirt": 32
+    },
+    {
+      "slug": "manchester-city-fc",
+      "name": "Manchester City FC",
+      "members": 27,
+      "with_dob": 6,
+      "with_birthplace": 6,
+      "with_height": 6,
+      "with_nationality": 6,
+      "with_position": 27,
+      "with_shirt": 27
+    },
+    {
+      "slug": "manchester-united-fc",
+      "name": "Manchester United FC",
+      "members": 33,
+      "with_dob": 8,
+      "with_birthplace": 8,
+      "with_height": 8,
+      "with_nationality": 8,
+      "with_position": 33,
+      "with_shirt": 33
+    },
+    {
+      "slug": "newcastle-united-fc",
+      "name": "Newcastle United FC",
+      "members": 33,
+      "with_dob": 0,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 0,
+      "with_position": 33,
+      "with_shirt": 33
+    },
+    {
+      "slug": "olympique-de-marseille",
+      "name": "Olympique de Marseille",
+      "members": 23,
+      "with_dob": 23,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 15,
+      "with_position": 22,
+      "with_shirt": 0
+    },
+    {
+      "slug": "paris-saint-germain-fc",
+      "name": "Paris Saint-Germain FC",
+      "members": 28,
+      "with_dob": 7,
+      "with_birthplace": 7,
+      "with_height": 7,
+      "with_nationality": 7,
+      "with_position": 28,
+      "with_shirt": 28
+    },
+    {
+      "slug": "rb-leipzig",
+      "name": "RB Leipzig",
+      "members": 32,
+      "with_dob": 32,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 30,
+      "with_position": 31,
+      "with_shirt": 0
+    },
+    {
+      "slug": "real-madrid-cf",
+      "name": "Real Madrid CF",
+      "members": 37,
+      "with_dob": 13,
+      "with_birthplace": 13,
+      "with_height": 13,
+      "with_nationality": 13,
+      "with_position": 37,
+      "with_shirt": 37
+    },
+    {
+      "slug": "sc-corinthians-paulista",
+      "name": "SC Corinthians Paulista",
+      "members": 43,
+      "with_dob": 43,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 41,
+      "with_position": 43,
+      "with_shirt": 0
+    },
+    {
+      "slug": "se-palmeiras",
+      "name": "SE Palmeiras",
+      "members": 27,
+      "with_dob": 27,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 24,
+      "with_position": 24,
+      "with_shirt": 0
+    },
+    {
+      "slug": "ssc-napoli",
+      "name": "SSC Napoli",
+      "members": 32,
+      "with_dob": 7,
+      "with_birthplace": 7,
+      "with_height": 7,
+      "with_nationality": 5,
+      "with_position": 32,
+      "with_shirt": 32
+    },
+    {
+      "slug": "sevilla-fc",
+      "name": "Sevilla FC",
+      "members": 35,
+      "with_dob": 0,
+      "with_birthplace": 0,
+      "with_height": 0,
+      "with_nationality": 0,
+      "with_position": 35,
+      "with_shirt": 35
+    },
+    {
+      "slug": "tottenham-hotspur-fc",
+      "name": "Tottenham Hotspur FC",
+      "members": 33,
+      "with_dob": 5,
+      "with_birthplace": 5,
+      "with_height": 5,
+      "with_nationality": 5,
+      "with_position": 33,
+      "with_shirt": 33
+    }
+  ],
+  "featuredClubCount": 30,
+  "perClub": {
+    "tottenham": {
+      "at": "2026-12-02T18:09:26.950Z",
+      "club": "tottenham",
+      "group": "af_live_2024",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 5,
+      "newlyEnrichable": 5,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 15,
+      "updated": 5,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 2234.928200000002,
+      "throughput": 2.237208336267803,
+      "clubWallMs": 11911.532300000003,
+      "apiRequestsSoFar": 1
+    },
+    "newcastle": {
+      "at": "2026-12-02T18:09:31.692Z",
+      "club": "newcastle",
+      "group": "af_live_2024",
+      "source": null,
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 0,
+      "matched": 0,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 0,
+      "persistMs": 0.018200000005890615,
+      "throughput": 0,
+      "clubWallMs": 4741.973000000005,
+      "apiRequestsSoFar": 1
+    },
+    "sevilla": {
+      "at": "2026-12-02T18:09:35.923Z",
+      "club": "sevilla",
+      "group": "af_live_2024",
+      "source": null,
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 0,
+      "matched": 0,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 0,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 0,
+      "persistMs": 0.01690000000235159,
+      "throughput": 0,
+      "clubWallMs": 4229.5278000000035,
+      "apiRequestsSoFar": 1
+    },
+    "leverkusen": {
+      "at": "2026-12-02T18:09:38.063Z",
+      "club": "leverkusen",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 29,
+      "matched": 29,
+      "newlyEnrichable": 29,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 29,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1498.0832999999984,
+      "throughput": 19.358069073996106,
+      "clubWallMs": 2139.4618000000046,
+      "apiRequestsSoFar": 1
+    },
+    "rb_leipzig": {
+      "at": "2026-12-02T18:09:40.262Z",
+      "club": "rb_leipzig",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 32,
+      "matched": 32,
+      "newlyEnrichable": 32,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 32,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1547.5958000000028,
+      "throughput": 20.677233680784052,
+      "clubWallMs": 2199.342199999999,
+      "apiRequestsSoFar": 1
+    },
+    "marseille": {
+      "at": "2026-12-02T18:09:42.303Z",
+      "club": "marseille",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 23,
+      "matched": 23,
+      "newlyEnrichable": 23,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 23,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1389.4645000000019,
+      "throughput": 16.553139716775757,
+      "clubWallMs": 2040.4853999999978,
+      "apiRequestsSoFar": 1
+    },
+    "monaco": {
+      "at": "2026-12-02T18:09:44.465Z",
+      "club": "monaco",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 27,
+      "matched": 27,
+      "newlyEnrichable": 27,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 27,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1518.2134000000005,
+      "throughput": 17.78406118665531,
+      "clubWallMs": 2160.631499999996,
+      "apiRequestsSoFar": 1
+    },
+    "flamengo": {
+      "at": "2026-12-02T18:09:46.616Z",
+      "club": "flamengo",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 25,
+      "matched": 25,
+      "newlyEnrichable": 25,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 25,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1479.2194000000018,
+      "throughput": 16.900805925071,
+      "clubWallMs": 2150.842199999999,
+      "apiRequestsSoFar": 1
+    },
+    "palmeiras": {
+      "at": "2026-12-02T18:09:48.787Z",
+      "club": "palmeiras",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 27,
+      "matched": 27,
+      "newlyEnrichable": 27,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 27,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1510.400800000003,
+      "throughput": 17.87604985378712,
+      "clubWallMs": 2171.2233999999953,
+      "apiRequestsSoFar": 1
+    },
+    "corinthians": {
+      "at": "2026-12-02T18:09:51.068Z",
+      "club": "corinthians",
+      "group": "fd_retained",
+      "source": "football_data_retained",
+      "season": null,
+      "pages": 0,
+      "totalPages": 1,
+      "bios": 43,
+      "matched": 43,
+      "newlyEnrichable": 43,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 0,
+      "updated": 43,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1586.247000000003,
+      "throughput": 27.108010290957157,
+      "clubWallMs": 2279.385599999994,
+      "apiRequestsSoFar": 1
+    }
+  },
+  "approvedClubAudit": {
+    "tottenham": {
+      "teamId": "8e5ff52d-dd79-4d9a-b291-63f489f59514",
+      "slug": "tottenham-hotspur-fc",
+      "name": "Tottenham Hotspur FC",
+      "members": 33,
+      "playerMaps": {
+        "af": 33,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "73"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "47"
+        }
+      ]
+    },
+    "newcastle": {
+      "teamId": "4d2ee70e-e663-4140-b6ea-f0515ec7994d",
+      "slug": "newcastle-united-fc",
+      "name": "Newcastle United FC",
+      "members": 33,
+      "playerMaps": {
+        "af": 33,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "67"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "34"
+        }
+      ]
+    },
+    "sevilla": {
+      "teamId": "fc8438a6-6672-437f-9b71-a1901e197740",
+      "slug": "sevilla-fc",
+      "name": "Sevilla FC",
+      "members": 35,
+      "playerMaps": {
+        "af": 35,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "559"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "536"
+        }
+      ]
+    },
+    "leverkusen": {
+      "teamId": "077dfc7b-6a3d-4f39-9dbd-ed894c3c7f70",
+      "slug": "bayer-04-leverkusen",
+      "name": "Bayer 04 Leverkusen",
+      "members": 29,
+      "playerMaps": {
+        "af": 0,
+        "fd": 29
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "3"
+        }
+      ]
+    },
+    "rb_leipzig": {
+      "teamId": "c4335180-98ca-4ce8-86d9-9452ec35fc0c",
+      "slug": "rb-leipzig",
+      "name": "RB Leipzig",
+      "members": 32,
+      "playerMaps": {
+        "af": 0,
+        "fd": 32
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "721"
+        }
+      ]
+    },
+    "marseille": {
+      "teamId": "8117b3e8-53b5-42b5-b505-346106a21022",
+      "slug": "olympique-de-marseille",
+      "name": "Olympique de Marseille",
+      "members": 23,
+      "playerMaps": {
+        "af": 0,
+        "fd": 23
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "516"
+        }
+      ]
+    },
+    "monaco": {
+      "teamId": "8d9c9333-1891-41dd-aed9-b757f23c7749",
+      "slug": "as-monaco-fc",
+      "name": "AS Monaco FC",
+      "members": 27,
+      "playerMaps": {
+        "af": 0,
+        "fd": 27
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "548"
+        }
+      ]
+    },
+    "flamengo": {
+      "teamId": "382c77e8-5630-4556-bccf-3d2d075ab1de",
+      "slug": "cr-flamengo",
+      "name": "CR Flamengo",
+      "members": 25,
+      "playerMaps": {
+        "af": 0,
+        "fd": 25
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "1783"
+        }
+      ]
+    },
+    "palmeiras": {
+      "teamId": "8f56c952-6a66-4bd1-8c4f-cccc894f0a5c",
+      "slug": "se-palmeiras",
+      "name": "SE Palmeiras",
+      "members": 27,
+      "playerMaps": {
+        "af": 0,
+        "fd": 27
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "1769"
+        }
+      ]
+    },
+    "corinthians": {
+      "teamId": "a8a2e293-99ce-41f0-a8eb-a71b3c8b61de",
+      "slug": "sc-corinthians-paulista",
+      "name": "SC Corinthians Paulista",
+      "members": 43,
+      "playerMaps": {
+        "af": 0,
+        "fd": 43
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "1779"
+        }
+      ]
+    }
+  },
+  "frontendMissingFieldPolicy": {
+    "name": "always_display_verified_name",
+    "clubObservation": "display_with_observation_date_when_known",
+    "position": "omit_when_unavailable",
+    "nationality": "omit_when_unavailable",
+    "age": "derive_only_from_verified_dob",
+    "heightWeight": "omit_when_unavailable",
+    "shirtNumber": "omit_when_unavailable",
+    "image": "neutral_placeholder_when_unlicensed_or_missing",
+    "seasonMembership": "do_not_display_fabricated_season",
+    "statistics": "never_render_missing_as_zero",
+    "coachCurrent": "open_historical_appointment_is_not_verified_current_manager"
+  },
+  "optionalBiographyComplete": false
+}

@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "phase": "6.3c.4c",
+  "objectKey": "postgres/2026-12-02/phase63c4b-post-enrich.dump",
+  "manifestKey": "postgres/2026-12-02/phase63c4b-post-enrich.manifest.json",
+  "checksumSha256": "003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e",
+  "byteSize": 1138260,
+  "backupCreatedAt": "2026-12-02T17:05:46.711Z",
+  "restoreVerifiedAt": "2026-12-02T18:06:33.828Z",
+  "restoreStartedAt": "2026-12-02T18:03:49.451Z",
+  "restoreDurationMs": 164376.85,
+  "storagePreflight": {
+    "adminDatabaseBytes": 12328960,
+    "existingFootballHubDbs": [
+      "football_hub_phase611_restore",
+      "football_hub_phase62_restore",
+      "football_hub_phase63b_restore",
+      "football_hub_phase63c2_restore",
+      "football_hub_phase63c3a_restore",
+      "football_hub_phase63c3b_restore",
+      "football_hub_phase63c3b_restore_b",
+      "football_hub_phase63c4a_restore",
+      "football_hub_restore_verify"
+    ],
+    "note": "Free-tier: proceed if CREATE DATABASE succeeds; do not drop prior restore DBs"
+  },
+  "restoreTarget": {
+    "branchName": "phase53-restore-verify",
+    "databaseName": "football_hub_phase63c4b_restore",
+    "hostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "adminHostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "distinctFromProduction": true,
+    "distinctFromTest": true,
+    "previousRestoreDbsPreserved": [
+      "football_hub_restore_verify",
+      "football_hub_phase611_restore",
+      "football_hub_phase62_restore",
+      "football_hub_phase63b_restore",
+      "football_hub_phase63c2_restore",
+      "football_hub_phase63c3a_restore",
+      "football_hub_phase63c3b_restore",
+      "football_hub_phase63c3b_restore_b",
+      "football_hub_phase63c4a_restore"
+    ]
+  },
+  "emptyBeforeRestore": {
+    "exists": true,
+    "created": true,
+    "wasEmpty": true,
+    "preTableCount": 0,
+    "reuseExistingRestore": false
+  },
+  "preferredRestoreDb": "football_hub_phase63c4b_restore",
+  "usedFallbackRestoreDb": false,
+  "verification": {
+    "applicationTableCount": 78,
+    "totalTables": 79,
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "migrationsMatch": true,
+    "indexCount": 197,
+    "foreignKeyCount": 114,
+    "footballCounts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "archived_competitions": 1,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 951,
+      "coaches": 68,
+      "player_positions": 944,
+      "player_memberships": 951,
+      "coach_appointments": 41,
+      "player_nationalities": 121,
+      "coach_nationalities": 13,
+      "external_ids": 2162,
+      "provenance": 2311,
+      "conflicts": 2,
+      "open_conflicts": 1,
+      "resolved_conflicts": 1,
+      "database_bytes": 16769024
+    },
+    "expectedCounts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "activeCompetitions": 13,
+      "competitionSeasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missingProfiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "fullTimeScores": 380,
+      "players": 951,
+      "coaches": 68,
+      "playerPositions": 944,
+      "playerMemberships": 951,
+      "coachAppointments": 41,
+      "playerNationalities": 121,
+      "coachNationalities": 13,
+      "externalIds": 2162,
+      "provenance": 2311,
+      "openConflicts": 1,
+      "resolvedConflicts": 1,
+      "conflicts": 2,
+      "databaseBytes": 17809408,
+      "playersWithDob": 141
+    },
+    "integrityChecks": {
+      "german_iso2": "DE",
+      "german_key": "competition:de:league:male:bundesliga",
+      "austrian_iso2": "AT",
+      "austrian_key": "competition:at:league:male:austrian-bundesliga",
+      "saudi307_status": "resolved",
+      "stadium1374_status": "open",
+      "saudi_archived_preserved": true
+    },
+    "integrityOk": true,
+    "repositoryConnectivity": {
+      "ok": true,
+      "countrySample": 3,
+      "clubSample": 3,
+      "profileSample": 3,
+      "playerSample": 3,
+      "coachSample": 3,
+      "usedExplicitCreateDb": true,
+      "mutatedGlobalDatabaseUrl": false
+    },
+    "schemaOk": true,
+    "footballOk": true
+  },
+  "backupRecoverable": true,
+  "tools": {
+    "ok": true,
+    "serverTargetMajor": 18,
+    "tools": [
+      {
+        "name": "pg_dump",
+        "available": true,
+        "version": "pg_dump (PostgreSQL) 18.4",
+        "major": 18,
+        "pathHint": "pg_dump"
+      },
+      {
+        "name": "pg_restore",
+        "available": true,
+        "version": "pg_restore (PostgreSQL) 18.4",
+        "major": 18,
+        "pathHint": "pg_restore"
+      },
+      {
+        "name": "psql",
+        "available": true,
+        "version": "psql (PostgreSQL) 18.4",
+        "major": 18,
+        "pathHint": "psql"
+      }
+    ],
+    "installRequirements": [
+      "Install PostgreSQL 18 client tools (Windows):",
+      "  - Download: https://www.enterprisedb.com/download-postgresql-binaries or https://www.postgresql.org/download/windows/",
+      "  - Or: winget install PostgreSQL.PostgreSQL.18 (then add bin/ to PATH)",
+      "  - Or: choco install postgresql18 (client/bin path)",
+      "Ensure pg_dump, pg_restore, and psql are on PATH and report major >= 17 (prefer 18).",
+      "Do not substitute plain SQL exports for custom-format recoverable backups."
+    ],
+    "notes": [
+      "Neon Football Hub primary targets PostgreSQL 18."
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "prefix": "phase63c4c_",
+  "completed": [
+    "phase63c4c_tottenham",
+    "phase63c4c_newcastle",
+    "phase63c4c_sevilla",
+    "phase63c4c_leverkusen",
+    "phase63c4c_rb_leipzig",
+    "phase63c4c_marseille",
+    "phase63c4c_monaco",
+    "phase63c4c_flamengo",
+    "phase63c4c_palmeiras",
+    "phase63c4c_corinthians"
+  ],
+  "season2025": "not_probed",
+  "rule": "Failed persistence (SQL error, failed===examined, updated=0) must not complete checkpoints"
+}

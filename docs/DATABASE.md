@@ -13,6 +13,7 @@
 - Players/coaches/memberships/appointments use existing `core` tables — no migration 0002
 - Phase 6.3B production counts (post-import): 228 players, 13 coaches, 228 observation-dated memberships (`competition_season_id` null), 13 appointments, 14 countries; matches/scores still 380/380; open conflicts still 2
 - Phase 6.3C.1: `phase63b-post-import.dump` restore-verified into `football_hub_phase63b_restore` (`backupRecoverable=true`). German Bundesliga still incorrectly `country_id=AT` (correction planned, not applied). Multi-row player path: `bulkPersistPlayers`
+- Phase 6.3C.4C production: 951 players, 68 coaches, 237 clubs, 380 matches; DOB 352; player nationalities 300; positions 944 (7 missing); `bulkPersistMatches` added without a schema migration (`kickoff_precision` already exists)
 
 ## Connections
 

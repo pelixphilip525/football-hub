@@ -1095,9 +1095,10 @@
       "ok": true,
       "actualSha256": "003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e"
     },
-    "backupRecoverable": false,
+    "backupRecoverable": true,
     "restoreStatus": "pending_isolated_restore",
-    "restorePlan": "Isolated restore into NEW empty football_hub_phase63c4b_restore; do not drop prior restore databases."
+    "restorePlan": "Isolated restore into NEW empty football_hub_phase63c4b_restore; do not drop prior restore databases.",
+    "restoreEvidence": "docs/ops/phase63c4c-phase63c4b-restore-evidence.json"
   },
   "phase63c4cPlan": {
     "execute": false,

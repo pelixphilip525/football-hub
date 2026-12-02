@@ -26,7 +26,8 @@
 | 6.3C.3B | Featured club expansion Batch B (10 clubs; 30 cumulative) | **Complete** |
 | 6.3C.4A | Player biography enrichment (10 clubs) | **Complete** (64 exact-ID bios; identities remain 951) |
 | 6.3C.4B | Second biography batch + position audit | **Complete** (17 new bios; 4 AF requests; 7 missing positions preserved; identities remain 951) |
-| 6.3C.4C | Remaining featured-club biographies / exit | **Not started** (requires `OWNER_PHASE63C4C_*`; plan only) |
+| 6.3C.4C | Player collection closure + historical prep | **Complete** (211 bios; 30-club milestone closed; `bulkPersistMatches` ready; no production history import) |
+| 6.4A | First historical match import | **Not started** (requires `OWNER_PHASE64A_*`) |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

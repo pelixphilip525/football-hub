@@ -8,6 +8,8 @@
 - Phase 4 fallback explicitly refuses blind player/team statistics substitution across providers
 - Track provenance on records
 - Send conflicts and uncertain matches to review queues
+- Optional player fields (DOB, nationality, height, preferred foot, position) may remain null; frontend must use `available | unavailable | unverified | not_collected` (`src/lib/frontend/data-availability.ts`) and must never render missing statistics as zero
+- Seven players with FD `position=null` are an accepted coverage gap, not a data-quality failure
 
 ## Metrics (admin)
 

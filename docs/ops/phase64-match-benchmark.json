@@ -1,0 +1,22 @@
+{
+  "phase": "6.3c.4c-prep-6.4",
+  "target": "test",
+  "ok": false,
+  "primaryUntouched": true,
+  "status": "test_endpoint_unavailable",
+  "errors": [
+    {
+      "code": "57P01",
+      "message": "terminating connection due to administrator command (during first attempt, after bulk path started)"
+    },
+    {
+      "code": "28P01",
+      "message": "password authentication failed for user neondb_owner on subsequent TEST reconnects"
+    }
+  ],
+  "implemented": "bulkPersistMatches (prefetch + unnest, date precision, provider-id identity, ambiguous defer, scores, mappings, provenance)",
+  "unitTests": "empty-batch and identity-key helpers in tests/phase63c4c-close.test.ts",
+  "measured": null,
+  "objectiveMatchesPerSec": 5,
+  "retry": "Re-run npm run db:phase64-match-benchmark when TEST compute is available. Do not write synthetic fixtures to primary."
+}

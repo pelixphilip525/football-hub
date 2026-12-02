@@ -76,6 +76,7 @@ export function assertRestoreTargetGate(
     "football_hub_phase63c3b_restore_b",
     "football_hub_phase63c4a_restore",
     "football_hub_phase63c4b_restore",
+    "football_hub_phase63c4c_restore",
   ]);
 
   if (!restoreAdmin) {

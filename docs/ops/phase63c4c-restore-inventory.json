@@ -1,0 +1,57 @@
+{
+  "branch": "phase53-restore-verify",
+  "databases": [
+    {
+      "name": "football_hub_phase611_restore",
+      "bytes": 14155776
+    },
+    {
+      "name": "football_hub_phase62_restore",
+      "bytes": 14532608
+    },
+    {
+      "name": "football_hub_phase63b_restore",
+      "bytes": 15278080
+    },
+    {
+      "name": "football_hub_phase63c2_restore",
+      "bytes": 10600448
+    },
+    {
+      "name": "football_hub_phase63c3a_restore",
+      "bytes": 15392768
+    },
+    {
+      "name": "football_hub_phase63c3b_restore",
+      "bytes": 16089088
+    },
+    {
+      "name": "football_hub_phase63c3b_restore_b",
+      "bytes": 16769024
+    },
+    {
+      "name": "football_hub_phase63c4a_restore",
+      "bytes": 16793600
+    },
+    {
+      "name": "football_hub_phase63c4b_restore",
+      "bytes": 16777216
+    },
+    {
+      "name": "football_hub_restore_verify",
+      "bytes": 11829248
+    }
+  ],
+  "note": "Read-only. Do not delete. Neon project-wide remaining capacity is not equal to primary pg_database_size.",
+  "associatedBackups": [
+    {
+      "db": "football_hub_phase63c4a_restore",
+      "objectKey": "postgres/2026-12-02/phase63c4a-post-enrich.dump"
+    },
+    {
+      "db": "football_hub_phase63c4b_restore",
+      "objectKey": "postgres/2026-12-02/phase63c4b-post-enrich.dump"
+    }
+  ],
+  "futureCleanupPolicy": "Separate owner approval required to drop unused restore databases. Retain last two verified restore DBs plus any dump not yet restore-verified."
+}

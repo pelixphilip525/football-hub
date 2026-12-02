@@ -167,3 +167,7 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 - Continuous sync workers in `workers/` (adaptive intervals) — not in 6.2 prep
 - Standings/transfers writers after additive UNIQUE migrations
 - Exact kickoff times when providers supply them
+
+## Phase 6.3C.4C
+
+Initial 30-club player collection **closed**. Further biography work is incremental maintenance, not a blocker for frontend or historical matches. Historical path: `bulkPersistMatches` (`src/lib/ingestion/persistence/bulk-match-persist.ts`). Production historical imports require Phase **6.4A** tokens. Date-only kickoffs use `kickoff_precision=date` and must not merge with timed fixtures.
