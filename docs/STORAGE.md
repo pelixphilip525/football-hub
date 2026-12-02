@@ -7,7 +7,7 @@
 | `football-hub-media` | Public optional | Player/coach photos, logos, stadiums, trophies, news thumbs |
 | `football-hub-assets` | Public optional | Branding, banners, animations |
 | `football-hub-history` | **Private** | Parquet archives, historical dumps |
-| `football-hub-backups` | **Private** | DB backups / recovery (`phase63c4c-post-enrich.dump` SHA `e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7` restore-verified into `football_hub_phase64a_restore_b`). No new production dump in 6.4A-R. Restore retention proposal only: `docs/ops/restore-database-retention-plan.json`. |
+| `football-hub-backups` | **Private** | DB backups / recovery. Verified: `phase63c4c-post-enrich.dump` SHA `e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7` → `football_hub_phase64a_restore_b`. New 6.4A-R2: `postgres/2026-12-02/phase64a-historical.dump` SHA `e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641` (upload+download checksum OK; **not** isolated-restore verified). Restore DBs are not deleted. TEST/restore branches expire ~13–14 days from 2026-12-02. |
 
 ## Client
 

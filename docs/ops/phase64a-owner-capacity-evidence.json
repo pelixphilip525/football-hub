@@ -68,5 +68,17 @@
   "gateF": {
     "ok": true,
     "rationale": "Bounded 40 MiB production growth plus existing SQL inventory remains well under the confirmed 1 GB project storage limit even if SQL sizes were fully billable (~29% of 1 GiB). Compute headroom ~97 of 100 hours. 3/10 branches. Missing child-branch Console storage is a measurement gap, not evidence of exhaustion. Stop if measured primary growth exceeds 40 MiB."
+  },
+  "measuredAfterImport": {
+    "productionSqlBytes": 38879232,
+    "productionSqlGrowthBytes": 20881408,
+    "authorizedGrowthCeilingBytes": 41943040,
+    "withinAuthorizedGrowth": true
+  },
+  "branchLifecycleRecommendation": {
+    "doNotCreateBranches": true,
+    "doNotDeleteBranches": true,
+    "doNotAutoChangeExpiration": true,
+    "beforeChildExpiry": "Rely on private R2 dumps; do not treat branch expiry as permission to DROP restore databases; schedule isolated restore of phase64a-historical.dump only with storage/compute re-check."
   }
 }

@@ -32,6 +32,8 @@
 
 Supabase owns authentication. Neon owns Football Hub application data. **Supabase RLS does not protect Neon tables** — validate identity on the server before reading/writing private user-linked Neon rows.
 
+Owner-verified Neon project `football-hub` (Free, Singapore, PG 18): 1 GB storage, 100 compute hours, 10 branches. Production branch never expires. Child branches `phase3-migration-test` and `phase53-restore-verify` expire ~13–14 days from 2026-12-02 Console screenshots — do not auto-extend or delete; keep private R2 dumps independently. Do not create additional branches for 6.4A.
+
 ## Layering
 
 1. **Presentation** — `src/app`, `src/components`, feature modules

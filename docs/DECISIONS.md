@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-041 — Phase 6.4A-R2 historical import under owner Free Plan evidence
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Pass Gate F using owner Neon Console Free Plan limits (1 GB / 100 CU-hours / 10 branches) plus measured SQL inventory, without treating 42.28 MB production Console storage as project-wide. Import OpenFootball date-only fixtures with `kickoff_precision=date`. Treat existing 380 exact+midnight PL 2024/25 rows as identity-equivalent for date imports via provider IDs and a midnight-date bucket; do not rewrite those 380 rows without a separate repair approval. Do not create/delete Neon branches. New `phase64a-historical.dump` is not recoverable until its own isolated restore.
+- **Consequences:** 8528 historical matches imported; 380 existing unchanged; +45 clubs/profiles; remaining HTTP budget 7. Child branches still expire in ~13–14 days.
+
 ## ADR-040 — Gate F requires Neon plan limits, not primary database size
 
 - **Date:** 2026-12-02

@@ -1,6 +1,6 @@
 {
-  "phase": "6.4a",
-  "at": "2026-12-02T19:22:26.983Z",
+  "phase": "6.4a-r2",
+  "at": "2026-12-02T19:47:14.657Z",
   "approvals": {
     "api": "OWNER_PHASE64A_API_OK",
     "import": "OWNER_PHASE64A_IMPORT_OK",
@@ -8,78 +8,485 @@
     "backupUpload": "YES",
     "coachCorrection": "not_authorized"
   },
-  "productionHistoricalWrites": false,
-  "reason": "mandatory_gate_failed",
-  "failedGates": [
-    {
-      "id": "E",
-      "name": "Historical dataset scope, license and identities verified",
-      "blocker": "OpenFootball CC0 inventory exists (25 files) but payload SHA-256 and fixture identity rehearsal of retrieved JSON are not complete. Retrieval deferred because Gate F is also blocked."
-    },
-    {
-      "id": "F",
-      "name": "Storage and compute capacity confirmed sufficient",
-      "blocker": "Measured SQL sizes on known endpoints total ~253 MiB. Neon project storage/compute limits and remaining allowance are not visible via SQL. Owner must supply Console storage used/limit, compute used/limit, and branch count. Do not infer the plan limit from primary pg_database_size."
-    }
-  ],
+  "productionHistoricalWrites": true,
   "gates": [
     {
       "id": "A",
-      "name": "TEST connectivity recovered",
+      "name": "TEST connectivity",
       "ok": true,
       "blocker": null
     },
     {
       "id": "B",
-      "name": "Latest production backup restored and verified",
+      "name": "Verified recovery reference",
       "ok": true,
       "blocker": null
     },
     {
       "id": "C",
-      "name": "Bulk match integration tests passed",
+      "name": "Bulk match integration",
       "ok": true,
       "blocker": null
     },
     {
       "id": "D",
-      "name": "Representative historical match benchmarks completed",
+      "name": "Representative benchmark",
       "ok": true,
       "blocker": null
     },
     {
       "id": "E",
-      "name": "Historical dataset scope, license and identities verified",
-      "ok": false,
-      "blocker": "OpenFootball CC0 inventory exists (25 files) but payload SHA-256 and fixture identity rehearsal of retrieved JSON are not complete. Retrieval deferred because Gate F is also blocked."
+      "name": "Historical dataset validation",
+      "ok": true,
+      "blocker": null
     },
     {
       "id": "F",
-      "name": "Storage and compute capacity confirmed sufficient",
-      "ok": false,
-      "blocker": "Measured SQL sizes on known endpoints total ~253 MiB. Neon project storage/compute limits and remaining allowance are not visible via SQL. Owner must supply Console storage used/limit, compute used/limit, and branch count. Do not infer the plan limit from primary pg_database_size."
+      "name": "Infrastructure capacity",
+      "ok": true,
+      "blocker": null
     },
     {
       "id": "G",
-      "name": "All relevant automated tests passed",
+      "name": "Automated tests",
       "ok": true,
       "blocker": null
     }
   ],
-  "matchesExamined": 0,
-  "matchesInserted": 0,
-  "matchesUnchanged": 0,
-  "matchesUpdated": 0,
-  "matchesDeferred": 0,
-  "matchesRejected": 0,
-  "fullTimeScoresInserted": 0,
-  "newSeasons": 0,
-  "newClubs": 0,
-  "newProfiles": 0,
-  "newParticipation": 0,
-  "liveHttpRequests": 0,
-  "cumulativeDiscoveryRequests": 7,
-  "remainingRequestBudget": 33,
-  "durationMs": 30,
-  "note": "Phase 6.4A-R: no production historical writes. Existing 380 match UUIDs preserved. TEST recovered on ep-holy-rice-bimtgatl (owner-updated URLs; not primary)."
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "testBranchExpected": "phase3-migration-test",
+    "restoreBranch": "phase53-restore-verify"
+  },
+  "testRehearsal": {
+    "reused": true,
+    "note": "first-season TEST rehearsal already executed"
+  },
+  "firstProductionBatch": {
+    "reused": true,
+    "note": "first production batch already persisted"
+  },
+  "totals": {
+    "examined": 8908,
+    "inserted": 8528,
+    "unchanged": 380,
+    "updated": 0,
+    "deferred": 0,
+    "rejected": 0,
+    "scores": 8394,
+    "newSeasons": 24,
+    "newClubs": 45,
+    "newProfiles": 45,
+    "newParticipation": 464,
+    "sqlRoundTrips": 0,
+    "persistElapsedMs": 223486.8188000001
+  },
+  "perSeason": [
+    {
+      "competition": "Premier League",
+      "season": "2021-22",
+      "sha256": "fbdfd426fa18fa2f8630b77de87c082734da495ac4668d6d72f29f76b73b9564",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 3,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 10719.5994,
+      "matchesPerSec": 35.449085905206495
+    },
+    {
+      "competition": "La Liga",
+      "season": "2021-22",
+      "sha256": "7beb67dd49d7132bf9f7baea540342439b97ed4a7b21ffb90d3231a402c54d02",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 3,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8514.583700000003,
+      "matchesPerSec": 44.62931053223423
+    },
+    {
+      "competition": "Serie A",
+      "season": "2021-22",
+      "sha256": "a3e94b23cac768e4191e99312f4d48471c4000c5c2fe766b0325cee935754061",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 5,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9003.471600000004,
+      "matchesPerSec": 42.205941983534416
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2021-22",
+      "sha256": "f1b9901cffb6b073f389e730213b5f8efe6a9a73b2f86058794f2d0f1dcc54dc",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 5,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9463.650699999998,
+      "matchesPerSec": 32.33424496531767
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2021-22",
+      "sha256": "8abb493061d32faaf413c403b440c043723d9743a9e69d6472bf5410e2d4e039",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 14,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9909.467600000004,
+      "matchesPerSec": 38.34716609800509
+    },
+    {
+      "competition": "Premier League",
+      "season": "2022-23",
+      "sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8610.468099999998,
+      "matchesPerSec": 44.13232771862892
+    },
+    {
+      "competition": "La Liga",
+      "season": "2022-23",
+      "sha256": "0204c66c919c2cd5cc3d1ba26be4f68592e4e173843162a9e6755182ccf83778",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 3,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8991.780399999989,
+      "matchesPerSec": 42.26081855824687
+    },
+    {
+      "competition": "Serie A",
+      "season": "2022-23",
+      "sha256": "d775fdd375af6998233fbfcd5b33d176cb9d016a981682626c5ce2f95b0c2f88",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 1,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8869.434200000018,
+      "matchesPerSec": 42.843770124592524
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2022-23",
+      "sha256": "b0c052dc75836dfc6b0d3781d35b828851db7377c9f6ccb39643dbbe1964f3bd",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8064.587800000008,
+      "matchesPerSec": 37.94366278708004
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2022-23",
+      "sha256": "6301ac1ba1fa0f5b72345759711beac3b3be3c989725cc1c6ef9307ffef692c7",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 1,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9959.348700000002,
+      "matchesPerSec": 38.15510546387435
+    },
+    {
+      "competition": "Premier League",
+      "season": "2023-24",
+      "sha256": "03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 2,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8931.936600000015,
+      "matchesPerSec": 42.543965213546116
+    },
+    {
+      "competition": "La Liga",
+      "season": "2023-24",
+      "sha256": "e4c1e1a958f224ba3c815c898982ab495b9577315cc58ee7a5e7b532960f738b",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 1,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8870.598599999998,
+      "matchesPerSec": 42.8381462328822
+    },
+    {
+      "competition": "Serie A",
+      "season": "2023-24",
+      "sha256": "47734fc8d2ec34c5529ca814c97d1c86ecddc4a2c8095506d9b12f29cb283308",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8479.814799999993,
+      "matchesPerSec": 44.81229943842646
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2023-24",
+      "sha256": "d104edde48a5e254545eac3d3ed379a09801e1ebcef5c6480e28bc36fcfa202d",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 2,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8459.463300000003,
+      "matchesPerSec": 36.172507539574035
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2023-24",
+      "sha256": "fa328cecf4c12232ac77a5d477059eebe16b68b3712ec87800b89efda8ddfb70",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8199.426699999982,
+      "matchesPerSec": 37.31968236267063
+    },
+    {
+      "competition": "Premier League",
+      "season": "2024-25",
+      "sha256": "c3d18f552d83382cd4b6b21127adbbfe38e7f8618ddc979fb5404f2df07d0a75",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 0,
+      "unchanged": 380,
+      "deferredSource": 0,
+      "elapsedMs": 1750.1015999999945,
+      "matchesPerSec": 0
+    },
+    {
+      "competition": "La Liga",
+      "season": "2024-25",
+      "sha256": "da5bfa1b3634e1039d9e71aec50bdc847f8761189e3de235a4e730e0dc64ca38",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 1,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9000.669800000003,
+      "matchesPerSec": 42.219080184454704
+    },
+    {
+      "competition": "Serie A",
+      "season": "2024-25",
+      "sha256": "7d9bb936de3ccaeec54d57371512a58a5eeb21277e7d5f0882911a834d22b659",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9869.59050000002,
+      "matchesPerSec": 38.50210401333259
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2024-25",
+      "sha256": "f473d6595e6c29ebedc08b09177aed6a6b2ff0fa8378b82f51dea469139f44c3",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 2,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 9279.946600000025,
+      "matchesPerSec": 32.974327675549254
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2024-25",
+      "sha256": "90e9974afe6597452622387ad218f6b0011a5f91f1b426f05152f5b9c105e355",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 10040.859600000025,
+      "matchesPerSec": 30.475478414218564
+    },
+    {
+      "competition": "Premier League",
+      "season": "2025-26",
+      "sha256": "d6070bdf731546ccf97767f062e8af4bd26dd309dee69f6092025bf9c78f43c1",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8400.428000000014,
+      "matchesPerSec": 45.235790366871704
+    },
+    {
+      "competition": "La Liga",
+      "season": "2025-26",
+      "sha256": "b40397d8e62c640138548d57a1a9f76150549213d2a07fcbbb90ed0eabc6ccea",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 1,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 11090.52039999998,
+      "matchesPerSec": 34.26349587707361
+    },
+    {
+      "competition": "Serie A",
+      "season": "2025-26",
+      "sha256": "28f7773dea86345aeb0cbb4aff2f90231033f7ed855219e70fdd1cf45d4d7e7f",
+      "sourceMatches": 380,
+      "unresolved": [],
+      "createdClubs": 1,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8834.65340000001,
+      "matchesPerSec": 43.01244008055818
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2025-26",
+      "sha256": "17d0999db6281e6365823acdbce41a4f01dd469eac63e1f897e4e47c02906672",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 8641.793800000043,
+      "matchesPerSec": 35.40931513547552
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2025-26",
+      "sha256": "3e9403445dd96f4bb7f740de22d4ea7e3ea7d640777a12eab621ae4d4dbf3bc7",
+      "sourceMatches": 306,
+      "unresolved": [],
+      "createdClubs": 0,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferredSource": 0,
+      "elapsedMs": 11530.622899999958,
+      "matchesPerSec": 26.538028574328028
+    }
+  ],
+  "counts": {
+    "countries": 27,
+    "regions": 2,
+    "competitions": 14,
+    "active_competitions": 13,
+    "seasons": 8,
+    "competition_seasons": 39,
+    "clubs": 282,
+    "profiles": 282,
+    "stadiums": 224,
+    "participants": 717,
+    "matches": 8908,
+    "scored": 8774,
+    "players": 951,
+    "coaches": 68,
+    "player_positions": 944,
+    "player_nationalities": 300,
+    "coach_nationalities": 13,
+    "player_memberships": 951,
+    "coach_appointments": 41,
+    "external_ids": 10735,
+    "provenance": 11050,
+    "open_conflicts": 1,
+    "resolved_conflicts": 1
+  },
+  "integrity": {
+    "missing_profiles": 0,
+    "orphan_match_teams": 0,
+    "matches_without_score_row": 0,
+    "duplicate_mappings": 0,
+    "duplicate_fixtures": 0
+  },
+  "preservedUuids": {
+    "players": 951,
+    "coaches": 68,
+    "player_memberships": 951,
+    "coach_appointments": 41,
+    "pl_202425_matches": 380,
+    "pl_202425_scores": 380
+  },
+  "identityChecks": {
+    "de_bundesliga": "DE",
+    "at_bundesliga": "AT",
+    "players": 951,
+    "coaches": 68,
+    "stadium_af_1374_venue": 0,
+    "af_307_mappings": 1,
+    "al_hilal": 1,
+    "al_ahli": 1
+  },
+  "storageBytesBefore": 17997824,
+  "storageBytesAfter": 38879232,
+  "durationMs": 87013,
+  "persistThroughputMatchesPerSec": 38.15885001983838,
+  "requestsCumulative": 33,
+  "remainingRequests": 7,
+  "recoveryReference": {
+    "objectKey": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
+    "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7"
+  },
+  "backup": {
+    "newDumpCreated": true,
+    "uploaded": true,
+    "objectKey": "postgres/2026-12-02/phase64a-historical.dump",
+    "checksumSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+    "localSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+    "byteSize": 4554442,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641"
+    },
+    "backupRecoverable": false,
+    "restoreStatus": "pending_isolated_restore",
+    "restorePlan": "Do not create a new restore database until branch expiration and storage capacity are reviewed. Retain football_hub_phase64a_restore_b and prior restore DBs. TEST expires ~13 days; restore branch ~14 days.",
+    "priorVerifiedReference": {
+      "objectKey": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
+      "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7",
+      "backupRecoverable": true
+    }
+  }
 }

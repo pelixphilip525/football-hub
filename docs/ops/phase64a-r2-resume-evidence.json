@@ -1,0 +1,66 @@
+{
+  "phase": "6.4a-r2",
+  "at": "2026-12-02T19:47:14.657Z",
+  "resumedFrom": "6.4a-r TEST recovery; Gates E/F previously blocked",
+  "didNotRestart": [
+    "TEST endpoint recovery",
+    "phase63c4c dump restore into football_hub_phase64a_restore_b",
+    "expensive 100/500/1000 match benchmarks",
+    "OpenFootball GitHub contents/license discovery (7 requests)"
+  ],
+  "approvalsImplemented": {
+    "OWNER_PHASE64A_API_APPROVAL_TOKEN": "OWNER_PHASE64A_API_OK",
+    "OWNER_PHASE64A_IMPORT_APPROVAL_TOKEN": "OWNER_PHASE64A_IMPORT_OK",
+    "OWNER_BACKUP_DUMP_APPROVAL": "YES",
+    "OWNER_BACKUP_UPLOAD_APPROVAL": "YES"
+  },
+  "targets": {
+    "primary": "ep-blue-frog-bi1rmaxd / neondb",
+    "test": "ep-holy-rice-bimtgatl / neondb",
+    "testBranchExpected": "phase3-migration-test",
+    "restoreBranch": "phase53-restore-verify",
+    "obsoleteEndpointRefused": "ep-dark-tooth-bi64z5tf"
+  },
+  "gates": {
+    "A": "pass (TEST pooled+direct on holy-rice)",
+    "B": "pass (4C dump restore-verified; not re-restored)",
+    "C": "pass (live bulk match integration; 192 tests)",
+    "D": "pass (reused 20–46 matches/s evidence)",
+    "E": "pass (25 OF payloads SHA-256, CC0, revision e6744429)",
+    "F": "pass (owner Free Plan 1 GB / 100 CU-hours / 10 branches)",
+    "G": "pass (192 tests, 0 failed after identity safeguard)"
+  },
+  "kickoffPrecision": {
+    "productionPl202425": "380 stored as exact + midnight UTC; OF source is date-only",
+    "newImports": "kickoff_precision=date",
+    "duplicatePrevention": "external OF ids plus exact-midnight treated as date identity",
+    "silentRepairOfExisting380": false,
+    "repairProposalRequired": true
+  },
+  "externalRequests": {
+    "discovery": 7,
+    "retrieval": 26,
+    "cumulative": 33,
+    "remaining": 7,
+    "datasetRetrievalOnResumeFromCache": 0
+  },
+  "import": {
+    "datasets": 25,
+    "matchesExamined": 8908,
+    "inserted": 8528,
+    "unchanged": 380,
+    "deferred": 0,
+    "rejected": 0,
+    "newClubs": 45,
+    "newProfiles": 45,
+    "newCompetitionSeasons": 24,
+    "newParticipation": 464
+  },
+  "backup": {
+    "newObject": "postgres/2026-12-02/phase64a-historical.dump",
+    "sha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+    "downloadChecksumMatched": true,
+    "backupRecoverable": false,
+    "priorVerified": "postgres/2026-12-02/phase63c4c-post-enrich.dump"
+  }
+}

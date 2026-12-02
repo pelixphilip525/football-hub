@@ -170,4 +170,4 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 
 ## Phase 6.3C.4C
 
-Initial 30-club player collection **closed**. Further biography work is incremental maintenance, not a blocker for frontend or historical matches. Historical path: `bulkPersistMatches` (`src/lib/ingestion/persistence/bulk-match-persist.ts`). Production historical imports require Phase **6.4A** tokens **and Gates A–G**. Phase 6.4A stopped before production writes (TEST 28P01). Date-only kickoffs use `kickoff_precision=date` and must not merge with timed fixtures. Derived match statistics are read-only SQL, not persisted official standings.
+Initial 30-club player collection **closed**. Historical path: `bulkPersistMatches`. Phase **6.4A-R2** imported 25 CC0 OpenFootball season files (revision `e6744429`) after Gates A–G: 8528 inserts + 380 unchanged PL 2024/25. New rows use `kickoff_precision=date`. Existing 380 exact+midnight labels were not rewritten. Derived match statistics remain read-only (`DERIVED_MATCH_STATS_SQL`, form, H2H) and are not official standings.

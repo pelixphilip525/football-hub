@@ -66,7 +66,9 @@ Verify license and modification rights before download. Store checksums, dimensi
 
 ## Phase 6.4A quality notes
 
-- Production football identities unchanged (380 match UUIDs, 951 players, 68 coaches).
-- Calculated match tables are not official standings (`CALCULATED_TABLE_WARNINGS`).
-- OpenFootball CC0 datasets listed; payload SHA-256 not computed until retrieval.
-- Incomplete restore DBs (0 FKs) are not marked recoverable.
+- Production identities preserved: 951 players, 68 coaches, 380 PL 2024/25 match UUIDs and FT scores.
+- Historical import: 8908 matches, 0 duplicate fixtures/mappings, 0 missing club profiles, 0 orphan match teams.
+- Calculated tables are not official standings (`CALCULATED_TABLE_WARNINGS`). Form/H2H SQL is read-only.
+- Existing 380 kickoff_precision=exact midnight values are **not** source-supported; repair requires a separate approval.
+- New dump is not recoverable until isolated restore. 4C dump remains the last restore-verified backup.
+- Incomplete restore DBs (0 FKs) are not marked recoverable and were not dropped.

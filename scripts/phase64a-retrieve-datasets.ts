@@ -264,7 +264,10 @@ async function main() {
   if (!inventory.ok) process.exit(2);
 }
 
-main().catch((e) => {
-  console.error(e instanceof Error ? e.message : e);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1]?.includes("phase64a-retrieve-datasets");
+if (invokedDirectly) {
+  main().catch((e) => {
+    console.error(e instanceof Error ? e.message : e);
+    process.exit(1);
+  });
+}

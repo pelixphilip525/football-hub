@@ -1,9 +1,20 @@
 {
-  "phase": "6.4a",
-  "productionDataChanged": false,
-  "newDumpCreated": false,
-  "retainVerifiedReference": {
+  "newDumpCreated": true,
+  "uploaded": true,
+  "objectKey": "postgres/2026-12-02/phase64a-historical.dump",
+  "checksumSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+  "localSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+  "byteSize": 4554442,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641"
+  },
+  "backupRecoverable": false,
+  "restoreStatus": "pending_isolated_restore",
+  "restorePlan": "Do not create a new restore database until branch expiration and storage capacity are reviewed. Retain football_hub_phase64a_restore_b and prior restore DBs. TEST expires ~13 days; restore branch ~14 days.",
+  "priorVerifiedReference": {
     "objectKey": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
-    "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7"
+    "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7",
+    "backupRecoverable": true
   }
 }

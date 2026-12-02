@@ -4,10 +4,10 @@
   "license": "CC0-1.0 (openfootball/football.json)",
   "repositoryRevision": "e6744429ee395bc86f247348c6184bb08d4eb361",
   "priorDiscoveryRequests": 7,
-  "liveRetrievalRequests": 0,
+  "liveRetrievalRequests": 26,
   "cachedPayloadReuse": 25,
   "failedRequests": 0,
-  "remainingBudget": 33,
+  "remainingBudget": 7,
   "datasets": [
     {
       "competition": "Premier League",

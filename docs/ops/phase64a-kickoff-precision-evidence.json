@@ -157,5 +157,20 @@
       "season_id": "e3a82fe6-5a80-4be0-8bbf-406afc1d464f",
       "label": "2024"
     }
-  ]
+  ],
+  "investigation": {
+    "sourceEvidence": "OpenFootball football.json match objects expose a calendar date only. No local or UTC kickoff time is present in the retrieved payloads.",
+    "storedProductionPl202425": "All 380 existing matches have kickoff_at at 00:00:00+00 and kickoff_precision=exact, plus openfootball external ids of the form YYYY-MM-DD:normalized home:normalized away.",
+    "cause": "Phase 6.1 persist defaulted kickoff_precision to exact when a timestamp was stored; midnight UTC was used as a date placeholder.",
+    "supportedBySource": false,
+    "newImportBehavior": "Historical records persist kickoff_precision=date at midnight UTC.",
+    "existing380Modified": false,
+    "duplicateRisk": "Mitigated: provider external ids match first; exact+midnight fixtures also hash into the date identity bucket.",
+    "repairProposal": {
+      "authorized": false,
+      "scope": "380 Premier League 2024/25 matches currently labeled exact with midnight UTC",
+      "proposedChange": "Set kickoff_precision from exact to date without changing kickoff_at, UUIDs, or scores",
+      "requires": "Separate owner approval; not executed in 6.4A"
+    }
+  }
 }

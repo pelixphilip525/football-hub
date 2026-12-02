@@ -4,23 +4,27 @@ Last updated: 2026-12-02
 
 ## Current phase
 
-**Phase 6.4A-R — TEST recovery resume** — **Blocked** (Gates E and F)
+**Phase 6.4A-R2 — owner capacity + historical import** — **Complete** (new dump not yet isolated-restore verified)
 
-## Phase 6.4A-R summary
+## Phase 6.4A-R2 summary
 
 | Item | Result |
 | --- | --- |
-| TEST | Pooled and direct **OK** on owner-updated endpoint `ep-holy-rice-bimtgatl` / `neondb`. Isolated from primary `ep-blue-frog-bi1rmaxd`. Prior `ep-dark-tooth-bi64z5tf` 28P01 not fully explained. |
-| Tests | **192 passed, 0 failed** (previous 7 TEST failures recovered) |
-| Gate B | Reused `phase63c4c-post-enrich.dump` SHA `e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7` → `football_hub_phase64a_restore_b` |
-| Benchmark | 100/500/1000 TEST inserts at ~20 / ~22 / ~46 matches/s; 9 / 30 / 37 SQL round trips; replay 20 unchanged |
-| PL replay | 380/380 unchanged on TEST; 0 provenance growth; no live HTTP |
-| Production | Unchanged (380 matches, 951 players, 237 clubs) |
-| Gates | A,B,C,D,G pass. **E fail** (no payload SHA-256). **F fail** (Neon plan storage/compute limits unknown). |
-| Import | **No production historical writes** |
+| Approvals | `OWNER_PHASE64A_API_OK` / `OWNER_PHASE64A_IMPORT_OK` / backup YES |
+| Neon Free Plan | Owner Console 2026-12-02: 1 GB storage, 100 CU-hours, 10 branches, 0.25–2 CU, Singapore, PG 18 |
+| Branches | production (never expires); `phase3-migration-test` ~13d; `phase53-restore-verify` ~14d. 3/10 used. Do not create/delete branches. |
+| TEST | `ep-holy-rice-bimtgatl` / `neondb` (expected branch `phase3-migration-test`). Primary `ep-blue-frog-bi1rmaxd`. |
+| Gate F | Pass with owner limits + measured SQL inventory. Child-branch Console storage not displayed. Projected +40 MiB authorized; actual primary SQL growth 17.99 MiB → 38.88 MiB (~20.9 MiB). |
+| Gate E | 25 OF datasets retrieved (commit `e6744429`), CC0-1.0, SHA-256 recorded |
+| Import | 8528 inserted, 380 unchanged (PL 2024/25), 0 deferred/rejected/updated |
+| Clubs | 237 → 282 (+45) with matching profiles |
+| Matches | 380 → 8908; FT scores 380 → 8774 |
+| Players/coaches | Unchanged 951 / 68 |
+| HTTP | 7 discovery + 26 retrieval = 33; remaining 7 |
+| Backup | `postgres/2026-12-02/phase64a-historical.dump` SHA `e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641` uploaded; **backupRecoverable=false** until isolated restore. Prior 4C dump remains recoverable. |
+| Kickoff | Existing 380 still exact+midnight (repair not applied). New rows use `date`. |
 
 ## Next
 
-- Owner: Neon Console storage used/limit, compute used/limit, branch count (Gate F).
-- Then retrieve OpenFootball JSON under remaining **33** request budget, record SHA-256, TEST-rehearse one season, then production batch.
-- Do not delete restore databases. Retention proposal: `docs/ops/restore-database-retention-plan.json`.
+- Phase **6.4B** (not executed): isolated restore of the new dump when branch/storage capacity allows; optional approved repair of 380 PL precision labels; player/event/lineup collection remains out of scope.
+- Before TEST/restore branches expire (~13–14 days from 2026-12-02 screenshots): copy evidence off Neon; do not delete restore databases; R2 is the durable recovery path.

@@ -89,3 +89,54 @@ export const CALCULATED_TABLE_WARNINGS: CalculatedTableWarning[] = [
   "incomplete_season_coverage",
   "competition_specific_tiebreakers_not_applied",
 ];
+
+/** Last N finished full-time results for a team. Read-only; not persisted. */
+export const DERIVED_RECENT_FORM_SQL = `
+with ft as (
+  select
+    m.id,
+    m.kickoff_at,
+    m.home_team_id,
+    m.away_team_id,
+    s.home_score_ft,
+    s.away_score_ft,
+    case
+      when m.home_team_id = $1::uuid and s.home_score_ft > s.away_score_ft then 'W'
+      when m.away_team_id = $1::uuid and s.away_score_ft > s.home_score_ft then 'W'
+      when s.home_score_ft = s.away_score_ft then 'D'
+      else 'L'
+    end as result
+  from matches.matches m
+  join matches.match_scores s on s.match_id = m.id
+  where m.status in ('finished', 'awarded')
+    and s.home_score_ft is not null
+    and s.away_score_ft is not null
+    and (m.home_team_id = $1::uuid or m.away_team_id = $1::uuid)
+    and ($2::uuid is null or m.competition_season_id = $2::uuid)
+)
+select id, kickoff_at, result
+from ft
+order by kickoff_at desc nulls last
+limit $3::int
+`;
+
+/** Head-to-head between two clubs using finished full-time scores. Read-only. */
+export const DERIVED_HEAD_TO_HEAD_SQL = `
+select
+  m.id,
+  m.kickoff_at,
+  m.home_team_id,
+  m.away_team_id,
+  s.home_score_ft,
+  s.away_score_ft
+from matches.matches m
+join matches.match_scores s on s.match_id = m.id
+where m.status in ('finished', 'awarded')
+  and s.home_score_ft is not null
+  and s.away_score_ft is not null
+  and (
+    (m.home_team_id = $1::uuid and m.away_team_id = $2::uuid)
+    or (m.home_team_id = $2::uuid and m.away_team_id = $1::uuid)
+  )
+order by m.kickoff_at desc nulls last
+`;
