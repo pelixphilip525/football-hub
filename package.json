@@ -61,7 +61,9 @@
     "db:phase63c3b-restore-verify": "npx tsx scripts/phase63c3b-restore-verify.ts",
     "db:phase63c3b-import": "npx tsx scripts/phase63c3b-import.ts",
     "db:phase63c4a-restore-verify": "npx tsx scripts/phase63c4a-restore-verify.ts",
-    "db:phase63c4a-enrich": "npx tsx scripts/phase63c4a-enrich.ts"
+    "db:phase63c4a-enrich": "npx tsx scripts/phase63c4a-enrich.ts",
+    "db:phase63c4b-restore-verify": "npx tsx scripts/phase63c4b-restore-verify.ts",
+    "db:phase63c4b-enrich": "npx tsx scripts/phase63c4b-enrich.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",

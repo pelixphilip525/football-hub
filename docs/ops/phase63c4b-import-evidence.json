@@ -1,0 +1,1280 @@
+{
+  "phase": "6.3c.4b",
+  "completedAt": "2026-12-02T17:06:02.784Z",
+  "durationMs": 168390.7079,
+  "approvals": {
+    "api": "OWNER_PHASE63C4B_API_OK",
+    "import": "OWNER_PHASE63C4B_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "coachCorrection": "not_authorized"
+  },
+  "backupPreflight": {
+    "objectKey": "postgres/2026-12-02/phase63c4a-post-enrich.dump",
+    "sha256": "51c0570a7aeb851ac06ad77aedb64e8f5e6a2352b09dec32242ed9afd1ffe038",
+    "recoverable": true
+  },
+  "targets": {
+    "ok": true,
+    "checks": [
+      {
+        "code": "owner_approval",
+        "ok": true,
+        "message": "Explicit owner approval token required"
+      },
+      {
+        "code": "database_target",
+        "ok": true,
+        "message": "Verified database target required (got primary)"
+      },
+      {
+        "code": "durable_sql_store",
+        "ok": true,
+        "message": "Durable SqlStore required — memory fallback forbidden"
+      },
+      {
+        "code": "quota_available",
+        "ok": true,
+        "message": "Authorized quota must be available"
+      },
+      {
+        "code": "schema_constraints",
+        "ok": true,
+        "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+      },
+      {
+        "code": "provider_capability",
+        "ok": true,
+        "message": "Provider capability must be verified"
+      },
+      {
+        "code": "normalizer_ready",
+        "ok": true,
+        "message": "Normalizer readiness for api_football"
+      },
+      {
+        "code": "writers_ready",
+        "ok": true,
+        "message": "All requested entity writers are production-ready"
+      },
+      {
+        "code": "dependencies_ready",
+        "ok": true,
+        "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+      },
+      {
+        "code": "storage_protection",
+        "ok": true,
+        "message": "Storage protection / guard must pass"
+      },
+      {
+        "code": "batch_size",
+        "ok": true,
+        "message": "Batch size 100 must be <= 500"
+      },
+      {
+        "code": "max_requests",
+        "ok": true,
+        "message": "Estimated API requests 8 within max 30"
+      },
+      {
+        "code": "max_records",
+        "ok": true,
+        "message": "Estimated records 400 within max 1500"
+      },
+      {
+        "code": "backup_or_waiver",
+        "ok": true,
+        "message": "Recoverable backup + restore verification accepted"
+      },
+      {
+        "code": "backup_waiver_not_silent",
+        "ok": true,
+        "message": "Backup waiver must not be silent — token match required when approved"
+      }
+    ],
+    "primary": {
+      "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "test": {
+      "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "envUnchanged": true,
+    "resumeMode": false,
+    "approvals": {
+      "api": "OWNER_PHASE63C4B_API_OK",
+      "import": "OWNER_PHASE63C4B_IMPORT_OK",
+      "backupDump": "YES",
+      "backupUpload": "YES",
+      "coachCorrection": "not_authorized"
+    }
+  },
+  "before": {
+    "counts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 951,
+      "coaches": 68,
+      "player_nationalities": 109,
+      "coach_nationalities": 13,
+      "player_positions": 944,
+      "player_memberships": 951,
+      "coach_appointments": 41,
+      "external_ids": 2162,
+      "provenance": 2294,
+      "open_conflicts": 1,
+      "resolved_conflicts": 1,
+      "players_with_dob": 124,
+      "players_with_birthplace": 124,
+      "players_with_height": 124,
+      "players_with_weight": 124,
+      "players_with_foot": 0,
+      "observation_memberships": 951,
+      "season_memberships": 0
+    },
+    "databaseBytes": 17809408
+  },
+  "after": {
+    "counts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 951,
+      "coaches": 68,
+      "player_nationalities": 121,
+      "coach_nationalities": 13,
+      "player_positions": 944,
+      "player_memberships": 951,
+      "coach_appointments": 41,
+      "external_ids": 2162,
+      "provenance": 2311,
+      "open_conflicts": 1,
+      "resolved_conflicts": 1,
+      "players_with_dob": 141,
+      "players_with_birthplace": 141,
+      "players_with_height": 141,
+      "players_with_weight": 141,
+      "players_with_foot": 0,
+      "observation_memberships": 951,
+      "season_memberships": 0
+    },
+    "databaseBytes": 17809408
+  },
+  "storageGrowthBytes": 0,
+  "externalRequests": 4,
+  "requestsByProvider": {
+    "api_football": 4
+  },
+  "failedRequests": [
+    {
+      "provider": "api_football",
+      "path": "/players?team=530&season=2025&page=1",
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+    }
+  ],
+  "restricted": [
+    {
+      "club": "atletico",
+      "season": 2025,
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+    }
+  ],
+  "pagination": [
+    {
+      "club": "atletico",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "napoli",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "roma",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "arsenal",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "manchester_city",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "liverpool",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "real_madrid",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "barcelona",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "bayern",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    },
+    {
+      "club": "psg",
+      "season": 2024,
+      "current": 1,
+      "total": 1,
+      "results": 20
+    }
+  ],
+  "retainedReuse": [
+    "af_squad_530",
+    "af_squad_492",
+    "af_squad_497",
+    "af_players_42_2024_1",
+    "af_squad_42",
+    "af_players_50_2024_1",
+    "af_squad_50",
+    "af_players_40_2024_1",
+    "af_squad_40",
+    "af_players_541_2024_1",
+    "af_squad_541",
+    "af_players_529_2024_1",
+    "af_squad_529",
+    "af_players_157_2024_1",
+    "af_squad_157",
+    "af_players_85_2024_1",
+    "af_squad_85",
+    "fd_team_548",
+    "fd_team_3",
+    "fd_team_516",
+    "fd_team_721",
+    "fd_team_1769"
+  ],
+  "ingestionRecords": 69,
+  "clubsDone": 10,
+  "examined": 200,
+  "enrichedPlayers": 17,
+  "unchangedPlayers": 52,
+  "unmatchedHistorical": 131,
+  "ambiguous": 0,
+  "perClub": {
+    "atletico": {
+      "at": "2026-12-02T17:04:01.312Z",
+      "club": "atletico",
+      "group": "A",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 4,
+      "newlyEnrichable": 4,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 16,
+      "updated": 4,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 2178.5795999999973,
+      "throughput": 1.8360586870454516,
+      "clubWallMs": 17967.2452,
+      "apiRequestsSoFar": 2
+    },
+    "napoli": {
+      "at": "2026-12-02T17:04:08.193Z",
+      "club": "napoli",
+      "group": "A",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 7,
+      "newlyEnrichable": 7,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 13,
+      "updated": 7,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1617.2611000000034,
+      "throughput": 4.328305429469605,
+      "clubWallMs": 6879.9214000000065,
+      "apiRequestsSoFar": 3
+    },
+    "roma": {
+      "at": "2026-12-02T17:04:14.904Z",
+      "club": "roma",
+      "group": "A",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 6,
+      "newlyEnrichable": 6,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 14,
+      "updated": 6,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1322.6955000000016,
+      "throughput": 4.536191436350991,
+      "clubWallMs": 6710.128600000004,
+      "apiRequestsSoFar": 4
+    },
+    "arsenal": {
+      "at": "2026-12-02T17:04:16.444Z",
+      "club": "arsenal",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 5,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 5,
+      "deferredHistorical": 15,
+      "updated": 0,
+      "unchanged": 5,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 855.8255999999965,
+      "throughput": 0,
+      "clubWallMs": 1539.0341999999946,
+      "apiRequestsSoFar": 4
+    },
+    "manchester_city": {
+      "at": "2026-12-02T17:04:17.964Z",
+      "club": "manchester_city",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 5,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 5,
+      "deferredHistorical": 15,
+      "updated": 0,
+      "unchanged": 5,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 837.0641000000032,
+      "throughput": 0,
+      "clubWallMs": 1519.6553000000058,
+      "apiRequestsSoFar": 4
+    },
+    "liverpool": {
+      "at": "2026-12-02T17:04:19.504Z",
+      "club": "liverpool",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 9,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 9,
+      "deferredHistorical": 11,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 869.4951999999976,
+      "throughput": 0,
+      "clubWallMs": 1539.4775000000009,
+      "apiRequestsSoFar": 4
+    },
+    "real_madrid": {
+      "at": "2026-12-02T17:04:21.034Z",
+      "club": "real_madrid",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 10,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 10,
+      "deferredHistorical": 10,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 851.2709000000032,
+      "throughput": 0,
+      "clubWallMs": 1529.1598999999987,
+      "apiRequestsSoFar": 4
+    },
+    "barcelona": {
+      "at": "2026-12-02T17:04:22.614Z",
+      "club": "barcelona",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 8,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 8,
+      "deferredHistorical": 12,
+      "updated": 0,
+      "unchanged": 8,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 847.8815999999933,
+      "throughput": 0,
+      "clubWallMs": 1579.4217000000062,
+      "apiRequestsSoFar": 4
+    },
+    "bayern": {
+      "at": "2026-12-02T17:04:24.144Z",
+      "club": "bayern",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 9,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 9,
+      "deferredHistorical": 11,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 874.3800999999949,
+      "throughput": 0,
+      "clubWallMs": 1529.5190000000002,
+      "apiRequestsSoFar": 4
+    },
+    "psg": {
+      "at": "2026-12-02T17:04:25.714Z",
+      "club": "psg",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 6,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 6,
+      "deferredHistorical": 14,
+      "updated": 0,
+      "unchanged": 6,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 896.993100000007,
+      "throughput": 0,
+      "clubWallMs": 1569.5224000000017,
+      "apiRequestsSoFar": 4
+    }
+  },
+  "stages": {
+    "completenessBefore": {
+      "identities": 951,
+      "with_name": 951,
+      "with_display": 951,
+      "with_dob": 124,
+      "with_birthplace": 124,
+      "with_height": 124,
+      "with_weight": 124,
+      "with_foot": 0,
+      "distinct_with_nationality": 109,
+      "nationality_rows": 109,
+      "distinct_with_position": 944,
+      "position_rows": 944,
+      "distinct_with_membership": 951,
+      "memberships_with_shirt": 745,
+      "distinct_with_shirt": 745,
+      "distinct_season_memberships": 0,
+      "distinct_mapped_players": 951,
+      "player_media_rows": 0,
+      "players_missing_position": 7
+    },
+    "missingPositionInvestigation": {
+      "distinctPlayersMissing": 7,
+      "rows": 7,
+      "sample": [
+        {
+          "id": "a7ceeefc-a00d-4ed5-a279-4f91ac57ef55",
+          "entity_id": "026234c0-7eb2-4663-8e03-4bbcb6a3aa3a",
+          "display_name": "Ilies Belmokhtar",
+          "club_slug": "as-monaco-fc"
+        },
+        {
+          "id": "0e5c61ca-3fe4-4a29-8c8e-cb076980995c",
+          "entity_id": "192152bf-14ae-46bc-bbdc-01b881736360",
+          "display_name": "Dustin Buck",
+          "club_slug": "bayer-04-leverkusen"
+        },
+        {
+          "id": "328cd286-527d-4fe7-b203-9d2a82ce046c",
+          "entity_id": "69426865-4aad-4fdd-8d83-6e8383b8f808",
+          "display_name": "Ibrahim Gomis",
+          "club_slug": "olympique-de-marseille"
+        },
+        {
+          "id": "1b720d48-9df0-4026-8099-ed0bcc771517",
+          "entity_id": "30fcd577-14ee-407e-880f-1f38afd3e78f",
+          "display_name": "Toni Langsteiner",
+          "club_slug": "rb-leipzig"
+        },
+        {
+          "id": "340e4f74-48ad-4bb1-9e67-316a909d7e48",
+          "entity_id": "d104f4d7-c6f8-4ed4-8187-45ba082d9cfe",
+          "display_name": "André Lucas",
+          "club_slug": "se-palmeiras"
+        },
+        {
+          "id": "5d70b3d6-96ac-494f-8b81-2d744a77ca98",
+          "entity_id": "e184dfab-afda-4018-a2ba-1f435d0e24cc",
+          "display_name": "Geovanne de Souza",
+          "club_slug": "se-palmeiras"
+        },
+        {
+          "id": "56f6e676-6e13-4c49-88ae-1c0c4e9d7c91",
+          "entity_id": "272e5f19-a976-40ad-b3d1-d75bd5dd046d",
+          "display_name": "Robson Fernandes",
+          "club_slug": "se-palmeiras"
+        }
+      ],
+      "likelyCause": "bulkPersistPlayers skips player_positions when primaryPositionCode is null/empty. FD/AF squads with blank position yield identity without a relationship row."
+    },
+    "preflight": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "owner_approval",
+          "ok": true,
+          "message": "Explicit owner approval token required"
+        },
+        {
+          "code": "database_target",
+          "ok": true,
+          "message": "Verified database target required (got primary)"
+        },
+        {
+          "code": "durable_sql_store",
+          "ok": true,
+          "message": "Durable SqlStore required — memory fallback forbidden"
+        },
+        {
+          "code": "quota_available",
+          "ok": true,
+          "message": "Authorized quota must be available"
+        },
+        {
+          "code": "schema_constraints",
+          "ok": true,
+          "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+        },
+        {
+          "code": "provider_capability",
+          "ok": true,
+          "message": "Provider capability must be verified"
+        },
+        {
+          "code": "normalizer_ready",
+          "ok": true,
+          "message": "Normalizer readiness for api_football"
+        },
+        {
+          "code": "writers_ready",
+          "ok": true,
+          "message": "All requested entity writers are production-ready"
+        },
+        {
+          "code": "dependencies_ready",
+          "ok": true,
+          "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+        },
+        {
+          "code": "storage_protection",
+          "ok": true,
+          "message": "Storage protection / guard must pass"
+        },
+        {
+          "code": "batch_size",
+          "ok": true,
+          "message": "Batch size 100 must be <= 500"
+        },
+        {
+          "code": "max_requests",
+          "ok": true,
+          "message": "Estimated API requests 8 within max 30"
+        },
+        {
+          "code": "max_records",
+          "ok": true,
+          "message": "Estimated records 400 within max 1500"
+        },
+        {
+          "code": "backup_or_waiver",
+          "ok": true,
+          "message": "Recoverable backup + restore verification accepted"
+        },
+        {
+          "code": "backup_waiver_not_silent",
+          "ok": true,
+          "message": "Backup waiver must not be silent — token match required when approved"
+        }
+      ],
+      "primary": {
+        "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "test": {
+        "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "envUnchanged": true,
+      "resumeMode": false,
+      "approvals": {
+        "api": "OWNER_PHASE63C4B_API_OK",
+        "import": "OWNER_PHASE63C4B_IMPORT_OK",
+        "backupDump": "YES",
+        "backupUpload": "YES",
+        "coachCorrection": "not_authorized"
+      }
+    },
+    "integrityGate": {
+      "german_iso2": "DE",
+      "austrian_iso2": "AT",
+      "saudi307": "resolved",
+      "stadium1374": "open",
+      "saudi2024": 18
+    },
+    "clubAudit": {
+      "atletico": {
+        "teamId": "5139a9a2-d4e6-4dd2-8214-6e8f08cc9d24",
+        "slug": "club-atl-tico-de-madrid",
+        "name": "Club Atlético de Madrid",
+        "members": 28,
+        "playerMaps": {
+          "af": 28,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "78"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "530"
+          }
+        ]
+      },
+      "napoli": {
+        "teamId": "e0d994a2-fce3-4a4a-9e07-86cfe1f90ec4",
+        "slug": "ssc-napoli",
+        "name": "SSC Napoli",
+        "members": 32,
+        "playerMaps": {
+          "af": 32,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "113"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "492"
+          }
+        ]
+      },
+      "roma": {
+        "teamId": "d8fbf3ba-076d-4b64-ac62-1b9704d46732",
+        "slug": "as-roma",
+        "name": "AS Roma",
+        "members": 29,
+        "playerMaps": {
+          "af": 29,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "100"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "497"
+          }
+        ]
+      },
+      "arsenal": {
+        "teamId": "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+        "slug": "arsenal-fc",
+        "name": "Arsenal FC",
+        "members": 35,
+        "playerMaps": {
+          "af": 35,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "57"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "42"
+          }
+        ]
+      },
+      "manchester_city": {
+        "teamId": "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+        "slug": "manchester-city-fc",
+        "name": "Manchester City FC",
+        "members": 27,
+        "playerMaps": {
+          "af": 27,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "65"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "50"
+          }
+        ]
+      },
+      "liverpool": {
+        "teamId": "a2548010-33ae-462c-8b5f-a7b9404bb911",
+        "slug": "liverpool-fc",
+        "name": "Liverpool FC",
+        "members": 32,
+        "playerMaps": {
+          "af": 32,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "64"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "40"
+          }
+        ]
+      },
+      "real_madrid": {
+        "teamId": "c4ef2e22-24a6-479b-8ace-d6984aef0358",
+        "slug": "real-madrid-cf",
+        "name": "Real Madrid CF",
+        "members": 37,
+        "playerMaps": {
+          "af": 37,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "86"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "541"
+          }
+        ]
+      },
+      "barcelona": {
+        "teamId": "a473b59c-d57e-4567-8514-04c7b4d87364",
+        "slug": "fc-barcelona",
+        "name": "FC Barcelona",
+        "members": 36,
+        "playerMaps": {
+          "af": 36,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "81"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "529"
+          }
+        ]
+      },
+      "bayern": {
+        "teamId": "896d06fe-d68e-4338-8213-cb661adb97fe",
+        "slug": "fc-bayern-m-nchen",
+        "name": "FC Bayern München",
+        "members": 33,
+        "playerMaps": {
+          "af": 33,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "5"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "157"
+          }
+        ]
+      },
+      "psg": {
+        "teamId": "3915d0fe-9ff7-4ab1-a2f8-e8ee2ab1d92c",
+        "slug": "paris-saint-germain-fc",
+        "name": "Paris Saint-Germain FC",
+        "members": 28,
+        "playerMaps": {
+          "af": 28,
+          "fd": 0
+        },
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "524"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "85"
+          }
+        ]
+      }
+    },
+    "testRehearsal": {
+      "persist": {
+        "inserted": 1
+      },
+      "enrich": {
+        "examined": 1,
+        "updatedPlayers": 1,
+        "unchangedPlayers": 0,
+        "nationalitiesInserted": 0,
+        "provenanceInserted": 1,
+        "failed": 0,
+        "deferred": [],
+        "elapsedMs": 1719.8719999999994,
+        "sqlRoundTrips": 3
+      },
+      "repair": {
+        "examined": 1,
+        "inserted": 1,
+        "skippedAlreadyHasPosition": 0,
+        "skippedInvalid": 0,
+        "sqlRoundTrips": 1,
+        "elapsedMs": 429.8204000000005
+      }
+    },
+    "groupKeys": {
+      "groupA": [
+        "atletico",
+        "napoli",
+        "roma"
+      ],
+      "groupB": [
+        "arsenal",
+        "manchester_city",
+        "liverpool",
+        "real_madrid",
+        "barcelona",
+        "bayern",
+        "psg"
+      ]
+    },
+    "season2025": {
+      "probed": true,
+      "continue": false,
+      "stopReason": "2025_unavailable_or_restricted"
+    },
+    "positionRepair": {
+      "authorizedOutsideBiographyClubs": true,
+      "audit": [
+        {
+          "playerId": "a7ceeefc-a00d-4ed5-a279-4f91ac57ef55",
+          "displayName": "Ilies Belmokhtar",
+          "club": "as-monaco-fc",
+          "provider": "football_data",
+          "externalId": "304248",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:548:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        },
+        {
+          "playerId": "0e5c61ca-3fe4-4a29-8c8e-cb076980995c",
+          "displayName": "Dustin Buck",
+          "club": "bayer-04-leverkusen",
+          "provider": "football_data",
+          "externalId": "302787",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:3:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        },
+        {
+          "playerId": "328cd286-527d-4fe7-b203-9d2a82ce046c",
+          "displayName": "Ibrahim Gomis",
+          "club": "olympique-de-marseille",
+          "provider": "football_data",
+          "externalId": "302585",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:516:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        },
+        {
+          "playerId": "1b720d48-9df0-4026-8099-ed0bcc771517",
+          "displayName": "Toni Langsteiner",
+          "club": "rb-leipzig",
+          "provider": "football_data",
+          "externalId": "304317",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:721:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        },
+        {
+          "playerId": "340e4f74-48ad-4bb1-9e67-316a909d7e48",
+          "displayName": "André Lucas",
+          "club": "se-palmeiras",
+          "provider": "football_data",
+          "externalId": "304319",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:1769:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        },
+        {
+          "playerId": "5d70b3d6-96ac-494f-8b81-2d744a77ca98",
+          "displayName": "Geovanne de Souza",
+          "club": "se-palmeiras",
+          "provider": "football_data",
+          "externalId": "304320",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:1769:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        },
+        {
+          "playerId": "56f6e676-6e13-4c49-88ae-1c0c4e9d7c91",
+          "displayName": "Robson Fernandes",
+          "club": "se-palmeiras",
+          "provider": "football_data",
+          "externalId": "304318",
+          "retainedPosition": null,
+          "evidenceSource": "football_data_retained_squad:1769:position_null",
+          "proposed": null,
+          "confidence": "none",
+          "action": "preserve_missing"
+        }
+      ],
+      "result": {
+        "examined": 0,
+        "inserted": 0,
+        "skippedAlreadyHasPosition": 0,
+        "skippedInvalid": 0,
+        "sqlRoundTrips": 0,
+        "elapsedMs": 0
+      },
+      "note": "Retained FD squads list these seven players with position=null. No fabricated positions. No FD person-by-person harvest."
+    },
+    "idempotency": {
+      "examined": 20,
+      "updated": 0,
+      "unchanged": 20,
+      "sqlRoundTrips": 1
+    },
+    "integrity": {
+      "originalPlayersPreserved": true,
+      "originalCoachesPreserved": true,
+      "originalClubsPreserved": true,
+      "orphans": {
+        "orphan_nats": 0,
+        "orphan_pos": 0,
+        "orphan_mems": 0
+      },
+      "duplicateMappings": [],
+      "playerCount": 951,
+      "coachCount": 68
+    }
+  },
+  "completenessAfter": {
+    "with_dob": 141,
+    "with_birthplace": 141,
+    "with_height": 141,
+    "with_weight": 141,
+    "with_foot": 0,
+    "distinct_with_nationality": 121,
+    "distinct_with_position": 944,
+    "players_missing_position": 7
+  },
+  "backup": {
+    "ok": true,
+    "objectKey": "postgres/2026-12-02/phase63c4b-post-enrich.dump",
+    "checksumSha256": "003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e",
+    "byteSize": 1138260,
+    "uploaded": true,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e"
+    },
+    "backupRecoverable": false,
+    "restoreStatus": "pending_isolated_restore",
+    "restorePlan": "Isolated restore into NEW empty football_hub_phase63c4b_restore; do not drop prior restore databases."
+  },
+  "phase63c4cPlan": {
+    "execute": false,
+    "candidates": [
+      {
+        "key": "tottenham",
+        "found": true,
+        "slug": "tottenham-hotspur-fc",
+        "name": "Tottenham Hotspur FC",
+        "members": 33,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "73"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "47"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "newcastle",
+        "found": true,
+        "slug": "newcastle-united-fc",
+        "name": "Newcastle United FC",
+        "members": 33,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "67"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "34"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "sevilla",
+        "found": true,
+        "slug": "sevilla-fc",
+        "name": "Sevilla FC",
+        "members": 35,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "559"
+          },
+          {
+            "provider_code": "api_football",
+            "external_id": "536"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "leverkusen",
+        "found": true,
+        "slug": "bayer-04-leverkusen",
+        "name": "Bayer 04 Leverkusen",
+        "members": 29,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "3"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "rb_leipzig",
+        "found": true,
+        "slug": "rb-leipzig",
+        "name": "RB Leipzig",
+        "members": 32,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "721"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "marseille",
+        "found": true,
+        "slug": "olympique-de-marseille",
+        "name": "Olympique de Marseille",
+        "members": 23,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "516"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "monaco",
+        "found": true,
+        "slug": "as-monaco-fc",
+        "name": "AS Monaco FC",
+        "members": 27,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "548"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "flamengo",
+        "found": true,
+        "slug": "cr-flamengo",
+        "name": "CR Flamengo",
+        "members": 25,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "1783"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "palmeiras",
+        "found": true,
+        "slug": "se-palmeiras",
+        "name": "SE Palmeiras",
+        "members": 27,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "1769"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      },
+      {
+        "key": "corinthians",
+        "found": true,
+        "slug": "sc-corinthians-paulista",
+        "name": "SC Corinthians Paulista",
+        "members": 43,
+        "withDob": 0,
+        "clubMaps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "1779"
+          }
+        ],
+        "note": "C.2 already requested AF 2024 /players for the first seven EU clubs — do not repeat identical 2024 pages if retained payloads still match."
+      }
+    ],
+    "requiredApprovals": [
+      "OWNER_PHASE63C4C_API_APPROVAL_TOKEN=OWNER_PHASE63C4C_API_OK",
+      "OWNER_PHASE63C4C_IMPORT_APPROVAL_TOKEN=OWNER_PHASE63C4C_IMPORT_OK"
+    ],
+    "avoid": [
+      "Name-only AF/FD player matching",
+      "Assuming Brazilian/French/German remaining clubs have safe AF player IDs",
+      "Coach appointment correction without a dedicated token"
+    ],
+    "prefer": "Reuse retained FD squad DOB where present; request AF /players only for clubs with verified AF team mappings. Exit biography enrichment if remaining fields require person-level FD harvest.",
+    "biographyExitStrategy": "Do not delay historical match collection or frontend because optional biography fields remain unavailable."
+  }
+}

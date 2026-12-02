@@ -33,6 +33,24 @@ function hash(v: unknown): string {
   return createHash("sha256").update(JSON.stringify(v)).digest("hex");
 }
 
+/** Compose birthplace without duplicating a country suffix on replay. */
+export function composeBirthplace(
+  place: string | null | undefined,
+  country: string | null | undefined,
+): string | null {
+  const p = place?.trim() || null;
+  const c = country?.trim() || null;
+  if (!p && !c) return null;
+  if (!p) return c;
+  if (!c) return p;
+  const pl = p.toLowerCase();
+  const cl = c.toLowerCase();
+  if (pl === cl || pl.endsWith(`, ${cl}`) || pl.endsWith(`,${cl}`) || pl.endsWith(cl)) {
+    return p;
+  }
+  return `${p}, ${c}`;
+}
+
 export function parseHeightCm(raw: unknown): number | null {
   if (raw == null) return null;
   if (typeof raw === "number" && Number.isFinite(raw)) return Math.round(raw);

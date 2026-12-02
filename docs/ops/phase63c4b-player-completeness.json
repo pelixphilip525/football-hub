@@ -1,0 +1,467 @@
+{
+  "allPlayersBefore": {
+    "identities": 951,
+    "with_name": 951,
+    "with_display": 951,
+    "with_dob": 124,
+    "with_birthplace": 124,
+    "with_height": 124,
+    "with_weight": 124,
+    "with_foot": 0,
+    "distinct_with_nationality": 109,
+    "nationality_rows": 109,
+    "distinct_with_position": 944,
+    "position_rows": 944,
+    "distinct_with_membership": 951,
+    "memberships_with_shirt": 745,
+    "distinct_with_shirt": 745,
+    "distinct_season_memberships": 0,
+    "distinct_mapped_players": 951,
+    "player_media_rows": 0,
+    "players_missing_position": 7
+  },
+  "allPlayersAfter": {
+    "with_dob": 141,
+    "with_birthplace": 141,
+    "with_height": 141,
+    "with_weight": 141,
+    "with_foot": 0,
+    "distinct_with_nationality": 121,
+    "distinct_with_position": 944,
+    "players_missing_position": 7
+  },
+  "perClub": {
+    "atletico": {
+      "at": "2026-12-02T17:04:01.312Z",
+      "club": "atletico",
+      "group": "A",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 4,
+      "newlyEnrichable": 4,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 16,
+      "updated": 4,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 2178.5795999999973,
+      "throughput": 1.8360586870454516,
+      "clubWallMs": 17967.2452,
+      "apiRequestsSoFar": 2
+    },
+    "napoli": {
+      "at": "2026-12-02T17:04:08.193Z",
+      "club": "napoli",
+      "group": "A",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 7,
+      "newlyEnrichable": 7,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 13,
+      "updated": 7,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1617.2611000000034,
+      "throughput": 4.328305429469605,
+      "clubWallMs": 6879.9214000000065,
+      "apiRequestsSoFar": 3
+    },
+    "roma": {
+      "at": "2026-12-02T17:04:14.904Z",
+      "club": "roma",
+      "group": "A",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 6,
+      "newlyEnrichable": 6,
+      "previouslyEnrichedMatches": 0,
+      "deferredHistorical": 14,
+      "updated": 6,
+      "unchanged": 0,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 4,
+      "persistMs": 1322.6955000000016,
+      "throughput": 4.536191436350991,
+      "clubWallMs": 6710.128600000004,
+      "apiRequestsSoFar": 4
+    },
+    "arsenal": {
+      "at": "2026-12-02T17:04:16.444Z",
+      "club": "arsenal",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 5,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 5,
+      "deferredHistorical": 15,
+      "updated": 0,
+      "unchanged": 5,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 855.8255999999965,
+      "throughput": 0,
+      "clubWallMs": 1539.0341999999946,
+      "apiRequestsSoFar": 4
+    },
+    "manchester_city": {
+      "at": "2026-12-02T17:04:17.964Z",
+      "club": "manchester_city",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 5,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 5,
+      "deferredHistorical": 15,
+      "updated": 0,
+      "unchanged": 5,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 837.0641000000032,
+      "throughput": 0,
+      "clubWallMs": 1519.6553000000058,
+      "apiRequestsSoFar": 4
+    },
+    "liverpool": {
+      "at": "2026-12-02T17:04:19.504Z",
+      "club": "liverpool",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 9,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 9,
+      "deferredHistorical": 11,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 869.4951999999976,
+      "throughput": 0,
+      "clubWallMs": 1539.4775000000009,
+      "apiRequestsSoFar": 4
+    },
+    "real_madrid": {
+      "at": "2026-12-02T17:04:21.034Z",
+      "club": "real_madrid",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 10,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 10,
+      "deferredHistorical": 10,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 851.2709000000032,
+      "throughput": 0,
+      "clubWallMs": 1529.1598999999987,
+      "apiRequestsSoFar": 4
+    },
+    "barcelona": {
+      "at": "2026-12-02T17:04:22.614Z",
+      "club": "barcelona",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 8,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 8,
+      "deferredHistorical": 12,
+      "updated": 0,
+      "unchanged": 8,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 847.8815999999933,
+      "throughput": 0,
+      "clubWallMs": 1579.4217000000062,
+      "apiRequestsSoFar": 4
+    },
+    "bayern": {
+      "at": "2026-12-02T17:04:24.144Z",
+      "club": "bayern",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 9,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 9,
+      "deferredHistorical": 11,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 874.3800999999949,
+      "throughput": 0,
+      "clubWallMs": 1529.5190000000002,
+      "apiRequestsSoFar": 4
+    },
+    "psg": {
+      "at": "2026-12-02T17:04:25.714Z",
+      "club": "psg",
+      "group": "B",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 6,
+      "newlyEnrichable": 0,
+      "previouslyEnrichedMatches": 6,
+      "deferredHistorical": 14,
+      "updated": 0,
+      "unchanged": 6,
+      "failed": 0,
+      "checkpointStatus": "completed",
+      "sqlRoundTrips": 2,
+      "persistMs": 896.993100000007,
+      "throughput": 0,
+      "clubWallMs": 1569.5224000000017,
+      "apiRequestsSoFar": 4
+    }
+  },
+  "approvedClubAudit": {
+    "atletico": {
+      "teamId": "5139a9a2-d4e6-4dd2-8214-6e8f08cc9d24",
+      "slug": "club-atl-tico-de-madrid",
+      "name": "Club Atlético de Madrid",
+      "members": 28,
+      "playerMaps": {
+        "af": 28,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "78"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "530"
+        }
+      ]
+    },
+    "napoli": {
+      "teamId": "e0d994a2-fce3-4a4a-9e07-86cfe1f90ec4",
+      "slug": "ssc-napoli",
+      "name": "SSC Napoli",
+      "members": 32,
+      "playerMaps": {
+        "af": 32,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "113"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "492"
+        }
+      ]
+    },
+    "roma": {
+      "teamId": "d8fbf3ba-076d-4b64-ac62-1b9704d46732",
+      "slug": "as-roma",
+      "name": "AS Roma",
+      "members": 29,
+      "playerMaps": {
+        "af": 29,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "100"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "497"
+        }
+      ]
+    },
+    "arsenal": {
+      "teamId": "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+      "slug": "arsenal-fc",
+      "name": "Arsenal FC",
+      "members": 35,
+      "playerMaps": {
+        "af": 35,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "57"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "42"
+        }
+      ]
+    },
+    "manchester_city": {
+      "teamId": "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+      "slug": "manchester-city-fc",
+      "name": "Manchester City FC",
+      "members": 27,
+      "playerMaps": {
+        "af": 27,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "65"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "50"
+        }
+      ]
+    },
+    "liverpool": {
+      "teamId": "a2548010-33ae-462c-8b5f-a7b9404bb911",
+      "slug": "liverpool-fc",
+      "name": "Liverpool FC",
+      "members": 32,
+      "playerMaps": {
+        "af": 32,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "64"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "40"
+        }
+      ]
+    },
+    "real_madrid": {
+      "teamId": "c4ef2e22-24a6-479b-8ace-d6984aef0358",
+      "slug": "real-madrid-cf",
+      "name": "Real Madrid CF",
+      "members": 37,
+      "playerMaps": {
+        "af": 37,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "86"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "541"
+        }
+      ]
+    },
+    "barcelona": {
+      "teamId": "a473b59c-d57e-4567-8514-04c7b4d87364",
+      "slug": "fc-barcelona",
+      "name": "FC Barcelona",
+      "members": 36,
+      "playerMaps": {
+        "af": 36,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "81"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "529"
+        }
+      ]
+    },
+    "bayern": {
+      "teamId": "896d06fe-d68e-4338-8213-cb661adb97fe",
+      "slug": "fc-bayern-m-nchen",
+      "name": "FC Bayern München",
+      "members": 33,
+      "playerMaps": {
+        "af": 33,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "5"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "157"
+        }
+      ]
+    },
+    "psg": {
+      "teamId": "3915d0fe-9ff7-4ab1-a2f8-e8ee2ab1d92c",
+      "slug": "paris-saint-germain-fc",
+      "name": "Paris Saint-Germain FC",
+      "members": 28,
+      "playerMaps": {
+        "af": 28,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "524"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "85"
+        }
+      ]
+    }
+  }
+}

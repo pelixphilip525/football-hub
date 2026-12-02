@@ -22,13 +22,14 @@ export async function loadCheckpoint(workload: string, provider: string) {
 }
 
 export async function advanceCheckpointAfterCommit(input: CheckpointAdvanceInput) {
+  const status = input.status ?? "running";
   return upsertSyncCheckpoint({
     workload: input.workload,
     provider: input.provider,
     cursor: input.cursor ?? input.coverage.cursor ?? null,
-    status: input.status ?? "running",
+    status,
     coverage: input.coverage,
-    lastSuccessAt: new Date(),
+    lastSuccessAt: status === "completed" ? new Date() : null,
   });
 }
 

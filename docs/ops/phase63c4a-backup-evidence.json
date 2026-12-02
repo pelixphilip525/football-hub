@@ -8,7 +8,9 @@
     "ok": true,
     "actualSha256": "51c0570a7aeb851ac06ad77aedb64e8f5e6a2352b09dec32242ed9afd1ffe038"
   },
-  "backupRecoverable": false,
-  "restoreStatus": "pending_isolated_restore",
-  "restorePlan": "Isolated restore into a NEW empty database; do not overwrite 63c3a/63c3b/63c3b_restore_b."
+  "backupRecoverable": true,
+  "restoreStatus": "restore_verified",
+  "restorePlan": "Isolated restore into a NEW empty database; do not overwrite 63c3a/63c3b/63c3b_restore_b.",
+  "restoreEvidence": "docs/ops/phase63c4b-phase63c4a-restore-evidence.json",
+  "restoreVerifiedAt": "2026-12-02T17:02:55.488Z"
 }

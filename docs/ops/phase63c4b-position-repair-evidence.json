@@ -1,0 +1,98 @@
+{
+  "authorizedOutsideBiographyClubs": true,
+  "audit": [
+    {
+      "playerId": "a7ceeefc-a00d-4ed5-a279-4f91ac57ef55",
+      "displayName": "Ilies Belmokhtar",
+      "club": "as-monaco-fc",
+      "provider": "football_data",
+      "externalId": "304248",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:548:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    },
+    {
+      "playerId": "0e5c61ca-3fe4-4a29-8c8e-cb076980995c",
+      "displayName": "Dustin Buck",
+      "club": "bayer-04-leverkusen",
+      "provider": "football_data",
+      "externalId": "302787",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:3:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    },
+    {
+      "playerId": "328cd286-527d-4fe7-b203-9d2a82ce046c",
+      "displayName": "Ibrahim Gomis",
+      "club": "olympique-de-marseille",
+      "provider": "football_data",
+      "externalId": "302585",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:516:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    },
+    {
+      "playerId": "1b720d48-9df0-4026-8099-ed0bcc771517",
+      "displayName": "Toni Langsteiner",
+      "club": "rb-leipzig",
+      "provider": "football_data",
+      "externalId": "304317",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:721:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    },
+    {
+      "playerId": "340e4f74-48ad-4bb1-9e67-316a909d7e48",
+      "displayName": "André Lucas",
+      "club": "se-palmeiras",
+      "provider": "football_data",
+      "externalId": "304319",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:1769:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    },
+    {
+      "playerId": "5d70b3d6-96ac-494f-8b81-2d744a77ca98",
+      "displayName": "Geovanne de Souza",
+      "club": "se-palmeiras",
+      "provider": "football_data",
+      "externalId": "304320",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:1769:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    },
+    {
+      "playerId": "56f6e676-6e13-4c49-88ae-1c0c4e9d7c91",
+      "displayName": "Robson Fernandes",
+      "club": "se-palmeiras",
+      "provider": "football_data",
+      "externalId": "304318",
+      "retainedPosition": null,
+      "evidenceSource": "football_data_retained_squad:1769:position_null",
+      "proposed": null,
+      "confidence": "none",
+      "action": "preserve_missing"
+    }
+  ],
+  "result": {
+    "examined": 0,
+    "inserted": 0,
+    "skippedAlreadyHasPosition": 0,
+    "skippedInvalid": 0,
+    "sqlRoundTrips": 0,
+    "elapsedMs": 0
+  },
+  "note": "Retained FD squads list these seven players with position=null. No fabricated positions. No FD person-by-person harvest."
+}

@@ -7,7 +7,7 @@
 | `football-hub-media` | Public optional | Player/coach photos, logos, stadiums, trophies, news thumbs |
 | `football-hub-assets` | Public optional | Branding, banners, animations |
 | `football-hub-history` | **Private** | Parquet archives, historical dumps |
-| `football-hub-backups` | **Private** | DB backups / recovery (Phase 6.3C.4A: `phase63c3b-post-import.dump` SHA `8e5bdab8c8f363170ca15dae70da3ae6c604d2387afe4c9b3b2d381dc1aa2025` restore-verified into `football_hub_phase63c3b_restore_b`; `phase63c4a-post-enrich.dump` SHA `51c0570a7aeb851ac06ad77aedb64e8f5e6a2352b09dec32242ed9afd1ffe038` uploaded, isolated restore pending. Prior restore DBs preserved.) |
+| `football-hub-backups` | **Private** | DB backups / recovery (Phase 6.3C.4B: `phase63c4a-post-enrich.dump` SHA `51c0570a7aeb851ac06ad77aedb64e8f5e6a2352b09dec32242ed9afd1ffe038` restore-verified into `football_hub_phase63c4a_restore`; `phase63c4b-post-enrich.dump` SHA `003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e` uploaded, isolated restore pending into `football_hub_phase63c4b_restore`. Prior restore DBs preserved.) |
 
 ## Client
 

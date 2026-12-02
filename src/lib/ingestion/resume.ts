@@ -7,8 +7,25 @@ export function checkpointWorkload(prefix: string, clubKey: string): string {
   return `${prefix}${clubKey}`;
 }
 
+/**
+ * A failed persist (all rows failed, zero updates) must not skip on resume
+ * even if a checkpoint was incorrectly marked completed.
+ */
+export function shouldCompleteEnrichmentCheckpoint(input: {
+  persistFailed: boolean;
+  failedCount: number;
+  updatedCount: number;
+  examinedRows: number;
+}): boolean {
+  if (input.persistFailed) return false;
+  if (input.examinedRows > 0 && input.failedCount === input.examinedRows && input.updatedCount === 0) {
+    return false;
+  }
+  return true;
+}
+
 export function shouldSkipCompletedClub(input: {
-  completedWorkloads: Iterable<string>;
+  completedWorkloads: Iterable<string> | Set<string>;
   clubKey: string;
   prefix: string;
 }): boolean {

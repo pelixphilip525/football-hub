@@ -18,6 +18,7 @@
 - Phase 6.3C.1 tests: `tests/phase63c1-*.test.ts` (quota minute/day, restore allowlist, bulk multi-row + rollback on TEST)
 - Phase 6.3C.3B: `tests/phase63c3b-resume.test.ts` (checkpoint skip, CONNECT_TIMEOUT snapshot retry, unknown commit, backup-after-import independence); `npm run db:phase63c3b-restore-verify` / `db:phase63c3b-import`
 - Phase 6.3C.4A: `tests/phase63c4a-enrich.test.ts` (position vocab, TEST enrich + DOB conflict + position repair); `npm run db:phase63c4a-restore-verify` / `db:phase63c4a-enrich`
+- Phase 6.3C.4B: `tests/phase63c4b-enrich.test.ts` (birthplace replay, checkpoint fail-closed, SQL typing empty/single/multi/null, TEST rollback); `npm run db:phase63c4b-restore-verify` / `db:phase63c4b-enrich`
 
 ## Phase 2 coverage
 

@@ -1,0 +1,17 @@
+{
+  "prefix": "phase63c4b_",
+  "completed": [
+    "phase63c4b_atletico",
+    "phase63c4b_napoli",
+    "phase63c4b_roma",
+    "phase63c4b_arsenal",
+    "phase63c4b_manchester_city",
+    "phase63c4b_liverpool",
+    "phase63c4b_real_madrid",
+    "phase63c4b_barcelona",
+    "phase63c4b_bayern",
+    "phase63c4b_psg"
+  ],
+  "season2025StopReason": "2025_unavailable_or_restricted",
+  "rule": "Failed persistence (SQL error, failed===examined, updated=0) must not complete checkpoints"
+}
