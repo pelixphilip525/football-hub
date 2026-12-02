@@ -27,6 +27,10 @@ import { upsertClubProfile } from "@/lib/db/repositories/club-profiles";
 import { upsertStadium } from "@/lib/db/repositories/stadiums";
 import { upsertTeam } from "@/lib/db/repositories/teams";
 import { parseSeasonLabel, normalizeMatchStatus } from "../normalizers/shared";
+import {
+  buildCompetitionIdentity,
+  choosePresentationSlug,
+} from "../competition-identity";
 
 export type PersistCanonicalInput = {
   entityKind: string;
@@ -50,8 +54,6 @@ const UNSUPPORTED_ENTITY_KINDS = new Set([
   "match_event",
   "lineup",
   "media",
-  "player",
-  "coach",
 ]);
 
 export const SUPPORTED_ENTITY_KINDS = [
@@ -65,6 +67,10 @@ export const SUPPORTED_ENTITY_KINDS = [
   "stadium",
   "match",
   "participation",
+  "player",
+  "coach",
+  "player_membership",
+  "coach_appointment",
 ] as const;
 
 /** Alias used by import preflight / planner docs. */
@@ -264,14 +270,51 @@ async function persistCompetition(
       message: "competition requires name and competitionType",
     };
   }
-  const slug = asString(input.merged.slug) ?? slugify(name);
-  const canonicalKey = `competition:${slug}`;
+
+  // Country-qualified identity — never key solely by unqualified name slug.
+  const identity = buildCompetitionIdentity({
+    name,
+    competitionType,
+    countryIso2: asString(input.merged.countryIso2),
+    associationCode: asString(input.merged.associationCode),
+    gender: asString(input.merged.gender),
+    presentationSlug: asString(input.merged.slug),
+    shortName: asString(input.merged.shortName),
+  });
+
+  const canonicalKey = identity.canonicalKey;
   const existingRegistry = await findEntityByCanonicalKey(canonicalKey);
-  const registry = existingRegistry
+
+  // Preserve existing presentation slug (and UUID) when this canonical already exists.
+  const slug = choosePresentationSlug({
+    identity,
+    existingSlugForCanonical: existingRegistry?.slug ?? null,
+    preferExisting: Boolean(existingRegistry?.slug),
+  });
+
+  // Legacy fallback: if an unqualified competition:slug registry exists from Phase 6.1/6.2,
+  // reuse that entity UUID rather than creating a duplicate (no production UUID changes).
+  let legacyRegistry = existingRegistry;
+  if (!legacyRegistry && asString(input.merged.slug)) {
+    const legacyKey = `competition:${asString(input.merged.slug)}`;
+    if (legacyKey !== canonicalKey) {
+      legacyRegistry = await findEntityByCanonicalKey(legacyKey);
+    }
+  }
+  if (!legacyRegistry) {
+    const byPresentation = await findCompetitionBySlug(slug);
+    if (byPresentation) {
+      legacyRegistry = await findEntityById(byPresentation.entityId);
+    }
+  }
+
+  const registry = legacyRegistry
     ? await upsertEntityRegistryByCanonicalKey({
         entityKind: "competition",
-        canonicalKey,
-        slug,
+        // Prefer migrating toward qualified key when writing new registry rows via upsert
+        // of the known entity — upsert by the key we resolved.
+        canonicalKey: legacyRegistry.canonicalKey,
+        slug: legacyRegistry.slug,
         displayName: name,
       })
     : {
@@ -284,24 +327,27 @@ async function persistCompetition(
         }),
         action: "insert" as const,
       };
-  const slugOwner = await findCompetitionBySlug(slug);
+
+  const presentationSlug = legacyRegistry?.slug ?? slug;
+  const slugOwner = await findCompetitionBySlug(presentationSlug);
   if (slugOwner && slugOwner.entityId !== registry.row.id) {
     return {
       ok: false,
       reason: "conflict",
-      message: "Competition slug is already linked to a different canonical entity",
+      message:
+        "Competition presentation slug is already linked to a different canonical entity — supply a country-qualified slug",
     };
   }
   const bySlug = await upsertCompetition({
     entityId: registry.row.id,
-    slug,
+    slug: presentationSlug,
     name,
     competitionType,
     shortName: asString(input.merged.shortName),
     format: asString(input.merged.format),
     countryId: isUuid(input.merged.countryId) ? input.merged.countryId : null,
     confederationId: isUuid(input.merged.confederationId) ? input.merged.confederationId : null,
-    gender: asString(input.merged.gender),
+    gender: asString(input.merged.gender) ?? identity.gender,
     tier: asInt(input.merged.tier),
     isFeatured: input.merged.isFeatured === true,
   });
