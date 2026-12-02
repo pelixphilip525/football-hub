@@ -25,7 +25,7 @@ export function isTransientConnectError(err: unknown): boolean {
     err && typeof err === "object" && "code" in err
       ? String((err as { code?: unknown }).code)
       : "";
-  return /CONNECT_TIMEOUT|ECONNRESET|ETIMEDOUT|connection terminated|too many clients|Connection terminated|socket hang up/i.test(
+  return /CONNECT_TIMEOUT|ECONNRESET|ETIMEDOUT|connection terminated|too many clients|Connection terminated|socket hang up|Authentication timed out|08P01/i.test(
     `${msg} ${code}`,
   );
 }

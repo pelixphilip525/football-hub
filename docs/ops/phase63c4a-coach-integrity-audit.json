@@ -1,0 +1,39 @@
+{
+  "readOnly": true,
+  "executedCorrections": false,
+  "summary": {
+    "coaches": 68,
+    "appointments": 41,
+    "coaches_without_appointment": 27,
+    "teams_with_multiple_open_head": 4,
+    "missing_start": 0,
+    "open_or_unknown_end": 28
+  },
+  "teamsWithMultipleOpenHeadCoaches": [
+    {
+      "slug": "al-nassr",
+      "name": "Al-Nassr",
+      "open_head": 3
+    },
+    {
+      "slug": "fc-barcelona",
+      "name": "FC Barcelona",
+      "open_head": 2
+    },
+    {
+      "slug": "liverpool-fc",
+      "name": "Liverpool FC",
+      "open_head": 2
+    },
+    {
+      "slug": "manchester-city-fc",
+      "name": "Manchester City FC",
+      "open_head": 2
+    }
+  ],
+  "partialDates": {
+    "observation": "Football-Data.org contract.start/until often YYYY-MM; not stored as invented YYYY-MM-01",
+    "proposal": "Future date-precision model: store date_precision enum {year, month, day} plus nullable date and year/month integers. Do not coerce YYYY-MM to a calendar day."
+  },
+  "requiredFutureApproval": "OWNER_PHASE63C4B_COACH_APPOINTMENT_CORRECTION_TOKEN"
+}

@@ -66,8 +66,10 @@ export async function bulkEnrichPlayers(input: {
   sql: postgres.Sql;
   rows: PlayerEnrichRow[];
   chunkSize?: number;
+  phaseLabel?: string;
 }): Promise<BulkPlayerEnrichResult> {
   const t0 = performance.now();
+  const phaseLabel = input.phaseLabel ?? "6.3c.2";
   const chunkSize = Math.max(1, Math.min(input.chunkSize ?? 100, 500));
   let sqlRoundTrips = 0;
   let updatedPlayers = 0;
@@ -237,7 +239,7 @@ export async function bulkEnrichPlayers(input: {
               x.record_id,
               x.provider_code,
               x.content_hash,
-              jsonb_build_object('enrichment', true, 'phase', '6.3c.2')
+              jsonb_build_object('enrichment', true, 'phase', ${phaseLabel}::text)
             from unnest(
               ${eIds}::text[],
               ${pIds}::text[],
@@ -270,5 +272,75 @@ export async function bulkEnrichPlayers(input: {
     deferred,
     elapsedMs: performance.now() - t0,
     sqlRoundTrips,
+  };
+}
+
+export type PositionRepairRow = {
+  playerId: string;
+  positionCode: string;
+};
+
+/**
+ * Insert primary positions only for players who currently have none.
+ * Does not invent codes; caller must supply normalized evidence.
+ */
+export async function bulkRepairPlayerPositions(input: {
+  sql: postgres.Sql;
+  rows: PositionRepairRow[];
+}): Promise<{
+  examined: number;
+  inserted: number;
+  skippedAlreadyHasPosition: number;
+  skippedInvalid: number;
+  sqlRoundTrips: number;
+  elapsedMs: number;
+}> {
+  const t0 = performance.now();
+  const valid = input.rows.filter(
+    (r) => r.playerId && r.positionCode && r.positionCode.trim().length > 0,
+  );
+  if (!valid.length) {
+    return {
+      examined: 0,
+      inserted: 0,
+      skippedAlreadyHasPosition: 0,
+      skippedInvalid: input.rows.length,
+      sqlRoundTrips: 0,
+      elapsedMs: 0,
+    };
+  }
+  const ids = valid.map((r) => r.playerId);
+  const codes = valid.map((r) => r.positionCode.trim());
+  let sqlRoundTrips = 0;
+  sqlRoundTrips += 1;
+  const result = await input.sql<{ inserted: number; skipped: number }[]>`
+    with incoming as (
+      select x.player_id::uuid as player_id, x.position_code
+      from unnest(${ids}::text[], ${codes}::text[]) as x(player_id, position_code)
+    ),
+    eligible as (
+      select i.player_id, i.position_code
+      from incoming i
+      where not exists (
+        select 1 from core.player_positions p where p.player_id = i.player_id
+      )
+    ),
+    ins as (
+      insert into core.player_positions (player_id, position_code, is_primary)
+      select player_id, position_code, true from eligible
+      on conflict do nothing
+      returning player_id
+    )
+    select
+      (select count(*)::int from ins) as inserted,
+      (select count(*)::int from incoming) - (select count(*)::int from eligible) as skipped
+  `;
+  return {
+    examined: valid.length,
+    inserted: Number(result[0]?.inserted ?? 0),
+    skippedAlreadyHasPosition: Number(result[0]?.skipped ?? 0),
+    skippedInvalid: input.rows.length - valid.length,
+    sqlRoundTrips,
+    elapsedMs: performance.now() - t0,
   };
 }

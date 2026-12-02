@@ -1,0 +1,411 @@
+{
+  "allPlayersBefore": {
+    "identities": 951,
+    "with_name": 951,
+    "with_display": 951,
+    "with_dob": 60,
+    "with_birthplace": 60,
+    "with_height": 60,
+    "with_weight": 60,
+    "with_foot": 0,
+    "distinct_with_nationality": 60,
+    "nationality_rows": 60,
+    "distinct_with_position": 944,
+    "position_rows": 944,
+    "distinct_with_membership": 951,
+    "memberships_with_shirt": 745,
+    "distinct_with_shirt": 745,
+    "distinct_season_memberships": 0,
+    "distinct_mapped_players": 951,
+    "player_media_rows": 0,
+    "players_missing_position": 7
+  },
+  "allPlayersAfter": {
+    "with_dob": 124,
+    "with_birthplace": 124,
+    "with_height": 124,
+    "with_weight": 124,
+    "with_foot": 0,
+    "distinct_with_nationality": 109,
+    "distinct_with_position": 944,
+    "players_missing_position": 7
+  },
+  "perClub": {
+    "al_nassr": {
+      "at": "2026-12-02T16:28:23.689Z",
+      "club": "al_nassr",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 7,
+      "deferredHistorical": 13,
+      "updated": 7,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 2236.1438000000016,
+      "throughput": 3.1303890205987623,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 4479.995599999998,
+      "apiRequestsSoFar": 0
+    },
+    "al_hilal": {
+      "at": "2026-12-02T16:28:26.089Z",
+      "club": "al_hilal",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 7,
+      "deferredHistorical": 13,
+      "updated": 7,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1387.0155000000013,
+      "throughput": 5.046807335606555,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2399.360199999999,
+      "apiRequestsSoFar": 0
+    },
+    "al_ittihad": {
+      "at": "2026-12-02T16:28:28.679Z",
+      "club": "al_ittihad",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 5,
+      "deferredHistorical": 15,
+      "updated": 5,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1517.6256999999969,
+      "throughput": 3.2946200107180648,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2589.493599999998,
+      "apiRequestsSoFar": 0
+    },
+    "al_ahli": {
+      "at": "2026-12-02T16:28:31.169Z",
+      "club": "al_ahli",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 6,
+      "deferredHistorical": 14,
+      "updated": 6,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1437.665200000003,
+      "throughput": 4.1734334252508765,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2489.2189999999973,
+      "apiRequestsSoFar": 0
+    },
+    "manchester_united": {
+      "at": "2026-12-02T16:28:33.899Z",
+      "club": "manchester_united",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 8,
+      "deferredHistorical": 12,
+      "updated": 8,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1706.157100000004,
+      "throughput": 4.688899984649702,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2729.6523000000016,
+      "apiRequestsSoFar": 0
+    },
+    "chelsea": {
+      "at": "2026-12-02T16:28:36.409Z",
+      "club": "chelsea",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 4,
+      "deferredHistorical": 16,
+      "updated": 4,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1467.5511999999944,
+      "throughput": 2.7256289252463666,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2509.4634000000005,
+      "apiRequestsSoFar": 0
+    },
+    "juventus": {
+      "at": "2026-12-02T16:28:38.978Z",
+      "club": "juventus",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 7,
+      "deferredHistorical": 13,
+      "updated": 7,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1438.1299,
+      "throughput": 4.867432350860656,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2569.3381999999983,
+      "apiRequestsSoFar": 0
+    },
+    "ac_milan": {
+      "at": "2026-12-02T16:28:41.529Z",
+      "club": "ac_milan",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 4,
+      "deferredHistorical": 16,
+      "updated": 4,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1427.5891000000047,
+      "throughput": 2.801926688849044,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2550.3996999999945,
+      "apiRequestsSoFar": 0
+    },
+    "inter": {
+      "at": "2026-12-02T16:28:44.198Z",
+      "club": "inter",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 9,
+      "deferredHistorical": 11,
+      "updated": 9,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1587.2469000000056,
+      "throughput": 5.670195355240554,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2668.9781999999977,
+      "apiRequestsSoFar": 0
+    },
+    "dortmund": {
+      "at": "2026-12-02T16:28:46.649Z",
+      "club": "dortmund",
+      "source": "api_football",
+      "season": 2024,
+      "pages": 1,
+      "totalPages": 1,
+      "bios": 20,
+      "matched": 7,
+      "deferredHistorical": 13,
+      "updated": 7,
+      "unchanged": 0,
+      "sqlRoundTrips": 4,
+      "persistMs": 1416.8568000000014,
+      "throughput": 4.9405133955668585,
+      "positionRepairsInserted": 0,
+      "clubWallMs": 2449.6489999999976,
+      "apiRequestsSoFar": 0
+    }
+  },
+  "approvedClubAudit": {
+    "al_nassr": {
+      "teamId": "6140819e-46d4-436c-a3e7-06560d500bb8",
+      "slug": "al-nassr",
+      "name": "Al-Nassr",
+      "members": 31,
+      "playerMaps": {
+        "af": 31,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "api_football",
+          "external_id": "2939"
+        }
+      ]
+    },
+    "al_hilal": {
+      "teamId": "b18eae3a-acf1-45db-8854-41ebe3e91f66",
+      "slug": "al-hilal-saudi-fc",
+      "name": "Al-Hilal Saudi FC",
+      "members": 32,
+      "playerMaps": {
+        "af": 32,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "api_football",
+          "external_id": "2932"
+        }
+      ]
+    },
+    "al_ittihad": {
+      "teamId": "8ee26073-76d9-431c-8d9c-c31fe2a64818",
+      "slug": "al-ittihad-fc",
+      "name": "Al-Ittihad FC",
+      "members": 31,
+      "playerMaps": {
+        "af": 31,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "api_football",
+          "external_id": "2938"
+        }
+      ]
+    },
+    "al_ahli": {
+      "teamId": "39818f41-24b0-48b3-ae14-68830f93ef6a",
+      "slug": "al-ahli-jeddah",
+      "name": "Al-Ahli Jeddah",
+      "members": 36,
+      "playerMaps": {
+        "af": 36,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "api_football",
+          "external_id": "2929"
+        }
+      ]
+    },
+    "manchester_united": {
+      "teamId": "677baf68-1b83-4cad-a2ad-019f1336cfd1",
+      "slug": "manchester-united-fc",
+      "name": "Manchester United FC",
+      "members": 33,
+      "playerMaps": {
+        "af": 33,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "66"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "33"
+        }
+      ]
+    },
+    "chelsea": {
+      "teamId": "f8c60eea-7a7b-42a4-8160-2da4675cbddd",
+      "slug": "chelsea-fc",
+      "name": "Chelsea FC",
+      "members": 30,
+      "playerMaps": {
+        "af": 30,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "61"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "49"
+        }
+      ]
+    },
+    "juventus": {
+      "teamId": "9451c79b-52cb-468e-b89a-e4f130038ebd",
+      "slug": "juventus-fc",
+      "name": "Juventus FC",
+      "members": 41,
+      "playerMaps": {
+        "af": 41,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "109"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "496"
+        }
+      ]
+    },
+    "ac_milan": {
+      "teamId": "79737a19-ff05-4ce1-a976-48d23bbdbe12",
+      "slug": "ac-milan",
+      "name": "AC Milan",
+      "members": 34,
+      "playerMaps": {
+        "af": 34,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "98"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "489"
+        }
+      ]
+    },
+    "inter": {
+      "teamId": "67741ced-ecf1-4ecb-ad78-b834aeb59629",
+      "slug": "fc-internazionale-milano",
+      "name": "FC Internazionale Milano",
+      "members": 30,
+      "playerMaps": {
+        "af": 30,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "108"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "505"
+        }
+      ]
+    },
+    "dortmund": {
+      "teamId": "fd1430c2-9047-47dd-baa1-3ca6393814d2",
+      "slug": "borussia-dortmund",
+      "name": "Borussia Dortmund",
+      "members": 29,
+      "playerMaps": {
+        "af": 29,
+        "fd": 0
+      },
+      "clubMaps": [
+        {
+          "provider_code": "football_data",
+          "external_id": "4"
+        },
+        {
+          "provider_code": "api_football",
+          "external_id": "165"
+        }
+      ]
+    }
+  }
+}

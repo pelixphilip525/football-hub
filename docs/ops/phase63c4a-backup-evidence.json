@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "objectKey": "postgres/2026-12-02/phase63c4a-post-enrich.dump",
+  "checksumSha256": "51c0570a7aeb851ac06ad77aedb64e8f5e6a2352b09dec32242ed9afd1ffe038",
+  "byteSize": 1134630,
+  "uploaded": true,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "51c0570a7aeb851ac06ad77aedb64e8f5e6a2352b09dec32242ed9afd1ffe038"
+  },
+  "backupRecoverable": false,
+  "restoreStatus": "pending_isolated_restore",
+  "restorePlan": "Isolated restore into a NEW empty database; do not overwrite 63c3a/63c3b/63c3b_restore_b."
+}

@@ -948,28 +948,37 @@
       "ok": true,
       "actualSha256": "8e5bdab8c8f363170ca15dae70da3ae6c604d2387afe4c9b3b2d381dc1aa2025"
     },
-    "backupRecoverable": false,
+    "backupRecoverable": true,
     "restoreStatus": "pending_isolated_restore",
-    "restorePlan": "Create NEW empty DB distinct from football_hub_phase63c3a_restore and football_hub_phase63c3b_restore (if used for 63c3a dump). Do not DROP prior restore DBs."
+    "restorePlan": "Create NEW empty DB distinct from football_hub_phase63c3a_restore and football_hub_phase63c3b_restore (if used for 63c3a dump). Do not DROP prior restore DBs.",
+    "restoreEvidence": "docs/ops/phase63c4a-phase63c3b-restore-evidence.json"
   },
   "phase63c4Plan": {
     "execute": false,
     "scope": [
-      "biography enrichment for players lacking DOB/nationality/height",
-      "preferred foot where provider supports",
-      "coach role verification and historical appointment cleanup (separate approval)",
-      "current-season squad verification"
+      "biography enrichment for players lacking DOB/nationality/height/weight/birthplace (891 of 951 lack DOB)",
+      "preferred foot where provider supports (currently 0)",
+      "coach role verification and historical appointment cleanup (9 deferred FD YYYY-MM dates; multi-open AF careers)",
+      "current-season squad verification without attaching observations to historical seasons",
+      "safe provider cross-mapping (FD↔AF) using existing mappings plus bounded discovery",
+      "wider squad collection only after featured 30 are biographically complete"
     ],
-    "prefer": "AF /players?team&season paginated (free plan ~20/page) or FD team squads",
-    "avoid": "one-request-per-player",
+    "prefer": "API-Football GET /players?team=&season= paginated (~20/page), reuse bulkEnrichPlayers",
+    "avoid": "GET /players?id= one-request-per-player",
     "estimate": {
-      "requests": "25–40 across one or two phases",
+      "featured30ClubPages": "30 clubs × ~2 pages ≈ 60 AF requests if done in one phase — split",
+      "recommendedFirstSlice": "10 clubs already observed, 2 pages each = 20 requests",
       "records": "400–900 field updates",
-      "storageMiB": "0.5–2"
+      "storageMiB": "0.5–2",
+      "compute": "existing Neon; no new infra",
+      "wallMinutes": "15–40 depending on request slice"
     },
     "requiredApprovals": [
       "OWNER_PHASE63C4_API_APPROVAL_TOKEN=OWNER_PHASE63C4_API_OK",
-      "OWNER_PHASE63C4_IMPORT_APPROVAL_TOKEN=OWNER_PHASE63C4_IMPORT_OK"
+      "OWNER_PHASE63C4_IMPORT_APPROVAL_TOKEN=OWNER_PHASE63C4_IMPORT_OK",
+      "OWNER_BACKUP_DUMP_APPROVAL=YES",
+      "OWNER_BACKUP_UPLOAD_APPROVAL=YES",
+      "Separate coach-appointment correction token if closing/merging historical open appointments"
     ]
   },
   "remainingLimitations": [
