@@ -12,8 +12,11 @@
 - **`npm run db:phase63a-integrity-audit`** — read-only production integrity audit
 - **`npm run db:phase63a-db-benchmark`** — TEST-only player batch benchmark
 - **`npm run db:phase63b-import`** — Phase 6.3B controlled player/coach import (requires phase-specific owner tokens + `--execute`)
+- **`npm run db:phase63c1-restore-verify`** / **`db:phase63c1-integrity-audit`** / **`db:phase63c1-db-benchmark`**
 - Phase 6.3A tests: `tests/phase63a-*.test.ts` (competition identity, player identity, TEST persistence)
 - Phase 6.3B: TEST rehearsal before each production club slice; cached Arsenal idempotency replay; orphan/duplicate SQL audit in evidence `postVerify`
+- Phase 6.3C.1 tests: `tests/phase63c1-*.test.ts` (quota minute/day, restore allowlist, bulk multi-row + rollback on TEST)
+- Phase 6.3C.3B: `tests/phase63c3b-resume.test.ts` (checkpoint skip, CONNECT_TIMEOUT snapshot retry, unknown commit, backup-after-import independence); `npm run db:phase63c3b-restore-verify` / `db:phase63c3b-import`
 
 ## Phase 2 coverage
 

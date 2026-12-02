@@ -23,6 +23,8 @@ Phase 6.3A adds production writers for **players**, **coaches**, **player season
 
 **Phase 6.3B** (`npm run db:phase63b-import -- --execute`): first live player/coach import for seven EU clubs via AF squads/coaches with TEST rehearsal → production, explicit `batchInsertPlayers`, observation-dated memberships (no invented season), Al Nassr quarantined on open AF 307 conflict. Approvals: `OWNER_PHASE63B_API_OK` / `OWNER_PHASE63B_IMPORT_OK`. Evidence: `docs/ops/phase63b-import-evidence.json`.
 
+**Phase 6.3C.1:** no live import. Added `bulkPersistPlayers` (true multi-row `unnest` inserts + prefetch). Integrity correction plans for Bundesliga country, AF 307, AF 1374. Restore-verified 6.3B dump. Evidence: `docs/ops/phase63c1-planning-evidence.json`.
+
 Phase 3 DB foundations (ingestion tables exist; live fetch still gated):
 
 - `ingestion.providers`, `external_entity_ids`, `entity_aliases`, `source_provenance`

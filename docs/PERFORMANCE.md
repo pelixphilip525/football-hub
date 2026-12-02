@@ -55,6 +55,20 @@ Root cause of Phase 6.2 ~0.18 clubs/s production: import scripts mostly called p
 
 Includes full Arsenal TEST rehearsal + per-club sample TEST; not a synthetic micro-benchmark.
 
+## Phase 6.3C.1 multi-row persistence (TEST Neon Postgres)
+
+Root cause of ~0.20 players/s in 6.3B: per-player Neon/SQL round trips (registry, player, position, mapping, provenance, membership) plus TEST rehearsal amplification. `batchInsertPlayers` still loops single-row SQL inside one TX (~501 estimated round trips for n=100 → **0.56 players/s** this run).
+
+| Path | n | Measured | SQL round trips |
+| --- | --- | --- | --- |
+| Per-entity `persistCanonical` | 10 | 0.37 players/s | ~5–8 / player |
+| `batchInsertPlayers` | 100 | 0.56 players/s | ~501 estimate |
+| `bulkPersistPlayers` (unnest multi-row) | 100 | **8.86 players/s** | **8** actual |
+| `bulkPersistPlayers` | 500 | **34.15 players/s** | **32** actual |
+| Unchanged bulk replay | 500 | — | **2** |
+
+Target ≥5 players/s for bulk path: **met**. Remaining bottlenecks: Neon network RTT, chunk size tuning, enrichment paths still per-field until similar bulk updaters exist.
+
 ## Phase 6.2 ingestion throughput (TEST Neon Postgres)
 
 Phase 6.1 production observed ~**0.35 records/s** (per-entity writers + Neon HTTP latency).

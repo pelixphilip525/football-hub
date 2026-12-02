@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "objectKey": "postgres/2026-12-02/phase63c3a-post-import.dump",
+  "checksumSha256": "122f9bf84c41e846540f5bdcb043ab103e599b0937f13c5f1e304324dc5e4b15",
+  "byteSize": 1006180,
+  "uploaded": true,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "122f9bf84c41e846540f5bdcb043ab103e599b0937f13c5f1e304324dc5e4b15"
+  },
+  "backupRecoverable": true,
+  "restoreStatus": "restore_verified",
+  "restorePlan": "Create NEW empty DB (not football_hub_phase63c3a_restore — that name was used to restore the C.2 dump). Preserve all prior restore DBs including football_hub_phase63c2_restore and football_hub_phase63c3a_restore. Mark recoverable only after isolated restore of this dump.",
+  "restoreEvidence": "docs/ops/phase63c3b-phase63c3a-restore-evidence.json",
+  "restoreVerifiedAt": "2026-12-02T15:40:24.761Z"
+}

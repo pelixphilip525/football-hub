@@ -91,7 +91,9 @@ Phase 5.1/5.2: `tryReserveDailyAndMinute` performs daily + minute reservation in
 - **No blind refund** on timeout / uncertain network failure  
 - Retries consume applicable limits again  
 
-Conservative defaults (unverified): API-Football shared 100/day + 10/min; Football-Data shared 10/day + 10/min. Documented as planning defaults — not claimed official free-tier figures.
+Conservative defaults (unverified): API-Football shared 100/day + 10/min; Football-Data shared **10/day** + 10/min. Documented as planning defaults — not claimed official free-tier figures.
+
+**Phase 6.3C.1–C.2 quota:** Football-Data.org free-tier documentation in this repo cites ~**10 requests/minute**. SqlStore `daily_limit` is an **application safety budget**, not a proven provider daily ceiling. Minute and daily counters are separate (`rate_limit_windows` vs `api_usage_daily`). Do not treat 10/min as 10/day. Phase 6.3C.2 raised production/code `daily_limit` **10 → 100** under `OWNER_PHASE63C1_QUOTA_CONFIG_OK` while retaining `minute_limit=10` and **without** resetting usage counters or rotating keys. The 100/day figure is not a provider entitlement.
 
 ## Rate limits / retries / breakers
 

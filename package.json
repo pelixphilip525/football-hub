@@ -51,7 +51,15 @@
     "db:phase63a-integrity-audit": "npx tsx scripts/phase63a-integrity-audit.ts",
     "db:phase63b-import": "npx tsx scripts/phase63b-import.ts",
     "db:phase41-credential-audit": "npx tsx scripts/phase41-credential-audit.ts",
-    "db:phase41-live-smoke": "npx tsx scripts/phase41-live-smoke.ts"
+    "db:phase41-live-smoke": "npx tsx scripts/phase41-live-smoke.ts",
+    "db:phase63c1-restore-verify": "npx tsx scripts/phase63c1-restore-verify.ts",
+    "db:phase63c1-integrity-audit": "npx tsx scripts/phase63c1-integrity-audit.ts",
+    "db:phase63c1-db-benchmark": "npx tsx scripts/phase63c1-db-benchmark.ts",
+    "db:phase63c2-import": "npx tsx scripts/phase63c2-import.ts",
+    "db:phase63c3a-restore-verify": "npx tsx scripts/phase63c3a-restore-verify.ts",
+    "db:phase63c3a-import": "npx tsx scripts/phase63c3a-import.ts",
+    "db:phase63c3b-restore-verify": "npx tsx scripts/phase63c3b-restore-verify.ts",
+    "db:phase63c3b-import": "npx tsx scripts/phase63c3b-import.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",

@@ -1,0 +1,756 @@
+{
+  "phase": "6.3c.1",
+  "completedAt": "2026-12-02T12:57:03.973Z",
+  "authorizations": {
+    "liveApi": false,
+    "productionFootballWrites": false,
+    "productionIdentityMerges": false,
+    "productionMappingChanges": false,
+    "migrations": false
+  },
+  "baseline": {
+    "ok": true,
+    "mismatches": [],
+    "counts": {
+      "countries": 14,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 228,
+      "coaches": 13,
+      "player_positions": 228,
+      "player_memberships": 228,
+      "coach_appointments": 13,
+      "player_nationalities": 0,
+      "coach_nationalities": 11,
+      "external_ids": 1372,
+      "provenance": 1388,
+      "conflicts": 2
+    },
+    "databaseBytes": 16261120,
+    "primary": {
+      "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "test": {
+      "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    }
+  },
+  "bundesligaCorrection": {
+    "issue": "German Bundesliga presentation slug bundesliga references Austria",
+    "german": {
+      "id": "ecda8dc1-59a2-4863-9389-731999729d2a",
+      "entity_id": "681861b1-a2dc-4269-8445-77d8ed4172a4",
+      "slug": "bundesliga",
+      "name": "Bundesliga",
+      "short_name": "BL1",
+      "competition_type": "league",
+      "gender": "male",
+      "country_id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+      "is_archived": false,
+      "country_iso2": "AT",
+      "country_name": "Austria",
+      "canonical_key": "competition:bundesliga",
+      "registry_slug": "bundesliga",
+      "display_name": "Bundesliga"
+    },
+    "austrian": {
+      "id": "aacf4956-27ad-45bb-aa23-afee2fc8b86e",
+      "entity_id": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
+      "slug": "austrian-bundesliga",
+      "name": "Austrian Bundesliga",
+      "short_name": "AT1",
+      "competition_type": "league",
+      "gender": "male",
+      "country_id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+      "is_archived": false,
+      "country_iso2": "AT",
+      "country_name": "Austria",
+      "canonical_key": "competition:austrian-bundesliga",
+      "registry_slug": "austrian-bundesliga",
+      "display_name": "Austrian Bundesliga"
+    },
+    "germanCountry": {
+      "id": "3b8104a1-ae4d-4397-af0e-af05fcbe35a6",
+      "iso2": "DE",
+      "name": "Germany"
+    },
+    "austrianCountry": {
+      "id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+      "iso2": "AT",
+      "name": "Austria"
+    },
+    "germanMappings": [
+      {
+        "provider_code": "football_data",
+        "external_id": "2002",
+        "entity_kind": "competition"
+      }
+    ],
+    "germanSeasons": [
+      {
+        "id": "9baede69-fbf0-4e10-84d8-e746f4dc0f3d",
+        "name": "Bundesliga 2026/27",
+        "season_label": "2026/27",
+        "start_date": null,
+        "end_date": null,
+        "is_current": true,
+        "participants": 18
+      }
+    ],
+    "germanProvenance": [
+      {
+        "provider_code": "football_data",
+        "record_kind": "competition",
+        "hash_prefix": "e50964c7a4fd6ab7"
+      },
+      {
+        "provider_code": "api_football",
+        "record_kind": "competition",
+        "hash_prefix": "a9ae77081725f99b"
+      }
+    ],
+    "correctCanonicalKey": "competition:de:dfb:league:male:bundesliga",
+    "austrianCanonicalKey": "competition:at:oefb:league:male:austrian-bundesliga",
+    "currentRegistryKey": "competition:bundesliga",
+    "fieldsLikelyIncorrect": {
+      "country_id": {
+        "before": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+        "after": "3b8104a1-ae4d-4397-af0e-af05fcbe35a6",
+        "reason": "iso2 AT → should be DE"
+      },
+      "entity_registry_canonical_key": {
+        "before": "competition:bundesliga",
+        "after": "competition:de:dfb:league:male:bundesliga",
+        "reason": "registry key should be geography-qualified for DE",
+        "applyIfDifferent": true
+      }
+    },
+    "preserve": {
+      "competitionUuid": "ecda8dc1-59a2-4863-9389-731999729d2a",
+      "austrianCompetitionUuid": "aacf4956-27ad-45bb-aa23-afee2fc8b86e",
+      "seasonUuids": [
+        "9baede69-fbf0-4e10-84d8-e746f4dc0f3d"
+      ],
+      "presentationSlug": "bundesliga",
+      "providerMappings": true,
+      "participants": true
+    },
+    "transactionPlan": [
+      "BEGIN",
+      "UPDATE core.competitions SET country_id = :deCountryId, updated_at = now() WHERE id = :bundesligaId AND country_id = :atCountryId",
+      "UPDATE core.entity_registry SET canonical_key = :correctKey, updated_at = now() WHERE id = :entityId AND canonical_key = :oldKey (only if old key is AT-qualified or unqualified collision form)",
+      "VERIFY season/participant/mapping counts unchanged",
+      "COMMIT or ROLLBACK"
+    ],
+    "rollbackPlan": "UPDATE competitions.country_id and entity_registry.canonical_key back to before values within same transaction or compensating TX",
+    "status": "dry_run_only_not_applied_to_primary",
+    "requiredApproval": "OWNER_PHASE63C1_BUNDESLIGA_CORRECTION_TOKEN=OWNER_PHASE63C1_BUNDESLIGA_CORRECTION_OK",
+    "testRehearsal": {
+      "ok": true,
+      "rolledBack": true,
+      "note": "TEST-only country_id flip+rollback; UUIDs distinct from production"
+    }
+  },
+  "saudiConflict307": {
+    "conflict": {
+      "id": "908f2180-f259-4d32-92e9-9b3d677b0dcf",
+      "entity_kind": "competition",
+      "field_name": "external_entity_id",
+      "status": "open",
+      "left_provider": "api_football",
+      "right_provider": "api_football",
+      "left_value": {
+        "externalId": "307",
+        "canonicalEntityId": "8d0a1a8f-bccb-457d-9e29-054f7bddd205"
+      },
+      "right_value": {
+        "externalId": "307",
+        "canonicalEntityId": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9"
+      },
+      "created_at": "2026-12-02T02:10:37.829Z"
+    },
+    "competitions": [
+      {
+        "id": "19db18b3-f2b7-405f-814c-80eb072fadb9",
+        "entity_id": "b5072e50-dc2b-4c39-940c-bad71d5181a6",
+        "slug": "jupiler-pro-league",
+        "name": "Jupiler Pro League",
+        "is_archived": false,
+        "iso2": "BE",
+        "canonical_key": "competition:jupiler-pro-league"
+      },
+      {
+        "id": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+        "entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+        "slug": "pro-league",
+        "name": "Saudi Pro League",
+        "is_archived": false,
+        "iso2": "SA",
+        "canonical_key": "competition:pro-league"
+      },
+      {
+        "id": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+        "entity_id": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+        "slug": "saudi-pro-league",
+        "name": "Saudi Pro League (duplicate archived)",
+        "is_archived": true,
+        "iso2": "SA",
+        "canonical_key": "competition:saudi-pro-league"
+      }
+    ],
+    "af307Mappings": [
+      {
+        "external_id": "307",
+        "canonical_entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+        "entity_kind": "competition",
+        "slug": "pro-league",
+        "name": "Saudi Pro League",
+        "is_archived": false
+      }
+    ],
+    "seasons": [
+      {
+        "slug": "pro-league",
+        "is_archived": false,
+        "id": "ce83276e-e7ed-4cbc-9db2-1222d03b9cb1",
+        "name": "Saudi Pro League 2026",
+        "season_label": "2026",
+        "start_date": null,
+        "end_date": null,
+        "is_current": true,
+        "participants": 0
+      },
+      {
+        "slug": "pro-league",
+        "is_archived": false,
+        "id": "b0a0e9d0-40aa-4043-ba89-f0a062ee982d",
+        "name": "Saudi Pro League 2024",
+        "season_label": "2024",
+        "start_date": null,
+        "end_date": null,
+        "is_current": false,
+        "participants": 18
+      }
+    ],
+    "finding": "Conflict open with two canonical IDs in evidence, but only one live AF 307 mapping (active pro-league). Archived duplicate has no current AF 307 mapping.",
+    "recommendation": "Keep archived saudi-pro-league rows; after owner review remapa single surviving mapping for 307 to active pro-league; do not delete; do not attach 2026 observation squads to 2024 seasons",
+    "requiredApproval": "OWNER_PHASE63C1_SAUDI307_CORRECTION_TOKEN=OWNER_PHASE63C1_SAUDI307_CORRECTION_OK",
+    "liveVerificationPlanIfNeeded": {
+      "requests": 1,
+      "operation": "AF /leagues?id=307",
+      "purpose": "Confirm provider current league identity label/country/season",
+      "approval": "OWNER_PHASE63C2_API_OK (future)"
+    },
+    "status": "open_not_auto_resolved"
+  },
+  "stadiumConflict1374": {
+    "conflict": {
+      "id": "76a490eb-d40f-43ff-95b3-55197273ec58",
+      "entity_kind": "stadium",
+      "field_name": "external_entity_id",
+      "status": "open",
+      "left_value": {
+        "externalId": "1374",
+        "canonicalEntityId": "79f237ef-8550-4511-b9e6-9281c75b0d6a"
+      },
+      "right_value": {
+        "externalId": "1374",
+        "canonicalEntityId": "411d4ab6-172a-429b-82e3-6697e8ff4564"
+      }
+    },
+    "stadiums": [
+      {
+        "external_id": "1374",
+        "canonical_entity_id": "79f237ef-8550-4511-b9e6-9281c75b0d6a",
+        "stadium_id": "f1788060-e909-4ced-85bd-59a352ce7de0",
+        "slug": "shg-arena",
+        "name": "SHG Arena",
+        "city": "Riyadh",
+        "capacity": 15000,
+        "latitude": null,
+        "longitude": null,
+        "iso2": "SA"
+      }
+    ],
+    "venueRelationships": [],
+    "finding": "Conflict open with two stadium entity IDs in evidence, but only one live AF 1374 mapping (SHG Arena). Orphan/second stadium inspected separately.",
+    "recommendation": "Do not merge by name. Compare coords/city/capacity/provenance; if same venue, remap external id to surviving stadium and soft-archive unused duplicate only if zero venue links; else keep open",
+    "requiredApproval": "OWNER_PHASE63C1_STADIUM1374_CORRECTION_TOKEN=OWNER_PHASE63C1_STADIUM1374_CORRECTION_OK",
+    "status": "open_insufficient_auto_evidence",
+    "orphanStadium": {
+      "id": "adf9a262-0e1a-4b1c-900a-407250cab086",
+      "entity_id": "411d4ab6-172a-429b-82e3-6697e8ff4564",
+      "slug": "prince-faisal-bin-fahd-stadium",
+      "name": "Prince Faisal bin Fahd Stadium",
+      "city": "Riyadh",
+      "capacity": 28000,
+      "is_archived": false,
+      "iso2": "SA",
+      "venue_links": 0,
+      "mapping_count": 0
+    }
+  },
+  "alNassrQuarantine": {
+    "club": {
+      "id": "6140819e-46d4-436c-a3e7-06560d500bb8",
+      "entity_id": "bbd20bfe-8774-416f-9dbc-075471f3f290",
+      "name": "Al-Nassr",
+      "slug": "al-nassr",
+      "iso2": "SA"
+    },
+    "mappings": [
+      {
+        "provider_code": "api_football",
+        "external_id": "2939",
+        "entity_kind": "club"
+      }
+    ],
+    "existingMemberships": 0,
+    "whyQuarantined": "Phase 6.3B quarantined because open AF competition conflict 307 involves Saudi Pro League identity",
+    "dependencyAnalysis": {
+      "clubIdentityResolution": "Independent — canonical club UUID + AF team 2939 mapping exist",
+      "playerIdentityCollection": "Independent of competition mapping (squad endpoint is team-scoped)",
+      "observationMembershipWithoutSeason": "Schema supports competition_season_id NULL with observation start_date — does NOT require resolving 307",
+      "coachCollection": "Independent (AF /coachs?team=)",
+      "coachAppointment": "Independent of competition conflict if team_id + startDate known",
+      "competitionSeasonAttachment": "BLOCKED until 307 resolved if season-scoped membership required"
+    },
+    "quarantineStillRequiredFor": "Any import that would write competition_season_id for Saudi 2024/2026 seasons or remap competition 307",
+    "smallestSafeImportPlan": {
+      "liveRequests": 2,
+      "operations": [
+        "AF /players/squads?team=2939",
+        "AF /coachs?team=2939"
+      ],
+      "persist": "players + coaches + observation-dated memberships (null season) + appointments with startDate",
+      "avoid": "competition_season links; competition identity writes; conflict auto-resolve",
+      "approval": "OWNER_PHASE63C2_API_OK + OWNER_PHASE63C2_IMPORT_OK"
+    },
+    "removeQuarantineNow": false,
+    "reason": "Safe observation import is possible in principle, but still requires new live API + import owner approval (not granted in 6.3C.1)"
+  },
+  "footballDataQuotaAudit": {
+    "rootCause": "INTERNAL application defaultDailyLimit=10 on football_data shared-default quota group — not a verified provider daily cap. Project docs state FD free tier ~10 requests/MINUTE; API_MANAGEMENT.md already labels 10/day as conservative/unverified planning default.",
+    "providerDocumentedLimit": {
+      "source": "docs/DATA_PROVIDERS.md",
+      "observed": "10/min, delayed scores; free ~12 competitions",
+      "dailyOfficialClaimInRepo": null
+    },
+    "codeDefault": {
+      "defaultDailyLimit": 10,
+      "defaultMinuteLimit": 10,
+      "resetTimezone": "UTC"
+    },
+    "sqlStoreGroups": [
+      {
+        "id": "cb4b17b5-d81a-4898-b2e9-a1cc5d62baca",
+        "provider_code": "api_football",
+        "name": "shared-default",
+        "daily_limit": 100,
+        "minute_limit": 10,
+        "shared_allowance": true,
+        "reset_timezone": "UTC"
+      },
+      {
+        "id": "4ee1fa17-756f-4328-9fea-ab1124423ecb",
+        "provider_code": "football_data",
+        "name": "shared-default",
+        "daily_limit": 10,
+        "minute_limit": 10,
+        "shared_allowance": true,
+        "reset_timezone": "UTC"
+      }
+    ],
+    "recentUsage": [
+      {
+        "provider_code": "api_football",
+        "name": "shared-default",
+        "usage_date": "2026-12-02",
+        "reserved_count": 36,
+        "confirmed_count": 36
+      },
+      {
+        "provider_code": "football_data",
+        "name": "shared-default",
+        "usage_date": "2026-12-02",
+        "reserved_count": 9,
+        "confirmed_count": 9
+      }
+    ],
+    "credentials": [
+      {
+        "provider_code": "football_data",
+        "n": 3,
+        "enabled": 3
+      },
+      {
+        "provider_code": "api_football",
+        "n": 3,
+        "enabled": 3
+      }
+    ],
+    "minuteVsDay": "Minute and day counters are separate tables (rate_limit_windows vs api_usage_daily). Exhaustion at 10/10 was daily reserved_count hitting daily_limit=10, not minute window conversion.",
+    "sharedKeys": "Multiple FD credential refs share one quota group — additional keys do not multiply daily allowance",
+    "proposedCorrection": {
+      "action": "Under owner approval, raise football_data shared-default daily_limit to a documented planning value (e.g. null daily + keep minute_limit=10, or 100/day if owner accepts unverified free-tier headroom) WITHOUT resetting counters and WITHOUT rotating keys",
+      "doNot": [
+        "reset api_usage_daily counters to bypass",
+        "assume 1 key = 1 independent quota",
+        "treat 10/min as 10/day"
+      ],
+      "requiredApproval": "OWNER_PHASE63C1_QUOTA_CONFIG_TOKEN=OWNER_PHASE63C1_QUOTA_CONFIG_OK"
+    },
+    "status": "proposal_only_not_applied"
+  },
+  "playerMetadataAudit": {
+    "players": {
+      "total": 228,
+      "has_full_name": 228,
+      "has_display_name": 228,
+      "has_dob": 0,
+      "has_birthplace": 0,
+      "has_height": 0,
+      "has_weight": 0,
+      "has_preferred_foot": 0
+    },
+    "playersWithNationality": 0,
+    "playersWithPosition": 228,
+    "playersWithExternalId": 228,
+    "memberships": {
+      "total": 228,
+      "observation_only": 228,
+      "with_season": 0,
+      "with_shirt": 228,
+      "distinct_start_dates": 1,
+      "min_start": "2026-12-02",
+      "max_start": "2026-12-02"
+    },
+    "mediaLinks": 0,
+    "note": "AF squads provided name/position/shirt; DOB/nationality/height/weight/foot absent — left null"
+  },
+  "coachMetadataAudit": {
+    "coaches": {
+      "total": 13,
+      "has_dob": 11
+    },
+    "appointments": [
+      {
+        "club_slug": "arsenal-fc",
+        "role": "head_coach",
+        "start_date": "1996-09-30",
+        "end_date": "2018-05-23",
+        "display_name": "A. Wenger",
+        "coach_slug": "a-wenger-5594"
+      },
+      {
+        "club_slug": "arsenal-fc",
+        "role": "head_coach",
+        "start_date": "2019-11-01",
+        "end_date": "2019-12-01",
+        "display_name": "F. Ljungberg",
+        "coach_slug": "f-ljungberg-587"
+      },
+      {
+        "club_slug": "arsenal-fc",
+        "role": "head_coach",
+        "start_date": "2019-12-01",
+        "end_date": null,
+        "display_name": "Mikel Arteta",
+        "coach_slug": "mikel-arteta-7248"
+      },
+      {
+        "club_slug": "fc-barcelona",
+        "role": "head_coach",
+        "start_date": "2023-07-01",
+        "end_date": null,
+        "display_name": "R. Sanchez",
+        "coach_slug": "r-sanchez-21131"
+      },
+      {
+        "club_slug": "fc-barcelona",
+        "role": "head_coach",
+        "start_date": "2024-05-01",
+        "end_date": null,
+        "display_name": "H. Flick",
+        "coach_slug": "h-flick-6472"
+      },
+      {
+        "club_slug": "fc-bayern-m-nchen",
+        "role": "head_coach",
+        "start_date": "2017-10-06",
+        "end_date": "2018-06-30",
+        "display_name": "J. Heynckes",
+        "coach_slug": "j-heynckes-10281"
+      },
+      {
+        "club_slug": "fc-bayern-m-nchen",
+        "role": "head_coach",
+        "start_date": "2024-07-01",
+        "end_date": null,
+        "display_name": "V. Kompany",
+        "coach_slug": "v-kompany-12590"
+      },
+      {
+        "club_slug": "liverpool-fc",
+        "role": "head_coach",
+        "start_date": "2024-06-01",
+        "end_date": null,
+        "display_name": "A. Slot",
+        "coach_slug": "a-slot-2006"
+      },
+      {
+        "club_slug": "liverpool-fc",
+        "role": "head_coach",
+        "start_date": "2026-07-01",
+        "end_date": null,
+        "display_name": "Andoni Iraola",
+        "coach_slug": "andoni-iraola-2108"
+      },
+      {
+        "club_slug": "manchester-city-fc",
+        "role": "head_coach",
+        "start_date": "2016-07-01",
+        "end_date": null,
+        "display_name": "Guardiola",
+        "coach_slug": "guardiola-4"
+      },
+      {
+        "club_slug": "manchester-city-fc",
+        "role": "head_coach",
+        "start_date": "2026-08-01",
+        "end_date": null,
+        "display_name": "E. Maresca",
+        "coach_slug": "e-maresca-12629"
+      },
+      {
+        "club_slug": "paris-saint-germain-fc",
+        "role": "head_coach",
+        "start_date": "2023-07-01",
+        "end_date": null,
+        "display_name": "Luis Enrique",
+        "coach_slug": "luis-enrique-193"
+      },
+      {
+        "club_slug": "real-madrid-cf",
+        "role": "head_coach",
+        "start_date": "2026-07-01",
+        "end_date": null,
+        "display_name": "José Mourinho",
+        "coach_slug": "jos-mourinho-2462"
+      }
+    ],
+    "openAppointments": 10,
+    "multiCoachClubs": [
+      {
+        "slug": "arsenal-fc",
+        "appointment_count": 3,
+        "open_count": 1
+      },
+      {
+        "slug": "fc-barcelona",
+        "appointment_count": 2,
+        "open_count": 2
+      },
+      {
+        "slug": "fc-bayern-m-nchen",
+        "appointment_count": 2,
+        "open_count": 1
+      },
+      {
+        "slug": "liverpool-fc",
+        "appointment_count": 2,
+        "open_count": 2
+      },
+      {
+        "slug": "manchester-city-fc",
+        "appointment_count": 2,
+        "open_count": 2
+      }
+    ],
+    "classificationNote": "Multiple appointments per club retained; open end_date rows are current; deferred undated staff were not invented as head coaches in 6.3B"
+  },
+  "enrichmentStrategy": {
+    "sources": [
+      {
+        "provider": "api_football",
+        "endpoints": [
+          "/players?team=&season=",
+          "/players?id="
+        ],
+        "fields": [
+          "dob",
+          "nationality",
+          "height",
+          "weight"
+        ],
+        "cost": "Paginated per team/season — prefer team+season pages over 228 single-id calls",
+        "identity": "Existing AF external ids on all 228 players",
+        "availability": "Verified squads; detailed players season-dependent / plan-dependent"
+      },
+      {
+        "provider": "football_data",
+        "endpoints": [
+          "/teams/{id}",
+          "/persons/{id}"
+        ],
+        "fields": [
+          "dob",
+          "nationality",
+          "position",
+          "shirt"
+        ],
+        "cost": "1 team call yields full squad metadata when FD quota available; person for depth",
+        "identity": "Need FD person ids from team.squad — create mappings after strong match",
+        "availability": "Blocked today by internal 10/day SqlStore default until quota config approval"
+      },
+      {
+        "provider": "wikidata",
+        "endpoints": [
+          "SPARQL"
+        ],
+        "fields": [
+          "dob",
+          "birthplace",
+          "citizenship",
+          "height"
+        ],
+        "cost": "Bounded SPARQL batches; license attribution required",
+        "identity": "Ambiguous without DOB — defer name-only",
+        "availability": "Supported capability; no live probe in 6.3C.1"
+      },
+      {
+        "provider": "statsbomb",
+        "endpoints": [
+          "Open Data lineups"
+        ],
+        "fields": [
+          "limited bio"
+        ],
+        "cost": "Static datasets only for open competitions",
+        "identity": "Competition coverage limited",
+        "availability": "Not primary for bio enrichment"
+      }
+    ],
+    "crossProviderMatching": {
+      "order": [
+        "exact external mapping",
+        "verified cross-provider link",
+        "strong evidence (name+DOB[+nat+club observation])",
+        "indexed candidates",
+        "manual review"
+      ],
+      "constraint": "Most of 228 lack DOB/nationality — do not name-only merge; enrich AF first then cross-map"
+    }
+  },
+  "phase63c2Plan": {
+    "scope": "Enrich existing 228 players + optional Al Nassr observation squad",
+    "proposedCeilings": {
+      "maxExternalRequests": 30,
+      "maxIngestionRecords": 1500,
+      "maxStorageBytes": 5242880
+    },
+    "estimatedRequests": {
+      "afPlayerPagesFor7Clubs": "7–21 (team+season pages depending on pagination)",
+      "alNassrSquadCoach": 2,
+      "fdTeamSquadsIfQuotaFixed": "0–7",
+      "totalLikely": "10–25"
+    },
+    "estimatedRecords": "400–900 (updates + nationalities + mappings + provenance)",
+    "estimatedStorageGrowthMiB": "0.5–2",
+    "requiredApprovals": [
+      "OWNER_PHASE63C2_API_OK",
+      "OWNER_PHASE63C2_IMPORT_OK"
+    ],
+    "execute": false
+  },
+  "phase63c3Plan": {
+    "scope": "~30 cumulative featured clubs (add ~23 beyond current 7)",
+    "prioritizeCountries": [
+      "GB",
+      "ES",
+      "IT",
+      "DE",
+      "FR",
+      "BR",
+      "SA"
+    ],
+    "estimate": {
+      "additionalClubs": 23,
+      "additionalPlayers": "600–900",
+      "additionalCoaches": "25–60",
+      "apiRequests": "50–80 (if AF squads+coaches per club; over 30 needs multi-phase)",
+      "memberships": "600–900 observation-dated",
+      "storageGrowthMiB": "3–8",
+      "persistenceDurationAt5pps": "2–4 minutes bulk path; hours on old per-entity path"
+    },
+    "execute": false,
+    "requiredApprovals": [
+      "OWNER_PHASE63C3_API_OK",
+      "OWNER_PHASE63C3_IMPORT_OK"
+    ]
+  },
+  "testDatasetStrategy": {
+    "problem": "TEST branch lacked most production clubs during 6.3B",
+    "approach": [
+      "Do not reset/overwrite TEST branch",
+      "Add TEST-only synthetic fixtures for missing club/country/competition/season dependencies",
+      "Optional: seed from restore DB read-only export of non-sensitive structural rows under approval",
+      "Rehearse imports against fixtures with explicit test target clients"
+    ],
+    "implementedInPhase": "bulk persist benchmarks use synthetic players + existing TEST Arsenal club when present"
+  },
+  "ownerApprovalContracts": {
+    "productionCorrections": [
+      "OWNER_PHASE63C1_BUNDESLIGA_CORRECTION_OK",
+      "OWNER_PHASE63C1_SAUDI307_CORRECTION_OK",
+      "OWNER_PHASE63C1_STADIUM1374_CORRECTION_OK",
+      "OWNER_PHASE63C1_QUOTA_CONFIG_OK"
+    ],
+    "liveEnrichment": [
+      "OWNER_PHASE63C2_API_OK",
+      "OWNER_PHASE63C2_IMPORT_OK"
+    ],
+    "expandedSquads": [
+      "OWNER_PHASE63C3_API_OK",
+      "OWNER_PHASE63C3_IMPORT_OK"
+    ],
+    "note": "Do not reuse Phase 6.3B tokens"
+  },
+  "conflictLiveStateDetail": {
+    "stadiumConflictOrphanEntity": {
+      "id": "adf9a262-0e1a-4b1c-900a-407250cab086",
+      "entity_id": "411d4ab6-172a-429b-82e3-6697e8ff4564",
+      "slug": "prince-faisal-bin-fahd-stadium",
+      "name": "Prince Faisal bin Fahd Stadium",
+      "city": "Riyadh",
+      "capacity": 28000,
+      "is_archived": false,
+      "iso2": "SA",
+      "venue_links": 0,
+      "mapping_count": 0
+    },
+    "saudiArchivedEntity": {
+      "id": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+      "entity_id": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+      "slug": "saudi-pro-league",
+      "is_archived": true,
+      "mapping_count": 0,
+      "seasons": 0,
+      "participants": 0
+    },
+    "interpretation": {
+      "af307": "Open conflict records dual canonical targets for AF 307, but live external_entity_ids retains only active pro-league mapping. Conflict is unresolved evidence of prior dual-write attempt; archived saudi-pro-league remains without AF 307 mapping.",
+      "af1374": "Open conflict records two stadium entity IDs for AF 1374, but live mapping remains only on SHG Arena. Inspect orphan entity before any merge."
+    }
+  }
+}

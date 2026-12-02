@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "phase": "6.3c.1",
+  "objectKey": "postgres/2026-12-02/phase63b-post-import.dump",
+  "manifestKey": "postgres/2026-12-02/phase63b-post-import.manifest.json",
+  "checksumSha256": "f79849946e3291530b1e689c6abc449e77e7bc67ff1c234aa8e923936c6116d1",
+  "byteSize": 825130,
+  "backupCreatedAt": "2026-12-02T04:16:24.144Z",
+  "restoreVerifiedAt": "2026-12-02T12:56:48.095Z",
+  "restoreStartedAt": "2026-12-02T12:53:50.725Z",
+  "restoreDurationMs": 177369.18,
+  "storagePreflight": {
+    "adminDatabaseBytes": 12328960,
+    "existingFootballHubDbs": [
+      "football_hub_phase611_restore",
+      "football_hub_phase62_restore",
+      "football_hub_restore_verify"
+    ],
+    "note": "Free-tier: proceed if CREATE DATABASE succeeds; do not drop prior restore DBs"
+  },
+  "restoreTarget": {
+    "branchName": "phase53-restore-verify",
+    "databaseName": "football_hub_phase63b_restore",
+    "hostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "adminHostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "distinctFromProduction": true,
+    "distinctFromTest": true,
+    "previousRestoreDbsPreserved": [
+      "football_hub_restore_verify",
+      "football_hub_phase611_restore",
+      "football_hub_phase62_restore"
+    ]
+  },
+  "emptyBeforeRestore": {
+    "created": true,
+    "wasEmpty": true,
+    "preTableCount": 0
+  },
+  "verification": {
+    "applicationTableCount": 78,
+    "totalTables": 79,
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "migrationsMatch": true,
+    "indexCount": 197,
+    "foreignKeyCount": 114,
+    "footballCounts": {
+      "countries": 14,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "archived_competitions": 1,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 228,
+      "coaches": 13,
+      "player_positions": 228,
+      "player_memberships": 228,
+      "coach_appointments": 13,
+      "player_nationalities": 0,
+      "coach_nationalities": 11,
+      "external_ids": 1372,
+      "provenance": 1388,
+      "conflicts": 2,
+      "database_bytes": 15278080
+    },
+    "expectedCounts": {
+      "countries": 14,
+      "regions": 2,
+      "competitions": 14,
+      "activeCompetitions": 13,
+      "competitionSeasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missingProfiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 228,
+      "coaches": 13,
+      "playerPositions": 228,
+      "playerMemberships": 228,
+      "coachAppointments": 13,
+      "playerNationalities": 0,
+      "coachNationalities": 11,
+      "externalIds": 1372,
+      "provenance": 1388,
+      "conflicts": 2,
+      "databaseBytes": 16261120
+    },
+    "repositoryConnectivity": {
+      "ok": true,
+      "countrySample": 3,
+      "clubSample": 3,
+      "profileSample": 3,
+      "playerSample": 3,
+      "coachSample": 3,
+      "usedExplicitCreateDb": true,
+      "mutatedGlobalDatabaseUrl": false
+    },
+    "schemaOk": true,
+    "footballOk": true
+  },
+  "backupRecoverable": true,
+  "tools": {
+    "ok": true,
+    "serverTargetMajor": 18,
+    "tools": [
+      {
+        "name": "pg_dump",
+        "available": true,
+        "version": "pg_dump (PostgreSQL) 18.4",
+        "major": 18,
+        "pathHint": "pg_dump"
+      },
+      {
+        "name": "pg_restore",
+        "available": true,
+        "version": "pg_restore (PostgreSQL) 18.4",
+        "major": 18,
+        "pathHint": "pg_restore"
+      },
+      {
+        "name": "psql",
+        "available": true,
+        "version": "psql (PostgreSQL) 18.4",
+        "major": 18,
+        "pathHint": "psql"
+      }
+    ],
+    "installRequirements": [
+      "Install PostgreSQL 18 client tools (Windows):",
+      "  - Download: https://www.enterprisedb.com/download-postgresql-binaries or https://www.postgresql.org/download/windows/",
+      "  - Or: winget install PostgreSQL.PostgreSQL.18 (then add bin/ to PATH)",
+      "  - Or: choco install postgresql18 (client/bin path)",
+      "Ensure pg_dump, pg_restore, and psql are on PATH and report major >= 17 (prefer 18).",
+      "Do not substitute plain SQL exports for custom-format recoverable backups."
+    ],
+    "notes": [
+      "Neon Football Hub primary targets PostgreSQL 18."
+    ]
+  }
+}

@@ -8,6 +8,8 @@
     "ok": true,
     "actualSha256": "f79849946e3291530b1e689c6abc449e77e7bc67ff1c234aa8e923936c6116d1"
   },
-  "backupRecoverable": false,
-  "restorePlan": "Create new empty DB on phase53-restore-verify (do not overwrite prior restore DBs). Mark recoverable only after isolated restore."
+  "backupRecoverable": true,
+  "restorePlan": "Create new empty DB on phase53-restore-verify (do not overwrite prior restore DBs). Mark recoverable only after isolated restore.",
+  "restoreEvidence": "docs/ops/phase63c1-phase63b-restore-evidence.json",
+  "restoreVerifiedAt": "2026-12-02T12:56:48.095Z"
 }

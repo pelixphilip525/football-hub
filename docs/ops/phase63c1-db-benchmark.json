@@ -1,0 +1,106 @@
+{
+  "phase": "6.3c.1",
+  "target": {
+    "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb",
+    "distinctFromPrimary": true
+  },
+  "tag": "p63c1_mx662xor",
+  "perEntity_n10": {
+    "inserted": 10,
+    "elapsedMs": 27309.54,
+    "playersPerSec": 0.366,
+    "approxSqlPerPlayer": "5-8 Neon HTTP round trips"
+  },
+  "batchInsertPlayers_n100": {
+    "insertedPlayers": 100,
+    "unchanged": 0,
+    "failed": 0,
+    "roundTripsEstimate": 501,
+    "wallMs": 178066.73,
+    "playersPerSec": 0.562,
+    "path": "single-row-loop-inside-one-tx"
+  },
+  "bulkPersistPlayers_n100": {
+    "insertedPlayers": 100,
+    "unchangedPlayers": 0,
+    "failed": 0,
+    "sqlRoundTrips": 8,
+    "batchSizes": {
+      "registryInsert": 100,
+      "playerInsert": 100,
+      "positions": 100,
+      "nationalities": 0,
+      "memberships": 100,
+      "mappings": 100,
+      "provenance": 100,
+      "prefetchSlug": 100,
+      "prefetchMaps": 100
+    },
+    "deferredCount": 0,
+    "wallMs": 11289.41,
+    "playersPerSec": 8.858,
+    "ingestionRecordsPerSec": 44.289,
+    "path": "multi-row-unnest",
+    "targetPlayersPerSec": 5,
+    "metTarget": true,
+    "replay": {
+      "unchangedPlayers": 100,
+      "insertedPlayers": 0,
+      "wallMs": 1440.08,
+      "sqlRoundTrips": 2
+    }
+  },
+  "bulkPersistPlayers_n500": {
+    "insertedPlayers": 500,
+    "unchangedPlayers": 0,
+    "failed": 0,
+    "sqlRoundTrips": 32,
+    "batchSizes": {
+      "registryInsert": 500,
+      "playerInsert": 500,
+      "positions": 500,
+      "nationalities": 0,
+      "memberships": 500,
+      "mappings": 500,
+      "provenance": 500,
+      "prefetchSlug": 500,
+      "prefetchMaps": 500
+    },
+    "deferredCount": 0,
+    "wallMs": 14639.94,
+    "playersPerSec": 34.153,
+    "ingestionRecordsPerSec": 170.766,
+    "path": "multi-row-unnest",
+    "targetPlayersPerSec": 5,
+    "metTarget": true,
+    "replay": {
+      "unchangedPlayers": 500,
+      "insertedPlayers": 0,
+      "wallMs": 1451.58,
+      "sqlRoundTrips": 2
+    }
+  },
+  "rollback": {
+    "before": 0,
+    "after": 0,
+    "insertedPlayers": 0,
+    "failed": 10,
+    "deferredHead": [
+      {
+        "index": -1,
+        "reason": "insert or update on table \"player_season_memberships\" violates foreign key constraint \"player_season_memberships_team_id_teams_id_fk\""
+      }
+    ],
+    "rolledBack": true
+  },
+  "storage": {
+    "beforeBytes": 21422080,
+    "afterBytes": 22413312,
+    "growthBytes": 991232
+  },
+  "phase63aReference": {
+    "batchInsertPlayers_n100": "~0.85 players/s (prior TEST benchmark)",
+    "note": "Compared against this run's measured values"
+  }
+}

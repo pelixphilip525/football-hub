@@ -23,8 +23,21 @@ export type DatabaseTargetHandle = {
   db: ReturnType<typeof drizzle<typeof schema>>;
   /** postgres.js client for transactions (direct URL). */
   sql: postgres.Sql;
+  /** Close and reopen the postgres.js client after CONNECT_TIMEOUT. */
+  reconnectSql: () => Promise<void>;
   end: () => Promise<void>;
 };
+
+function createDirectSql(directUrl: string): postgres.Sql {
+  return postgres(directUrl, {
+    max: 2,
+    idle_timeout: 10,
+    connect_timeout: 60,
+    max_lifetime: 60 * 8,
+    keep_alive: 20,
+    onnotice: () => undefined,
+  });
+}
 
 function normHost(host: string): string {
   return host.replace("-pooler", "");
@@ -82,24 +95,26 @@ export function openDatabaseTarget(input: {
 
   const http = neon(input.pooledUrl);
   const db = drizzle(http, { schema });
-  const sql = postgres(input.directUrl, {
-    max: 4,
-    idle_timeout: 20,
-    connect_timeout: 30,
-    onnotice: () => undefined,
-  });
-
-  return {
+  const handle: DatabaseTargetHandle = {
     kind: input.kind,
     identity: directId,
     pooledUrl: input.pooledUrl,
     directUrl: input.directUrl,
     db,
-    sql,
+    sql: createDirectSql(input.directUrl),
+    async reconnectSql() {
+      try {
+        await handle.sql.end({ timeout: 2 });
+      } catch {
+        /* ignore close errors */
+      }
+      handle.sql = createDirectSql(input.directUrl);
+    },
     async end() {
-      await sql.end({ timeout: 5 });
+      await handle.sql.end({ timeout: 5 });
     },
   };
+  return handle;
 }
 
 /** Convenience: open TEST and PRIMARY handles in one process without env mutation. */

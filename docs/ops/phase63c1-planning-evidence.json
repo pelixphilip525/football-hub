@@ -1,0 +1,62 @@
+{
+  "phase": "6.3c.1",
+  "completedAt": "2026-12-02T13:40:00.000Z",
+  "authorizationsExecuted": {
+    "readOnlyProductionInspection": true,
+    "nonDestructiveCodeImprovements": true,
+    "isolatedTestOperations": true,
+    "syntheticIntegrationTests": true,
+    "postgresBenchmarks": true,
+    "latestBackupRestoreVerification": true,
+    "liveFootballApiRequests": false,
+    "productionFootballWrites": false,
+    "productionIdentityMerges": false,
+    "productionMappingChanges": false,
+    "migrations": false
+  },
+  "artifacts": {
+    "restoreEvidence": "docs/ops/phase63c1-phase63b-restore-evidence.json",
+    "integrityAudit": "docs/ops/phase63c1-integrity-audit.json",
+    "benchmark": "docs/ops/phase63c1-db-benchmark.json"
+  },
+  "baselineVerified": true,
+  "backupRecoverable": true,
+  "backupObjectKey": "postgres/2026-12-02/phase63b-post-import.dump",
+  "backupSha256": "f79849946e3291530b1e689c6abc449e77e7bc67ff1c234aa8e923936c6116d1",
+  "restoreDatabase": "football_hub_phase63b_restore",
+  "performance": {
+    "perEntity_n10_playersPerSec": 0.366,
+    "batchInsertPlayers_n100_playersPerSec": 0.562,
+    "batchInsertPlayers_n100_roundTripsEstimate": 501,
+    "bulkPersistPlayers_n100_playersPerSec": 8.858,
+    "bulkPersistPlayers_n100_sqlRoundTrips": 8,
+    "bulkPersistPlayers_n500_playersPerSec": 34.153,
+    "bulkPersistPlayers_n500_sqlRoundTrips": 32,
+    "targetPlayersPerSec": 5,
+    "metTarget": true,
+    "sqlRoundTripReduction_n100": "501 estimate → 8 actual (~98%)"
+  },
+  "remainingBlockers": [
+    "German Bundesliga country_id still AT until correction approval",
+    "Open conflicts AF 307 and AF 1374 (stale dual-map evidence; live mapping singular)",
+    "FD internal daily_limit=10 blocks preferred squad metadata source",
+    "228 players lack DOB/nationality/height/weight",
+    "Some clubs have multiple open head_coach appointments from AF career rows"
+  ],
+  "requiredApprovalsNext": {
+    "productionCorrections": [
+      "OWNER_PHASE63C1_BUNDESLIGA_CORRECTION_OK",
+      "OWNER_PHASE63C1_SAUDI307_CORRECTION_OK",
+      "OWNER_PHASE63C1_STADIUM1374_CORRECTION_OK",
+      "OWNER_PHASE63C1_QUOTA_CONFIG_OK"
+    ],
+    "liveEnrichment": [
+      "OWNER_PHASE63C2_API_OK",
+      "OWNER_PHASE63C2_IMPORT_OK"
+    ],
+    "expandedSquads": [
+      "OWNER_PHASE63C3_API_OK",
+      "OWNER_PHASE63C3_IMPORT_OK"
+    ]
+  }
+}

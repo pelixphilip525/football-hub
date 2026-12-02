@@ -1,0 +1,981 @@
+{
+  "phase": "6.3c.3b",
+  "completedAt": "2026-12-02T15:45:54.675Z",
+  "durationMs": 201186.1509,
+  "approvals": {
+    "api": "OWNER_PHASE63C3B_API_OK",
+    "import": "OWNER_PHASE63C3B_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES"
+  },
+  "backupPreflight": {
+    "objectKey": "postgres/2026-12-02/phase63c3a-post-import.dump",
+    "sha256": "122f9bf84c41e846540f5bdcb043ab103e599b0937f13c5f1e304324dc5e4b15",
+    "recoverable": true
+  },
+  "targets": {
+    "primary": {
+      "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "test": {
+      "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "envMutated": false
+  },
+  "before": {
+    "counts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 782,
+      "coaches": 55,
+      "player_nationalities": 60,
+      "coach_nationalities": 13,
+      "player_positions": 778,
+      "player_memberships": 782,
+      "coach_appointments": 36,
+      "external_ids": 1980,
+      "provenance": 2047,
+      "open_conflicts": 1,
+      "resolved_conflicts": 1,
+      "players_with_dob": 60,
+      "observation_memberships": 782,
+      "season_memberships": 0
+    },
+    "databaseBytes": 17408000
+  },
+  "after": {
+    "counts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 951,
+      "coaches": 68,
+      "player_nationalities": 60,
+      "coach_nationalities": 13,
+      "player_positions": 944,
+      "player_memberships": 951,
+      "coach_appointments": 41,
+      "external_ids": 2162,
+      "provenance": 2230,
+      "open_conflicts": 1,
+      "resolved_conflicts": 1,
+      "players_with_dob": 60,
+      "observation_memberships": 951,
+      "season_memberships": 0
+    },
+    "databaseBytes": 17711104
+  },
+  "storageGrowthBytes": 303104,
+  "externalRequests": 8,
+  "requestsByProvider": {
+    "football_data": 2,
+    "api_football": 6
+  },
+  "failedRequests": [],
+  "restricted": [],
+  "ingestionRecords": 208,
+  "clubsImported": 10,
+  "newClubsCreated": 0,
+  "deferredClubs": [],
+  "newPlayers": 169,
+  "reusedPlayers": 25,
+  "newCoaches": 13,
+  "newMemberships": 194,
+  "newAppointments": 5,
+  "deferredAppointments": 9,
+  "bulkMetrics": [
+    {
+      "at": "2026-12-02T15:42:54.155Z",
+      "club": "flamengo",
+      "source": "football_data",
+      "apiRequestsSoFar": 0,
+      "squadPlayers": 25,
+      "inserted": 0,
+      "unchanged": 25,
+      "memberships": 25,
+      "sqlRoundTrips": 4,
+      "persistMs": 2291.615700000002,
+      "throughput": 0,
+      "clubWallMs": 9194.069600000003,
+      "coaches": 1,
+      "verifiedHeadCoach": null
+    },
+    {
+      "at": "2026-12-02T15:43:08.995Z",
+      "club": "palmeiras",
+      "source": "football_data",
+      "apiRequestsSoFar": 1,
+      "squadPlayers": 27,
+      "inserted": 27,
+      "unchanged": 0,
+      "memberships": 27,
+      "sqlRoundTrips": 8,
+      "persistMs": 3939.0802000000003,
+      "throughput": 6.8543920481740885,
+      "clubWallMs": 14839.982499999998,
+      "coaches": 1,
+      "verifiedHeadCoach": null
+    },
+    {
+      "at": "2026-12-02T15:43:20.866Z",
+      "club": "corinthians",
+      "source": "football_data",
+      "apiRequestsSoFar": 2,
+      "squadPlayers": 43,
+      "inserted": 43,
+      "unchanged": 0,
+      "memberships": 43,
+      "sqlRoundTrips": 8,
+      "persistMs": 2818.9317999999985,
+      "throughput": 15.25400508093173,
+      "clubWallMs": 11869.927600000003,
+      "coaches": 1,
+      "verifiedHeadCoach": null
+    },
+    {
+      "at": "2026-12-02T15:43:43.616Z",
+      "club": "al_hilal",
+      "source": "api_football",
+      "apiRequestsSoFar": 4,
+      "squadPlayers": 32,
+      "inserted": 32,
+      "unchanged": 0,
+      "memberships": 32,
+      "sqlRoundTrips": 8,
+      "persistMs": 2719.0348999999987,
+      "throughput": 11.768881671949122,
+      "clubWallMs": 22749.927600000003,
+      "coaches": 3,
+      "verifiedHeadCoach": "S. Inzaghi"
+    },
+    {
+      "at": "2026-12-02T15:44:10.917Z",
+      "club": "al_ittihad",
+      "source": "api_football",
+      "apiRequestsSoFar": 6,
+      "squadPlayers": 31,
+      "inserted": 31,
+      "unchanged": 0,
+      "memberships": 31,
+      "sqlRoundTrips": 8,
+      "persistMs": 2638.7155000000057,
+      "throughput": 11.74814033570498,
+      "clubWallMs": 27300.391300000003,
+      "coaches": 6,
+      "verifiedHeadCoach": "Jens Wissing"
+    },
+    {
+      "at": "2026-12-02T15:44:40.059Z",
+      "club": "al_ahli",
+      "source": "api_football",
+      "apiRequestsSoFar": 8,
+      "squadPlayers": 36,
+      "inserted": 36,
+      "unchanged": 0,
+      "memberships": 36,
+      "sqlRoundTrips": 8,
+      "persistMs": 4269.083599999998,
+      "throughput": 8.432723125871796,
+      "clubWallMs": 29141.273199999996,
+      "coaches": 2,
+      "verifiedHeadCoach": "M. Pusic"
+    }
+  ],
+  "perClub": {
+    "leverkusen": {
+      "ok": true,
+      "resumed": true,
+      "source": "football_data",
+      "squadPlayers": 29,
+      "inserted": 29,
+      "coaches": 1,
+      "verifiedHeadCoach": null,
+      "persistMs": 4319.9726,
+      "throughput": 6.713005540822179,
+      "sqlRoundTrips": 8
+    },
+    "rb_leipzig": {
+      "ok": true,
+      "resumed": true,
+      "source": "football_data",
+      "squadPlayers": 32,
+      "inserted": 32,
+      "coaches": 1,
+      "verifiedHeadCoach": null,
+      "persistMs": 2479.0764,
+      "throughput": 12.908033007776616,
+      "sqlRoundTrips": 8
+    },
+    "marseille": {
+      "ok": true,
+      "resumed": true,
+      "source": "football_data",
+      "squadPlayers": 23,
+      "inserted": 23,
+      "coaches": 1,
+      "verifiedHeadCoach": null,
+      "persistMs": 2459.1364,
+      "throughput": 9.352876888000209,
+      "sqlRoundTrips": 8
+    },
+    "monaco": {
+      "ok": true,
+      "resumed": true,
+      "source": "football_data",
+      "squadPlayers": 27,
+      "inserted": 27,
+      "coaches": 1,
+      "verifiedHeadCoach": null,
+      "persistMs": 2589.3368,
+      "throughput": 10.427380478275344,
+      "sqlRoundTrips": 8
+    },
+    "flamengo": {
+      "ok": true,
+      "at": "2026-12-02T15:42:54.155Z",
+      "club": "flamengo",
+      "source": "football_data",
+      "apiRequestsSoFar": 0,
+      "squadPlayers": 25,
+      "inserted": 0,
+      "unchanged": 25,
+      "memberships": 25,
+      "sqlRoundTrips": 4,
+      "persistMs": 2291.615700000002,
+      "throughput": 0,
+      "clubWallMs": 9194.069600000003,
+      "coaches": 1,
+      "verifiedHeadCoach": null
+    },
+    "palmeiras": {
+      "ok": true,
+      "at": "2026-12-02T15:43:08.995Z",
+      "club": "palmeiras",
+      "source": "football_data",
+      "apiRequestsSoFar": 1,
+      "squadPlayers": 27,
+      "inserted": 27,
+      "unchanged": 0,
+      "memberships": 27,
+      "sqlRoundTrips": 8,
+      "persistMs": 3939.0802000000003,
+      "throughput": 6.8543920481740885,
+      "clubWallMs": 14839.982499999998,
+      "coaches": 1,
+      "verifiedHeadCoach": null
+    },
+    "corinthians": {
+      "ok": true,
+      "at": "2026-12-02T15:43:20.866Z",
+      "club": "corinthians",
+      "source": "football_data",
+      "apiRequestsSoFar": 2,
+      "squadPlayers": 43,
+      "inserted": 43,
+      "unchanged": 0,
+      "memberships": 43,
+      "sqlRoundTrips": 8,
+      "persistMs": 2818.9317999999985,
+      "throughput": 15.25400508093173,
+      "clubWallMs": 11869.927600000003,
+      "coaches": 1,
+      "verifiedHeadCoach": null
+    },
+    "al_hilal": {
+      "ok": true,
+      "at": "2026-12-02T15:43:43.616Z",
+      "club": "al_hilal",
+      "source": "api_football",
+      "apiRequestsSoFar": 4,
+      "squadPlayers": 32,
+      "inserted": 32,
+      "unchanged": 0,
+      "memberships": 32,
+      "sqlRoundTrips": 8,
+      "persistMs": 2719.0348999999987,
+      "throughput": 11.768881671949122,
+      "clubWallMs": 22749.927600000003,
+      "coaches": 3,
+      "verifiedHeadCoach": "S. Inzaghi"
+    },
+    "al_ittihad": {
+      "ok": true,
+      "at": "2026-12-02T15:44:10.917Z",
+      "club": "al_ittihad",
+      "source": "api_football",
+      "apiRequestsSoFar": 6,
+      "squadPlayers": 31,
+      "inserted": 31,
+      "unchanged": 0,
+      "memberships": 31,
+      "sqlRoundTrips": 8,
+      "persistMs": 2638.7155000000057,
+      "throughput": 11.74814033570498,
+      "clubWallMs": 27300.391300000003,
+      "coaches": 6,
+      "verifiedHeadCoach": "Jens Wissing"
+    },
+    "al_ahli": {
+      "ok": true,
+      "at": "2026-12-02T15:44:40.059Z",
+      "club": "al_ahli",
+      "source": "api_football",
+      "apiRequestsSoFar": 8,
+      "squadPlayers": 36,
+      "inserted": 36,
+      "unchanged": 0,
+      "memberships": 36,
+      "sqlRoundTrips": 8,
+      "persistMs": 4269.083599999998,
+      "throughput": 8.432723125871796,
+      "clubWallMs": 29141.273199999996,
+      "coaches": 2,
+      "verifiedHeadCoach": "M. Pusic"
+    }
+  },
+  "stages": {
+    "preflight": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "owner_approval",
+          "ok": true,
+          "message": "Explicit owner approval token required"
+        },
+        {
+          "code": "database_target",
+          "ok": true,
+          "message": "Verified database target required (got primary)"
+        },
+        {
+          "code": "durable_sql_store",
+          "ok": true,
+          "message": "Durable SqlStore required — memory fallback forbidden"
+        },
+        {
+          "code": "quota_available",
+          "ok": true,
+          "message": "Authorized quota must be available"
+        },
+        {
+          "code": "schema_constraints",
+          "ok": true,
+          "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+        },
+        {
+          "code": "provider_capability",
+          "ok": true,
+          "message": "Provider capability must be verified"
+        },
+        {
+          "code": "normalizer_ready",
+          "ok": true,
+          "message": "Normalizer readiness for api_football"
+        },
+        {
+          "code": "writers_ready",
+          "ok": true,
+          "message": "All requested entity writers are production-ready"
+        },
+        {
+          "code": "dependencies_ready",
+          "ok": true,
+          "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+        },
+        {
+          "code": "storage_protection",
+          "ok": true,
+          "message": "Storage protection / guard must pass"
+        },
+        {
+          "code": "batch_size",
+          "ok": true,
+          "message": "Batch size 100 must be <= 500"
+        },
+        {
+          "code": "max_requests",
+          "ok": true,
+          "message": "Estimated API requests 24 within max 30"
+        },
+        {
+          "code": "max_records",
+          "ok": true,
+          "message": "Estimated records 800 within max 2500"
+        },
+        {
+          "code": "backup_or_waiver",
+          "ok": true,
+          "message": "Recoverable backup + restore verification accepted"
+        },
+        {
+          "code": "backup_waiver_not_silent",
+          "ok": true,
+          "message": "Backup waiver must not be silent — token match required when approved"
+        }
+      ],
+      "primary": {
+        "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "test": {
+        "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "envUnchanged": true,
+      "resumeMode": true,
+      "completedWorkloads": [
+        "phase63c3b_leverkusen",
+        "phase63c3b_rb_leipzig",
+        "phase63c3b_marseille",
+        "phase63c3b_monaco"
+      ],
+      "approvals": {
+        "api": "OWNER_PHASE63C3B_API_OK",
+        "import": "OWNER_PHASE63C3B_IMPORT_OK",
+        "backupDump": "YES",
+        "backupUpload": "YES"
+      }
+    },
+    "integrityGate": {
+      "german_iso2": "DE",
+      "austrian_iso2": "AT",
+      "saudi307": "resolved",
+      "stadium1374": "open"
+    },
+    "saudiAudit": {
+      "saudiClubCount": 18,
+      "saudi2024Participants": 18,
+      "participants": [
+        {
+          "id": "39818f41-24b0-48b3-ae14-68830f93ef6a",
+          "slug": "al-ahli-jeddah",
+          "name": "Al-Ahli Jeddah",
+          "status": "active"
+        },
+        {
+          "id": "e38fc9d9-6c0e-4f19-85b7-5b7978788986",
+          "slug": "al-ettifaq",
+          "name": "Al-Ettifaq",
+          "status": "active"
+        },
+        {
+          "id": "42e930da-dab6-49f3-a74c-7738d2c97fbc",
+          "slug": "al-fateh",
+          "name": "Al-Fateh",
+          "status": "active"
+        },
+        {
+          "id": "bb712366-9d4e-4893-9011-8a50fcd5dc74",
+          "slug": "al-fayha",
+          "name": "Al-Fayha",
+          "status": "active"
+        },
+        {
+          "id": "b18eae3a-acf1-45db-8854-41ebe3e91f66",
+          "slug": "al-hilal-saudi-fc",
+          "name": "Al-Hilal Saudi FC",
+          "status": "active"
+        },
+        {
+          "id": "8ee26073-76d9-431c-8d9c-c31fe2a64818",
+          "slug": "al-ittihad-fc",
+          "name": "Al-Ittihad FC",
+          "status": "active"
+        },
+        {
+          "id": "b743953e-72f2-44f1-b03e-da5a6fe6d85b",
+          "slug": "al-khaleej-saihat",
+          "name": "Al Khaleej Saihat",
+          "status": "active"
+        },
+        {
+          "id": "20521b20-981e-4683-b493-7fc8338eb03b",
+          "slug": "al-kholood",
+          "name": "Al Kholood",
+          "status": "active"
+        },
+        {
+          "id": "6140819e-46d4-436c-a3e7-06560d500bb8",
+          "slug": "al-nassr",
+          "name": "Al-Nassr",
+          "status": "active"
+        },
+        {
+          "id": "b59b72bc-ca49-4aaa-bf71-3f41f611dd38",
+          "slug": "al-okhdood",
+          "name": "Al Okhdood",
+          "status": "active"
+        },
+        {
+          "id": "611c8b73-5188-4257-80ee-66b4eb082700",
+          "slug": "al-orubah",
+          "name": "Al Orubah",
+          "status": "active"
+        },
+        {
+          "id": "56e41c6d-49d1-4d15-8e13-f18b7815e59c",
+          "slug": "al-qadisiyah-fc",
+          "name": "Al-Qadisiyah FC",
+          "status": "active"
+        },
+        {
+          "id": "86551a55-552c-4681-9202-c2fcd7f66048",
+          "slug": "al-raed",
+          "name": "Al-Raed",
+          "status": "active"
+        },
+        {
+          "id": "57cf2d98-9a48-496c-ba32-481c93254fcf",
+          "slug": "al-riyadh",
+          "name": "Al Riyadh",
+          "status": "active"
+        },
+        {
+          "id": "78db9255-d80b-43fe-aebc-d5ab8d91d2cf",
+          "slug": "al-shabab",
+          "name": "Al Shabab",
+          "status": "active"
+        },
+        {
+          "id": "c2a2ce7e-c24c-43bf-828b-f701535391a4",
+          "slug": "al-taawon",
+          "name": "Al Taawon",
+          "status": "active"
+        },
+        {
+          "id": "4e655d3f-974f-499f-8526-68ec4fe76a5c",
+          "slug": "al-wehda-club",
+          "name": "Al Wehda Club",
+          "status": "active"
+        },
+        {
+          "id": "fce36feb-3d18-494c-84cd-d2fb1b446cff",
+          "slug": "damac",
+          "name": "Damac",
+          "status": "active"
+        }
+      ],
+      "clubs": [
+        {
+          "id": "39818f41-24b0-48b3-ae14-68830f93ef6a",
+          "entity_id": "bbce3cae-5f6e-4d45-b2b1-62e6efd5dad5",
+          "slug": "al-ahli-jeddah",
+          "name": "Al-Ahli Jeddah",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "e38fc9d9-6c0e-4f19-85b7-5b7978788986",
+          "entity_id": "09294949-46f0-4d6c-8925-5f95deb4126d",
+          "slug": "al-ettifaq",
+          "name": "Al-Ettifaq",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "42e930da-dab6-49f3-a74c-7738d2c97fbc",
+          "entity_id": "5da0d3f1-6e86-4224-91db-31111b6137e5",
+          "slug": "al-fateh",
+          "name": "Al-Fateh",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "bb712366-9d4e-4893-9011-8a50fcd5dc74",
+          "entity_id": "b04895ee-5898-4ee0-8e9c-1681f5da84b5",
+          "slug": "al-fayha",
+          "name": "Al-Fayha",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "b18eae3a-acf1-45db-8854-41ebe3e91f66",
+          "entity_id": "a9bdbd48-0a47-4413-bad9-513b54fe448c",
+          "slug": "al-hilal-saudi-fc",
+          "name": "Al-Hilal Saudi FC",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "8ee26073-76d9-431c-8d9c-c31fe2a64818",
+          "entity_id": "91434193-a78f-4800-b71e-52b4fa95758e",
+          "slug": "al-ittihad-fc",
+          "name": "Al-Ittihad FC",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "b743953e-72f2-44f1-b03e-da5a6fe6d85b",
+          "entity_id": "bb3fa931-cb62-48af-94ca-939767b36d74",
+          "slug": "al-khaleej-saihat",
+          "name": "Al Khaleej Saihat",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "20521b20-981e-4683-b493-7fc8338eb03b",
+          "entity_id": "1c068225-603e-4160-8d41-593eb17ef976",
+          "slug": "al-kholood",
+          "name": "Al Kholood",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "6140819e-46d4-436c-a3e7-06560d500bb8",
+          "entity_id": "bbd20bfe-8774-416f-9dbc-075471f3f290",
+          "slug": "al-nassr",
+          "name": "Al-Nassr",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "b59b72bc-ca49-4aaa-bf71-3f41f611dd38",
+          "entity_id": "5b32da44-5fce-4a4c-8f36-3e5253f525f2",
+          "slug": "al-okhdood",
+          "name": "Al Okhdood",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "611c8b73-5188-4257-80ee-66b4eb082700",
+          "entity_id": "89f79baf-eedd-47c7-b595-a68e1e3ebc03",
+          "slug": "al-orubah",
+          "name": "Al Orubah",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "56e41c6d-49d1-4d15-8e13-f18b7815e59c",
+          "entity_id": "e78de5be-24ef-421b-91a0-814732a88bab",
+          "slug": "al-qadisiyah-fc",
+          "name": "Al-Qadisiyah FC",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "86551a55-552c-4681-9202-c2fcd7f66048",
+          "entity_id": "e9712b89-5dce-4201-bc4d-767cc160afa0",
+          "slug": "al-raed",
+          "name": "Al-Raed",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "57cf2d98-9a48-496c-ba32-481c93254fcf",
+          "entity_id": "21899d19-931d-43ca-8688-581940268106",
+          "slug": "al-riyadh",
+          "name": "Al Riyadh",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "78db9255-d80b-43fe-aebc-d5ab8d91d2cf",
+          "entity_id": "0589f522-e029-48dc-ab9d-e68a46f11c26",
+          "slug": "al-shabab",
+          "name": "Al Shabab",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "c2a2ce7e-c24c-43bf-828b-f701535391a4",
+          "entity_id": "3d54a596-802b-4e4b-a577-0b9cf8d883dd",
+          "slug": "al-taawon",
+          "name": "Al Taawon",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "4e655d3f-974f-499f-8526-68ec4fe76a5c",
+          "entity_id": "02b710d7-3738-45af-8982-2c6203afc6be",
+          "slug": "al-wehda-club",
+          "name": "Al Wehda Club",
+          "is_archived": false,
+          "iso2": "SA"
+        },
+        {
+          "id": "fce36feb-3d18-494c-84cd-d2fb1b446cff",
+          "entity_id": "dadfb2d9-15c0-4714-95af-f22a035351f2",
+          "slug": "damac",
+          "name": "Damac",
+          "is_archived": false,
+          "iso2": "SA"
+        }
+      ],
+      "alHilal": {
+        "finding": "existing_under_alternate_name",
+        "hits": [
+          {
+            "id": "b18eae3a-acf1-45db-8854-41ebe3e91f66",
+            "entity_id": "a9bdbd48-0a47-4413-bad9-513b54fe448c",
+            "slug": "al-hilal-saudi-fc",
+            "name": "Al-Hilal Saudi FC",
+            "is_archived": false,
+            "iso2": "SA"
+          }
+        ]
+      },
+      "alAhli": {
+        "finding": "existing_under_alternate_name",
+        "hits": [
+          {
+            "id": "39818f41-24b0-48b3-ae14-68830f93ef6a",
+            "entity_id": "bbce3cae-5f6e-4d45-b2b1-62e6efd5dad5",
+            "slug": "al-ahli-jeddah",
+            "name": "Al-Ahli Jeddah",
+            "is_archived": false,
+            "iso2": "SA"
+          }
+        ]
+      }
+    },
+    "clubAudit": {
+      "leverkusen": {
+        "resolved": true,
+        "row": {
+          "id": "077dfc7b-6a3d-4f39-9dbd-ed894c3c7f70",
+          "entity_id": "aae1a731-f0ea-401c-9f28-7a16571f85f0",
+          "name": "Bayer 04 Leverkusen",
+          "slug": "bayer-04-leverkusen",
+          "iso2": "DE"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "3"
+          }
+        ]
+      },
+      "rb_leipzig": {
+        "resolved": true,
+        "row": {
+          "id": "c4335180-98ca-4ce8-86d9-9452ec35fc0c",
+          "entity_id": "d9ebe1d3-50cc-41fd-be13-8cd6871b0a8c",
+          "name": "RB Leipzig",
+          "slug": "rb-leipzig",
+          "iso2": "DE"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "721"
+          }
+        ]
+      },
+      "marseille": {
+        "resolved": true,
+        "row": {
+          "id": "8117b3e8-53b5-42b5-b505-346106a21022",
+          "entity_id": "49bfee58-2425-4dcd-b899-96505828cc2c",
+          "name": "Olympique de Marseille",
+          "slug": "olympique-de-marseille",
+          "iso2": "FR"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "516"
+          }
+        ]
+      },
+      "monaco": {
+        "resolved": true,
+        "row": {
+          "id": "8d9c9333-1891-41dd-aed9-b757f23c7749",
+          "entity_id": "c2adf056-85da-4e98-a184-71e5a7f45543",
+          "name": "AS Monaco FC",
+          "slug": "as-monaco-fc",
+          "iso2": "FR"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "548"
+          }
+        ]
+      },
+      "flamengo": {
+        "resolved": true,
+        "row": {
+          "id": "382c77e8-5630-4556-bccf-3d2d075ab1de",
+          "entity_id": "7217e1fc-badf-4be6-8fa3-fa7cb9e64efc",
+          "name": "CR Flamengo",
+          "slug": "cr-flamengo",
+          "iso2": "BR"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "1783"
+          }
+        ]
+      },
+      "palmeiras": {
+        "resolved": true,
+        "row": {
+          "id": "8f56c952-6a66-4bd1-8c4f-cccc894f0a5c",
+          "entity_id": "fd3fafe1-50b7-4c3a-9305-7da147e34c71",
+          "name": "SE Palmeiras",
+          "slug": "se-palmeiras",
+          "iso2": "BR"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "1769"
+          }
+        ]
+      },
+      "corinthians": {
+        "resolved": true,
+        "row": {
+          "id": "a8a2e293-99ce-41f0-a8eb-a71b3c8b61de",
+          "entity_id": "e4e1b510-5f45-4b6d-99e2-5418de16104b",
+          "name": "SC Corinthians Paulista",
+          "slug": "sc-corinthians-paulista",
+          "iso2": "BR"
+        },
+        "maps": [
+          {
+            "provider_code": "football_data",
+            "external_id": "1779"
+          }
+        ]
+      },
+      "al_hilal": {
+        "resolved": true,
+        "row": {
+          "id": "b18eae3a-acf1-45db-8854-41ebe3e91f66",
+          "entity_id": "a9bdbd48-0a47-4413-bad9-513b54fe448c",
+          "name": "Al-Hilal Saudi FC",
+          "slug": "al-hilal-saudi-fc",
+          "iso2": "SA"
+        },
+        "maps": [
+          {
+            "provider_code": "api_football",
+            "external_id": "2932"
+          }
+        ]
+      },
+      "al_ittihad": {
+        "resolved": true,
+        "row": {
+          "id": "8ee26073-76d9-431c-8d9c-c31fe2a64818",
+          "entity_id": "91434193-a78f-4800-b71e-52b4fa95758e",
+          "name": "Al-Ittihad FC",
+          "slug": "al-ittihad-fc",
+          "iso2": "SA"
+        },
+        "maps": [
+          {
+            "provider_code": "api_football",
+            "external_id": "2938"
+          }
+        ]
+      },
+      "al_ahli": {
+        "resolved": true,
+        "row": {
+          "id": "39818f41-24b0-48b3-ae14-68830f93ef6a",
+          "entity_id": "bbce3cae-5f6e-4d45-b2b1-62e6efd5dad5",
+          "name": "Al-Ahli Jeddah",
+          "slug": "al-ahli-jeddah",
+          "iso2": "SA"
+        },
+        "maps": [
+          {
+            "provider_code": "api_football",
+            "external_id": "2929"
+          }
+        ]
+      }
+    },
+    "testRehearsal": {
+      "club": "flamengo",
+      "inserted": 3,
+      "sqlRoundTrips": 7
+    },
+    "idempotency": {
+      "note": "Dedicated AF cache replay skipped because first importable club on resume had no AF mapping. Flamengo bulk replay on resume: inserted=0 unchanged=25 (duplicate-prevented).",
+      "flamengoResume": {
+        "inserted": 0,
+        "unchanged": 25,
+        "sqlRoundTrips": 4,
+        "ok": true
+      }
+    },
+    "integrity": {
+      "originalPlayersPreserved": true,
+      "originalCoachesPreserved": true,
+      "originalClubsPreserved": true,
+      "missingProfiles": 0,
+      "orphans": {
+        "orphan_nats": 0,
+        "orphan_mems": 0,
+        "orphan_appts": 0
+      },
+      "duplicateMappings": []
+    }
+  },
+  "backup": {
+    "ok": true,
+    "objectKey": "postgres/2026-12-02/phase63c3b-post-import.dump",
+    "checksumSha256": "8e5bdab8c8f363170ca15dae70da3ae6c604d2387afe4c9b3b2d381dc1aa2025",
+    "byteSize": 1124104,
+    "uploaded": true,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "8e5bdab8c8f363170ca15dae70da3ae6c604d2387afe4c9b3b2d381dc1aa2025"
+    },
+    "backupRecoverable": false,
+    "restoreStatus": "pending_isolated_restore",
+    "restorePlan": "Create NEW empty DB distinct from football_hub_phase63c3a_restore and football_hub_phase63c3b_restore (if used for 63c3a dump). Do not DROP prior restore DBs."
+  },
+  "phase63c4Plan": {
+    "execute": false,
+    "scope": [
+      "biography enrichment for players lacking DOB/nationality/height",
+      "preferred foot where provider supports",
+      "coach role verification and historical appointment cleanup (separate approval)",
+      "current-season squad verification"
+    ],
+    "prefer": "AF /players?team&season paginated (free plan ~20/page) or FD team squads",
+    "avoid": "one-request-per-player",
+    "estimate": {
+      "requests": "25–40 across one or two phases",
+      "records": "400–900 field updates",
+      "storageMiB": "0.5–2"
+    },
+    "requiredApprovals": [
+      "OWNER_PHASE63C4_API_APPROVAL_TOKEN=OWNER_PHASE63C4_API_OK",
+      "OWNER_PHASE63C4_IMPORT_APPROVAL_TOKEN=OWNER_PHASE63C4_IMPORT_OK"
+    ]
+  },
+  "remainingLimitations": [
+    "Squad endpoints often omit biographies",
+    "AF coach payloads are career histories",
+    "Stadium AF 1374 remains open",
+    "New backup not recoverable until isolated restore"
+  ]
+}

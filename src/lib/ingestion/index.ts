@@ -180,6 +180,12 @@ export {
 } from "./persistence/batch-player-insert";
 
 export {
+  bulkPersistPlayers,
+  type BulkPlayerInput,
+  type BulkPlayerPersistResult,
+} from "./persistence/bulk-player-persist";
+
+export {
   PLAYER_COACH_CAPABILITY_MATRIX,
   capabilityFor,
   type CapabilityRow,

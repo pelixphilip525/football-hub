@@ -1,0 +1,694 @@
+{
+  "phase": "6.3c.2",
+  "completedAt": "2026-12-02T14:05:32.812Z",
+  "durationMs": 181761.3878,
+  "approvals": {
+    "bundesliga": "OWNER_PHASE63C1_BUNDESLIGA_CORRECTION_OK",
+    "saudi307": "OWNER_PHASE63C1_SAUDI307_CORRECTION_OK",
+    "quotaConfig": "OWNER_PHASE63C1_QUOTA_CONFIG_OK",
+    "api": "OWNER_PHASE63C2_API_OK",
+    "import": "OWNER_PHASE63C2_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES"
+  },
+  "backupPreflight": {
+    "objectKey": "postgres/2026-12-02/phase63b-post-import.dump",
+    "sha256": "f79849946e3291530b1e689c6abc449e77e7bc67ff1c234aa8e923936c6116d1",
+    "recoverable": true
+  },
+  "targets": {
+    "primary": {
+      "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "test": {
+      "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "envMutated": false
+  },
+  "before": {
+    "counts": {
+      "countries": 14,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 228,
+      "coaches": 13,
+      "player_nationalities": 0,
+      "coach_nationalities": 11,
+      "player_positions": 228,
+      "player_memberships": 228,
+      "coach_appointments": 13,
+      "external_ids": 1372,
+      "provenance": 1388,
+      "open_conflicts": 2,
+      "resolved_conflicts": 0,
+      "players_with_dob": 0,
+      "players_with_birthplace": 0,
+      "players_with_height": 0,
+      "players_with_weight": 0,
+      "players_with_foot": 0
+    },
+    "databaseBytes": 16293888
+  },
+  "after": {
+    "counts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 14,
+      "active_competitions": 13,
+      "competition_seasons": 15,
+      "clubs": 237,
+      "profiles": 237,
+      "missing_profiles": 0,
+      "stadiums": 224,
+      "participants": 253,
+      "matches": 380,
+      "scored": 380,
+      "players": 259,
+      "coaches": 17,
+      "player_nationalities": 60,
+      "coach_nationalities": 13,
+      "player_positions": 259,
+      "player_memberships": 259,
+      "coach_appointments": 17,
+      "external_ids": 1407,
+      "provenance": 1486,
+      "open_conflicts": 1,
+      "resolved_conflicts": 1,
+      "players_with_dob": 60,
+      "players_with_birthplace": 60,
+      "players_with_height": 60,
+      "players_with_weight": 60,
+      "players_with_foot": 0
+    },
+    "databaseBytes": 16474112
+  },
+  "storageGrowthBytes": 180224,
+  "externalRequests": 9,
+  "requestsByProvider": {
+    "api_football": 9
+  },
+  "failedRequests": [],
+  "restricted": [],
+  "ingestionRecords": 111,
+  "metadataBefore": {
+    "dob": 0,
+    "nationality": 0,
+    "birthplace": 0,
+    "height": 0,
+    "weight": 0,
+    "foot": 0,
+    "positions": 228
+  },
+  "metadataAfter": {
+    "dob": 60,
+    "nationality": 60,
+    "birthplace": 60,
+    "height": 60,
+    "weight": 60,
+    "foot": 0,
+    "positions": 259
+  },
+  "enrichmentOfOriginal228": {
+    "examined": 140,
+    "matchedExisting": 63,
+    "deferredHistorical": 77,
+    "updated": 63,
+    "unchanged": 0,
+    "deferred": []
+  },
+  "stages": {
+    "preflight": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "owner_approval",
+          "ok": true,
+          "message": "Explicit owner approval token required"
+        },
+        {
+          "code": "database_target",
+          "ok": true,
+          "message": "Verified database target required (got primary)"
+        },
+        {
+          "code": "durable_sql_store",
+          "ok": true,
+          "message": "Durable SqlStore required — memory fallback forbidden"
+        },
+        {
+          "code": "quota_available",
+          "ok": true,
+          "message": "Authorized quota must be available"
+        },
+        {
+          "code": "schema_constraints",
+          "ok": true,
+          "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+        },
+        {
+          "code": "provider_capability",
+          "ok": true,
+          "message": "Provider capability must be verified"
+        },
+        {
+          "code": "normalizer_ready",
+          "ok": true,
+          "message": "Normalizer readiness for api_football"
+        },
+        {
+          "code": "writers_ready",
+          "ok": true,
+          "message": "All requested entity writers are production-ready"
+        },
+        {
+          "code": "dependencies_ready",
+          "ok": true,
+          "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+        },
+        {
+          "code": "storage_protection",
+          "ok": true,
+          "message": "Storage protection / guard must pass"
+        },
+        {
+          "code": "batch_size",
+          "ok": true,
+          "message": "Batch size 100 must be <= 500"
+        },
+        {
+          "code": "max_requests",
+          "ok": true,
+          "message": "Estimated API requests 25 within max 30"
+        },
+        {
+          "code": "max_records",
+          "ok": true,
+          "message": "Estimated records 900 within max 1500"
+        },
+        {
+          "code": "backup_or_waiver",
+          "ok": true,
+          "message": "Recoverable backup + restore verification accepted"
+        },
+        {
+          "code": "backup_waiver_not_silent",
+          "ok": true,
+          "message": "Backup waiver must not be silent — token match required when approved"
+        }
+      ],
+      "primary": {
+        "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "test": {
+        "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "envUnchanged": true,
+      "storageBytes": 16293888,
+      "approvals": {
+        "bundesliga": "OWNER_PHASE63C1_BUNDESLIGA_CORRECTION_OK",
+        "saudi307": "OWNER_PHASE63C1_SAUDI307_CORRECTION_OK",
+        "quotaConfig": "OWNER_PHASE63C1_QUOTA_CONFIG_OK",
+        "api": "OWNER_PHASE63C2_API_OK",
+        "import": "OWNER_PHASE63C2_IMPORT_OK",
+        "backupDump": "YES",
+        "backupUpload": "YES"
+      }
+    },
+    "testBundesligaRehearsal": {
+      "ok": true,
+      "rolledBack": true,
+      "found": true,
+      "before": {
+        "id": "1c542f4d-e706-4fe4-9d8f-236e90324310",
+        "entity_id": "007f85a1-e602-4b30-8a02-86bbec11b9f0",
+        "country_id": "99e19179-3f13-47d8-88bc-0a3c6e5af6ce",
+        "iso2": "AT",
+        "canonical_key": "competition:bundesliga"
+      }
+    },
+    "bundesligaCorrection": {
+      "ok": true,
+      "german": {
+        "before": {
+          "id": "ecda8dc1-59a2-4863-9389-731999729d2a",
+          "entity_id": "681861b1-a2dc-4269-8445-77d8ed4172a4",
+          "slug": "bundesliga",
+          "name": "Bundesliga",
+          "country_id": "3b8104a1-ae4d-4397-af0e-af05fcbe35a6",
+          "iso2": "DE",
+          "canonical_key": "competition:de:league:male:bundesliga",
+          "registry_id": "681861b1-a2dc-4269-8445-77d8ed4172a4"
+        },
+        "after": {
+          "id": "ecda8dc1-59a2-4863-9389-731999729d2a",
+          "entity_id": "681861b1-a2dc-4269-8445-77d8ed4172a4",
+          "slug": "bundesliga",
+          "country_id": "3b8104a1-ae4d-4397-af0e-af05fcbe35a6",
+          "iso2": "DE",
+          "canonical_key": "competition:de:league:male:bundesliga"
+        },
+        "newCanonicalKey": "competition:de:league:male:bundesliga",
+        "note": "C.1 proposed competition:de:dfb:...; applied implemented identity key without guessed association"
+      },
+      "austrian": {
+        "before": {
+          "id": "aacf4956-27ad-45bb-aa23-afee2fc8b86e",
+          "entity_id": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
+          "slug": "austrian-bundesliga",
+          "country_id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+          "iso2": "AT",
+          "canonical_key": "competition:at:league:male:austrian-bundesliga"
+        },
+        "after": {
+          "id": "aacf4956-27ad-45bb-aa23-afee2fc8b86e",
+          "entity_id": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
+          "slug": "austrian-bundesliga",
+          "country_id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+          "iso2": "AT",
+          "canonical_key": "competition:at:league:male:austrian-bundesliga"
+        },
+        "newCanonicalKey": "competition:at:league:male:austrian-bundesliga",
+        "note": "C.1 proposed ...:oefb:...; applied implemented identity key without guessed association"
+      },
+      "austrianKeyUpdated": false,
+      "austrianKeyRequiresSeparateApproval": false,
+      "participants": 18,
+      "mappings": [
+        {
+          "provider_code": "football_data",
+          "external_id": "2002",
+          "entity_kind": "competition"
+        }
+      ],
+      "seasons": [
+        {
+          "id": "9baede69-fbf0-4e10-84d8-e746f4dc0f3d",
+          "name": "Bundesliga 2026/27",
+          "is_current": true,
+          "season_label": "2026/27"
+        }
+      ]
+    },
+    "saudi307": {
+      "ok": true,
+      "resolved": true,
+      "reason": "archived_duplicate_explains_conflict",
+      "evidence": {
+        "competitions": [
+          {
+            "id": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+            "entity_id": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+            "slug": "saudi-pro-league",
+            "name": "Saudi Pro League (duplicate archived)",
+            "is_archived": true,
+            "iso2": "SA"
+          },
+          {
+            "id": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+            "entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+            "slug": "pro-league",
+            "name": "Saudi Pro League",
+            "is_archived": false,
+            "iso2": "SA"
+          }
+        ],
+        "af307Mappings": [
+          {
+            "external_id": "307",
+            "canonical_entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+            "entity_kind": "competition"
+          }
+        ],
+        "seasons": [
+          {
+            "id": "b0a0e9d0-40aa-4043-ba89-f0a062ee982d",
+            "season_label": "2024",
+            "is_current": false,
+            "participants": 18
+          },
+          {
+            "id": "ce83276e-e7ed-4cbc-9db2-1222d03b9cb1",
+            "season_label": "2026",
+            "is_current": true,
+            "participants": 0
+          }
+        ],
+        "archivedMappingCount": 0,
+        "archivedSeasonCount": 0,
+        "liveOnlyActive": true,
+        "archivedClean": true,
+        "structureOk": true
+      }
+    },
+    "stadium1374": {
+      "ok": true,
+      "status": "open",
+      "note": "No merge/delete/remap — insufficient equivalence evidence (owner prohibition)",
+      "conflict": {
+        "id": "76a490eb-d40f-43ff-95b3-55197273ec58",
+        "status": "open",
+        "left_value": {
+          "externalId": "1374",
+          "canonicalEntityId": "79f237ef-8550-4511-b9e6-9281c75b0d6a"
+        },
+        "right_value": {
+          "externalId": "1374",
+          "canonicalEntityId": "411d4ab6-172a-429b-82e3-6697e8ff4564"
+        }
+      },
+      "orphan": {
+        "id": "adf9a262-0e1a-4b1c-900a-407250cab086",
+        "entity_id": "411d4ab6-172a-429b-82e3-6697e8ff4564",
+        "slug": "prince-faisal-bin-fahd-stadium",
+        "name": "Prince Faisal bin Fahd Stadium",
+        "city": "Riyadh",
+        "capacity": 28000
+      }
+    },
+    "fdQuota": {
+      "ok": true,
+      "before": {
+        "id": "4ee1fa17-756f-4328-9fea-ab1124423ecb",
+        "provider_code": "football_data",
+        "name": "shared-default",
+        "daily_limit": 100,
+        "minute_limit": 10,
+        "reset_timezone": "UTC"
+      },
+      "after": {
+        "id": "4ee1fa17-756f-4328-9fea-ab1124423ecb",
+        "provider_code": "football_data",
+        "name": "shared-default",
+        "daily_limit": 100,
+        "minute_limit": 10,
+        "reset_timezone": "UTC"
+      },
+      "usagePreserved": [
+        {
+          "usage_date": "2026-12-02",
+          "reserved_count": 9,
+          "confirmed_count": 9
+        }
+      ]
+    },
+    "enrichmentProbe": {
+      "ok": true,
+      "team": 42,
+      "season": 2024,
+      "pagePlayers": 20,
+      "totalPages": 1
+    },
+    "testEnrichRehearsal": {
+      "persist": {
+        "insertedPlayers": 1,
+        "unchangedPlayers": 0,
+        "failed": 0,
+        "insertedPositions": 0,
+        "insertedNationalities": 0,
+        "insertedMemberships": 0,
+        "insertedMappings": 1,
+        "insertedProvenance": 1,
+        "playerIds": [
+          "364cef1e-44da-4e3b-900b-b1507d9e5ef3"
+        ],
+        "deferred": [],
+        "elapsedMs": 4489.591199999995,
+        "sqlRoundTrips": 6,
+        "batchSizes": {
+          "registryInsert": 1,
+          "playerInsert": 1,
+          "positions": 0,
+          "nationalities": 0,
+          "memberships": 0,
+          "mappings": 1,
+          "provenance": 1,
+          "prefetchSlug": 1,
+          "prefetchMaps": 1
+        }
+      },
+      "enrich": {
+        "examined": 1,
+        "updatedPlayers": 1,
+        "unchangedPlayers": 0,
+        "nationalitiesInserted": 0,
+        "provenanceInserted": 1,
+        "failed": 0,
+        "deferred": [],
+        "elapsedMs": 1649.4976999999926,
+        "sqlRoundTrips": 3
+      }
+    },
+    "enrichment": {
+      "stats": {
+        "examined": 140,
+        "matched": 63,
+        "deferredHistorical": 77,
+        "clubs": {
+          "arsenal": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 6,
+            "deferredHistorical": 14
+          },
+          "manchester_city": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 8,
+            "deferredHistorical": 12
+          },
+          "liverpool": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 12,
+            "deferredHistorical": 8
+          },
+          "real_madrid": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 11,
+            "deferredHistorical": 9
+          },
+          "barcelona": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 9,
+            "deferredHistorical": 11
+          },
+          "bayern_munich": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 9,
+            "deferredHistorical": 11
+          },
+          "psg": {
+            "season": 2024,
+            "pagesFetched": 1,
+            "totalPages": 1,
+            "bios": 20,
+            "matched": 8,
+            "deferredHistorical": 12
+          }
+        }
+      },
+      "result": {
+        "examined": 63,
+        "updatedPlayers": 63,
+        "unchangedPlayers": 0,
+        "nationalitiesInserted": 63,
+        "provenanceInserted": 63,
+        "failed": 0,
+        "deferred": [],
+        "elapsedMs": 2410.9568,
+        "sqlRoundTrips": 4
+      },
+      "bulkPath": "bulkEnrichPlayers",
+      "throughputPlayersPerSec": 26.130704623160398
+    },
+    "enrichmentReplay": {
+      "examined": 50,
+      "updated": 0,
+      "unchanged": 50,
+      "sqlRoundTrips": 2
+    },
+    "alNassr": {
+      "attempted": true,
+      "testRehearsal": {
+        "inserted": 5,
+        "sqlRoundTrips": 7,
+        "elapsedMs": 2178.6147000000055
+      },
+      "bulkPersist": {
+        "path": "bulkPersistPlayers",
+        "insertedPlayers": 31,
+        "unchangedPlayers": 0,
+        "insertedMemberships": 31,
+        "insertedPositions": 31,
+        "insertedMappings": 31,
+        "insertedProvenance": 31,
+        "sqlRoundTrips": 8,
+        "batchSizes": {
+          "registryInsert": 31,
+          "playerInsert": 31,
+          "positions": 31,
+          "nationalities": 0,
+          "memberships": 31,
+          "mappings": 31,
+          "provenance": 31,
+          "prefetchSlug": 31,
+          "prefetchMaps": 31
+        },
+        "deferred": [],
+        "elapsedMs": 4092.641300000003,
+        "wallMs": 4092.6507999999885,
+        "throughputPlayersPerSec": 7.574570485813154
+      },
+      "squadPlayerCount": 31,
+      "observationDate": "2026-12-02",
+      "competitionSeasonId": null,
+      "coachPayloadCount": 4,
+      "coachesInserted": 4,
+      "appointmentsInserted": 4,
+      "ok": true,
+      "idempotentReplay": {
+        "insertedPlayers": 0,
+        "unchangedPlayers": 31,
+        "sqlRoundTrips": 2,
+        "ok": true
+      }
+    },
+    "coachAppointmentAudit": {
+      "multiOpenHeadCoachClubs": [
+        {
+          "club_slug": "al-nassr",
+          "open_count": 3,
+          "coaches": [
+            "Ricardo Gomes",
+            "Marcelo Salazar",
+            "Ange Postecoglou"
+          ],
+          "starts": [
+            "2017-08-01",
+            "2021-09-01",
+            "2026-07-01"
+          ]
+        },
+        {
+          "club_slug": "fc-barcelona",
+          "open_count": 2,
+          "coaches": [
+            "R. Sanchez",
+            "H. Flick"
+          ],
+          "starts": [
+            "2023-07-01",
+            "2024-05-01"
+          ]
+        },
+        {
+          "club_slug": "liverpool-fc",
+          "open_count": 2,
+          "coaches": [
+            "A. Slot",
+            "Andoni Iraola"
+          ],
+          "starts": [
+            "2024-06-01",
+            "2026-07-01"
+          ]
+        },
+        {
+          "club_slug": "manchester-city-fc",
+          "open_count": 2,
+          "coaches": [
+            "Guardiola",
+            "E. Maresca"
+          ],
+          "starts": [
+            "2016-07-01",
+            "2026-08-01"
+          ]
+        }
+      ],
+      "note": "No automatic closure — provider career-history noise / incomplete end dates. Separate repair approval required.",
+      "actionTaken": "none"
+    },
+    "integrity": {
+      "existingPlayersPreserved": true,
+      "clubs": 237,
+      "missingProfiles": 0,
+      "matches": 380,
+      "scored": 380,
+      "orphanNationalities": 0,
+      "orphanMemberships": 0,
+      "orphanAppointments": 0,
+      "duplicateMappings": [],
+      "alNassrSeasonMemberships": 0,
+      "germanBundesliga": {
+        "iso2": "DE",
+        "canonical_key": "competition:de:league:male:bundesliga"
+      },
+      "austrianBundesliga": {
+        "iso2": "AT",
+        "canonical_key": "competition:at:league:male:austrian-bundesliga"
+      }
+    }
+  },
+  "backup": {
+    "ok": true,
+    "objectKey": "postgres/2026-12-02/phase63c2-post-import.dump",
+    "checksumSha256": "9f85f86fe893c39f47ce3634bf5df6ac5fc3c72dba98efd136c4d81d9102cf99",
+    "byteSize": 850227,
+    "uploaded": true,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "9f85f86fe893c39f47ce3634bf5df6ac5fc3c72dba98efd136c4d81d9102cf99"
+    },
+    "backupRecoverable": true,
+    "restoreStatus": "pending_isolated_restore",
+    "restorePlan": "Create NEW empty DB on phase53-restore-verify (do not overwrite phase63b_restore or prior). Mark recoverable only after isolated restore succeeds.",
+    "restoreEvidence": "docs/ops/phase63c3a-phase63c2-restore-evidence.json"
+  },
+  "remainingLimitations": [
+    "AF free /players?team&season returns ~20 players with paging.total=1 — only 63/228 existing players matched in season 2024 pages",
+    "AF preferred_foot not available on free /players payload",
+    "165 of 228 existing players unchanged (no AF external-id hit in collected pages)",
+    "77 historical AF season-page players without existing mapping deferred (not created)",
+    "Stadium AF 1374 remains open — insufficient merge evidence",
+    "Multi-open head_coach appointments not auto-closed (incl. Al Nassr career-history noise)",
+    "New backup not marked recoverable until isolated restore",
+    "FD team enrichment unused this phase — AF exact-id path preferred; 21 of 30 request budget unused but further AF season pages would not expand beyond free-plan 20/team without alternate seasons/endpoints"
+  ],
+  "proposedPhase63c3": {
+    "scope": "~23 additional featured clubs toward ~30 total",
+    "approvals": [
+      "OWNER_PHASE63C3_API_OK",
+      "OWNER_PHASE63C3_IMPORT_OK"
+    ],
+    "estimate": "50–80 API requests across multi-phase if needed"
+  }
+}

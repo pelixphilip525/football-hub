@@ -20,7 +20,11 @@
 | 6.2 | Primary coverage completion & secondary expansion | **Complete** (19 API requests; PPL/DED current + AF 2024 secondary/Saudi; identity repair; final backup restore-verified in 6.3A) |
 | 6.3A | Data integrity + player/coach ingestion preparation | **Complete** (restore OK; competition identity; player/coach writers; TEST benchmarks; 6.3B plan only) |
 | 6.3B | First controlled player/coach import | **Complete** (7 EU clubs via AF squads/coaches; 228 players / 13 coaches; Al Nassr quarantined; FD quota exhausted) |
-| 6.3C | Player/coach coverage expansion | **Not started** (requires new owner authorization) |
+| 6.3C.1 | Integrity audit, quota root cause, multi-row persistence | **Complete** (restore OK; correction plans; bulkPersistPlayers ≥5 players/s TEST; no live API) |
+| 6.3C.2 | Player enrichment + Al Nassr observation | **Complete** (corrections + 63/228 enriched + Al Nassr 31; dump restore-verified in 6.3C.3A) |
+| 6.3C.3A | Featured club expansion Batch A (12 clubs) | **Complete** |
+| 6.3C.3B | Featured club expansion Batch B (10 clubs; 30 cumulative) | **Complete** |
+| 6.3C.4 | Player biography enrichment + coach appointment cleanup | **Not started** (requires `OWNER_PHASE63C4_*`; plan only) |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

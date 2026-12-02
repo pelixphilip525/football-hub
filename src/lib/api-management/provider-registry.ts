@@ -41,8 +41,8 @@ const PROVIDERS: ProviderRuntimeConfig[] = [
     defaultTimeoutMs: 30_000,
     maxRetries: 3,
     quotaNotes:
-      "Unverified conservative shared default for free-plan-style use. Keys sharing an account share quota.",
-    defaultDailyLimit: 10,
+      "Internal daily safety budget (not a verified provider daily entitlement). Documented free-tier signal in-repo is ~10/min. Phase 6.3C.2 raised SqlStore/code defaultDailyLimit to 100 while retaining minute_limit=10; counters must not be reset. Keys sharing an account share quota.",
+    defaultDailyLimit: 100,
     defaultMinuteLimit: 10,
     resetTimezone: "UTC",
     licensingNotes: [

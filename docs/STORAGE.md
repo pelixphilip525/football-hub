@@ -7,7 +7,7 @@
 | `football-hub-media` | Public optional | Player/coach photos, logos, stadiums, trophies, news thumbs |
 | `football-hub-assets` | Public optional | Branding, banners, animations |
 | `football-hub-history` | **Private** | Parquet archives, historical dumps |
-| `football-hub-backups` | **Private** | DB backups / recovery (Phase 6.3A: `phase62-post-repair-final.dump` restore-verified; Phase 6.3B: `phase63b-post-import.dump` uploaded, restore pending; media metadata keys prepared, no bulk media download) |
+| `football-hub-backups` | **Private** | DB backups / recovery (Phase 6.3C.3B: `phase63c3a-post-import.dump` SHA `122f9bf84c41e846540f5bdcb043ab103e599b0937f13c5f1e304324dc5e4b15` restore-verified into `football_hub_phase63c3b_restore`; `phase63c3b-post-import.dump` SHA `8e5bdab8c8f363170ca15dae70da3ae6c604d2387afe4c9b3b2d381dc1aa2025` uploaded, isolated restore pending into a NEW empty DB — do not reuse `football_hub_phase63c3a_restore` or `football_hub_phase63c3b_restore`. Prior restore DBs preserved.) |
 
 ## Client
 
