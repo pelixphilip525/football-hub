@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "approval": "OWNER_PHASE62_HISTORICAL_OK",
+  "target": {
+    "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb"
+  },
+  "before": {
+    "participants": 4,
+    "missing": 16,
+    "matches": 380,
+    "distinctTeams": 20
+  },
+  "applied": {
+    "inserted": 16,
+    "unchanged": 0,
+    "failed": 0
+  },
+  "after": {
+    "participants": 20,
+    "missing": 0,
+    "totalCompetitionParticipants": 136
+  },
+  "apiRequests": 0
+}

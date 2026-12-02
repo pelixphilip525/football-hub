@@ -1,4 +1,4 @@
-export { createDb, getDb, resetDbCache, type Db } from "./client";
+export { createDb, getDb, resetDbCache, withExplicitDb, type Db } from "./client";
 export {
   checkDirectDatabaseHealth,
   checkPooledDatabaseHealth,

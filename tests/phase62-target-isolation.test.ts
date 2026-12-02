@@ -24,6 +24,23 @@ describe("phase 6.2 database target isolation", () => {
     }
   });
 
+  it("allows phase62 restore database name on restore branch", () => {
+    const gate = assertRestoreTargetGate({
+      DATABASE_DIRECT_URL:
+        "postgresql://u:p@ep-blue-frog.example.neon.tech/neondb?sslmode=require",
+      TEST_DATABASE_DIRECT_URL:
+        "postgresql://u:p@ep-dark-tooth.example.neon.tech/neondb?sslmode=require",
+      RESTORE_DATABASE_DIRECT_URL:
+        "postgresql://u:p@ep-tiny-waterfall.example.neon.tech/neondb?sslmode=require",
+      RESTORE_NEON_BRANCH_NAME: "phase53-restore-verify",
+      RESTORE_DATABASE_NAME: "football_hub_phase62_restore",
+    });
+    expect(gate.ok).toBe(true);
+    if (gate.ok) {
+      expect(gate.expectedDatabaseName).toBe("football_hub_phase62_restore");
+    }
+  });
+
   it("rejects unknown restore database names", () => {
     const gate = assertRestoreTargetGate({
       DATABASE_DIRECT_URL:

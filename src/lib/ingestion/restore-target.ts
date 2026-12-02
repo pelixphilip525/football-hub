@@ -68,6 +68,7 @@ export function assertRestoreTargetGate(
   const ALLOWED_RESTORE_DATABASES = new Set([
     "football_hub_restore_verify",
     "football_hub_phase611_restore",
+    "football_hub_phase62_restore",
   ]);
 
   if (!restoreAdmin) {

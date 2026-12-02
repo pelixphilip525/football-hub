@@ -1,0 +1,1170 @@
+{
+  "phase": "6.2",
+  "completedAt": "2026-12-02T02:33:33.106Z",
+  "approvals": {
+    "api": "OWNER_PHASE62_API_OK",
+    "import": "OWNER_PHASE62_IMPORT_OK",
+    "historicalSeparate": "OWNER_PHASE62_HISTORICAL_OK via phase62-historical-participation-apply"
+  },
+  "targets": {
+    "primary": {
+      "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "test": {
+      "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "envMutated": false
+  },
+  "budgets": {
+    "maxRequests": 40,
+    "maxRecords": 1500,
+    "maxStorageBytes": 10485760,
+    "requestsUsed": 19,
+    "requestsRemaining": 21,
+    "recordsUsed": 758,
+    "recordsRemaining": 742,
+    "storageGrowthBytes": 98304
+  },
+  "requestLog": [
+    {
+      "provider": "api_football",
+      "path": "/leagues?id=307",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=307&season=2025",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/PPL/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/DED/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/leagues?country=Turkey",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/leagues?country=Scotland",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=179&season=2026",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/leagues?country=Belgium",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=144&season=2026",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/leagues?country=Austria",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=218&season=2026",
+      "cacheHit": false
+    }
+  ],
+  "requestsByProvider": {
+    "api_football": 9,
+    "football_data": 3
+  },
+  "failedRequests": [
+    {
+      "provider": "api_football",
+      "path": "/teams?league=307&season=2025",
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+      "errorClass": "provider_error"
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=179&season=2026",
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=144&season=2026",
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=218&season=2026",
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+    }
+  ],
+  "restricted": [
+    {
+      "provider": "api_football",
+      "path": "/teams?league=307&season=2025",
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+      "errorClass": "provider_error",
+      "competition": "Saudi Pro League",
+      "leagueId": 307,
+      "requestedSeason": 2025,
+      "note": "Do not retry restricted endpoint; do not rotate credentials"
+    },
+    {
+      "provider": "api_football",
+      "competition": "Premiership",
+      "competitionId": 179,
+      "requestedSeason": 2026,
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+      "coverageGap": true
+    },
+    {
+      "provider": "api_football",
+      "competition": "Jupiler Pro League",
+      "competitionId": 144,
+      "requestedSeason": 2026,
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+      "coverageGap": true
+    },
+    {
+      "provider": "api_football",
+      "competition": "Bundesliga",
+      "competitionId": 218,
+      "requestedSeason": 2026,
+      "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}",
+      "coverageGap": true
+    }
+  ],
+  "counters": {
+    "inserted": 456,
+    "updated": 0,
+    "unchanged": 22,
+    "rejected": 0,
+    "deferred": 0,
+    "conflicts": 0,
+    "ingestionRecords": 252
+  },
+  "stages": {
+    "preflight": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "owner_approval",
+          "ok": true,
+          "message": "Explicit owner approval token required"
+        },
+        {
+          "code": "database_target",
+          "ok": true,
+          "message": "Verified database target required (got primary)"
+        },
+        {
+          "code": "durable_sql_store",
+          "ok": true,
+          "message": "Durable SqlStore required — memory fallback forbidden"
+        },
+        {
+          "code": "quota_available",
+          "ok": true,
+          "message": "Authorized quota must be available"
+        },
+        {
+          "code": "schema_constraints",
+          "ok": true,
+          "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+        },
+        {
+          "code": "provider_capability",
+          "ok": true,
+          "message": "Provider capability must be verified"
+        },
+        {
+          "code": "normalizer_ready",
+          "ok": true,
+          "message": "Normalizer readiness for football_data"
+        },
+        {
+          "code": "writers_ready",
+          "ok": true,
+          "message": "All requested entity writers are production-ready"
+        },
+        {
+          "code": "dependencies_ready",
+          "ok": true,
+          "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+        },
+        {
+          "code": "storage_protection",
+          "ok": true,
+          "message": "Storage protection / guard must pass"
+        },
+        {
+          "code": "batch_size",
+          "ok": true,
+          "message": "Batch size 40 must be <= 100"
+        },
+        {
+          "code": "max_requests",
+          "ok": true,
+          "message": "Estimated API requests 20 within max 40"
+        },
+        {
+          "code": "max_records",
+          "ok": true,
+          "message": "Estimated records 650 within max 1500"
+        },
+        {
+          "code": "backup_or_waiver",
+          "ok": true,
+          "message": "Recoverable backup + restore verification accepted"
+        },
+        {
+          "code": "backup_waiver_not_silent",
+          "ok": true,
+          "message": "Backup waiver must not be silent — token match required when approved"
+        }
+      ],
+      "primary": {
+        "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "test": {
+        "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+        "database": "neondb"
+      },
+      "restoreEvidenceOk": true,
+      "baseline": {
+        "countries": 12,
+        "regions": 2,
+        "competitions": 7,
+        "competition_seasons": 8,
+        "club_identities": 120,
+        "club_profiles": 120,
+        "missing_club_profiles": 0,
+        "stadiums": 113,
+        "participants": 136,
+        "matches": 380,
+        "full_time_scores": 380,
+        "external_ids": 765,
+        "provenance": 768,
+        "conflicts": 0,
+        "duplicate_club_profiles": 0,
+        "orphan_club_profiles": 0,
+        "invalid_stadium_fks": 0
+      },
+      "histParticipationAlreadyApplied": true,
+      "storageBytes": 14827520,
+      "storageLevel": "ok",
+      "projectedGrowthOk": true,
+      "envUnchanged": true,
+      "externalRequests": 0,
+      "remainingRequestBudget": 40
+    },
+    "saudi_probe": {
+      "startedAt": "2026-12-02T01:55:35.527Z",
+      "requestsBefore": 0,
+      "leagueIdentity": {
+        "id": 307,
+        "name": "Pro League",
+        "type": "League",
+        "logo": "https://media.api-sports.io/football/leagues/307.png"
+      },
+      "availableSeasons": [
+        {
+          "year": 2016,
+          "current": false
+        },
+        {
+          "year": 2017,
+          "current": false
+        },
+        {
+          "year": 2018,
+          "current": false
+        },
+        {
+          "year": 2019,
+          "current": false
+        },
+        {
+          "year": 2020,
+          "current": false
+        },
+        {
+          "year": 2021,
+          "current": false
+        },
+        {
+          "year": 2022,
+          "current": false
+        },
+        {
+          "year": 2023,
+          "current": false
+        },
+        {
+          "year": 2024,
+          "current": false
+        },
+        {
+          "year": 2025,
+          "current": false
+        },
+        {
+          "year": 2026,
+          "current": true
+        }
+      ],
+      "teams_2025": {
+        "ok": false,
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      },
+      "stoppedOnRestriction": true,
+      "requestsAfter": 2,
+      "remainingRequestBudget": 38
+    },
+    "saudi_import": {
+      "skipped": true,
+      "reason": "no_valid_teams_payload",
+      "coverageIncomplete": true
+    },
+    "fd_competitions": {
+      "ok": true
+    },
+    "fd_PPL": {
+      "teamCountFromProvider": 18,
+      "season": "2026/27",
+      "test": {
+        "ok": true,
+        "season": "2026/27",
+        "teamCountFromProvider": 18,
+        "clubs": 18,
+        "stadiums": 18,
+        "participations": 18,
+        "counters": {
+          "inserted": 62,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 63
+        },
+        "durationMs": 139701.3187,
+        "competitionId": "ca55f43f-a643-48e9-b06d-86db0394cdc1",
+        "seasonId": "c6a3158c-c881-4ef6-ad70-65375346db0a"
+      },
+      "testProfileCheck": {
+        "clubs": 28,
+        "profiles": 28,
+        "missing": 0
+      },
+      "production": {
+        "ok": true,
+        "season": "2026/27",
+        "teamCountFromProvider": 18,
+        "clubs": 18,
+        "stadiums": 18,
+        "participations": 18,
+        "counters": {
+          "inserted": 56,
+          "updated": 0,
+          "unchanged": 7,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 63
+        },
+        "durationMs": 124647.6936,
+        "competitionId": "aeeb9399-8ab8-4db4-88ea-9e31383ba4be",
+        "seasonId": "654c453b-dd17-48f0-99e4-e7c39950a5ca"
+      },
+      "requestsConsumed": 4,
+      "remainingRequestBudget": 36,
+      "recordsShared": {
+        "inserted": 118,
+        "updated": 0,
+        "unchanged": 8,
+        "rejected": 0,
+        "deferred": 0,
+        "conflicts": 0,
+        "ingestionRecords": 126
+      }
+    },
+    "fd_DED": {
+      "teamCountFromProvider": 18,
+      "season": "2026/27",
+      "test": {
+        "ok": true,
+        "season": "2026/27",
+        "teamCountFromProvider": 18,
+        "clubs": 18,
+        "stadiums": 18,
+        "participations": 18,
+        "counters": {
+          "inserted": 56,
+          "updated": 0,
+          "unchanged": 7,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 63
+        },
+        "durationMs": 190369.99570000003,
+        "competitionId": "b1ec6a65-32d8-41ad-b36a-08bb409da85d",
+        "seasonId": "621da3db-b484-41c4-8a15-0629ddceeeac"
+      },
+      "testProfileCheck": {
+        "clubs": 46,
+        "profiles": 46,
+        "missing": 0
+      },
+      "production": {
+        "ok": true,
+        "season": "2026/27",
+        "teamCountFromProvider": 18,
+        "clubs": 18,
+        "stadiums": 18,
+        "participations": 18,
+        "counters": {
+          "inserted": 56,
+          "updated": 0,
+          "unchanged": 7,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 63
+        },
+        "durationMs": 125178.4644,
+        "competitionId": "aeb88cef-da43-4b59-9be0-1a824f9883b8",
+        "seasonId": "ad3cc6ae-606d-4a75-9ba1-fb8a0e75d113"
+      },
+      "requestsConsumed": 5,
+      "remainingRequestBudget": 35,
+      "recordsShared": {
+        "inserted": 230,
+        "updated": 0,
+        "unchanged": 22,
+        "rejected": 0,
+        "deferred": 0,
+        "conflicts": 0,
+        "ingestionRecords": 252
+      }
+    },
+    "remaining_secondary": {
+      "super_lig": {
+        "ok": false,
+        "message": "competition not found in country leagues payload",
+        "country": "Turkey",
+        "nameHint": "Super Lig",
+        "leaguesReturned": 11,
+        "alternativePermittedSource": null,
+        "coverageGap": true
+      },
+      "scottish_premiership": {
+        "ok": true,
+        "competitionId": 179,
+        "competitionName": "Premiership",
+        "requestedSeason": 2026,
+        "seasonsSample": [
+          {
+            "year": 2024,
+            "current": false
+          },
+          {
+            "year": 2025,
+            "current": false
+          },
+          {
+            "year": 2026,
+            "current": true
+          }
+        ],
+        "teams": {
+          "ok": false,
+          "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+        }
+      },
+      "belgian_pro_league": {
+        "ok": true,
+        "competitionId": 144,
+        "competitionName": "Jupiler Pro League",
+        "requestedSeason": 2026,
+        "seasonsSample": [
+          {
+            "year": 2024,
+            "current": false
+          },
+          {
+            "year": 2025,
+            "current": false
+          },
+          {
+            "year": 2026,
+            "current": true
+          }
+        ],
+        "teams": {
+          "ok": false,
+          "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+        }
+      },
+      "austrian_bundesliga": {
+        "ok": true,
+        "competitionId": 218,
+        "competitionName": "Bundesliga",
+        "requestedSeason": 2026,
+        "seasonsSample": [
+          {
+            "year": 2024,
+            "current": false
+          },
+          {
+            "year": 2025,
+            "current": false
+          },
+          {
+            "year": 2026,
+            "current": true
+          }
+        ],
+        "teams": {
+          "ok": false,
+          "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+        }
+      }
+    },
+    "final_audit": {
+      "before": {
+        "countries": 12,
+        "regions": 2,
+        "competitions": 7,
+        "competition_seasons": 8,
+        "club_identities": 120,
+        "club_profiles": 120,
+        "missing_club_profiles": 0,
+        "stadiums": 113,
+        "participants": 136,
+        "matches": 380,
+        "full_time_scores": 380,
+        "external_ids": 765,
+        "provenance": 768,
+        "conflicts": 0,
+        "duplicate_club_profiles": 0,
+        "orphan_club_profiles": 0,
+        "invalid_stadium_fks": 0
+      },
+      "after": {
+        "countries": 12,
+        "regions": 2,
+        "competitions": 9,
+        "competition_seasons": 10,
+        "club_identities": 156,
+        "club_profiles": 156,
+        "missing_club_profiles": 0,
+        "stadiums": 149,
+        "participants": 172,
+        "matches": 380,
+        "full_time_scores": 380,
+        "external_ids": 877,
+        "provenance": 894,
+        "conflicts": 0,
+        "duplicate_club_profiles": 0,
+        "orphan_club_profiles": 0,
+        "invalid_stadium_fks": 0
+      },
+      "storageBytesBefore": 14827520,
+      "storageBytesAfter": 14925824,
+      "storageGrowthBytes": 98304,
+      "storageGrowthMiB": 0.0938,
+      "withinStorageBudget": true,
+      "perCompetition": [
+        {
+          "competitionSlug": "bundesliga",
+          "competitionCode": "BL1",
+          "competitionName": "Bundesliga",
+          "seasonLabel": "2026/27",
+          "participantClubs": 18,
+          "clubRows": 18
+        },
+        {
+          "competitionSlug": "campeonato-brasileiro-s-rie-a",
+          "competitionCode": "BSA",
+          "competitionName": "Campeonato Brasileiro Série A",
+          "seasonLabel": "2026",
+          "participantClubs": 20,
+          "clubRows": 20
+        },
+        {
+          "competitionSlug": "eredivisie",
+          "competitionCode": "DED",
+          "competitionName": "Eredivisie",
+          "seasonLabel": "2026/27",
+          "participantClubs": 18,
+          "clubRows": 18
+        },
+        {
+          "competitionSlug": "ligue-1",
+          "competitionCode": "FL1",
+          "competitionName": "Ligue 1",
+          "seasonLabel": "2026/27",
+          "participantClubs": 18,
+          "clubRows": 18
+        },
+        {
+          "competitionSlug": "premier-league",
+          "competitionCode": "PL",
+          "competitionName": "Premier League",
+          "seasonLabel": "2024/25",
+          "participantClubs": 20,
+          "clubRows": 20
+        },
+        {
+          "competitionSlug": "premier-league",
+          "competitionCode": "PL",
+          "competitionName": "Premier League",
+          "seasonLabel": "2026/27",
+          "participantClubs": 20,
+          "clubRows": 20
+        },
+        {
+          "competitionSlug": "primeira-liga",
+          "competitionCode": "PPL",
+          "competitionName": "Primeira Liga",
+          "seasonLabel": "2026/27",
+          "participantClubs": 18,
+          "clubRows": 18
+        },
+        {
+          "competitionSlug": "primera-division",
+          "competitionCode": "PD",
+          "competitionName": "Primera Division",
+          "seasonLabel": "2026/27",
+          "participantClubs": 20,
+          "clubRows": 20
+        },
+        {
+          "competitionSlug": "pro-league",
+          "competitionCode": "SPL",
+          "competitionName": "Pro League",
+          "seasonLabel": "2026",
+          "participantClubs": 0,
+          "clubRows": 0
+        },
+        {
+          "competitionSlug": "serie-a",
+          "competitionCode": "SA",
+          "competitionName": "Serie A",
+          "seasonLabel": "2026/27",
+          "participantClubs": 20,
+          "clubRows": 20
+        }
+      ],
+      "websiteStadiumCity": {
+        "clubs": 156,
+        "withWebsite": 151,
+        "withStadium": 152,
+        "withCity": 0
+      },
+      "matchesPreserved": true,
+      "scoresPreserved": true,
+      "missingClubProfiles": 0,
+      "duplicateClubProfiles": 0,
+      "orphanClubProfiles": 0,
+      "invalidStadiumFks": 0
+    }
+  },
+  "timing": {
+    "totalDurationMs": 697474.2415,
+    "apiWaitMs": 9818.948800000131,
+    "normalizeMs": 0.009600000041245949,
+    "identityMs": 212460.4206999996,
+    "persistMs": 390784.8589000002,
+    "clubsPersisted": 72,
+    "clubsPerSecond": 0.184,
+    "ingestionRecordsPerSecond": 0.361
+  },
+  "backup": {
+    "ok": true,
+    "objectKey": "postgres/2026-12-02/phase62-post-repair-final.dump",
+    "checksumSha256": "6fe61cdabc282973388e56d316a5e4ee380330d5c0af35fb6bfb04677128f85e",
+    "byteSize": 704433,
+    "uploaded": true,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "6fe61cdabc282973388e56d316a5e4ee380330d5c0af35fb6bfb04677128f85e"
+    },
+    "backupRecoverable": false,
+    "restorePlan": "Isolated restore on a new DB name; do not overwrite prior restore DBs. Mark recoverable only after restore succeeds."
+  },
+  "finalCounts": {
+    "countries": 12,
+    "regions": 2,
+    "competitions": 14,
+    "competition_seasons": 15,
+    "club_identities": 237,
+    "club_profiles": 237,
+    "missing_club_profiles": 0,
+    "stadiums": 224,
+    "participants": 253,
+    "matches": 380,
+    "full_time_scores": 380,
+    "external_ids": 1124,
+    "provenance": 1147,
+    "conflicts": 2,
+    "duplicate_club_profiles": 0,
+    "orphan_club_profiles": 0,
+    "invalid_stadium_fks": 0
+  },
+  "perCompetitionCoverage": [
+    {
+      "competitionSlug": "austrian-bundesliga",
+      "competitionCode": "AT1",
+      "competitionName": "Austrian Bundesliga",
+      "seasonLabel": "2024",
+      "participantClubs": 12,
+      "clubRows": 12
+    },
+    {
+      "competitionSlug": "bundesliga",
+      "competitionCode": "BL1",
+      "competitionName": "Bundesliga",
+      "seasonLabel": "2026/27",
+      "participantClubs": 18,
+      "clubRows": 18
+    },
+    {
+      "competitionSlug": "campeonato-brasileiro-s-rie-a",
+      "competitionCode": "BSA",
+      "competitionName": "Campeonato Brasileiro Série A",
+      "seasonLabel": "2026",
+      "participantClubs": 20,
+      "clubRows": 20
+    },
+    {
+      "competitionSlug": "eredivisie",
+      "competitionCode": "DED",
+      "competitionName": "Eredivisie",
+      "seasonLabel": "2026/27",
+      "participantClubs": 18,
+      "clubRows": 18
+    },
+    {
+      "competitionSlug": "jupiler-pro-league",
+      "competitionCode": "BE1",
+      "competitionName": "Jupiler Pro League",
+      "seasonLabel": "2024",
+      "participantClubs": 17,
+      "clubRows": 17
+    },
+    {
+      "competitionSlug": "ligue-1",
+      "competitionCode": "FL1",
+      "competitionName": "Ligue 1",
+      "seasonLabel": "2026/27",
+      "participantClubs": 18,
+      "clubRows": 18
+    },
+    {
+      "competitionSlug": "premier-league",
+      "competitionCode": "PL",
+      "competitionName": "Premier League",
+      "seasonLabel": "2024/25",
+      "participantClubs": 20,
+      "clubRows": 20
+    },
+    {
+      "competitionSlug": "premier-league",
+      "competitionCode": "PL",
+      "competitionName": "Premier League",
+      "seasonLabel": "2026/27",
+      "participantClubs": 20,
+      "clubRows": 20
+    },
+    {
+      "competitionSlug": "premiership",
+      "competitionCode": "SPL_SCO",
+      "competitionName": "Premiership",
+      "seasonLabel": "2024",
+      "participantClubs": 15,
+      "clubRows": 15
+    },
+    {
+      "competitionSlug": "primeira-liga",
+      "competitionCode": "PPL",
+      "competitionName": "Primeira Liga",
+      "seasonLabel": "2026/27",
+      "participantClubs": 18,
+      "clubRows": 18
+    },
+    {
+      "competitionSlug": "primera-division",
+      "competitionCode": "PD",
+      "competitionName": "Primera Division",
+      "seasonLabel": "2026/27",
+      "participantClubs": 20,
+      "clubRows": 20
+    },
+    {
+      "competitionSlug": "pro-league",
+      "competitionCode": "SPL",
+      "competitionName": "Saudi Pro League",
+      "seasonLabel": "2024",
+      "participantClubs": 18,
+      "clubRows": 18
+    },
+    {
+      "competitionSlug": "pro-league",
+      "competitionCode": "SPL",
+      "competitionName": "Saudi Pro League",
+      "seasonLabel": "2026",
+      "participantClubs": 0,
+      "clubRows": 0
+    },
+    {
+      "competitionSlug": "serie-a",
+      "competitionCode": "SA",
+      "competitionName": "Serie A",
+      "seasonLabel": "2026/27",
+      "participantClubs": 20,
+      "clubRows": 20
+    },
+    {
+      "competitionSlug": "super-lig",
+      "competitionCode": "TR1",
+      "competitionName": "Süper Lig",
+      "seasonLabel": "2024",
+      "participantClubs": 19,
+      "clubRows": 19
+    }
+  ],
+  "metaCoverage": {
+    "clubs": 237,
+    "withWebsite": 151,
+    "withStadium": 233,
+    "withCity": 81
+  },
+  "followup": {
+    "completedAt": "2026-12-02T02:17:34.382Z",
+    "requestsUsedTotal": 16,
+    "requestsAdded": 4,
+    "recordsUsedTotal": 482,
+    "recordsAdded": 230,
+    "requestLog": [
+      {
+        "provider": "api_football",
+        "path": "/teams?league=307&season=2026",
+        "cacheHit": false
+      },
+      {
+        "provider": "api_football",
+        "path": "/teams?league=307&season=2024",
+        "cacheHit": false
+      },
+      {
+        "provider": "api_football",
+        "path": "/teams?league=203&season=2026",
+        "cacheHit": false
+      },
+      {
+        "provider": "api_football",
+        "path": "/teams?league=203&season=2024",
+        "cacheHit": false
+      }
+    ],
+    "failedRequests": [
+      {
+        "provider": "api_football",
+        "path": "/teams?league=307&season=2026",
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      },
+      {
+        "provider": "api_football",
+        "path": "/teams?league=203&season=2026",
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      }
+    ],
+    "stages": {
+      "saudi_teams_2026": {
+        "ok": false,
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      },
+      "saudi_teams_2024": {
+        "ok": true,
+        "fromCache": false,
+        "teamCount": 18
+      },
+      "saudi_test": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 18,
+        "clubs": 18,
+        "stadiums": 18,
+        "participations": 18,
+        "priorityHits": [
+          "Al Ahli",
+          "Al Fateh",
+          "Al Hilal",
+          "Al Ettifaq",
+          "Al Ittihad",
+          "Al Nassr",
+          "Al Shabab"
+        ],
+        "counters": {
+          "inserted": 55,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 56
+        }
+      },
+      "saudi_production": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 18,
+        "clubs": 18,
+        "stadiums": 18,
+        "participations": 18,
+        "priorityHits": [
+          "Al Ahli",
+          "Al Fateh",
+          "Al Hilal",
+          "Al Ettifaq",
+          "Al Ittihad",
+          "Al Nassr",
+          "Al Shabab"
+        ],
+        "counters": {
+          "inserted": 55,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 56
+        }
+      },
+      "super_lig_teams_2026": {
+        "ok": false,
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      },
+      "super_lig_teams_2024": {
+        "ok": true,
+        "teamCount": 19
+      },
+      "super_lig_test": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 19,
+        "clubs": 19,
+        "stadiums": 19,
+        "participations": 19,
+        "priorityHits": [],
+        "counters": {
+          "inserted": 58,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 59
+        }
+      },
+      "super_lig_production": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 19,
+        "clubs": 19,
+        "stadiums": 19,
+        "participations": 19,
+        "priorityHits": [],
+        "counters": {
+          "inserted": 58,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 59
+        }
+      }
+    },
+    "finalCounts": {
+      "countries": 12,
+      "regions": 2,
+      "competitions": 11,
+      "competition_seasons": 12,
+      "club_identities": 193,
+      "club_profiles": 193,
+      "missing_club_profiles": 0,
+      "stadiums": 184,
+      "participants": 209,
+      "matches": 380,
+      "full_time_scores": 380,
+      "external_ids": 988,
+      "provenance": 1009,
+      "conflicts": 2,
+      "duplicate_club_profiles": 0,
+      "orphan_club_profiles": 0,
+      "invalid_stadium_fks": 0
+    }
+  },
+  "followupRemaining": {
+    "completedAt": "2026-12-02T02:30:18.043Z",
+    "requestsUsedTotal": 19,
+    "recordsUsedTotal": 758,
+    "recordsAdded": 276,
+    "requestLog": [
+      {
+        "provider": "api_football",
+        "path": "/teams?league=179&season=2024",
+        "cacheHit": false
+      },
+      {
+        "provider": "api_football",
+        "path": "/teams?league=144&season=2024",
+        "cacheHit": false
+      },
+      {
+        "provider": "api_football",
+        "path": "/teams?league=218&season=2024",
+        "cacheHit": false
+      }
+    ],
+    "failedRequests": [],
+    "stages": {
+      "scottish_premiership_test": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 15,
+        "clubs": 15,
+        "stadiums": 15,
+        "participations": 15,
+        "counters": {
+          "inserted": 47,
+          "updated": 0,
+          "unchanged": 0,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 47
+        }
+      },
+      "scottish_premiership_production": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 15,
+        "clubs": 15,
+        "stadiums": 15,
+        "participations": 15,
+        "counters": {
+          "inserted": 47,
+          "updated": 0,
+          "unchanged": 0,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 47
+        }
+      },
+      "belgian_pro_league_test": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 17,
+        "clubs": 17,
+        "stadiums": 17,
+        "participations": 17,
+        "counters": {
+          "inserted": 52,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 53
+        }
+      },
+      "belgian_pro_league_production": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 17,
+        "clubs": 17,
+        "stadiums": 17,
+        "participations": 17,
+        "counters": {
+          "inserted": 52,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 53
+        }
+      },
+      "austrian_bundesliga_test": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 12,
+        "clubs": 12,
+        "stadiums": 12,
+        "participations": 12,
+        "counters": {
+          "inserted": 37,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 38
+        }
+      },
+      "austrian_bundesliga_production": {
+        "ok": true,
+        "seasonYear": 2024,
+        "teamCountFromProvider": 12,
+        "clubs": 12,
+        "stadiums": 12,
+        "participations": 12,
+        "counters": {
+          "inserted": 37,
+          "updated": 0,
+          "unchanged": 1,
+          "rejected": 0,
+          "deferred": 0,
+          "conflicts": 0,
+          "ingestionRecords": 38
+        }
+      }
+    },
+    "storageBytesBefore": 15114240,
+    "storageBytesAfter": 15327232,
+    "storageGrowthBytes": 212992
+  },
+  "identityRepair": {
+    "evidence": "docs/ops/phase62-competition-identity-repair.json",
+    "germanBundesligaRestored": true,
+    "austrianBundesligaSplit": true,
+    "saudiDuplicateArchived": true,
+    "superLigSlugNormalized": "super-lig"
+  },
+  "storageBytesFinal": 15327232
+}

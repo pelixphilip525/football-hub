@@ -1,8 +1,92 @@
-/** Phase 6.2 proposed competition scope — planning only until owner approval. */
+/** Phase 6.2 execution scope and hard budgets. */
 
-export const PHASE62_PROPOSED_MAX_EXTERNAL_REQUESTS = 40;
-export const PHASE62_PROPOSED_MAX_RECORDS = 1500;
-export const PHASE62_PROPOSED_MAX_STORAGE_BYTES = 10 * 1024 * 1024;
+export const PHASE62_MAX_EXTERNAL_REQUESTS = 40;
+export const PHASE62_MAX_RECORDS = 1500;
+export const PHASE62_MAX_STORAGE_BYTES = 10 * 1024 * 1024;
+
+/** @deprecated alias — use PHASE62_MAX_* */
+export const PHASE62_PROPOSED_MAX_EXTERNAL_REQUESTS = PHASE62_MAX_EXTERNAL_REQUESTS;
+export const PHASE62_PROPOSED_MAX_RECORDS = PHASE62_MAX_RECORDS;
+export const PHASE62_PROPOSED_MAX_STORAGE_BYTES = PHASE62_MAX_STORAGE_BYTES;
+
+export const PHASE62_BACKUP_OBJECT_KEY =
+  "postgres/2026-12-02/phase611-post-repair.dump";
+export const PHASE62_BACKUP_SHA256 =
+  "b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91";
+
+export const FD_SECONDARY_LEAGUES = [
+  { code: "PPL", name: "Primeira Liga", countryIso2: "PT" },
+  { code: "DED", name: "Eredivisie", countryIso2: "NL" },
+] as const;
+
+export const FD_SECONDARY_CODES = ["PPL", "DED"] as const;
+
+export const AF_SAUDI = {
+  leagueId: 307,
+  name: "Saudi Pro League",
+  countryIso2: "SA",
+  shortName: "SPL",
+  seasonProbeOrder: [2025, 2026] as const,
+  priorityClubNameHints: [
+    "Al Nassr",
+    "Al Hilal",
+    "Al Ittihad",
+    "Al Ahli",
+    "Al Shabab",
+    "Al Ettifaq",
+    "Al Taawoun",
+    "Al Fateh",
+  ],
+} as const;
+
+export const EXPECTED_BASELINE_COUNTS = {
+  countries: 12,
+  regions: 2,
+  competitions: 7,
+  competitionSeasons: 8,
+  clubIdentities: 120,
+  clubProfiles: 120,
+  missingClubProfiles: 0,
+  participation: 120,
+  stadiums: 113,
+  matches: 380,
+  fullTimeScores: 380,
+  externalMappings: 765,
+} as const;
+
+/** Countries that may need ensuring before secondary imports (already likely present). */
+export const PHASE62_COUNTRIES = [
+  { iso2: "PT", iso3: "PRT", name: "Portugal" },
+  { iso2: "NL", iso3: "NLD", name: "Netherlands" },
+  { iso2: "SA", iso3: "SAU", name: "Saudi Arabia" },
+  { iso2: "TR", iso3: "TUR", name: "Türkiye" },
+  { iso2: "BE", iso3: "BEL", name: "Belgium" },
+  { iso2: "AT", iso3: "AUT", name: "Austria" },
+  { iso2: "GB", iso3: "GBR", name: "United Kingdom" },
+] as const;
+
+/** AF league search hints for unverified secondary leagues (bounded probes). */
+export const AF_SECONDARY_PROBES = [
+  { key: "super_lig", country: "Turkey", nameHint: "Super Lig", expectedClubsApprox: 18 },
+  {
+    key: "scottish_premiership",
+    country: "Scotland",
+    nameHint: "Premiership",
+    expectedClubsApprox: 12,
+  },
+  {
+    key: "belgian_pro_league",
+    country: "Belgium",
+    nameHint: "Pro League",
+    expectedClubsApprox: 16,
+  },
+  {
+    key: "austrian_bundesliga",
+    country: "Austria",
+    nameHint: "Bundesliga",
+    expectedClubsApprox: 12,
+  },
+] as const;
 
 /** FD free-tier competitions already observed in cached fd_competitions.json */
 export const FD_SECONDARY_CONFIRMED = [

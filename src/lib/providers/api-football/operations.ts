@@ -41,13 +41,14 @@ export function createApiFootballClient(engine: ApiEngine) {
       (errors && typeof errors === "object" && Object.keys(errors).length > 0);
     if (hasErrors) {
       const detail = Array.isArray(errors)
-        ? `count=${errors.length}`
-        : `keys=${Object.keys(errors as object).join(",")}`;
+        ? JSON.stringify(errors).slice(0, 500)
+        : JSON.stringify(errors).slice(0, 500);
       return {
         ok: false as const,
         errorClass: "provider_error" as const,
-        message: `API-Football returned errors payload (${detail})`,
+        message: `API-Football returned errors payload: ${detail}`,
         retryable: false,
+        errors,
       };
     }
     return result;

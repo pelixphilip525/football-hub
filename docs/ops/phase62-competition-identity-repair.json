@@ -1,0 +1,221 @@
+{
+  "ok": true,
+  "report": {
+    "germanRestored": {
+      "id": "ecda8dc1-59a2-4863-9389-731999729d2a",
+      "shortName": "BL1"
+    },
+    "austrian": {
+      "competitionId": "aacf4956-27ad-45bb-aa23-afee2fc8b86e",
+      "seasonId": "7916c744-9e63-4137-91c6-f7d4bf5ff2aa",
+      "participantsMoved": true
+    },
+    "germanSeasonsAfter": [
+      {
+        "label": "2026/27",
+        "n": 18
+      }
+    ],
+    "saudiBefore": [
+      {
+        "id": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+        "entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+        "slug": "pro-league",
+        "short_name": "SPL",
+        "name": "Pro League"
+      },
+      {
+        "id": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+        "entity_id": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+        "slug": "saudi-pro-league",
+        "short_name": "SPL",
+        "name": "Saudi Pro League"
+      }
+    ],
+    "saudiConsolidation": {
+      "canonicalId": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+      "duplicateId": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+      "seasonsMoved": 1
+    },
+    "after": {
+      "competitions": [
+        {
+          "short_name": "AT1",
+          "name": "Austrian Bundesliga",
+          "slug": "austrian-bundesliga",
+          "is_archived": false
+        },
+        {
+          "short_name": "BL1",
+          "name": "Bundesliga",
+          "slug": "bundesliga",
+          "is_archived": false
+        },
+        {
+          "short_name": "BSA",
+          "name": "Campeonato Brasileiro Série A",
+          "slug": "campeonato-brasileiro-s-rie-a",
+          "is_archived": false
+        },
+        {
+          "short_name": "DED",
+          "name": "Eredivisie",
+          "slug": "eredivisie",
+          "is_archived": false
+        },
+        {
+          "short_name": "BE1",
+          "name": "Jupiler Pro League",
+          "slug": "jupiler-pro-league",
+          "is_archived": false
+        },
+        {
+          "short_name": "FL1",
+          "name": "Ligue 1",
+          "slug": "ligue-1",
+          "is_archived": false
+        },
+        {
+          "short_name": "PL",
+          "name": "Premier League",
+          "slug": "premier-league",
+          "is_archived": false
+        },
+        {
+          "short_name": "SPL_SCO",
+          "name": "Premiership",
+          "slug": "premiership",
+          "is_archived": false
+        },
+        {
+          "short_name": "PPL",
+          "name": "Primeira Liga",
+          "slug": "primeira-liga",
+          "is_archived": false
+        },
+        {
+          "short_name": "PD",
+          "name": "Primera Division",
+          "slug": "primera-division",
+          "is_archived": false
+        },
+        {
+          "short_name": "SPL",
+          "name": "Saudi Pro League",
+          "slug": "pro-league",
+          "is_archived": false
+        },
+        {
+          "short_name": "TR1",
+          "name": "Süper Lig",
+          "slug": "s-per-lig",
+          "is_archived": false
+        },
+        {
+          "short_name": "SPL",
+          "name": "Saudi Pro League (duplicate archived)",
+          "slug": "saudi-pro-league",
+          "is_archived": true
+        },
+        {
+          "short_name": "SA",
+          "name": "Serie A",
+          "slug": "serie-a",
+          "is_archived": false
+        }
+      ],
+      "seasons": [
+        {
+          "slug": "austrian-bundesliga",
+          "short_name": "AT1",
+          "label": "2024",
+          "participants": 12
+        },
+        {
+          "slug": "bundesliga",
+          "short_name": "BL1",
+          "label": "2026/27",
+          "participants": 18
+        },
+        {
+          "slug": "campeonato-brasileiro-s-rie-a",
+          "short_name": "BSA",
+          "label": "2026",
+          "participants": 20
+        },
+        {
+          "slug": "eredivisie",
+          "short_name": "DED",
+          "label": "2026/27",
+          "participants": 18
+        },
+        {
+          "slug": "jupiler-pro-league",
+          "short_name": "BE1",
+          "label": "2024",
+          "participants": 17
+        },
+        {
+          "slug": "ligue-1",
+          "short_name": "FL1",
+          "label": "2026/27",
+          "participants": 18
+        },
+        {
+          "slug": "premier-league",
+          "short_name": "PL",
+          "label": "2024/25",
+          "participants": 20
+        },
+        {
+          "slug": "premier-league",
+          "short_name": "PL",
+          "label": "2026/27",
+          "participants": 20
+        },
+        {
+          "slug": "premiership",
+          "short_name": "SPL_SCO",
+          "label": "2024",
+          "participants": 15
+        },
+        {
+          "slug": "primeira-liga",
+          "short_name": "PPL",
+          "label": "2026/27",
+          "participants": 18
+        },
+        {
+          "slug": "primera-division",
+          "short_name": "PD",
+          "label": "2026/27",
+          "participants": 20
+        },
+        {
+          "slug": "pro-league",
+          "short_name": "SPL",
+          "label": "2024",
+          "participants": 18
+        },
+        {
+          "slug": "pro-league",
+          "short_name": "SPL",
+          "label": "2026",
+          "participants": 0
+        },
+        {
+          "slug": "s-per-lig",
+          "short_name": "TR1",
+          "label": "2024",
+          "participants": 19
+        },
+        {
+          "slug": "serie-a",
+          "short_name": "SA",
+          "label": "2026/27",
+          "participants": 20
+        }
+      ]
+    }
+  }
+}

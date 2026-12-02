@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "objectKey": "postgres/2026-12-02/phase62-post-repair-final.dump",
+  "checksumSha256": "6fe61cdabc282973388e56d316a5e4ee380330d5c0af35fb6bfb04677128f85e",
+  "byteSize": 704433,
+  "uploaded": true,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "6fe61cdabc282973388e56d316a5e4ee380330d5c0af35fb6bfb04677128f85e"
+  },
+  "backupRecoverable": false,
+  "restorePlan": "Isolated restore on a new DB name; do not overwrite prior restore DBs. Mark recoverable only after restore succeeds."
+}
