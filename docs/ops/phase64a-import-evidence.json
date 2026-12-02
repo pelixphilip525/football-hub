@@ -1,0 +1,98 @@
+{
+  "phase": "6.4a",
+  "at": "2026-12-02T19:03:20.924Z",
+  "approvals": {
+    "api": "OWNER_PHASE64A_API_OK",
+    "import": "OWNER_PHASE64A_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "coachCorrection": "not_authorized"
+  },
+  "productionHistoricalWrites": false,
+  "reason": "mandatory_gate_failed",
+  "failedGates": [
+    {
+      "id": "A",
+      "name": "TEST connectivity recovered",
+      "blocker": "TEST 28P01 on ep-dark-tooth-bi64z5tf; owner must refresh TEST_* URLs from Neon branch connection details without rotating the shared primary role."
+    },
+    {
+      "id": "C",
+      "name": "Bulk match integration tests passed",
+      "blocker": "TEST unavailable; isolated bulk match integration tests did not run successfully."
+    },
+    {
+      "id": "D",
+      "name": "Representative historical match benchmarks completed",
+      "blocker": "npm run db:phase64-match-benchmark did not complete on TEST."
+    },
+    {
+      "id": "F",
+      "name": "Storage and compute capacity confirmed sufficient",
+      "blocker": "TEST benchmark storage growth not measured. Project-wide Neon remaining capacity is not equal to primary pg_database_size; owner confirmation required if TEST remains down."
+    },
+    {
+      "id": "G",
+      "name": "All relevant automated tests passed",
+      "blocker": "Full suite not green while TEST-dependent tests fail authentication."
+    }
+  ],
+  "gates": [
+    {
+      "id": "A",
+      "name": "TEST connectivity recovered",
+      "ok": false,
+      "blocker": "TEST 28P01 on ep-dark-tooth-bi64z5tf; owner must refresh TEST_* URLs from Neon branch connection details without rotating the shared primary role."
+    },
+    {
+      "id": "B",
+      "name": "Latest production backup restored and verified",
+      "ok": true,
+      "blocker": null
+    },
+    {
+      "id": "C",
+      "name": "Bulk match integration tests passed",
+      "ok": false,
+      "blocker": "TEST unavailable; isolated bulk match integration tests did not run successfully."
+    },
+    {
+      "id": "D",
+      "name": "Representative historical match benchmarks completed",
+      "ok": false,
+      "blocker": "npm run db:phase64-match-benchmark did not complete on TEST."
+    },
+    {
+      "id": "E",
+      "name": "Historical dataset scope, license and identities verified",
+      "ok": true,
+      "blocker": null
+    },
+    {
+      "id": "F",
+      "name": "Storage and compute capacity confirmed sufficient",
+      "ok": false,
+      "blocker": "TEST benchmark storage growth not measured. Project-wide Neon remaining capacity is not equal to primary pg_database_size; owner confirmation required if TEST remains down."
+    },
+    {
+      "id": "G",
+      "name": "All relevant automated tests passed",
+      "ok": false,
+      "blocker": "Full suite not green while TEST-dependent tests fail authentication."
+    }
+  ],
+  "matchesExamined": 0,
+  "matchesInserted": 0,
+  "matchesUnchanged": 0,
+  "matchesUpdated": 0,
+  "matchesDeferred": 0,
+  "matchesRejected": 0,
+  "fullTimeScoresInserted": 0,
+  "newSeasons": 0,
+  "newClubs": 0,
+  "newProfiles": 0,
+  "newParticipation": 0,
+  "liveHttpRequests": 0,
+  "durationMs": 8,
+  "note": "No production historical writes. Existing 380 match UUIDs preserved."
+}

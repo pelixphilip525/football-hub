@@ -1,0 +1,260 @@
+{
+  "ok": true,
+  "phase": "6.4a",
+  "retrievedAt": "2026-12-02T18:45:00.000Z",
+  "liveDiscoveryRequests": 7,
+  "liveRetrievalRequests": 0,
+  "failedRequests": 0,
+  "quotaBlocked": 0,
+  "cachedPayloadReuse": 0,
+  "license": {
+    "repo": "openfootball/football.json",
+    "spdx": "CC0-1.0",
+    "url": "https://raw.githubusercontent.com/openfootball/football.json/master/LICENSE.md",
+    "permittedReuse": true
+  },
+  "note": "Git blob SHAs are GitHub content revisions, not SHA-256 of downloaded payloads. Payload SHA-256 is deferred until a gated retrieval. 2026-27 listed in repo but excluded from this phase.",
+  "approvedCompetitions": [
+    "Premier League",
+    "La Liga",
+    "Serie A",
+    "Bundesliga",
+    "Ligue 1"
+  ],
+  "excluded": ["2026-27", "Brasileirão", "Saudi Pro League", "second divisions", "events/lineups"],
+  "datasets": [
+    {
+      "competition": "Premier League",
+      "season": "2021-22",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2021-22/en.1.json",
+      "gitBlobSha": "5eadd9d91c71d45634f3969192ad908653681b23",
+      "byteSize": 115863,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "La Liga",
+      "season": "2021-22",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2021-22/es.1.json",
+      "gitBlobSha": "0fc4da4c0d441eb9e1068b0dcd13495c54150882",
+      "byteSize": 113895,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Serie A",
+      "season": "2021-22",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2021-22/it.1.json",
+      "gitBlobSha": "c214cde31d8186600e41c190f4cd29526d64bc14",
+      "byteSize": 113576,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2021-22",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2021-22/de.1.json",
+      "gitBlobSha": "716c7bddd678bcac2cfc0988108a4196b1edda8e",
+      "byteSize": 93609,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2021-22",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2021-22/fr.1.json",
+      "gitBlobSha": "eff96e594a2651be60e09555a5f70aacf2be4716",
+      "byteSize": 113767,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Premier League",
+      "season": "2022-23",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/en.1.json",
+      "gitBlobSha": "0b6230e60d8cd7402810a5f515f6762d8b385b74",
+      "byteSize": 116149,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "La Liga",
+      "season": "2022-23",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/es.1.json",
+      "gitBlobSha": "f777848f48f8ec0528cc0ec67c6c05bba0bca961",
+      "byteSize": 114885,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Serie A",
+      "season": "2022-23",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/it.1.json",
+      "gitBlobSha": "b9bec73a92557da814c959b7c4f12bb501c20c7a",
+      "byteSize": 113460,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2022-23",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/de.1.json",
+      "gitBlobSha": "7fc779362c4d775bc7cea2fa3b79ce1941bbc796",
+      "byteSize": 93189,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2022-23",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2022-23/fr.1.json",
+      "gitBlobSha": "5fae7b79a038f09f1ae982143cdd02dc111eb9f5",
+      "byteSize": 113237,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Premier League",
+      "season": "2023-24",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/en.1.json",
+      "gitBlobSha": "f62b11dfaf06cffd1236c2777caebb880a0cfea1",
+      "byteSize": 116669,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "La Liga",
+      "season": "2023-24",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/es.1.json",
+      "gitBlobSha": "a9d391f61af872bb9f456951d2f71f10d9e10704",
+      "byteSize": 114187,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Serie A",
+      "season": "2023-24",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/it.1.json",
+      "gitBlobSha": "674079696d1298ce45abab6a1f8953d0675b995f",
+      "byteSize": 113014,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2023-24",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/de.1.json",
+      "gitBlobSha": "2c41078e751d914f24bfe7e55c5567cea70a4aee",
+      "byteSize": 93743,
+      "sha256": null,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2023-24",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2023-24/fr.1.json",
+      "gitBlobSha": "a5c5c479bd14c4581931219a41687d9938e4dc1e",
+      "byteSize": 92104,
+      "sha256": null,
+      "alreadyImported": false,
+      "note": "Smaller than other Ligue 1 files; verify match count before claiming a complete season."
+    },
+    {
+      "competition": "Premier League",
+      "season": "2024-25",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/en.1.json",
+      "gitBlobSha": "504f2e732fbc3c9caeb98e4382b13b094453b840",
+      "byteSize": 110141,
+      "sha256": null,
+      "alreadyImported": true,
+      "existingProductionMatches": 380,
+      "note": "Do not duplicate the 380 imported fixtures."
+    },
+    {
+      "competition": "La Liga",
+      "season": "2024-25",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/es.1.json",
+      "gitBlobSha": "ba4e9bc10b172d6413a92aeba0c04eb70961cd05",
+      "byteSize": 108296,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Serie A",
+      "season": "2024-25",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/it.1.json",
+      "gitBlobSha": "5c1cb89a7b676eee1db06d79b65773220b599e96",
+      "byteSize": 105098,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2024-25",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/de.1.json",
+      "gitBlobSha": "9921b1d8485429913ff6d161500beb519d8b0e51",
+      "byteSize": 88232,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2024-25",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/fr.1.json",
+      "gitBlobSha": "8bc6ec90c62fa423386ec60473cfa6236419a636",
+      "byteSize": 87793,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Premier League",
+      "season": "2025-26",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json",
+      "gitBlobSha": "41e223ee5954e6b634beb4bc70d7188b3183c665",
+      "byteSize": 108493,
+      "alreadyImported": false
+    },
+    {
+      "competition": "La Liga",
+      "season": "2025-26",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/es.1.json",
+      "gitBlobSha": "ca95ceb8861f8f1ae876eb066e71148ff773425b",
+      "byteSize": 108642,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Serie A",
+      "season": "2025-26",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/it.1.json",
+      "gitBlobSha": "00c57db6aa94737d6f965a67d1b89de58fcf3746",
+      "byteSize": 105202,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2025-26",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/de.1.json",
+      "gitBlobSha": "320994ff4b376c0aa7abe7929f9b9740cfc0eff5",
+      "byteSize": 88247,
+      "alreadyImported": false
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2025-26",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/fr.1.json",
+      "gitBlobSha": "b6eec1251b125725d32efe85c8a969b68765d26a",
+      "byteSize": 85845,
+      "alreadyImported": false
+    }
+  ],
+  "seasonDatasetCount": 25,
+  "phase64bAvailability": {
+    "execute": false,
+    "openFootball": {
+      "nl.1.json": "present 2021-22 through 2025-26 (Eredivisie)",
+      "pt.1.json": "present 2021-22 through 2025-26 (Primeira Liga)",
+      "at.1.json": "present 2021-22 through 2025-26 (Austrian Bundesliga)",
+      "be.1.json": "verified in 2025-26 only from this listing",
+      "sco.1.json": "verified in 2025-26 only from this listing",
+      "tr.1.json": "verified in 2025-26 only from this listing",
+      "brasileirao": "not present in inspected split-year folders",
+      "saudi": "not present in football.json listings inspected"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "phase": "6.4a",
+  "productionDataChanged": false,
+  "newDumpCreated": false,
+  "retainVerifiedReference": {
+    "objectKey": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
+    "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7"
+  }
+}

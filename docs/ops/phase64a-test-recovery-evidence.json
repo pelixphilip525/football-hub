@@ -1,0 +1,74 @@
+{
+  "phase": "6.4a",
+  "at": "2026-12-02T18:38:53.538Z",
+  "expected": {
+    "primaryHostContains": "ep-blue-frog-bi1rmaxd",
+    "testHostContains": "ep-dark-tooth-bi64z5tf",
+    "database": "neondb"
+  },
+  "primaryPooled": {
+    "label": "primary_pooled",
+    "ok": true,
+    "identity": {
+      "hostFingerprint": "ep-blue-frog-bi1rmaxd-pooler.c-5.ap-southeast-1.aws.neon.tech",
+      "databaseName": "neondb",
+      "isPooler": true
+    },
+    "currentDatabase": "neondb",
+    "role": "neondb_owner",
+    "appSchemas": 3
+  },
+  "primaryDirect": {
+    "label": "primary_direct",
+    "ok": true,
+    "identity": {
+      "hostFingerprint": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "databaseName": "neondb",
+      "isPooler": false
+    },
+    "currentDatabase": "neondb",
+    "role": "neondb_owner",
+    "appSchemas": 3
+  },
+  "testPooled": {
+    "label": "test_pooled",
+    "ok": false,
+    "identity": {
+      "hostFingerprint": "ep-dark-tooth-bi64z5tf-pooler.c-5.ap-southeast-1.aws.neon.tech",
+      "databaseName": "neondb",
+      "isPooler": true
+    },
+    "error": {
+      "code": "28P01",
+      "message": "password authentication failed for user 'neondb_owner'"
+    },
+    "retryAuth": false
+  },
+  "testDirect": {
+    "label": "test_direct",
+    "ok": false,
+    "identity": {
+      "hostFingerprint": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "databaseName": "neondb",
+      "isPooler": false
+    },
+    "error": {
+      "code": "28P01",
+      "message": "password authentication failed for user 'neondb_owner'"
+    },
+    "retryAuth": false
+  },
+  "credentialCompare": {
+    "sameRole": true,
+    "samePasswordFingerprint": true,
+    "primaryPasswordLength": 16,
+    "testPasswordLength": 16,
+    "testHasPercentEncoding": false,
+    "note": "passwordSha2568 is a truncated hash for equality only; not the secret"
+  },
+  "analysis": {
+    "primaryOk": true,
+    "testOk": false,
+    "likelyRootCause": "TEST credentials rejected (28P01). Password/role no longer valid for ep-dark-tooth. Do not retry auth in a loop. Owner must copy current TEST branch URLs from Neon console into TEST_DATABASE_URL and TEST_DATABASE_DIRECT_URL. Do not copy primary URLs."
+  }
+}

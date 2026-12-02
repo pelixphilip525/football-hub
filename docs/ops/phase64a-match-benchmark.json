@@ -1,0 +1,12 @@
+{
+  "phase": "6.4a",
+  "status": "blocked_test_28P01",
+  "target": "test",
+  "command": "npm run db:phase64-match-benchmark",
+  "primaryUntouched": true,
+  "blocker": "TEST pooled and direct endpoints ep-dark-tooth-bi64z5tf reject neondb_owner with 28P01. Stored TEST password fingerprint matches the working primary password. Not retried in a loop. Benchmarks 100/500/1000 were not executed.",
+  "measured": false,
+  "sqlRoundTrips": null,
+  "storageGrowthBytes": null,
+  "matchesPerSec": null
+}

@@ -66,7 +66,12 @@
     "db:phase63c4b-enrich": "npx tsx scripts/phase63c4b-enrich.ts",
     "db:phase63c4c-restore-verify": "npx tsx scripts/phase63c4c-restore-verify.ts",
     "db:phase63c4c-close": "npx tsx scripts/phase63c4c-close.ts",
-    "db:phase64-match-benchmark": "npx tsx scripts/phase64-match-benchmark.ts"
+    "db:phase64-match-benchmark": "npx tsx scripts/phase64-match-benchmark.ts",
+    "db:phase64a-diagnose-test": "npx tsx scripts/phase64a/diagnose-test.ts",
+    "db:phase64a-production-baseline": "npx tsx scripts/phase64a-production-baseline.ts",
+    "db:phase64a-restore-verify": "npx tsx scripts/phase64a-restore-verify.ts",
+    "db:phase64a-discover": "npx tsx scripts/phase64a-discover.ts",
+    "db:phase64a-import": "npx tsx scripts/phase64a-import.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",
