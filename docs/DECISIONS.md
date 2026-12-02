@@ -2,6 +2,20 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-040 — Gate F requires Neon plan limits, not primary database size
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Do not pass storage/compute Gate F from `pg_database_size` on primary alone. Sum measured sizes on known endpoints (~253–268 MiB including restore DBs) against the 1 GiB *planning* budget is not a substitute for Console storage/compute limits. TEST recovered on owner-updated `ep-holy-rice-bimtgatl`, distinct from primary; prior `ep-dark-tooth` 28P01 root cause remains unproven. Payload SHA-256 is required before production historical import (Gate E).
+- **Consequences:** 6.4A-R completed TEST recovery, 192 tests, bulk benchmarks, and PL replay, then stopped before production writes.
+
+## ADR-039 — Phase 6.4A fail-closed historical import; TEST 28P01 is not bypassable
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Production historical match writes require Gates A–G. TEST `28P01` on `ep-dark-tooth-bi64z5tf` is not treated as transient and is not retried. Do not copy primary URLs into TEST, and do not rotate the shared `neondb_owner` password while primary still authenticates. Restore dumps into a **new empty** database using `CREATE DATABASE … TEMPLATE template0` (Neon `CREATE DATABASE` otherwise cloned a non-empty restore). Mark a backup recoverable only when football counts **and** foreign keys restore. Do not DROP incomplete restore databases.
+- **Consequences:** Phase 6.4A restored `phase63c4c-post-enrich.dump` into `football_hub_phase64a_restore_b` (`backupRecoverable=true`) and stopped before production historical imports. Resume after the owner supplies working TEST branch connection strings.
+
 ## ADR-038 — FD daily_limit is internal safety budget; bulk multi-row path
 
 - **Date:** 2026-12-02

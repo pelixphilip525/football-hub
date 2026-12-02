@@ -63,3 +63,10 @@ Verify license and modification rights before download. Store checksums, dimensi
 - Historical PL 2024/25: 380 matches imply **20** distinct clubs; only **4** participation rows exist today → dry-run proposes **16** idempotent inserts (no API)
 - Do not equate current PL 2026/27 participants with 2024/25 historical participants
 - Secondary league availability must stay honest: FD cache confirms PPL+DED only
+
+## Phase 6.4A quality notes
+
+- Production football identities unchanged (380 match UUIDs, 951 players, 68 coaches).
+- Calculated match tables are not official standings (`CALCULATED_TABLE_WARNINGS`).
+- OpenFootball CC0 datasets listed; payload SHA-256 not computed until retrieval.
+- Incomplete restore DBs (0 FKs) are not marked recoverable.

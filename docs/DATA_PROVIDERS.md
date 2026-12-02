@@ -31,7 +31,8 @@ Statuses: supported / unsupported / restricted / unknown / temporarily_unavailab
 - **Phase 6.3A:** AF free-plan `/teams` observed limited to seasons **2022–2024**; player/coach/squad ops classified in `src/lib/ingestion/provider-capabilities.ts` (no new live probes in 6.3A)  
 - **Phase 6.3B:** AF `/players/squads` and `/coachs` **permitted** for probed EU clubs (Arsenal team 42+) and Al-Nassr 2939; squads omit DOB/nationality. Football-Data.org `/teams/{id}` preferred but **daily SqlStore quota exhausted** (10/10 shared group) during 6.3B — fell back to AF without credential rotation. Name-verified AF club external IDs written for the seven imported clubs.
 - **Phase 6.3C.1–C.2:** FD 10/10 exhaustion root-caused as **internal** `defaultDailyLimit=10` (not verified provider daily). In-repo FD free-tier signal remains ~10/**min**. Under `OWNER_PHASE63C1_QUOTA_CONFIG_OK`, internal daily safety budget raised to **100** (minute limit 10 retained; counters preserved). AF free `/players?team&season` observed as ~20 players with `paging.total=1` — incomplete vs full squads.  
-- **Phase 6.3C.4C:** AF 2025 still restricted; AF daily quota blocked Newcastle/Sevilla `/players` after Tottenham. Retained FD squads supplied DOB/nationality without extra HTTP. Historical match sources: `docs/ops/phase64-historical-source-plan.json`. 
+- **Phase 6.3C.4C:** AF 2025 still restricted; AF daily quota blocked Newcastle/Sevilla `/players` after Tottenham. Retained FD squads supplied DOB/nationality without extra HTTP. Historical match sources: `docs/ops/phase64-historical-source-plan.json`.
+- **Phase 6.4A:** GitHub contents listed OpenFootball `football.json` CC0 files for PL/La Liga/Serie A/Bundesliga/Ligue 1 seasons 2021-22 through 2025-26 (25 datasets). No match JSON downloaded. 2026-27 excluded. StatsBomb inventory-only. No FD/AF historical match HTTP. 
 
 
 See `provider-capabilities.ts` for the full matrix.

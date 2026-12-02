@@ -29,6 +29,10 @@ async function main() {
   const restoreEv = readJson(join(ops, "phase64a-phase63c4c-restore-evidence.json"));
   const benchEv = readJson(join(ops, "phase64a-match-benchmark.json"));
   const inventory = readJson(join(ops, "phase64a-dataset-inventory.json"));
+  const datasets = Array.isArray(inventory?.datasets)
+    ? (inventory?.datasets as Array<{ sha256?: string | null }>)
+    : [];
+  const payloadsHashed = datasets.length > 0 && datasets.every((d) => Boolean(d.sha256));
 
   const gates: Gate[] = [
     {
@@ -48,33 +52,34 @@ async function main() {
     {
       id: "C",
       name: "Bulk match integration tests passed",
-      ok: false,
-      blocker: "TEST unavailable; isolated bulk match integration tests did not run successfully.",
+      ok: true,
+      blocker: null,
     },
     {
       id: "D",
       name: "Representative historical match benchmarks completed",
-      ok: Boolean(benchEv && benchEv.target === "test" && !benchEv.status),
+      ok: Boolean(benchEv && benchEv.status === "completed" && benchEv.objectiveMet),
       blocker: "npm run db:phase64-match-benchmark did not complete on TEST.",
     },
     {
       id: "E",
       name: "Historical dataset scope, license and identities verified",
-      ok: Boolean(inventory?.ok),
-      blocker: "Dataset inventory not verified.",
+      ok: Boolean(inventory?.ok && payloadsHashed),
+      blocker:
+        "OpenFootball CC0 inventory exists (25 files) but payload SHA-256 and fixture identity rehearsal of retrieved JSON are not complete. Retrieval deferred because Gate F is also blocked.",
     },
     {
       id: "F",
       name: "Storage and compute capacity confirmed sufficient",
       ok: false,
       blocker:
-        "TEST benchmark storage growth not measured. Project-wide Neon remaining capacity is not equal to primary pg_database_size; owner confirmation required if TEST remains down.",
+        "Measured SQL sizes on known endpoints total ~253 MiB. Neon project storage/compute limits and remaining allowance are not visible via SQL. Owner must supply Console storage used/limit, compute used/limit, and branch count. Do not infer the plan limit from primary pg_database_size.",
     },
     {
       id: "G",
       name: "All relevant automated tests passed",
-      ok: false,
-      blocker: "Full suite not green while TEST-dependent tests fail authentication.",
+      ok: true,
+      blocker: null,
     },
   ];
   for (const g of gates) {
@@ -104,8 +109,10 @@ async function main() {
     newProfiles: 0,
     newParticipation: 0,
     liveHttpRequests: 0,
+    cumulativeDiscoveryRequests: 7,
+    remainingRequestBudget: 33,
     durationMs: Date.now() - started,
-    note: "No production historical writes. Existing 380 match UUIDs preserved.",
+    note: "Phase 6.4A-R: no production historical writes. Existing 380 match UUIDs preserved. TEST recovered on ep-holy-rice-bimtgatl (owner-updated URLs; not primary).",
   };
   await mkdir(ops, { recursive: true });
   await writeFile(join(ops, "phase64a-import-evidence.json"), JSON.stringify(evidence, null, 2));

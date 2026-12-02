@@ -170,4 +170,4 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 
 ## Phase 6.3C.4C
 
-Initial 30-club player collection **closed**. Further biography work is incremental maintenance, not a blocker for frontend or historical matches. Historical path: `bulkPersistMatches` (`src/lib/ingestion/persistence/bulk-match-persist.ts`). Production historical imports require Phase **6.4A** tokens. Date-only kickoffs use `kickoff_precision=date` and must not merge with timed fixtures.
+Initial 30-club player collection **closed**. Further biography work is incremental maintenance, not a blocker for frontend or historical matches. Historical path: `bulkPersistMatches` (`src/lib/ingestion/persistence/bulk-match-persist.ts`). Production historical imports require Phase **6.4A** tokens **and Gates A–G**. Phase 6.4A stopped before production writes (TEST 28P01). Date-only kickoffs use `kickoff_precision=date` and must not merge with timed fixtures. Derived match statistics are read-only SQL, not persisted official standings.

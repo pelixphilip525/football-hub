@@ -1,12 +1,58 @@
 {
-  "phase": "6.4a",
-  "status": "blocked_test_28P01",
+  "phase": "6.4a-r",
+  "status": "completed",
   "target": "test",
   "command": "npm run db:phase64-match-benchmark",
   "primaryUntouched": true,
-  "blocker": "TEST pooled and direct endpoints ep-dark-tooth-bi64z5tf reject neondb_owner with 28P01. Stored TEST password fingerprint matches the working primary password. Not retried in a loop. Benchmarks 100/500/1000 were not executed.",
-  "measured": false,
-  "sqlRoundTrips": null,
+  "hostFingerprint": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+  "bulk": {
+    "n100": {
+      "inserted": 100,
+      "scoresUpserted": 100,
+      "mappingsInserted": 100,
+      "provenanceInserted": 100,
+      "failed": 0,
+      "elapsedMs": 4936.43,
+      "sqlRoundTrips": 9,
+      "matchesPerSec": 20.26,
+      "replayUnchanged": 20,
+      "replayInserted": 0
+    },
+    "n500": {
+      "inserted": 500,
+      "scoresUpserted": 500,
+      "mappingsInserted": 500,
+      "provenanceInserted": 500,
+      "failed": 0,
+      "elapsedMs": 17970.72,
+      "sqlRoundTrips": 30,
+      "matchesPerSec": 22.26,
+      "replayUnchanged": 20,
+      "replayInserted": 0
+    },
+    "n1000": {
+      "inserted": 1000,
+      "scoresUpserted": 1000,
+      "mappingsInserted": 1000,
+      "provenanceInserted": 1000,
+      "failed": 0,
+      "elapsedMs": 10831.58,
+      "sqlRoundTrips": 37,
+      "matchesPerSec": 46.16,
+      "replayUnchanged": 20,
+      "replayInserted": 0
+    }
+  },
+  "perEntityN5": {
+    "inserted": 5,
+    "elapsedMs": 12442.4,
+    "matchesPerSec": 0.4,
+    "note": "Existing script labels perEntityN20 but inserts 5 exact-kickoff persistCanonical rows."
+  },
+  "rollback": true,
+  "objectiveMatchesPerSec": 5,
+  "objectiveMet": true,
+  "fullUuidList": "docs/ops/phase64-match-benchmark.json",
   "storageGrowthBytes": null,
-  "matchesPerSec": null
+  "storageGrowthNote": "Re-measured TEST endpoint size after benchmark in capacity follow-up."
 }

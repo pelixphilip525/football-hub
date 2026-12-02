@@ -1,0 +1,129 @@
+{
+  "phase": "6.4a-r",
+  "at": "2026-12-02T19:22:45.109Z",
+  "primary": {
+    "label": "primary",
+    "ok": true,
+    "hostFingerprint": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "currentDatabase": "neondb",
+    "currentDatabaseBytes": 17997824,
+    "databases": [
+      {
+        "name": "neondb",
+        "bytes": 17997824
+      },
+      {
+        "name": "postgres",
+        "bytes": 8175616
+      }
+    ],
+    "endpointSumBytes": 26173440
+  },
+  "test": {
+    "label": "test",
+    "ok": true,
+    "hostFingerprint": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "currentDatabase": "neondb",
+    "currentDatabaseBytes": 21037056,
+    "databases": [
+      {
+        "name": "neondb",
+        "bytes": 21037056
+      },
+      {
+        "name": "postgres",
+        "bytes": 8216576
+      }
+    ],
+    "endpointSumBytes": 29253632
+  },
+  "restore": {
+    "label": "restore",
+    "ok": true,
+    "hostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "currentDatabase": "neondb",
+    "currentDatabaseBytes": 12328960,
+    "databases": [
+      {
+        "name": "football_hub_phase611_restore",
+        "bytes": 14155776
+      },
+      {
+        "name": "football_hub_phase62_restore",
+        "bytes": 14532608
+      },
+      {
+        "name": "football_hub_phase63b_restore",
+        "bytes": 15286272
+      },
+      {
+        "name": "football_hub_phase63c2_restore",
+        "bytes": 10600448
+      },
+      {
+        "name": "football_hub_phase63c3a_restore",
+        "bytes": 15392768
+      },
+      {
+        "name": "football_hub_phase63c3b_restore",
+        "bytes": 16089088
+      },
+      {
+        "name": "football_hub_phase63c3b_restore_b",
+        "bytes": 16769024
+      },
+      {
+        "name": "football_hub_phase63c4a_restore",
+        "bytes": 16793600
+      },
+      {
+        "name": "football_hub_phase63c4b_restore",
+        "bytes": 16777216
+      },
+      {
+        "name": "football_hub_phase63c4c_restore",
+        "bytes": 14475264
+      },
+      {
+        "name": "football_hub_phase64a_restore",
+        "bytes": 12279808
+      },
+      {
+        "name": "football_hub_phase64a_restore_b",
+        "bytes": 16949248
+      },
+      {
+        "name": "football_hub_restore_verify",
+        "bytes": 11829248
+      },
+      {
+        "name": "neondb",
+        "bytes": 12328960
+      },
+      {
+        "name": "postgres",
+        "bytes": 8232960
+      }
+    ],
+    "endpointSumBytes": 212492288
+  },
+  "measuredSumAcrossKnownEndpointsBytes": 267919360,
+  "planningBudgetBytes": 1073741824,
+  "planningEvaluation": {
+    "usedBytes": 267919360,
+    "budgetBytes": 1073741824,
+    "ratio": 0.24951934814453125,
+    "percent": 24.95,
+    "level": "ok",
+    "allowOptionalBulkImports": true,
+    "allowNonessentialIngestion": true
+  },
+  "neonPlanLimitBytes": null,
+  "neonComputeUsage": null,
+  "neonComputeAllowance": null,
+  "neonBranchCount": null,
+  "insufficientForGateF": "Neon console project storage/compute limits were not available via SQL. Measured sum is not the billing project size. Gate F cannot pass on planning budget alone.",
+  "ownerRequired": [
+    "Neon Console → Project → Settings/Monitoring: storage used, storage limit, compute used, compute limit, branch count"
+  ]
+}

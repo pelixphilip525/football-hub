@@ -1,6 +1,6 @@
 {
   "phase": "6.4a",
-  "at": "2026-12-02T19:03:20.924Z",
+  "at": "2026-12-02T19:22:26.983Z",
   "approvals": {
     "api": "OWNER_PHASE64A_API_OK",
     "import": "OWNER_PHASE64A_IMPORT_OK",
@@ -12,37 +12,22 @@
   "reason": "mandatory_gate_failed",
   "failedGates": [
     {
-      "id": "A",
-      "name": "TEST connectivity recovered",
-      "blocker": "TEST 28P01 on ep-dark-tooth-bi64z5tf; owner must refresh TEST_* URLs from Neon branch connection details without rotating the shared primary role."
-    },
-    {
-      "id": "C",
-      "name": "Bulk match integration tests passed",
-      "blocker": "TEST unavailable; isolated bulk match integration tests did not run successfully."
-    },
-    {
-      "id": "D",
-      "name": "Representative historical match benchmarks completed",
-      "blocker": "npm run db:phase64-match-benchmark did not complete on TEST."
+      "id": "E",
+      "name": "Historical dataset scope, license and identities verified",
+      "blocker": "OpenFootball CC0 inventory exists (25 files) but payload SHA-256 and fixture identity rehearsal of retrieved JSON are not complete. Retrieval deferred because Gate F is also blocked."
     },
     {
       "id": "F",
       "name": "Storage and compute capacity confirmed sufficient",
-      "blocker": "TEST benchmark storage growth not measured. Project-wide Neon remaining capacity is not equal to primary pg_database_size; owner confirmation required if TEST remains down."
-    },
-    {
-      "id": "G",
-      "name": "All relevant automated tests passed",
-      "blocker": "Full suite not green while TEST-dependent tests fail authentication."
+      "blocker": "Measured SQL sizes on known endpoints total ~253 MiB. Neon project storage/compute limits and remaining allowance are not visible via SQL. Owner must supply Console storage used/limit, compute used/limit, and branch count. Do not infer the plan limit from primary pg_database_size."
     }
   ],
   "gates": [
     {
       "id": "A",
       "name": "TEST connectivity recovered",
-      "ok": false,
-      "blocker": "TEST 28P01 on ep-dark-tooth-bi64z5tf; owner must refresh TEST_* URLs from Neon branch connection details without rotating the shared primary role."
+      "ok": true,
+      "blocker": null
     },
     {
       "id": "B",
@@ -53,32 +38,32 @@
     {
       "id": "C",
       "name": "Bulk match integration tests passed",
-      "ok": false,
-      "blocker": "TEST unavailable; isolated bulk match integration tests did not run successfully."
+      "ok": true,
+      "blocker": null
     },
     {
       "id": "D",
       "name": "Representative historical match benchmarks completed",
-      "ok": false,
-      "blocker": "npm run db:phase64-match-benchmark did not complete on TEST."
+      "ok": true,
+      "blocker": null
     },
     {
       "id": "E",
       "name": "Historical dataset scope, license and identities verified",
-      "ok": true,
-      "blocker": null
+      "ok": false,
+      "blocker": "OpenFootball CC0 inventory exists (25 files) but payload SHA-256 and fixture identity rehearsal of retrieved JSON are not complete. Retrieval deferred because Gate F is also blocked."
     },
     {
       "id": "F",
       "name": "Storage and compute capacity confirmed sufficient",
       "ok": false,
-      "blocker": "TEST benchmark storage growth not measured. Project-wide Neon remaining capacity is not equal to primary pg_database_size; owner confirmation required if TEST remains down."
+      "blocker": "Measured SQL sizes on known endpoints total ~253 MiB. Neon project storage/compute limits and remaining allowance are not visible via SQL. Owner must supply Console storage used/limit, compute used/limit, and branch count. Do not infer the plan limit from primary pg_database_size."
     },
     {
       "id": "G",
       "name": "All relevant automated tests passed",
-      "ok": false,
-      "blocker": "Full suite not green while TEST-dependent tests fail authentication."
+      "ok": true,
+      "blocker": null
     }
   ],
   "matchesExamined": 0,
@@ -93,6 +78,8 @@
   "newProfiles": 0,
   "newParticipation": 0,
   "liveHttpRequests": 0,
-  "durationMs": 8,
-  "note": "No production historical writes. Existing 380 match UUIDs preserved."
+  "cumulativeDiscoveryRequests": 7,
+  "remainingRequestBudget": 33,
+  "durationMs": 30,
+  "note": "Phase 6.4A-R: no production historical writes. Existing 380 match UUIDs preserved. TEST recovered on ep-holy-rice-bimtgatl (owner-updated URLs; not primary)."
 }

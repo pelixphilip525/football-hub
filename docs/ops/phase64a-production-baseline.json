@@ -29,7 +29,7 @@
     "resolved_conflicts": 1,
     "players_with_dob": 352,
     "application_tables": 78,
-    "database_bytes": 17989632
+    "database_bytes": 17997824
   },
   "expected": {
     "countries": 27,

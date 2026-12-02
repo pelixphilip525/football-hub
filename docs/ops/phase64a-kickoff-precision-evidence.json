@@ -1,0 +1,161 @@
+{
+  "phase": "6.4a-r2",
+  "hostFingerprint": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+  "precisionDistribution": [
+    {
+      "kickoff_precision": "exact",
+      "n": 380,
+      "midnight_utc": 380
+    }
+  ],
+  "sample": [
+    {
+      "id": "956ccaec-ed7f-4efb-8c0b-4d83300fd537",
+      "kickoff_at": "2024-08-16 00:00:00+00",
+      "kickoff_precision": "exact",
+      "provider_code": "openfootball",
+      "external_id": "2024-08-16:manchester united fc:fulham fc"
+    },
+    {
+      "id": "12a9900e-2b9e-4b73-856f-f1720240da19",
+      "kickoff_at": "2024-08-17 00:00:00+00",
+      "kickoff_precision": "exact",
+      "provider_code": "openfootball",
+      "external_id": "2024-08-17:ipswich town fc:liverpool fc"
+    },
+    {
+      "id": "42864410-1e01-4eaf-bd29-5995b22a3b63",
+      "kickoff_at": "2024-08-17 00:00:00+00",
+      "kickoff_precision": "exact",
+      "provider_code": "openfootball",
+      "external_id": "2024-08-17:arsenal fc:wolverhampton wanderers fc"
+    },
+    {
+      "id": "0bc9c911-12c9-438b-9aed-977d35716c62",
+      "kickoff_at": "2024-08-17 00:00:00+00",
+      "kickoff_precision": "exact",
+      "provider_code": "openfootball",
+      "external_id": "2024-08-17:everton fc:brighton hove albion fc"
+    },
+    {
+      "id": "fdb59c9f-674f-4c13-800b-6d2002ee3fed",
+      "kickoff_at": "2024-08-17 00:00:00+00",
+      "kickoff_precision": "exact",
+      "provider_code": "openfootball",
+      "external_id": "2024-08-17:newcastle united fc:southampton fc"
+    }
+  ],
+  "matchMappings": [
+    {
+      "provider_code": "openfootball",
+      "n": 380
+    }
+  ],
+  "competitions": [
+    {
+      "slug": "austrian-bundesliga",
+      "name": "Austrian Bundesliga",
+      "iso2": "AT",
+      "season_id": "7916c744-9e63-4137-91c6-f7d4bf5ff2aa",
+      "label": "2024"
+    },
+    {
+      "slug": "bundesliga",
+      "name": "Bundesliga",
+      "iso2": "DE",
+      "season_id": "9baede69-fbf0-4e10-84d8-e746f4dc0f3d",
+      "label": "2026/27"
+    },
+    {
+      "slug": "campeonato-brasileiro-s-rie-a",
+      "name": "Campeonato Brasileiro Série A",
+      "iso2": "BR",
+      "season_id": "61aad006-59b1-4e84-83a0-9c6010b6e615",
+      "label": "2026"
+    },
+    {
+      "slug": "eredivisie",
+      "name": "Eredivisie",
+      "iso2": "NL",
+      "season_id": "ad3cc6ae-606d-4a75-9ba1-fb8a0e75d113",
+      "label": "2026/27"
+    },
+    {
+      "slug": "jupiler-pro-league",
+      "name": "Jupiler Pro League",
+      "iso2": "BE",
+      "season_id": "6dab055c-f8ec-4d91-aad4-fd805494fdd3",
+      "label": "2024"
+    },
+    {
+      "slug": "ligue-1",
+      "name": "Ligue 1",
+      "iso2": "FR",
+      "season_id": "f8649849-52ea-4d90-ae36-3b4d6bbeff2d",
+      "label": "2026/27"
+    },
+    {
+      "slug": "premier-league",
+      "name": "Premier League",
+      "iso2": "GB",
+      "season_id": "c53c4ad7-fcd4-4e2d-91f4-280922f6642e",
+      "label": "2024/25"
+    },
+    {
+      "slug": "premier-league",
+      "name": "Premier League",
+      "iso2": "GB",
+      "season_id": "9b71fa81-5614-41c2-afe2-7e9c87e162a9",
+      "label": "2026/27"
+    },
+    {
+      "slug": "premiership",
+      "name": "Premiership",
+      "iso2": "GB",
+      "season_id": "d5d7704d-d1f9-4632-bae7-0509d760a205",
+      "label": "2024"
+    },
+    {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "iso2": "PT",
+      "season_id": "654c453b-dd17-48f0-99e4-e7c39950a5ca",
+      "label": "2026/27"
+    },
+    {
+      "slug": "primera-division",
+      "name": "Primera Division",
+      "iso2": "ES",
+      "season_id": "c21551c5-dcb1-4c6c-84e5-660f23822f11",
+      "label": "2026/27"
+    },
+    {
+      "slug": "pro-league",
+      "name": "Saudi Pro League",
+      "iso2": "SA",
+      "season_id": "b0a0e9d0-40aa-4043-ba89-f0a062ee982d",
+      "label": "2024"
+    },
+    {
+      "slug": "pro-league",
+      "name": "Saudi Pro League",
+      "iso2": "SA",
+      "season_id": "ce83276e-e7ed-4cbc-9db2-1222d03b9cb1",
+      "label": "2026"
+    },
+    {
+      "slug": "serie-a",
+      "name": "Serie A",
+      "iso2": "IT",
+      "season_id": "827ea8bb-9ae7-4c9b-989b-7f00a7961130",
+      "label": "2026/27"
+    },
+    {
+      "slug": "super-lig",
+      "name": "Süper Lig",
+      "iso2": "TR",
+      "season_id": "e3a82fe6-5a80-4be0-8bbf-406afc1d464f",
+      "label": "2024"
+    }
+  ]
+}

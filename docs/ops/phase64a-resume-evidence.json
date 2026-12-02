@@ -1,0 +1,82 @@
+{
+  "phase": "6.4a-r",
+  "at": "2026-12-02T19:23:00.000Z",
+  "approvals": {
+    "api": "OWNER_PHASE64A_API_OK",
+    "import": "OWNER_PHASE64A_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "coachCorrection": "not_authorized"
+  },
+  "testRecovery": {
+    "previous": {
+      "endpoint": "ep-dark-tooth-bi64z5tf",
+      "error": "28P01",
+      "passwordMatchedPrimary": true
+    },
+    "current": {
+      "pooledOk": true,
+      "directOk": true,
+      "endpoint": "ep-holy-rice-bimtgatl",
+      "database": "neondb",
+      "role": "neondb_owner",
+      "isolatedFromPrimary": true,
+      "primaryEndpoint": "ep-blue-frog-bi1rmaxd"
+    },
+    "rootCause": "Not fully established. Prior TEST endpoint rejected a password fingerprint that still authenticates on primary. Current TEST URLs point at a different endpoint supplied by the owner. No credential rotation performed by this phase."
+  },
+  "automatedTests": {
+    "previous": { "passed": 184, "failed": 7 },
+    "final": { "passed": 192, "failed": 0, "files": 31 }
+  },
+  "backupReuse": {
+    "objectKey": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
+    "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7",
+    "restoreDatabase": "football_hub_phase64a_restore_b",
+    "foreignKeys": 114,
+    "redundantRestoreSkipped": true,
+    "backupRecoverable": true
+  },
+  "productionUnchanged": true,
+  "capacity": {
+    "primaryBytes": 17997824,
+    "testBytesAfterBench": 21037056,
+    "measuredSumKnownEndpointsBytes": 267919360,
+    "planningBudgetBytes": 1073741824,
+    "neonPlanLimitBytes": null,
+    "neonCompute": null,
+    "gateF": false
+  },
+  "benchmark": {
+    "n100": { "inserted": 100, "sqlRoundTrips": 9, "matchesPerSec": 20.26 },
+    "n500": { "inserted": 500, "sqlRoundTrips": 30, "matchesPerSec": 22.26 },
+    "n1000": { "inserted": 1000, "sqlRoundTrips": 37, "matchesPerSec": 46.16 },
+    "perEntity": { "inserted": 5, "matchesPerSec": 0.4 },
+    "testStorageGrowthApproxBytes": 3047424
+  },
+  "plReplay": {
+    "examined": 380,
+    "inserted": 0,
+    "unchanged": 380,
+    "provenanceGrowth": 0,
+    "sqlRoundTrips": 3,
+    "storedKickoffPrecision": "exact for all 380 on TEST clone"
+  },
+  "requests": {
+    "priorDiscovery": 7,
+    "thisResumeLive": 0,
+    "remainingBudget": 33
+  },
+  "datasetChecksums": "not retrieved this resume; Git blob SHAs in phase64a-dataset-inventory.json",
+  "gates": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": false,
+    "F": false,
+    "G": true
+  },
+  "productionHistoricalWrites": false,
+  "status": "blocked"
+}

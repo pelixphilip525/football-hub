@@ -131,7 +131,7 @@ Round-trip heavy (registry + domain per entity via Neon). Not a production SLA.
 ### Phase 6.3C.4C player enrich and historical bulk path
 
 - Retained-FD biography persist on production: ~16–27 player updates/s (chunk 100, 4 SQL round trips per club). Not comparable to bulk500 insert benchmarks (update-in-place vs insert).
-- `bulkPersistMatches` is the intended historical path. Live TEST n=100/500/1000 measurement was blocked in this phase by Neon `57P01` then `28P01` on TEST — retry `npm run db:phase64-match-benchmark`.
+- `bulkPersistMatches` TEST (6.4A-R): n=100 ~20.3 matches/s (9 SQL round trips); n=500 ~22.3/s (30); n=1000 ~46.2/s (37). Per-entity persistCanonical ~0.4 matches/s. Objective ≥5 matches/s met on bulk path.
 
 ### Phase 6.1 production import duration
 

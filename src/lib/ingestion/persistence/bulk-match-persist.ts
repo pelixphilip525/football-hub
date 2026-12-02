@@ -74,6 +74,12 @@ function kickoffDateKey(iso: string | null | undefined, precision: string): stri
   return d.toISOString().slice(0, 13);
 }
 
+function isMidnightUtc(iso: string | null | undefined): boolean {
+  if (!iso) return false;
+  const d = new Date(iso);
+  return !Number.isNaN(d.getTime()) && d.toISOString().endsWith("T00:00:00.000Z");
+}
+
 export async function bulkPersistMatches(input: {
   sql: postgres.Sql;
   rows: BulkMatchInput[];
@@ -220,18 +226,36 @@ export async function bulkPersistMatches(input: {
         where competition_season_id = any(${seasonIds}::uuid[])
       `;
       const fixtureBuckets = new Map<string, string[]>();
+      const addBucket = (key: string, id: string) => {
+        const list = fixtureBuckets.get(key) ?? [];
+        if (!list.includes(id)) list.push(id);
+        fixtureBuckets.set(key, list);
+      };
       for (const f of existingFixtures) {
         const prec = String(f.kickoff_precision ?? "exact");
-        const key = [
-          f.competition_season_id,
-          f.home_team_id,
-          f.away_team_id,
-          kickoffDateKey(f.kickoff_at, prec),
-          prec,
-        ].join(":");
-        const list = fixtureBuckets.get(key) ?? [];
-        list.push(f.id);
-        fixtureBuckets.set(key, list);
+        addBucket(
+          [
+            f.competition_season_id,
+            f.home_team_id,
+            f.away_team_id,
+            kickoffDateKey(f.kickoff_at, prec),
+            prec,
+          ].join(":"),
+          f.id,
+        );
+        // Date-only OF fixtures stored as exact+midnight must not duplicate on date identity.
+        if (prec === "exact" && isMidnightUtc(f.kickoff_at)) {
+          addBucket(
+            [
+              f.competition_season_id,
+              f.home_team_id,
+              f.away_team_id,
+              kickoffDateKey(f.kickoff_at, "date"),
+              "date",
+            ].join(":"),
+            f.id,
+          );
+        }
       }
 
       const toInsert: typeof valid = [];

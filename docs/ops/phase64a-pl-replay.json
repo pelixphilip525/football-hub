@@ -1,0 +1,35 @@
+{
+  "phase": "6.4a-r",
+  "target": "test",
+  "liveHttp": 0,
+  "source": "durable TEST clone of imported PL 2024-25 rows",
+  "examined": 380,
+  "uuidsBefore": 380,
+  "uuidsPreserved": true,
+  "result": {
+    "inserted": 0,
+    "unchanged": 380,
+    "failed": 0,
+    "deferred": 0,
+    "sqlRoundTrips": 3,
+    "elapsedMs": 2108.8849
+  },
+  "countsBefore": {
+    "matches": 1390,
+    "scores": 1388,
+    "provenance": 3558,
+    "match_maps": 1385
+  },
+  "countsAfter": {
+    "matches": 1390,
+    "scores": 1388,
+    "provenance": 3558,
+    "match_maps": 1385
+  },
+  "provenanceGrowth": 0,
+  "matchMapGrowth": 0,
+  "dateOnly": 0,
+  "exactKickoff": 380,
+  "primaryUntouched": true,
+  "ok": true
+}

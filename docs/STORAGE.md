@@ -7,7 +7,7 @@
 | `football-hub-media` | Public optional | Player/coach photos, logos, stadiums, trophies, news thumbs |
 | `football-hub-assets` | Public optional | Branding, banners, animations |
 | `football-hub-history` | **Private** | Parquet archives, historical dumps |
-| `football-hub-backups` | **Private** | DB backups / recovery (Phase 6.3C.4C: `phase63c4b-post-enrich.dump` SHA `003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e` restore-verified into `football_hub_phase63c4b_restore`; `phase63c4c-post-enrich.dump` SHA `e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7` uploaded, isolated restore pending into `football_hub_phase63c4c_restore`. Prior restore DBs preserved; no restore DB deletion.) |
+| `football-hub-backups` | **Private** | DB backups / recovery (`phase63c4c-post-enrich.dump` SHA `e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7` restore-verified into `football_hub_phase64a_restore_b`). No new production dump in 6.4A-R. Restore retention proposal only: `docs/ops/restore-database-retention-plan.json`. |
 
 ## Client
 
