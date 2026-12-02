@@ -1,19 +1,36 @@
 {
   "phase": "6.1.1",
-  "verifiedAt": "2026-12-01",
-  "primaryUntouchedByRepair": true,
+  "verifiedAt": "2026-12-02",
+  "status": "complete",
+  "primaryRepairApplied": true,
   "clubProfiles": {
     "rootCause": "persistTeamKind upserted core.teams only; no club_profiles writer/repository existed; Phase 6.1 import never wrote profiles.",
     "importedClubTeamIdentities": 120,
-    "persistedClubProfiles": 0,
-    "missingClubProfiles": 120
+    "persistedClubProfiles": 120,
+    "missingClubProfiles": 0,
+    "websiteCoverage": 116,
+    "stadiumRelationshipCoverage": 116,
+    "cityCoverage": 0
   },
   "competitionParticipation": {
     "participants": 120,
     "distinctTeams": 120,
     "clubs": 120,
     "clubsWithoutParticipation": 0,
-    "status": "ok"
+    "perSeason": {
+      "premier-league/2026-27": 20,
+      "primera-division/2026-27": 20,
+      "serie-a/2026-27": 20,
+      "bundesliga/2026-27": 18,
+      "ligue-1/2026-27": 18,
+      "campeonato-brasileiro-s-rie-a/2026": 20,
+      "pro-league/2026": 0,
+      "premier-league/2024-25": 4
+    },
+    "saudiProLeagueClubs": 0,
+    "saudiGap": "Competition + season imported; club identities and participation not persisted (api_football club mappings = 0).",
+    "historicalPremierLeagueParticipation": 4,
+    "status": "reconciled — Saudi incomplete; historical PL participation partial by design for fixture resolution"
   },
   "historicalFixtures": {
     "matches": 380,
@@ -26,25 +43,29 @@
     "targetsDistinct": true,
     "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
     "testHost": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
     "teamsRole": "core",
     "matchesRole": "matches",
+    "permanentSafety": "Scripts capture production identity before wireDb; require resetServerEnvCache + resetDbCache; fail-closed host fingerprint checks",
     "status": "ok"
   },
   "performanceReview": {
-    "databaseBytes": 14778368,
-    "approxMiB": 14.1,
-    "expectedRepairStorageBytes": 24000,
-    "notes": [
-      "Club profile repair is bounded (120 rows, batch 50) and transactional per batch.",
-      "Writer club path uses postgres.js transaction when sql is provided (team + profile).",
-      "No new external API requests required for repair."
-    ],
+    "databaseBytesBefore": 14778368,
+    "databaseBytesAfter": 14827520,
+    "deltaBytes": 49152,
     "status": "ok"
+  },
+  "backups": {
+    "preRepair": "postgres/2026-12-02/phase611-pre-repair.dump",
+    "postRepair": "postgres/2026-12-02/phase611-post-repair.dump",
+    "priorPreserved": "postgres/2026-12-01/phase53-primary.dump",
+    "restoreVerification": "prepared_not_executed"
   },
   "productionRepair": {
     "dryRunComplete": true,
-    "awaitingOwnerApproval": true,
-    "executeCommand": "OWNER_IMPORT_APPROVAL_TOKEN=OWNER_IMPORT_OK npx tsx scripts/phase611-repair-club-profiles.ts --target=primary --execute",
-    "freshPostImportBackupRequired": true
+    "executeComplete": true,
+    "awaitingOwnerApproval": false,
+    "freshPostImportBackupRequired": false,
+    "freshPostRepairBackupCreated": true
   }
 }

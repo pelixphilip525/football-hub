@@ -3,14 +3,19 @@
   "phase": "6.1",
   "ownerApprovalTokenAccepted": true,
   "clubIngestionCorrection": {
-    "note": "Phase 6.1.1 evidence correction — club team identities were imported, but club_profiles were not persisted by the Phase 6.1 writer.",
+    "note": "Phase 6.1.1 repaired missing club_profiles after Phase 6.1 imported identities only.",
     "importedClubTeamIdentities": 120,
-    "persistedClubProfiles": 0,
-    "missingClubProfiles": 120,
-    "clubProfileIngestionComplete": false,
-    "verifiedAt": "2026-12-01",
-    "repairStatus": "dry_run_prepared_awaiting_owner_approval",
-    "repairEvidence": "docs/ops/phase611-club-profiles-primary-dryrun.json"
+    "persistedClubProfiles": 120,
+    "missingClubProfiles": 0,
+    "websiteCoverage": 116,
+    "stadiumRelationshipCoverage": 116,
+    "cityCoverage": 0,
+    "clubProfileIngestionComplete": true,
+    "verifiedAt": "2026-12-02",
+    "repairStatus": "applied",
+    "repairEvidence": "docs/ops/phase611-repair-evidence.json",
+    "preRepairBackup": "postgres/2026-12-02/phase611-pre-repair.dump",
+    "postRepairBackup": "postgres/2026-12-02/phase611-post-repair.dump"
   },
   "backupEvidence": {
     "ok": true,

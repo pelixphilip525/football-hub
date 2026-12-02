@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "dryRun": true,
+  "target": "primary",
+  "hostFingerprint": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+  "databaseName": "neondb",
+  "batchSize": 50,
+  "counts": {
+    "existingClubTeams": 120,
+    "existingProfiles": 120,
+    "missingProfiles": 0,
+    "recoverableWebsite": 0,
+    "recoverableStadium": 0,
+    "recoverableCity": 0,
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 116,
+    "failed": 0
+  },
+  "planned": [],
+  "estimatedStorageBytes": 0,
+  "message": "Post-repair idempotency dry-run — no additional inserts required.",
+  "note": "unchanged=116 reflects rows already carrying recoverable metadata; 4 OpenFootball-only clubs have null website/stadium and are already profiled."
+}

@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-033 — Club profiles required with club team identities
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Every club-type `core.teams` row must have a matching `core.club_profiles` row keyed by `teams.id`. Writers persist both (transactionally when postgres.js `sql` is available). Content-hash unchanged decisions still invoke club/team writers so missing dependents can be repaired. Metadata recovery uses cached provider payloads and stored `venue:{code}:{teamId}` external IDs only — no fabricated city/stadium links and no new API requests during repair.
+- **Consequences:** Phase 6.1.1 repaired 120 production profiles; Saudi participation remains a separate import gap; versioned pre/post repair R2 dumps use distinct `--label` object keys.
+
 ## ADR-032 — Phase 6.1 controlled import budgets and targeting
 
 - **Date:** 2026-12-01

@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "phase": "6.1.1",
+  "kind": "post_repair_backup",
+  "objectKey": "postgres/2026-12-02/phase611-post-repair.dump",
+  "manifestKey": "postgres/2026-12-02/phase611-post-repair.manifest.json",
+  "checksumSha256": "b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91",
+  "downloadChecksumVerified": true,
+  "byteSize": 569762,
+  "databaseBytes": 14827520,
+  "createdAt": "2026-12-02T01:34:09.420Z",
+  "r2Bucket": "football-hub-backups",
+  "r2BucketAccess": "private",
+  "restoreValidated": false,
+  "backupRecoverable": false,
+  "preservedBackups": [
+    "postgres/2026-12-01/phase53-primary.dump",
+    "postgres/2026-12-02/phase611-pre-repair.dump"
+  ],
+  "isolatedRestorePlan": {
+    "requiresDisposableTargetApproval": true,
+    "recommendedTarget": "empty database on free Neon branch distinct from primary and phase3-migration-test",
+    "steps": [
+      "Owner approves disposable restore database/branch",
+      "Download dump + manifest; verify SHA-256 b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91",
+      "pg_restore --no-owner --no-acl --exit-on-error into disposable target",
+      "Verify drizzle migration hashes and club_profiles count = 120",
+      "Mark restoreValidated only after successful isolated restore"
+    ]
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ]
+}

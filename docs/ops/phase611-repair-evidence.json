@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "phase": "6.1.1",
+  "completedAt": "2026-12-02T01:34:09.420Z",
+  "ownerApproval": {
+    "token": "OWNER_IMPORT_OK",
+    "accepted": true,
+    "backupUploadAuthorized": true
+  },
+  "target": {
+    "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb",
+    "matchedApprovedDryRun": true
+  },
+  "preRepairBackup": {
+    "objectKey": "postgres/2026-12-02/phase611-pre-repair.dump",
+    "checksumSha256": "b06c0a7d1f94e0f522e25ac529759ac07545aa8d29319c96b0461d5908c5d1c4",
+    "downloadVerified": true,
+    "backupRecoverable": false
+  },
+  "repair": {
+    "profilesBefore": 0,
+    "profilesInserted": 120,
+    "profilesAfter": 120,
+    "missingAfter": 0,
+    "websiteCoverage": 116,
+    "stadiumRelationshipCoverage": 116,
+    "stadiumEvidenceMatched": 116,
+    "cityCoverage": 0,
+    "failed": 0,
+    "apiRequestsConsumed": 0,
+    "durationMsApprox": 59988,
+    "storageBeforeBytes": 14778368,
+    "storageAfterBytes": 14827520,
+    "storageDeltaBytes": 49152
+  },
+  "preservation": {
+    "clubTeams": 120,
+    "countries": 12,
+    "competitions": 7,
+    "competitionSeasons": 8,
+    "participants": 120,
+    "stadiums": 113,
+    "matches": 380,
+    "scored": 380,
+    "externalIds": 765,
+    "duplicateProfiles": 0,
+    "orphanProfiles": 0,
+    "invalidStadiumFk": 0,
+    "mismatchedStadiumLinks": 0,
+    "duplicateClubSlugs": 0
+  },
+  "idempotency": {
+    "existingProfiles": 120,
+    "missingProfiles": 0,
+    "expectedInserts": 0
+  },
+  "postRepairBackup": {
+    "objectKey": "postgres/2026-12-02/phase611-post-repair.dump",
+    "checksumSha256": "b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91",
+    "downloadVerified": true,
+    "backupRecoverable": false,
+    "restoreVerificationStatus": "prepared_not_executed — requires separate disposable-target approval"
+  },
+  "participationCoverage": {
+    "bundesliga_2026_27": 18,
+    "brasileirao_2026": 20,
+    "ligue1_2026_27": 18,
+    "premierLeague_2026_27": 20,
+    "primeraDivision_2026_27": 20,
+    "serieA_2026_27": 20,
+    "saudiProLeague_2026": 0,
+    "premierLeague_2024_25_historical": 4,
+    "totalParticipants": 120,
+    "notes": [
+      "Six non-Saudi current leagues sum to 116 participants.",
+      "Plus 4 OpenFootball-only historical PL clubs (Leicester, Southampton, West Ham, Wolves) = 120.",
+      "Saudi Pro League competition/season exist but zero clubs and zero participation were persisted in Phase 6.1 (no api_football club mappings).",
+      "Historical PL season participation is not a full 20-club roster — only clubs not already covered by current PL identities were added for fixture resolution."
+    ]
+  },
+  "routingSafety": {
+    "testDistinctFromPrimary": true,
+    "restoreDistinctWhenConfigured": true,
+    "envCacheAndDbCacheResetRequired": true,
+    "regressionTests": ["tests/test-branch-gate.test.ts"]
+  }
+}

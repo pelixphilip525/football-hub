@@ -169,9 +169,16 @@ async function main() {
 
     const outDir = join(process.cwd(), "docs", "ops");
     await mkdir(outDir, { recursive: true });
+    // Preserve the approved pre-repair dry-run artifact; write post-repair
+    // idempotency dry-runs to a separate filename.
+    const evidenceKind = !dryRun
+      ? "applied"
+      : plan.counts.missingProfiles === 0 && plan.counts.existingProfiles > 0
+        ? "idempotency-dryrun"
+        : "dryrun";
     const outPath = join(
       outDir,
-      `phase611-club-profiles-${args.target}-${dryRun ? "dryrun" : "applied"}.json`,
+      `phase611-club-profiles-${args.target}-${evidenceKind}.json`,
     );
     await writeFile(
       outPath,

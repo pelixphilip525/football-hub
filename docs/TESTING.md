@@ -68,6 +68,9 @@
 | Phase 5.3 preflight status | `npm run db:phase53-preflight-status` | `backupRecoverable` from evidence; owner token still required |
 | Phase 6.1 controlled import | `npm run db:phase61-import` | Requires `OWNER_IMPORT_APPROVAL_TOKEN`; TEST then primary |
 | Phase 6.1 score backfill | `npx tsx scripts/phase61-backfill-scores.ts` | Cached OF payload only |
+| Phase 6.1.1 club profile TEST | `npm run db:phase611-club-profiles-test` | Isolated TEST only |
+| Phase 6.1.1 club profile repair | `npm run db:phase611-repair-club-profiles -- --target=test\|primary` | Dry-run default; primary `--execute` needs owner token |
+| Test-branch isolation gate | `tests/test-branch-gate.test.ts` | Offline fail-closed host checks |
 | Live workers / Phase 6.2 | — | **Not started** |
 | Primary verify | `npm run db:verify` | Production `DATABASE_*` (read-only) |
 

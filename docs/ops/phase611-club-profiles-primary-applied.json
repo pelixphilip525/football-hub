@@ -1,0 +1,1114 @@
+{
+  "ok": true,
+  "dryRun": false,
+  "target": "primary",
+  "hostFingerprint": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+  "databaseName": "neondb",
+  "batchSize": 50,
+  "counts": {
+    "existingClubTeams": 120,
+    "existingProfiles": 0,
+    "missingProfiles": 120,
+    "recoverableWebsite": 116,
+    "recoverableStadium": 116,
+    "recoverableCity": 0,
+    "inserted": 120,
+    "updated": 0,
+    "unchanged": 0,
+    "failed": 0
+  },
+  "planned": [
+    {
+      "teamId": "6138a41d-2e8f-4d43-88da-08d16ba1f824",
+      "teamName": "1. FC Köln",
+      "entityId": "37c6d41d-f207-420b-a1cb-3566c5191ca8",
+      "websiteUrl": "http://www.fc-koeln.de",
+      "venueStadiumId": "9191c9e1-fd69-401f-8e4f-e64fb0b0f458",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "765447f9-9f62-4f7a-bf6a-967cba2d9873",
+      "teamName": "1. FC Union Berlin",
+      "entityId": "4c17cdd2-6283-4359-a054-427252f62eec",
+      "websiteUrl": "http://www.fc-union-berlin.de",
+      "venueStadiumId": "d30584e7-475b-4274-9eb6-6deb16b99104",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "45b821d0-63fd-48bd-9004-fbe48269eaa1",
+      "teamName": "1. FSV Mainz 05",
+      "entityId": "e0a27da7-c672-49d7-bafc-fb8e19d4fb31",
+      "websiteUrl": "http://www.mainz05.de",
+      "venueStadiumId": "a3610f51-f458-4d08-9bdd-6f0b6f51df94",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "79737a19-ff05-4ce1-a976-48d23bbdbe12",
+      "teamName": "AC Milan",
+      "entityId": "e4e2547d-6234-41a8-84af-889ee30d0096",
+      "websiteUrl": "http://www.acmilan.com",
+      "venueStadiumId": "eb03aebb-892e-4a7d-a077-e810fdd215cd",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "2d97aff7-9aef-41b4-9de4-43df8de157d3",
+      "teamName": "AC Monza",
+      "entityId": "caaa90e1-8f60-45ec-b1b3-c37f385ddb7d",
+      "websiteUrl": "http://www.monza1912.it",
+      "venueStadiumId": "2a92c424-e3db-4d14-8990-d491db2f525e",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "2e9dafa1-1686-416a-8da7-441ad1d7cc24",
+      "teamName": "ACF Fiorentina",
+      "entityId": "f6ae0e81-dea0-48de-b850-39942cd51d1a",
+      "websiteUrl": "http://www.acffiorentina.it",
+      "venueStadiumId": "b01c27f6-a2c2-4ced-a542-a0f5ece86adc",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "9f80da1a-1349-4485-84d6-70007cde20b1",
+      "teamName": "AFC Bournemouth",
+      "entityId": "bc841008-da9f-448a-9173-edf6bdd264b6",
+      "websiteUrl": "http://www.afcb.co.uk",
+      "venueStadiumId": "7d4b954f-98ac-4266-81c7-bfe435081d13",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "0ca8f22f-4ed7-418c-b39a-21ec93ada028",
+      "teamName": "AJ Auxerre",
+      "entityId": "55173d0e-307a-4703-84b6-eb80e95a6060",
+      "websiteUrl": "http://www.aja.fr",
+      "venueStadiumId": "90acc3dc-3791-452d-92a0-a9a3a69fa760",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "8d9c9333-1891-41dd-aed9-b757f23c7749",
+      "teamName": "AS Monaco FC",
+      "entityId": "c2adf056-85da-4e98-a184-71e5a7f45543",
+      "websiteUrl": "http://www.asmonaco.com",
+      "venueStadiumId": "8d4d68d5-1058-4859-b1ce-faefd7ac342a",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "d8fbf3ba-076d-4b64-ac62-1b9704d46732",
+      "teamName": "AS Roma",
+      "entityId": "e2c72dc8-4ec0-4e6e-9c01-22d73a2adaad",
+      "websiteUrl": "http://www.asroma.it",
+      "venueStadiumId": "1a953266-8288-4ef0-8eeb-66f2b4a09275",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "669a7d43-6aaf-45e4-a689-e743e5518f77",
+      "teamName": "Angers SCO",
+      "entityId": "742ccd36-d92a-4a9a-b5eb-6cddac0fadec",
+      "websiteUrl": "http://www.angers-sco.fr",
+      "venueStadiumId": "a99e0c48-2f33-4875-9ecf-51e69b5edbd9",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+      "teamName": "Arsenal FC",
+      "entityId": "a2ca1520-22d6-4963-9319-ed029ced7694",
+      "websiteUrl": "http://www.arsenal.com",
+      "venueStadiumId": "228455d5-42e3-490c-a056-bac62de409f2",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "0bc12283-fc41-4069-a9b9-23d69d60a58f",
+      "teamName": "Aston Villa FC",
+      "entityId": "24bff69e-e55d-43b5-83fb-57c679e7385a",
+      "websiteUrl": "http://www.avfc.co.uk",
+      "venueStadiumId": "58eaa732-e7fd-467d-99cd-872bdaa1f4fd",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "d44ade96-241d-4a6a-9fd3-23a38caf9740",
+      "teamName": "Atalanta BC",
+      "entityId": "ea66f6f3-1d1d-496b-911b-6174922a15a3",
+      "websiteUrl": "http://www.atalanta.it",
+      "venueStadiumId": "746817a2-b339-426b-b689-08345bec5ccd",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "a4098a18-8281-4eb2-96ec-863ab24710fe",
+      "teamName": "Athletic Club",
+      "entityId": "8c66bd35-dc5a-4d6c-b890-e622480f256e",
+      "websiteUrl": "http://www.athletic-club.eus",
+      "venueStadiumId": "718ee80a-e0a1-48ec-aa97-b817d79cd8d5",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "077dfc7b-6a3d-4f39-9dbd-ed894c3c7f70",
+      "teamName": "Bayer 04 Leverkusen",
+      "entityId": "aae1a731-f0ea-401c-9f28-7a16571f85f0",
+      "websiteUrl": "http://www.bayer04.de",
+      "venueStadiumId": "88612505-7192-4f06-b847-cb3ae2308bc2",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "b3bd638e-ffca-4a27-89fc-5f9dddafaa0b",
+      "teamName": "Bologna FC 1909",
+      "entityId": "d9b9548a-6661-4a83-bfd1-ff6dc8f7b2b4",
+      "websiteUrl": "http://www.bolognafc.it",
+      "venueStadiumId": "2b8423fc-7fab-4dca-975f-151ef1e83279",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "fd1430c2-9047-47dd-baa1-3ca6393814d2",
+      "teamName": "Borussia Dortmund",
+      "entityId": "c51b2cfc-c443-4aa3-a25d-d093627c9c61",
+      "websiteUrl": "http://www.bvb.de",
+      "venueStadiumId": "b7a3be6e-72d6-49f5-bc00-bbfcfbbf76b2",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "ad391a68-2652-4e4b-af8e-2c9117edde38",
+      "teamName": "Borussia Mönchengladbach",
+      "entityId": "382ea964-96b6-416b-95c4-68602b16b9f4",
+      "websiteUrl": "http://www.borussia.de",
+      "venueStadiumId": "b138bb84-ab67-4d79-bfe9-5fb8f167759c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "60da86b8-c918-4fbf-9c11-219df5766c5f",
+      "teamName": "Botafogo FR",
+      "entityId": "26ec91b3-e7b7-4b5d-9d01-0191c49cd58b",
+      "websiteUrl": "http://www.botafogo.com.br",
+      "venueStadiumId": "3f0fa5e4-d02f-4b1d-8d7d-b4a85c499117",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "6204c13a-578f-4208-a260-cefbb5b095b9",
+      "teamName": "Brentford FC",
+      "entityId": "b83ccecf-c846-4d21-a5e9-ff74d09e2ff8",
+      "websiteUrl": "http://www.brentfordfc.co.uk",
+      "venueStadiumId": "0c918b98-9325-4069-936c-59537da32168",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "1755e8d8-9802-4fe8-ae56-2980ee84334c",
+      "teamName": "Brighton & Hove Albion FC",
+      "entityId": "3093edf2-08cf-416d-a9cc-4817677633d7",
+      "websiteUrl": "http://www.seagulls.co.uk",
+      "venueStadiumId": "473604df-2387-4662-a2c0-ada648eef83f",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "cc52d0d2-6b11-4198-9ea1-07f9554ce5b4",
+      "teamName": "CA Mineiro",
+      "entityId": "59e834f6-c7cd-4569-a117-eedfa3468ac3",
+      "websiteUrl": "http://www.atletico.com.br",
+      "venueStadiumId": "04e71184-5d41-4746-9b2c-199af5903775",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "27c391e7-07ed-4853-9bfa-3197f21c1b3a",
+      "teamName": "CA Osasuna",
+      "entityId": "5516d235-c698-479a-8599-91515a4a79ef",
+      "websiteUrl": "http://www.osasuna.es",
+      "venueStadiumId": "fe5f8bc2-65a2-422a-bed1-79df6f20a22c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "7e3492f8-4b49-4e38-9fd7-b2d210339834",
+      "teamName": "CA Paranaense",
+      "entityId": "ed5b33d1-703c-4c78-a4eb-091e4ed16568",
+      "websiteUrl": "http://www.atleticoparanaense.com",
+      "venueStadiumId": "8f854798-79f6-419e-885f-bd41a2adbc14",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "382c77e8-5630-4556-bccf-3d2d075ab1de",
+      "teamName": "CR Flamengo",
+      "entityId": "7217e1fc-badf-4be6-8fa3-fa7cb9e64efc",
+      "websiteUrl": "https://www.flamengo.com.br/pagina-inicial-basquete",
+      "venueStadiumId": "a9f263b1-d440-4b47-98f8-8bd2c7f2d86b",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "563b1540-1418-4f70-a6f0-e2dc9b53fe83",
+      "teamName": "CR Vasco da Gama",
+      "entityId": "486799fb-90be-402a-a833-b0248e011f95",
+      "websiteUrl": "http://www.vasco.com.br",
+      "venueStadiumId": "67e520ad-5b29-4548-96e5-7671e9f3941c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "ea758764-2c2c-49b3-87d7-e7a3d1c5e70b",
+      "teamName": "Cagliari Calcio",
+      "entityId": "267092da-a5da-4c88-8d0b-5bff084714f1",
+      "websiteUrl": "http://www.cagliaricalcio.net",
+      "venueStadiumId": "ebd3020d-c415-4078-a6e5-c19bb46f6e35",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "6950cb41-c106-4544-9bbc-37402c0885b9",
+      "teamName": "Chapecoense AF",
+      "entityId": "d1361729-6f0b-4c2b-b3d8-fe74e40f0dc8",
+      "websiteUrl": "http://www.chapecoense.com",
+      "venueStadiumId": "6b071c6e-b792-49fa-8d8c-c3ab291113e0",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "f8c60eea-7a7b-42a4-8160-2da4675cbddd",
+      "teamName": "Chelsea FC",
+      "entityId": "411601d8-47bb-4f27-bd6e-3e704f1d0a23",
+      "websiteUrl": "http://www.chelseafc.com",
+      "venueStadiumId": "1d0f34d6-6a3a-42d4-82bb-cea325e7f9e2",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "5139a9a2-d4e6-4dd2-8214-6e8f08cc9d24",
+      "teamName": "Club Atlético de Madrid",
+      "entityId": "4282c379-7a73-4d8d-8027-b35b0bdfbaa2",
+      "websiteUrl": "http://www.clubatleticodemadrid.com",
+      "venueStadiumId": "7b461227-e023-4734-a05a-e76717ff7696",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "204016bc-c0e8-4016-8bdf-591029503dba",
+      "teamName": "Clube do Remo",
+      "entityId": "badd6079-698a-4233-a801-92e9d38ee853",
+      "websiteUrl": "http://www.clubedoremo.com.br",
+      "venueStadiumId": "55807299-8155-40d8-afde-f5d3b71457c4",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "de0c1236-3d68-457f-b23c-4fa90330e496",
+      "teamName": "Como 1907",
+      "entityId": "5c121f85-69ca-46a4-961f-b6e933d67658",
+      "websiteUrl": "http://www.como1907.net/",
+      "venueStadiumId": "d938da70-76e2-4f4a-a4af-d5e7a6073570",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "b7bd94c4-1988-4ed0-acce-0a6b07004a4d",
+      "teamName": "Coritiba FBC",
+      "entityId": "84db9367-d478-47b2-931e-c89718bad978",
+      "websiteUrl": "http://www.coritiba.com.br",
+      "venueStadiumId": "69e55e9b-958f-4424-9fcc-884f32465f17",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "0c23ea08-9797-4ee2-95c2-72c8c5b8c04d",
+      "teamName": "Coventry City FC",
+      "entityId": "b856be07-6170-41ee-8327-957f54f88639",
+      "websiteUrl": "http://www.ccfc.co.uk",
+      "venueStadiumId": "92f07040-da1a-4fcf-8c23-4282d880deaa",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "e09057d3-e7b0-4525-bfc1-7cac92e76093",
+      "teamName": "Cruzeiro EC",
+      "entityId": "89b249ac-62bc-40be-ae68-2ca11cd63dd0",
+      "websiteUrl": "http://www.cruzeiro.com.br",
+      "venueStadiumId": "74c17972-b132-4b82-954c-e635a909b913",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "fc929921-2125-4332-bca7-aa6d32e3c05e",
+      "teamName": "Crystal Palace FC",
+      "entityId": "cc11a8b4-7ed0-4d42-b3a8-1f75b76c5858",
+      "websiteUrl": "http://www.cpfc.co.uk",
+      "venueStadiumId": "b558aa40-dd69-40a5-bad6-d34be024d7f8",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "12a6b6af-f8ed-4b16-a961-d6d043fb3e24",
+      "teamName": "Deportivo Alavés",
+      "entityId": "3aa6292e-8f1c-4f5e-87f4-6796eaaef479",
+      "websiteUrl": "http://www.alaves.com",
+      "venueStadiumId": "9dd976f8-7c2a-40be-a11c-249976e03edc",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "c2d041b2-5cb9-47f8-9390-5d781432b1f3",
+      "teamName": "EC Bahia",
+      "entityId": "10c79e08-21ef-49b7-b02e-2262b52664dd",
+      "websiteUrl": "http://www.esporteclubebahia.com.br",
+      "venueStadiumId": "b2c8c494-e8ed-4da9-b5ef-f3f4494f56cc",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "54285e95-b1e0-4f99-abdc-09b62763ac92",
+      "teamName": "EC Vitória",
+      "entityId": "0e6c1400-729b-47a9-a0da-1c3dc91bbd49",
+      "websiteUrl": "http://www.ecvitoria.com.br",
+      "venueStadiumId": "6f48b4bb-7c07-4e0a-8a3a-2bad31ab9e8a",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "e8c5f665-b857-4ac2-8494-6ebc09cc6110",
+      "teamName": "ES Troyes AC",
+      "entityId": "be74f5a9-f20b-4abe-9f46-b03caea1e636",
+      "websiteUrl": "http://www.estac.fr",
+      "venueStadiumId": "7670fcf0-ff2e-47ab-83a1-8c730114ec5f",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "f8fd6baa-dc98-49f6-8ed2-70a2434b4616",
+      "teamName": "Eintracht Frankfurt",
+      "entityId": "e3891066-8bd4-4f51-9677-b6c1b42120d7",
+      "websiteUrl": "http://www.eintracht.de",
+      "venueStadiumId": "5b266812-c2fb-4302-9cc4-aad31065617b",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "84ed532e-4945-4834-959c-35016448c0fc",
+      "teamName": "Elche CF",
+      "entityId": "dad22d5e-e1a8-4ae3-b41d-db291bd5aae8",
+      "websiteUrl": "http://www.elchecf.es",
+      "venueStadiumId": "6ba964b8-8dc2-4f22-8e9d-40d9d4928409",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "e64ca417-5116-4beb-91c1-8f9595756598",
+      "teamName": "Everton FC",
+      "entityId": "a872e983-e827-489d-83bb-54016f012af5",
+      "websiteUrl": "http://www.evertonfc.com",
+      "venueStadiumId": "5bbc8523-5a22-477d-84d2-3363575fd0c5",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "ba57a15e-a086-4066-a074-e57a2c3ba957",
+      "teamName": "FC Augsburg",
+      "entityId": "6be148bf-94a3-419f-8a3e-f46ca801dcbc",
+      "websiteUrl": "http://www.fcaugsburg.de",
+      "venueStadiumId": "5ef89138-3df6-425a-8b28-65c3292a4bc4",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "a473b59c-d57e-4567-8514-04c7b4d87364",
+      "teamName": "FC Barcelona",
+      "entityId": "2d6271e5-cc70-4703-a2db-b2af6c6772cd",
+      "websiteUrl": "http://www.fcbarcelona.com",
+      "venueStadiumId": "16eaa8a3-ac75-4959-9e9b-f8a7fca13a4b",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "896d06fe-d68e-4338-8213-cb661adb97fe",
+      "teamName": "FC Bayern München",
+      "entityId": "8d3e2f65-f44b-4be3-9391-ebd712cd9cb5",
+      "websiteUrl": "http://www.fcbayern.de",
+      "venueStadiumId": "feee2884-49de-42bd-aefb-f9e0a4b2485c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "67741ced-ecf1-4ecb-ad78-b834aeb59629",
+      "teamName": "FC Internazionale Milano",
+      "entityId": "d2513a30-885c-4e7d-a5c8-a0b54d618580",
+      "websiteUrl": "http://www.inter.it",
+      "venueStadiumId": "eb03aebb-892e-4a7d-a077-e810fdd215cd",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "dcd2843f-4cd4-48b8-9e3e-059910210602",
+      "teamName": "FC Lorient",
+      "entityId": "21eab891-97b6-4c1a-8085-6e4cf45457c7",
+      "websiteUrl": "http://www.fclweb.fr",
+      "venueStadiumId": "bdceb22f-bce1-4b4c-becc-da12ffbc15f6",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "607ed6ca-27aa-43d3-8be8-ae46196b3440",
+      "teamName": "FC Schalke 04",
+      "entityId": "d226925a-768e-41cb-996c-417b98d8a154",
+      "websiteUrl": "http://www.schalke04.de",
+      "venueStadiumId": "8967952e-83a6-4165-829f-27b3456fce41",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "21aa79b8-f9bf-4c1d-b397-31029124b904",
+      "teamName": "Fluminense FC",
+      "entityId": "1b2edd76-7ea8-4a68-974e-073417554b47",
+      "websiteUrl": "http://www.fluminense.com.br",
+      "venueStadiumId": "a9f263b1-d440-4b47-98f8-8bd2c7f2d86b",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "cbb586f6-d575-4180-aecc-5d10a3f998da",
+      "teamName": "Frosinone Calcio",
+      "entityId": "cc7b2289-7c79-4552-a5b4-6db6f2a6d048",
+      "websiteUrl": "http://www.frosinonecalcio.com",
+      "venueStadiumId": "4f01de02-d788-4974-83a7-53f64659946c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "b2d43056-464a-4465-8587-a0078955ecd3",
+      "teamName": "Fulham FC",
+      "entityId": "bf763176-558e-434d-b4fd-a5ac73b98b56",
+      "websiteUrl": "http://www.fulhamfc.com",
+      "venueStadiumId": "2ecb3ea7-59ed-466b-8841-299eab73a3cb",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "df42a778-4ce8-47fd-962f-bf242772f781",
+      "teamName": "Genoa CFC",
+      "entityId": "84f74418-6b5a-414c-84a7-de9c0e4ba21c",
+      "websiteUrl": "http://www.genoacfc.it",
+      "venueStadiumId": "12b7ccc7-17f2-4900-ac4a-2ee7c818b7b6",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "34004bdc-b86b-4c98-aa41-34578e2f7633",
+      "teamName": "Getafe CF",
+      "entityId": "12874822-f5d3-432f-b8c8-2a0350f50f80",
+      "websiteUrl": "http://www.getafecf.com",
+      "venueStadiumId": "39c9475e-f42b-41c7-8e85-6a1abf534020",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "381063c4-b0eb-4558-81a3-7d02b70dd823",
+      "teamName": "Grêmio FBPA",
+      "entityId": "e376e768-b823-4d4f-8066-8a78e4b3a1fd",
+      "websiteUrl": "http://www.gremio.net",
+      "venueStadiumId": "55ce7fb3-1b39-4b84-8094-b54ae4c677d5",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "d9a28079-b86f-44fb-b2fa-9ce87453d9d6",
+      "teamName": "Hamburger SV",
+      "entityId": "f6e93ecb-8a75-47d0-a3d3-cc7fbb4a745e",
+      "websiteUrl": "http://www.hsv.de",
+      "venueStadiumId": "2082d0cb-1d33-4877-8a2f-8b314498d87e",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "82f6b50e-27fe-4ca0-a72d-f9b13bb8566e",
+      "teamName": "Hull City AFC",
+      "entityId": "7f277d95-3fdb-4680-bffc-1c1b2f81cc76",
+      "websiteUrl": "http://www.hullcitytigers.com",
+      "venueStadiumId": "cce3451a-6801-4b2c-aa9f-c6d733fa41b6",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "44b5eea0-bbe0-4ae4-8ace-3cd5999cdbb4",
+      "teamName": "Ipswich Town FC",
+      "entityId": "882dde97-15eb-4f83-af18-4249c078a0ee",
+      "websiteUrl": "http://www.itfc.co.uk",
+      "venueStadiumId": "dcb9b505-0720-4614-800a-9aae41843927",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "9451c79b-52cb-468e-b89a-e4f130038ebd",
+      "teamName": "Juventus FC",
+      "entityId": "c97d63c5-9c0f-4e0b-a245-57e7c302936e",
+      "websiteUrl": "http://www.juventus.com",
+      "venueStadiumId": "3d4916da-4abb-4ece-899a-c25d9de2759c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "59935a41-97d0-49d2-8b3d-f30975888e4f",
+      "teamName": "Le Havre AC",
+      "entityId": "8e843c36-4b86-4679-ac85-53717758dc35",
+      "websiteUrl": "http://www.hac-foot.com",
+      "venueStadiumId": "52a9e402-538a-4548-8bc8-fcd2bd991bf4",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "912d86ce-f9d8-41a5-9f72-f130b86635e6",
+      "teamName": "Le Mans FC",
+      "entityId": "13d7568b-74ed-4419-82d1-bac614d09e75",
+      "websiteUrl": "http://www.lemansfc.fr/",
+      "venueStadiumId": "281dcdf7-2069-40e8-9ade-ce48898cb96e",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "0aad8af1-8a80-472a-ae2b-ce6ed2c4706a",
+      "teamName": "Leeds United FC",
+      "entityId": "e184e894-73d5-4f86-91b9-6d003ee75dd1",
+      "websiteUrl": "http://www.leedsunited.com",
+      "venueStadiumId": "fc15ebbc-7f74-4a0a-8d7a-88256509ec04",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "7ea34a58-c0e2-44a0-88c7-ae8ca164d043",
+      "teamName": "Leicester City FC",
+      "entityId": "9758916f-3676-4385-ae7c-a6651ffb4b24",
+      "websiteUrl": null,
+      "venueStadiumId": null,
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "ee5217e8-9509-4c5e-bc78-7b6044da146a",
+      "teamName": "Levante UD",
+      "entityId": "fff51e71-9bba-4a35-8edd-72817c869a47",
+      "websiteUrl": "http://www.levanteud.com",
+      "venueStadiumId": "718c0311-8b3c-4256-95f9-8240b28240a4",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "dc74e699-3c4c-4129-96c9-a3ee09ea53a6",
+      "teamName": "Lille OSC",
+      "entityId": "f298f652-11bd-4dc0-99df-bdb260fef9a9",
+      "websiteUrl": "http://www.losc.fr",
+      "venueStadiumId": "6d5e983b-1254-46e9-a5b3-46691ce019ab",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "a2548010-33ae-462c-8b5f-a7b9404bb911",
+      "teamName": "Liverpool FC",
+      "entityId": "6db0da38-da0d-4b0e-aec1-ed19665db6f2",
+      "websiteUrl": "http://www.liverpoolfc.tv",
+      "venueStadiumId": "9b482a2a-c505-48a0-865c-852547547fcf",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+      "teamName": "Manchester City FC",
+      "entityId": "0488f50a-9144-4e86-a14a-5ca00daa75ac",
+      "websiteUrl": "https://www.mancity.com",
+      "venueStadiumId": "a81368fa-3010-4922-8ecd-15d45de2ccb3",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "677baf68-1b83-4cad-a2ad-019f1336cfd1",
+      "teamName": "Manchester United FC",
+      "entityId": "ae5d0342-848e-432e-882a-96f6d8c8ae83",
+      "websiteUrl": "http://www.manutd.com",
+      "venueStadiumId": "f91cfeac-587a-4029-bd83-6ae685fb9498",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "7dfbf022-463d-4fc3-8ff5-f3b0c283986b",
+      "teamName": "Mirassol FC",
+      "entityId": "cdd84878-8f69-490e-b02c-9a244ec18f20",
+      "websiteUrl": "http://www.mirassolfc.com.br",
+      "venueStadiumId": "954c1e17-0b60-46d9-908c-f4d0c9ac785d",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "a7f553dd-34c7-479b-a94f-60520962c208",
+      "teamName": "Málaga CF",
+      "entityId": "ed44018b-d288-4f67-8f20-8479f975f2e8",
+      "websiteUrl": "http://www.malagacf.es",
+      "venueStadiumId": "d8856458-8b49-4b79-8da9-4eb98b656cef",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "4d2ee70e-e663-4140-b6ea-f0515ec7994d",
+      "teamName": "Newcastle United FC",
+      "entityId": "9834b28d-3bfd-4dbc-b07c-72cf81434ae1",
+      "websiteUrl": "http://www.nufc.co.uk",
+      "venueStadiumId": "68c754e4-432c-4a9f-b167-ef6e852151ee",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "a15a040c-05da-49f8-95d9-857668a0dc5a",
+      "teamName": "Nottingham Forest FC",
+      "entityId": "daecdc6b-3147-47ad-9e2d-e60bb31fe270",
+      "websiteUrl": "http://www.nottinghamforest.co.uk",
+      "venueStadiumId": "eb3c9ef0-bb5d-4b07-94bb-6c43def204d9",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "18149b95-54f1-412c-983e-db25c93ed4b6",
+      "teamName": "OGC Nice",
+      "entityId": "4b9e8533-550e-42dc-86b2-08e95af2a686",
+      "websiteUrl": "http://www.ogcnice.com",
+      "venueStadiumId": "cc0e204c-6664-45ea-82ca-d3df9b1f67c9",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "97fd8cd9-0287-419f-97f5-b36fa7898114",
+      "teamName": "Olympique Lyonnais",
+      "entityId": "c9417239-8ce6-4afe-bc32-73c6efc821a7",
+      "websiteUrl": "http://www.olweb.fr",
+      "venueStadiumId": "a4515fa1-17b0-43c9-93d1-6705117d2f85",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "8117b3e8-53b5-42b5-b505-346106a21022",
+      "teamName": "Olympique de Marseille",
+      "entityId": "49bfee58-2425-4dcd-b899-96505828cc2c",
+      "websiteUrl": "http://www.om.net",
+      "venueStadiumId": "078562d1-e992-4ca3-9ffd-937b5536f9f9",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "76125c5d-f9cd-4892-b7a4-eea0fe86ec03",
+      "teamName": "Paris FC",
+      "entityId": "9c8fcdd1-7f19-4cf9-9aca-9d5b9664b8ba",
+      "websiteUrl": "http://www.parisfootballclub.com",
+      "venueStadiumId": "28b3e80c-e5be-4f8d-bbc2-84011e61cba6",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "3915d0fe-9ff7-4ab1-a2f8-e8ee2ab1d92c",
+      "teamName": "Paris Saint-Germain FC",
+      "entityId": "4a4848e7-ee71-44b1-b214-0efa3cf8b482",
+      "websiteUrl": "http://www.psg.fr",
+      "venueStadiumId": "b44e5990-ba59-4bc4-912d-d52c18b008dd",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "331ecebe-a4c5-4c64-a074-7c5913a9a8b3",
+      "teamName": "Parma Calcio 1913",
+      "entityId": "d0458cae-c3c9-43c6-8cf4-5a6618aa1c5c",
+      "websiteUrl": "http://www.parmacalcio1913.com",
+      "venueStadiumId": "73f2a2b0-5826-4f9e-84c8-c2d56cf50ec7",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "9567fe49-7e38-4744-8c06-c16e5dae3051",
+      "teamName": "RB Bragantino",
+      "entityId": "b9ee7cea-f5c4-45c1-a93b-7868b4257477",
+      "websiteUrl": "http://www.bragantino.net",
+      "venueStadiumId": "05b30aaa-dc3b-44d2-a4da-81d482bc84c5",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "c4335180-98ca-4ce8-86d9-9452ec35fc0c",
+      "teamName": "RB Leipzig",
+      "entityId": "d9ebe1d3-50cc-41fd-be13-8cd6871b0a8c",
+      "websiteUrl": "http://www.dierotenbullen.com",
+      "venueStadiumId": "6fea61bc-d7c4-4b05-9975-829bca9ee846",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "c5d52f06-7b22-4bbd-9e76-8c530935afe0",
+      "teamName": "RC Celta de Vigo",
+      "entityId": "e4ec3418-3f8a-4fa5-83bc-93bfa232824a",
+      "websiteUrl": "http://www.celtavigo.net",
+      "venueStadiumId": "fc0687f0-8305-45f1-a6f6-99eb2b47b429",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "9501c314-5e44-4458-937f-9a4425b25f22",
+      "teamName": "RC Deportivo La Coruña",
+      "entityId": "fe0db891-0b5f-4921-9553-44a0bbe528c3",
+      "websiteUrl": "http://www.rcdeportivo.es",
+      "venueStadiumId": "689837b6-b94c-4998-b803-5771ede2afae",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "5e3072a2-b45c-44a9-b987-d1d61d81da27",
+      "teamName": "RC Strasbourg Alsace",
+      "entityId": "e07878e8-219c-4f8f-a4d2-0df05aef726d",
+      "websiteUrl": "http://www.rcstrasbourgalsace.fr",
+      "venueStadiumId": "90e80b15-9fe6-4c70-bf59-eacd867724cf",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "d28ca809-8030-4e7e-8731-1ae76b81bb33",
+      "teamName": "RCD Espanyol de Barcelona",
+      "entityId": "13d1b6e5-d656-437d-a637-fd1b88a9255f",
+      "websiteUrl": "http://www.rcdespanyol.com",
+      "venueStadiumId": "3251b444-0a89-41b1-ab5d-c414bcbe326b",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "66508012-e6a8-46d6-a5d7-8627845c455b",
+      "teamName": "Racing Club de Lens",
+      "entityId": "f8c7f429-63b4-40de-b860-1618a9a90dab",
+      "websiteUrl": "http://www.rclens.fr",
+      "venueStadiumId": "7b8b7106-9916-40b1-b9ba-3cc0d3a32a4f",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "10804efa-b51d-4b57-ad31-c9d6bb0294eb",
+      "teamName": "Rayo Vallecano de Madrid",
+      "entityId": "26fe0d7b-8e08-490e-ae3e-fb626932f5d8",
+      "websiteUrl": "http://www.rayovallecano.es",
+      "venueStadiumId": "e4fb71e8-8da7-4124-9adb-1a4651ab0267",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "d3a5f65a-fb3e-4fd6-b6e2-cf5f0ed6aefb",
+      "teamName": "Real Betis Balompié",
+      "entityId": "af808da6-1289-4fac-a255-44e6e65b5c05",
+      "websiteUrl": "http://www.realbetisbalompie.es",
+      "venueStadiumId": "c7b68de4-935c-417c-a011-bff434f10b9d",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "c4ef2e22-24a6-479b-8ace-d6984aef0358",
+      "teamName": "Real Madrid CF",
+      "entityId": "bc4f7f20-1454-44bc-925a-b402c22f03bb",
+      "websiteUrl": "http://www.realmadrid.com",
+      "venueStadiumId": "30c72dcb-a436-4488-891d-21852f057392",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "77f86c84-ae19-4d01-a8d3-96c882827f33",
+      "teamName": "Real Racing Club de Santander",
+      "entityId": "4603d0de-e834-4a4d-b657-1556b7534ed2",
+      "websiteUrl": "http://www.realracingclub.com",
+      "venueStadiumId": "0fd6b677-9143-4855-b862-5564a3fc04a9",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "94675007-0211-4f4b-8b6c-4d9d82e3c801",
+      "teamName": "Real Sociedad de Fútbol",
+      "entityId": "9fbf9265-87c6-4b3f-9e13-5e8df6f146b9",
+      "websiteUrl": "http://www.realsociedad.com",
+      "venueStadiumId": "739348c9-39d7-4865-9edb-e92394f5cbc3",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "a8a2e293-99ce-41f0-a8eb-a71b3c8b61de",
+      "teamName": "SC Corinthians Paulista",
+      "entityId": "e4e1b510-5f45-4b6d-99e2-5418de16104b",
+      "websiteUrl": "http://www.corinthians.com.br",
+      "venueStadiumId": "d77a545f-151c-4baf-9cc0-cf983fe92b0f",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "296c3e9d-28c7-49f5-9507-c68d6704a948",
+      "teamName": "SC Freiburg",
+      "entityId": "dc593815-bd81-4c7e-957c-4b88bc372616",
+      "websiteUrl": "http://www.scfreiburg.com",
+      "venueStadiumId": "e8ba2426-a0e8-4bbd-89aa-71b6b2ae592e",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "6ed51af5-25d5-4f4c-bafa-4cd20b396ea5",
+      "teamName": "SC Internacional",
+      "entityId": "7e05f536-60d1-4bc1-8783-f6cadc4315ad",
+      "websiteUrl": "http://www.internacional.com.br",
+      "venueStadiumId": "b03b0770-43eb-48a2-86b4-effa823505e9",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "f48a62c1-6655-4ca8-8220-774c3aee7d0c",
+      "teamName": "SC Paderborn 07",
+      "entityId": "d05ac1e2-8e37-49c0-8a7f-be988df71cc2",
+      "websiteUrl": "http://www.scpaderborn07.de",
+      "venueStadiumId": "b52e10f1-915d-458b-b456-4c800dbd1b3e",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "8f56c952-6a66-4bd1-8c4f-cccc894f0a5c",
+      "teamName": "SE Palmeiras",
+      "entityId": "fd3fafe1-50b7-4c3a-9305-7da147e34c71",
+      "websiteUrl": "http://www.palmeiras.com.br",
+      "venueStadiumId": "83abcad1-7bbf-40e0-94db-e215b088f977",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "62a530ec-7247-4d25-b9b3-1c21bccabfa6",
+      "teamName": "SS Lazio",
+      "entityId": "9244e80e-5c52-4a94-b168-745994e8c015",
+      "websiteUrl": "http://www.sslazio.it",
+      "venueStadiumId": "1a953266-8288-4ef0-8eeb-66f2b4a09275",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "e0d994a2-fce3-4a4a-9e07-86cfe1f90ec4",
+      "teamName": "SSC Napoli",
+      "entityId": "9de9a817-02e5-4648-8b79-8425af32a176",
+      "websiteUrl": "http://www.sscnapoli.it",
+      "venueStadiumId": "73b9a5c7-ad3d-40ec-80db-bb8c6be630a1",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "e0a62b1a-4c0f-4434-a1c1-61b427798712",
+      "teamName": "SV 07 Elversberg",
+      "entityId": "7ed70aee-78e9-4cd7-bc7a-48761c3b7445",
+      "websiteUrl": "http://www.sv07elversberg.de",
+      "venueStadiumId": "3b8ab86c-3517-434e-8561-676e6aa98cfc",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "68d34ac6-2e20-4b3e-a50a-b763cd077e57",
+      "teamName": "SV Werder Bremen",
+      "entityId": "4dfcafed-5790-4c84-b8d1-45b4244728ee",
+      "websiteUrl": "http://www.werder.de",
+      "venueStadiumId": "cd679d17-fc99-44b1-855d-9a35c92a9b58",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "01be19b9-49d1-4e9c-a223-40cb0bb13cae",
+      "teamName": "Santos FC",
+      "entityId": "c36cc440-e2c9-4ecb-8e21-023b9a690acf",
+      "websiteUrl": "http://santosfc.com.br",
+      "venueStadiumId": "f45f7f10-a3ca-4356-bbbc-b7dfc099cd34",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "fc8438a6-6672-437f-9b71-a1901e197740",
+      "teamName": "Sevilla FC",
+      "entityId": "090fe3cf-8973-4c3d-8c03-7dde0e3dd67f",
+      "websiteUrl": "http://www.sevillafc.es",
+      "venueStadiumId": "bc3c433e-6454-42af-94e9-47ef99ca8048",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "b652de72-18f5-4065-95dd-a2c63ad38527",
+      "teamName": "Southampton FC",
+      "entityId": "1a03b796-b548-43db-88b9-4cabb3712db1",
+      "websiteUrl": null,
+      "venueStadiumId": null,
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "cd8da7ba-e7b1-494f-aeab-b65ceb93ff7a",
+      "teamName": "Stade Brestois 29",
+      "entityId": "207ec5bb-5f54-4a3e-ad61-2232da74db65",
+      "websiteUrl": "http://www.stade-brestois.com",
+      "venueStadiumId": "7f9d0f9d-1fcf-40dc-b925-f24f873e4361",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "3b37f41b-bd06-4996-8f44-14cb13f97f87",
+      "teamName": "Stade Rennais FC 1901",
+      "entityId": "a533512d-88b2-45be-96ca-dc0ece48d6f3",
+      "websiteUrl": "http://www.staderennais.com",
+      "venueStadiumId": "85266340-e899-488c-a236-dfdacbd58575",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "ff6f4180-8f23-42a6-84b9-e8fb1fc422b2",
+      "teamName": "Sunderland AFC",
+      "entityId": "f59282c8-bac7-4026-818c-6493b629a2f0",
+      "websiteUrl": "http://www.safc.com",
+      "venueStadiumId": "46dad505-b6e6-47e9-b8d2-1d500cca5c5c",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "125497e4-54de-4141-a848-1fdd72bb30db",
+      "teamName": "São Paulo FC",
+      "entityId": "9ea9713d-3131-4e04-b593-233bd7c7c738",
+      "websiteUrl": "http://www.saopaulofc.net",
+      "venueStadiumId": "2b3c73df-f181-4a8f-9f5f-a247b0817904",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "9e28c7de-16c2-4925-b6cb-bfc24203e046",
+      "teamName": "TSG 1899 Hoffenheim",
+      "entityId": "8b7ad521-58b3-40ea-83c4-08f54ca2080e",
+      "websiteUrl": "http://www.achtzehn99.de",
+      "venueStadiumId": "0153a7fc-0021-4f39-900e-1ee23ba77254",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "c5237c7f-f863-462a-a7a6-397716160ce6",
+      "teamName": "Torino FC",
+      "entityId": "2c0d0da6-3033-447a-893b-1189215e9959",
+      "websiteUrl": "http://www.torinofc.it",
+      "venueStadiumId": "e1a89bca-4fe1-498f-b66e-ea143f5bcf46",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "8e5ff52d-dd79-4d9a-b291-63f489f59514",
+      "teamName": "Tottenham Hotspur FC",
+      "entityId": "7bab994f-5f1c-4a2e-a8e0-9d407d682344",
+      "websiteUrl": "http://www.tottenhamhotspur.com",
+      "venueStadiumId": "4d24fb2a-f415-4384-88d3-2f369e5beba3",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "aefa9294-6169-4085-8a4f-dba805210ab7",
+      "teamName": "Toulouse FC",
+      "entityId": "78621d79-b3c6-4794-9f55-c94bbe1ebc63",
+      "websiteUrl": "http://www.tfc.info",
+      "venueStadiumId": "851a4a27-dcaa-4adb-84d2-b0a5d7598942",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "24f05364-062a-4738-a71f-a930036e3757",
+      "teamName": "US Lecce",
+      "entityId": "64ad77f5-9e03-43cf-9f13-4e11251ed05c",
+      "websiteUrl": "http://www.uslecce.it",
+      "venueStadiumId": "e1f5b2ff-c252-4046-abdc-2fdd18daef97",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "92f971f9-d2d9-45a9-883b-d71e33759e6c",
+      "teamName": "US Sassuolo Calcio",
+      "entityId": "0e3e60c7-3378-4daf-bd3b-c8d0457f4fc5",
+      "websiteUrl": "http://www.sassuolocalcio.it",
+      "venueStadiumId": "e4f6a5a9-2bb1-48fc-8e00-60b6ae0063f3",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "094bf8a7-2f48-4f27-9a61-d21ce4fb18c7",
+      "teamName": "Udinese Calcio",
+      "entityId": "06d3af45-902b-46d6-9f18-aed1d071eff0",
+      "websiteUrl": "http://www.udinese.it",
+      "venueStadiumId": "bee9780b-fb21-4ad4-924b-9fa1f772969f",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "67409b97-edb3-405e-888f-f268484dc4a3",
+      "teamName": "Valencia CF",
+      "entityId": "fe3a4770-bea4-46a4-9dd9-a4be1e35e8ce",
+      "websiteUrl": "http://www.valenciacf.com",
+      "venueStadiumId": "245ad7dd-654e-4bab-a73b-f789130391a3",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "883e07ed-5d44-4f71-a6e6-7fa5a6d88ee3",
+      "teamName": "Venezia FC",
+      "entityId": "721154c6-bdd5-4b7d-93d5-9675fc557d2a",
+      "websiteUrl": "http://www.veneziafc.club",
+      "venueStadiumId": "1e3a1b4a-99c6-4cea-9dd6-690c214013d8",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "281cba36-891e-48d3-84ab-927915942158",
+      "teamName": "VfB Stuttgart",
+      "entityId": "1ac5941c-58d3-4cb7-b436-c200c1517ebe",
+      "websiteUrl": "http://www.vfb.de",
+      "venueStadiumId": "9d2f7443-ca7b-4c9a-b449-f639ce6a1852",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "92d8bfa4-5230-418d-b7d2-ea1fad02ef21",
+      "teamName": "Villarreal CF",
+      "entityId": "63eccb8d-a530-40dd-b27f-22e85982459f",
+      "websiteUrl": "http://www.villarrealcf.es",
+      "venueStadiumId": "d1b7795f-e5d9-4142-ac2d-ca14a2d3f066",
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "9e3b630b-90bc-46f1-bc55-d8cfadd73522",
+      "teamName": "West Ham United FC",
+      "entityId": "d2650d26-f1ba-4bb7-b7fc-5c3f0b541ec2",
+      "websiteUrl": null,
+      "venueStadiumId": null,
+      "city": null,
+      "hasProfile": false
+    },
+    {
+      "teamId": "517a04d4-538c-4432-b389-8f1766a5668a",
+      "teamName": "Wolverhampton Wanderers FC",
+      "entityId": "39a31923-6366-477e-bf53-bfbc7c8d48c4",
+      "websiteUrl": null,
+      "venueStadiumId": null,
+      "city": null,
+      "hasProfile": false
+    }
+  ],
+  "estimatedStorageBytes": 24000,
+  "message": "Repair applied.",
+  "planFingerprint": "1249c16a09bda5f7b4fbcc087d1a9a4ee5e75f820a1a668264e0b95685267907",
+  "fdMetaCached": 116,
+  "executionCommand": {
+    "dryRunTest": "npx tsx scripts/phase611-repair-club-profiles.ts --target=test",
+    "dryRunPrimary": "npx tsx scripts/phase611-repair-club-profiles.ts --target=primary",
+    "executeTest": "npx tsx scripts/phase611-repair-club-profiles.ts --target=test --execute",
+    "executePrimary": "OWNER_IMPORT_APPROVAL_TOKEN=OWNER_IMPORT_OK npx tsx scripts/phase611-repair-club-profiles.ts --target=primary --execute"
+  },
+  "requiredOwnerApproval": true,
+  "freshPostImportBackupRequired": true
+}

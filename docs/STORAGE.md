@@ -70,14 +70,24 @@ History and backups must never be configured as public buckets. Private access u
 
 Commands:
 
-- Dump/upload: `OWNER_BACKUP_DUMP_APPROVAL=YES OWNER_BACKUP_UPLOAD_APPROVAL=YES npm run db:phase52-backup-prepare -- --execute-local --primary --upload --verify-download`
+- Dump/upload: `OWNER_BACKUP_DUMP_APPROVAL=YES OWNER_BACKUP_UPLOAD_APPROVAL=YES npm run db:phase52-backup-prepare -- --execute-local --primary --upload --verify-download [--label=name]`
 - Restore verify: `npm run db:phase53-restore-verify`
 
-Do not substitute plain SQL exports. Do not auto-delete the restore branch or R2 objects.
+Do not substitute plain SQL exports. Do not auto-delete the restore branch or R2 objects. Use unique `--label=` values so new dumps do not overwrite prior object keys.
 
 ### Phase 6.1 storage observation
 
 Primary grew from ~12.8 MiB to ~14.8 MiB (~1.96 MiB) after the controlled import (still far below the 1 GiB planning budget).
+
+### Phase 6.1.1 backup objects (private R2)
+
+| Item | Object key | SHA-256 | Recoverable? |
+| --- | --- | --- | --- |
+| Prior Phase 5.3 | `postgres/2026-12-01/phase53-primary.dump` | `9b2d9086…` | Yes (isolated restore verified) |
+| Pre-repair | `postgres/2026-12-02/phase611-pre-repair.dump` | `b06c0a7d1f94e0f522e25ac529759ac07545aa8d29319c96b0461d5908c5d1c4` | No — restore test not run |
+| Post-repair | `postgres/2026-12-02/phase611-post-repair.dump` | `b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91` | No — restore test not run |
+
+Primary size after club profile repair: ~14.85 MiB (+~48 KiB vs pre-repair). All three dump objects retained.
 
 ## Testing
 

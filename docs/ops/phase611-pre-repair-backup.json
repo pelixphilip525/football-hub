@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "phase": "6.1.1",
+  "kind": "pre_repair_backup",
+  "objectKey": "postgres/2026-12-02/phase611-pre-repair.dump",
+  "manifestKey": "postgres/2026-12-02/phase611-pre-repair.manifest.json",
+  "checksumSha256": "b06c0a7d1f94e0f522e25ac529759ac07545aa8d29319c96b0461d5908c5d1c4",
+  "downloadChecksumVerified": true,
+  "byteSize": 563034,
+  "databaseBytes": 14778368,
+  "createdAt": "2026-12-02T01:31:31.918Z",
+  "r2Bucket": "football-hub-backups",
+  "r2BucketAccess": "private",
+  "restoreValidated": false,
+  "backupRecoverable": false,
+  "previousBackupPreserved": "postgres/2026-12-01/phase53-primary.dump",
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ]
+}

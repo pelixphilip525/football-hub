@@ -43,3 +43,12 @@ Verify license and modification rights before download. Store checksums, dimensi
 - FT/HT scores present for all 380 PL 2024/25 matches after writer fix + cached backfill
 - England/Scotland stored as regions under ISO country `GB` (no invented association ISO codes)
 - Replay of three countries reported unchanged — duplicate prevention OK
+
+## Phase 6.1.1 club profile quality
+
+- Club identities (120) and club profiles (120) are now aligned; `club_profiles.team_id` uses `teams.id`
+- Recovered website URLs: 116/120 from cached football-data payloads (no new API calls)
+- Recovered stadium relationships: 116/120 via provenance `venue:{code}:{teamExternalId}` (validated; 0 mismatches)
+- City left null (0/120) — no reliable city field in permitted cached payloads
+- Four OpenFootball-only clubs have null website and null stadium by design
+- Saudi Pro League still has **0** club participation rows (known coverage gap; not fabricated)

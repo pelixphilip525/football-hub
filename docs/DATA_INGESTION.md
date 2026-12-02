@@ -130,12 +130,22 @@ Command: `OWNER_IMPORT_APPROVAL_TOKEN=OWNER_IMPORT_OK npm run db:phase61-import`
 | External requests | 10 / 25 |
 | Production ingestion records | 768 / 1280 |
 | Competitions | 7 (+ PL historical season 2024/25) |
-| Clubs / stadiums / participation | 120 / 113 / 120 |
+| Clubs / stadiums / participation | 120 identities / 113 / 120 |
+| Club profiles (at 6.1 close) | **0** — repaired in 6.1.1 |
 | OpenFootball PL fixtures | 380 inserted; scores 380 |
 | Storage Δ | ~1.96 MiB |
 | Evidence | `docs/ops/phase61-import-evidence.json` |
 
 Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**; historical OF **2024/25**. Kickoffs stored with `kickoff_precision=date` (OF also publishes `time` — deferred enhancement).
+
+### Phase 6.1.1 club profile repair (complete)
+
+- Permanent writer: club ingestion persists `core.teams` + `core.club_profiles` (transactional when `sql` provided).
+- Engine content-hash unchanged still invokes club/team writers so missing dependents can be repaired.
+- Repair CLI: `npm run db:phase611-repair-club-profiles -- --target=primary|--test` (dry-run default; `--execute` for apply).
+- Production repair inserted **120** profiles (website 116, stadium link 116, city 0) with **0** new API requests.
+- Saudi Pro League still has **0** participation rows (no additional import in 6.1.1).
+- Evidence: `docs/ops/phase611-repair-evidence.json`.
 
 ## Planned (Phase 6.2+)
 
