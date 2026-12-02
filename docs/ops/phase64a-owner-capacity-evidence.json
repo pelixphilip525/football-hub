@@ -1,0 +1,72 @@
+{
+  "phase": "6.4a-r2",
+  "source": "Owner Neon Console screenshots dated 2026-12-02",
+  "project": "football-hub",
+  "plan": "Free",
+  "monthlySubscriptionUsd": 0,
+  "region": "AWS Asia Pacific 1, Singapore",
+  "postgresVersion": 18,
+  "limits": {
+    "storageBytes": 1073741824,
+    "storageNote": "1 GB per project (binary GiB used as conservative ceiling vs decimal 1e9)",
+    "computeHours": 100,
+    "autoscalingMaxCu": 2,
+    "branches": 10,
+    "networkTransferDisplayGb": 5
+  },
+  "branches": [
+    {
+      "name": "production",
+      "default": true,
+      "computeHours": 2.61,
+      "storageDisplayMb": 42.28,
+      "compute": "0.25–2 CU",
+      "status": "active",
+      "expiration": "never",
+      "endpoint": "ep-blue-frog-bi1rmaxd"
+    },
+    {
+      "name": "phase3-migration-test",
+      "computeHours": 0.06,
+      "storageDisplayMb": null,
+      "compute": "0.25–2 CU",
+      "status": "idle",
+      "expiration": "approximately 13 days from screenshot",
+      "endpoint": "ep-holy-rice-bimtgatl"
+    },
+    {
+      "name": "phase53-restore-verify",
+      "computeHours": 0.56,
+      "storageDisplayMb": null,
+      "compute": "0.25–2 CU",
+      "status": "idle",
+      "expiration": "approximately 14 days from screenshot",
+      "endpoint": "ep-tiny-waterfall-ah0r4v4"
+    }
+  ],
+  "branchCount": 3,
+  "branchSlotsRemaining": 7,
+  "displayedComputeHoursSum": 3.23,
+  "estimatedRemainingComputeHours": 96.77,
+  "sqlInventoryBytesApprox": 267919360,
+  "sqlInventoryIsNotBillableStorage": true,
+  "productionSqlBytes": 17997824,
+  "consoleProductionStorageMb": 42.28,
+  "childBranchStorageNotDisplayed": true,
+  "projectedImportGrowthBytes": 41943040,
+  "conservativeSqlPlusImportBytes": 309862400,
+  "percentOf1GiBIfSqlWereBillable": 28.86,
+  "assumptions": [
+    "Displayed 42.28 MB is production branch storage, not project-wide.",
+    "Child branches omit storage in Console; restore branch holds many restore databases (~212 MiB SQL).",
+    "Neon billable storage may include history/WAL beyond SQL pg_database_size.",
+    "40 MiB is the authorized production growth ceiling, not a measurement.",
+    "Compute hours 3.23 of 100 in the displayed billing period; import is bursty SQL not long-running compute.",
+    "TEST and restore branches expire in ~13–14 days; R2 backups remain the durable recovery path.",
+    "Do not create additional branches."
+  ],
+  "gateF": {
+    "ok": true,
+    "rationale": "Bounded 40 MiB production growth plus existing SQL inventory remains well under the confirmed 1 GB project storage limit even if SQL sizes were fully billable (~29% of 1 GiB). Compute headroom ~97 of 100 hours. 3/10 branches. Missing child-branch Console storage is a measurement gap, not evidence of exhaustion. Stop if measured primary growth exceeds 40 MiB."
+  }
+}
