@@ -81,3 +81,8 @@ R2_MAX_UPLOAD_BYTES=5242880
 # --- Neon storage budget (planning gates for future ingestion; no auto-delete) ---
 # Defaults to 1 GiB. Thresholds: 60% info, 75% warn, 85% restrict bulk, 90% stop nonessential.
 NEON_STORAGE_BUDGET_BYTES=1073741824
+
+# --- Phase 5.3 isolated restore verification (never point at primary or TEST) ---
+# RESTORE_NEON_BRANCH_NAME=phase53-restore-verify
+# RESTORE_DATABASE_DIRECT_URL=postgresql://USER:PASSWORD@RESTORE-BRANCH-host/neondb?sslmode=require
+# RESTORE_DATABASE_NAME=football_hub_restore_verify

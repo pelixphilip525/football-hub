@@ -168,12 +168,14 @@ Configurable via `NEON_STORAGE_BUDGET_BYTES` (default 1 GiB). Evaluated by `src/
 
 No automatic deletion. No additional Neon projects. No paid infrastructure.
 
-## Backup / restore (Phase 5.2)
+## Backup / restore (Phase 5.2 / 5.3)
 
-- Neon primary is **PostgreSQL 18** — require matching client tools (`pg_dump`, `pg_restore`, `psql`).
+- Neon primary is **PostgreSQL 18.7** — client tools **18.4** verified compatible.
 - Recoverable backup: custom format (`-Fc`), `--no-owner --no-acl`, schemas `app,core,matches,statistics,history,ingestion,system,drizzle`.
-- Commands: `npm run db:phase52-pg-tools`, `npm run db:phase52-backup-prepare` (preview; `--execute-local` / `--primary` / `--upload` gated).
-- Restore only onto a disposable non-primary target after endpoint inequality checks; never reset TEST without approval.
+- Commands: `npm run db:phase52-pg-tools`, `npm run db:phase52-backup-prepare`, `npm run db:phase53-restore-verify`.
+- Env (restore): `RESTORE_NEON_BRANCH_NAME`, `RESTORE_DATABASE_DIRECT_URL` (admin/`neondb` on restore branch), `RESTORE_DATABASE_NAME=football_hub_restore_verify`.
+- Fail-closed gate: `assertRestoreTargetGate()` compares host fingerprints against primary and `phase3-migration-test`; refuses populated targets.
+- Phase 5.3: primary dump restored into empty `football_hub_restore_verify` on branch `phase53-restore-verify`. Evidence: `docs/ops/phase53-restore-evidence.json` (`backupRecoverable=true`).
 - Proposed additive UNIQUE on `system.rate_limit_windows` — see `drizzle/proposals/0002_rate_limit_windows_unique.md` (not applied).
 
 ## Hot / cold archive strategy (design only)

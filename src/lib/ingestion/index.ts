@@ -195,6 +195,12 @@ export {
 } from "./backup-ops";
 
 export {
+  assertRestoreTargetGate,
+  withDatabaseName,
+  type RestoreTargetGateResult,
+} from "./restore-target";
+
+export {
   buildMediaObjectKey,
   hashMediaIdentity,
   validateMediaLicense,

@@ -115,7 +115,8 @@ Default production engine path wires `createProductionPersistCanonical` (no sile
 
 ### Import safety
 
-- Dry-run planner: `buildPhase6InitialImportPlan()` — countries, seven primary leagues, seasons, clubs, stadiums, **OpenFootball PL 2024–25** representative fixtures (`PHASE61_REPRESENTATIVE_FIXTURES`).
+- Dry-run planner: `buildPhase6InitialImportPlan()` — countries, seven primary leagues, seasons, clubs, stadiums, **OpenFootball PL 2024–25** representative fixtures.
+- Verified OpenFootball downloadable dataset (Phase 4.1 smoke): `openfootball/football.json/master/2024-25/en.1.json` (not a logical `england/1-premierleague/...` path). Season folder `2024-25` + `en.1.json` → Premier League; ~380 matches; CC0.
 - Fail-closed preflight: `runImportPreflight()` — owner approval, DB target, durable SqlStore, schema/quota path, writers, dependencies, storage protection, request/record budgets, **backup recoverability or explicit waiver token** (never silent).
 - Standings/transfers/players/coaches/events/lineups excluded for 6.1.
 - Rate-limit UNIQUE: recommended, not mandatory when SqlStore advisory path is exclusive (`drizzle/proposals/0002_rate_limit_windows_unique.md`).

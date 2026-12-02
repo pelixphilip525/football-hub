@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-031 — Isolated restore database on disposable Neon branch
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Verify backups by restoring into a newly created empty database `football_hub_restore_verify` on free branch `phase53-restore-verify`, never into primary or `phase3-migration-test`. Gate identity by host fingerprints plus expected branch/database names. Mark `backupRecoverable=true` only after successful `pg_restore --exit-on-error` and schema/migration/constraint/repository verification tied to the exact R2 object key and SHA-256.
+- **Consequences:** Phase 6.1 preflight can pass the backup gate without a waiver; owner import approval remains a separate explicit token.
+
 ## ADR-030 — Backup recoverability gate before Phase 6.1
 
 - **Date:** 2026-12-01

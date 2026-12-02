@@ -62,7 +62,10 @@
 | Phase 5.2 quota integrity | `npm run db:phase52-quota-integrity` | TEST; primary-like schema |
 | Phase 5.1 DB benchmark | `npm run db:phase51-db-benchmark` | TEST only |
 | Phase 5.2 DB benchmark | `npm run db:phase52-db-benchmark` | TEST; club-only rates |
-| Backup dry-run / prepare | `db:phase51-backup-dryrun`, `db:phase52-backup-prepare`, `db:phase52-pg-tools` | Prepared ≠ recoverable |
+| Backup dry-run / prepare | `db:phase51-backup-dryrun`, `db:phase52-backup-prepare`, `db:phase52-pg-tools` | Dump/upload/download verified |
+| Phase 5.3 restore verify | `npm run db:phase53-restore-verify` | Empty disposable DB only; never primary/TEST |
+| Phase 5.3 restore target unit tests | `tests/phase53-restore-target.test.ts` | Fail-closed host/database gates |
+| Phase 5.3 preflight status | `npm run db:phase53-preflight-status` | `backupRecoverable` from evidence; owner token still required |
 | Live bulk import / workers | — | **Not started** (Phase 6+) |
 | Primary verify | `npm run db:verify` | Production `DATABASE_*` (read-only) |
 

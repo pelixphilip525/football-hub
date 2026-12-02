@@ -83,6 +83,8 @@ describe("phase52 preflight and import plan", () => {
 
   it("documents Phase 6.1 OpenFootball PL 2024-25 plan", () => {
     expect(PHASE61_REPRESENTATIVE_FIXTURES.season).toBe("2024-25");
+    expect(PHASE61_REPRESENTATIVE_FIXTURES.dataset).toContain("2024-25/en.1.json");
+    expect(PHASE61_REPRESENTATIVE_FIXTURES.dataset).not.toContain("1-premierleague");
     const plan = buildPhase6InitialImportPlan();
     expect(plan.totals.estimatedApiRequests).toBeGreaterThan(10);
     expect(plan.totals.estimatedStorageBytes).toBeGreaterThan(500_000);

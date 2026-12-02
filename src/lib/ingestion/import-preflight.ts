@@ -152,12 +152,16 @@ export function runImportPreflight(input: ImportPreflightInput): ImportPreflight
   push(
     "max_requests",
     input.estimatedApiRequests <= input.maxApiRequests,
-    `Estimated API requests ${input.estimatedApiRequests} exceed max ${input.maxApiRequests}`,
+    input.estimatedApiRequests <= input.maxApiRequests
+      ? `Estimated API requests ${input.estimatedApiRequests} within max ${input.maxApiRequests}`
+      : `Estimated API requests ${input.estimatedApiRequests} exceed max ${input.maxApiRequests}`,
   );
   push(
     "max_records",
     input.estimatedRecords <= input.maxRecords,
-    `Estimated records ${input.estimatedRecords} exceed max ${input.maxRecords}`,
+    input.estimatedRecords <= input.maxRecords
+      ? `Estimated records ${input.estimatedRecords} within max ${input.maxRecords}`
+      : `Estimated records ${input.estimatedRecords} exceed max ${input.maxRecords}`,
   );
 
   const backup = backupGateOk(input);

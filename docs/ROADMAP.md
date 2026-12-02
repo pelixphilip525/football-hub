@@ -13,8 +13,9 @@
 | 4.1 | API engine final validation + live smoke | **Complete** |
 | 5 | Data ingestion and reconciliation | **Complete** (library + isolated TEST gates; no workers) |
 | 5.1 | Production ingestion readiness / integrity validation | **Complete** (writers + atomic quota + preflight; no live import) |
-| 5.2 | Backup, quota integrity, initial import preparation | **Complete** (prep only; pg clients / dump / restore / import not executed) |
-| 6 | Representative initial data import and benchmarking | **Next** (blocked on owner approvals + recoverable backup or waiver) |
+| 5.2 | Backup, quota integrity, initial import preparation | **Complete** |
+| 5.3 | Final backup execution and recovery verification | **Complete** (`backupRecoverable=true` for phase53 primary dump) |
+| 6 | Representative initial data import and benchmarking | **Ready for owner import authorization** (not started) |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

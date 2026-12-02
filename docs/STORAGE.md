@@ -54,7 +54,26 @@ History and backups must never be configured as public buckets. Private access u
 
 **Bucket:** `football-hub-backups` must stay **private**. Upload requires `OWNER_BACKUP_UPLOAD_APPROVAL=YES`. Never commit dump files. Never auto-delete existing backup objects.
 
-**Status:** implementation ready; **not verified recoverable** until PG18 clients are installed, dump/upload approved, and restore succeeds on a disposable non-primary target (`buildIsolatedRestorePlan`). Do not substitute plain SQL exports.
+**Phase 5.3 execution (2026-12-01 / restore 2026-12-02 UTC):**
+
+| Item | Value |
+| --- | --- |
+| Tools | PostgreSQL 18.4 clients; Neon server 18.7 |
+| Object key | `postgres/2026-12-01/phase53-primary.dump` |
+| Size | 266,486 bytes (custom format) |
+| SHA-256 | `9b2d90863100c359d3870b53c84d83d39cd910189772375f52b1f36f1b856fa0` |
+| Bucket access | `private` (`football-hub-backups`) |
+| Restore target | Branch `phase53-restore-verify`, DB `football_hub_restore_verify` |
+| Restore duration | ~128.7 s |
+| Restored DB size | ~11.8 MiB |
+| Recoverable | **Yes** — isolated restore verified (`docs/ops/phase53-restore-evidence.json`) |
+
+Commands:
+
+- Dump/upload: `OWNER_BACKUP_DUMP_APPROVAL=YES OWNER_BACKUP_UPLOAD_APPROVAL=YES npm run db:phase52-backup-prepare -- --execute-local --primary --upload --verify-download`
+- Restore verify: `npm run db:phase53-restore-verify`
+
+Do not substitute plain SQL exports. Do not auto-delete the restore branch or R2 objects.
 
 ## Testing
 

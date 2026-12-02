@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "backupRecoverable": true,
+  "objectKey": "postgres/2026-12-01/phase53-primary.dump",
+  "manifestKey": "postgres/2026-12-01/phase53-primary.manifest.json",
+  "checksumSha256": "9b2d90863100c359d3870b53c84d83d39cd910189772375f52b1f36f1b856fa0",
+  "byteSize": 266486,
+  "backupCreatedAt": "2026-12-01T20:07:46.823Z",
+  "restoreVerifiedAt": "2026-12-02T00:08:51.807Z",
+  "restoreDurationMs": 128695.9,
+  "restoredDatabaseBytes": 11829248,
+  "restoreTarget": {
+    "branchName": "phase53-restore-verify",
+    "databaseName": "football_hub_restore_verify",
+    "hostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "distinctFromProduction": true,
+    "distinctFromTest": true
+  },
+  "verification": {
+    "applicationTableCount": 78,
+    "totalTables": 79,
+    "schemas": [
+      "app",
+      "core",
+      "drizzle",
+      "history",
+      "ingestion",
+      "matches",
+      "statistics",
+      "system"
+    ],
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "migrationsMatch": true,
+    "indexCount": 197,
+    "foreignKeyCount": 114,
+    "primaryKeyCount": 78,
+    "uniqueConstraintCount": 6,
+    "representativeRowCounts": {
+      "countries": 0,
+      "teams": 0,
+      "matches": 0,
+      "quota_groups": 0,
+      "entity_registry": 0
+    },
+    "dataFingerprint": "ded39170130ad071d5968b9997fda956818c20c17f5ae1c3d72026f2ff29f8b7",
+    "repositoryConnectivity": true
+  },
+  "warnings": [
+    "Row counts reflect backup-time snapshot; do not assume equality with current primary"
+  ]
+}

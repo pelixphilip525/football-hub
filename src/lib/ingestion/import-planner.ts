@@ -45,16 +45,22 @@ const PRIMARY_LEAGUES = [
   { code: "SPL", name: "Saudi Pro League", country: "Saudi Arabia", afIdHint: "307", fdCode: null },
 ] as const;
 
-/** Preferred representative historical fixture dataset (identity + licensing checked at import time). */
+/**
+ * Preferred representative historical fixture dataset.
+ * Verified downloadable path from Phase 4.1 live smoke (not the logical competition path):
+ * `https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/en.1.json`
+ * Engine path used by provider adapter: `/openfootball/football.json/master/2024-25/en.1.json`
+ * Season mapping: folder `2024-25` + file `en.1.json` → Premier League 2024–25 (380 matches, CC0).
+ */
 export const PHASE61_REPRESENTATIVE_FIXTURES = {
   provider: "openfootball" as const,
-  dataset: "england/1-premierleague/2024-25",
+  dataset: "openfootball/football.json/master/2024-25/en.1.json",
   competition: "Premier League",
   season: "2024-25",
   expectedMatches: 380,
   maximumMatches: 400,
   notes: [
-    "Prefer validated OpenFootball 2024–25 English league dataset",
+    "Use verified football.json path 2024-25/en.1.json — do not assume england/1-premierleague/... is downloadable",
     "Historical participants may differ from current season clubs — resolve per fixture",
     "Missing kickoff must not unsafe-merge distinct fixtures",
   ],
