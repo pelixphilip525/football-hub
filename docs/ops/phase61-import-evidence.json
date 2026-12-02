@@ -1,0 +1,556 @@
+{
+  "ok": true,
+  "phase": "6.1",
+  "ownerApprovalTokenAccepted": true,
+  "backupEvidence": {
+    "ok": true,
+    "objectKey": "postgres/2026-12-01/phase53-primary.dump",
+    "checksumSha256": "9b2d90863100c359d3870b53c84d83d39cd910189772375f52b1f36f1b856fa0"
+  },
+  "targets": {
+    "primary": {
+      "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    },
+    "test": {
+      "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+      "database": "neondb"
+    }
+  },
+  "baseline": {
+    "databaseBytes": 12763136,
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "counts": {
+      "countries": 0,
+      "regions": 0,
+      "competitions": 0,
+      "competition_seasons": 0,
+      "teams": 0,
+      "stadiums": 0,
+      "participants": 0,
+      "matches": 0,
+      "external_ids": 0,
+      "provenance": 0,
+      "conflicts": 0,
+      "entity_registry": 0
+    }
+  },
+  "storageBefore": {
+    "usedBytes": 12763136,
+    "budgetBytes": 1073741824,
+    "ratio": 0.0118865966796875,
+    "percent": 1.19,
+    "level": "ok",
+    "allowOptionalBulkImports": true,
+    "allowNonessentialIngestion": true
+  },
+  "planTotals": {
+    "estimatedApiRequests": 21,
+    "expectedRecords": 779,
+    "maximumRecords": 1280,
+    "estimatedStorageBytes": 1210000
+  },
+  "externalRequests": 10,
+  "requestBudgetMax": 25,
+  "requestLog": [
+    {
+      "provider": "openfootball",
+      "path": "/openfootball/football.json/master/2024-25/en.1.json",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/PL/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "openfootball",
+      "path": "/openfootball/football.json/master/2024-25/en.1.json",
+      "cacheHit": true
+    },
+    {
+      "provider": "football_data",
+      "path": "/competitions",
+      "cacheHit": true
+    },
+    {
+      "provider": "api_football",
+      "path": "/leagues?id=307",
+      "cacheHit": false
+    },
+    {
+      "provider": "api_football",
+      "path": "/teams?league=307&season=2026",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/competitions/PL/teams",
+      "cacheHit": true
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/PD/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/SA/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/BL1/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/FL1/teams",
+      "cacheHit": false
+    },
+    {
+      "provider": "football_data",
+      "path": "/v4/competitions/BSA/teams",
+      "cacheHit": false
+    }
+  ],
+  "testRehearsal": {
+    "ok": true,
+    "label": "test_rehearsal",
+    "preflight": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "owner_approval",
+          "ok": true,
+          "message": "Explicit owner approval token required"
+        },
+        {
+          "code": "database_target",
+          "ok": true,
+          "message": "Verified database target required (got isolated_test)"
+        },
+        {
+          "code": "durable_sql_store",
+          "ok": true,
+          "message": "Durable SqlStore required — memory fallback forbidden"
+        },
+        {
+          "code": "quota_available",
+          "ok": true,
+          "message": "Authorized quota must be available"
+        },
+        {
+          "code": "schema_constraints",
+          "ok": true,
+          "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+        },
+        {
+          "code": "provider_capability",
+          "ok": true,
+          "message": "Provider capability must be verified"
+        },
+        {
+          "code": "normalizer_ready",
+          "ok": true,
+          "message": "Normalizer readiness for openfootball"
+        },
+        {
+          "code": "writers_ready",
+          "ok": true,
+          "message": "All requested entity writers are production-ready"
+        },
+        {
+          "code": "dependencies_ready",
+          "ok": true,
+          "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+        },
+        {
+          "code": "storage_protection",
+          "ok": true,
+          "message": "Storage protection / guard must pass"
+        },
+        {
+          "code": "batch_size",
+          "ok": true,
+          "message": "Batch size 40 must be <= 100"
+        },
+        {
+          "code": "max_requests",
+          "ok": true,
+          "message": "Estimated API requests 21 within max 25"
+        },
+        {
+          "code": "max_records",
+          "ok": true,
+          "message": "Estimated records 40 within max 80"
+        },
+        {
+          "code": "backup_or_waiver",
+          "ok": true,
+          "message": "Recoverable backup + restore verification accepted"
+        },
+        {
+          "code": "backup_waiver_not_silent",
+          "ok": true,
+          "message": "Backup waiver must not be silent — token match required when approved"
+        }
+      ]
+    },
+    "counters": {
+      "inserted": 38,
+      "updated": 0,
+      "unchanged": 0,
+      "rejected": 0,
+      "deferred": 0,
+      "conflicts": 0,
+      "ingestionRecords": 38,
+      "physicalRowsEstimate": 190
+    },
+    "importedSeasons": [
+      {
+        "code": "PL",
+        "name": "Premier League",
+        "season": "2026/27",
+        "competitionDomainId": "c76f2a76-f39a-4969-8195-ea3a22a3b85a",
+        "competitionSeasonId": "13348b2c-41f9-4b2f-bcad-8da230be25cc",
+        "provider": "football_data"
+      },
+      {
+        "code": "PL",
+        "name": "Premier League",
+        "season": "2024/25",
+        "competitionDomainId": "c76f2a76-f39a-4969-8195-ea3a22a3b85a",
+        "competitionSeasonId": "666f5e16-1e57-4775-8677-9a61c2d2f824",
+        "provider": "openfootball",
+        "historical": true
+      }
+    ],
+    "openfootball": {
+      "name": "English Premier League 2024/25",
+      "matchesAvailable": 380,
+      "matchesProcessed": 5,
+      "fixturesInserted": 5,
+      "fixturesUnchanged": 0,
+      "fixturesRejected": 0,
+      "sha256": "205ac3d5d7a8c25973e72cb248bbdc5b0b0f314660372cec5f4067f0fa60adeb",
+      "license": "CC0-1.0",
+      "dataset": "openfootball/football.json/master/2024-25/en.1.json"
+    },
+    "sizeBefore": {
+      "databaseBytes": 15589376,
+      "migrationHashes": [
+        "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+        "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+      ],
+      "counts": {
+        "countries": 0,
+        "regions": 0,
+        "competitions": 1,
+        "competition_seasons": 0,
+        "teams": 0,
+        "stadiums": 0,
+        "participants": 0,
+        "matches": 0,
+        "external_ids": 0,
+        "provenance": 0,
+        "conflicts": 0,
+        "entity_registry": 1164
+      }
+    },
+    "sizeAfter": {
+      "databaseBytes": 15728640,
+      "migrationHashes": [
+        "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+        "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+      ],
+      "counts": {
+        "countries": 1,
+        "regions": 1,
+        "competitions": 2,
+        "competition_seasons": 2,
+        "teams": 12,
+        "stadiums": 4,
+        "participants": 12,
+        "matches": 5,
+        "external_ids": 38,
+        "provenance": 38,
+        "conflicts": 0,
+        "entity_registry": 1202
+      }
+    },
+    "durationMs": 102600.77560000001,
+    "stageReport": {
+      "A_countries": {
+        "countryIds": [
+          "GB"
+        ]
+      },
+      "teams_PL": 4
+    },
+    "replayUnchanged": 0,
+    "externalRequests": 3
+  },
+  "production": {
+    "ok": true,
+    "label": "production",
+    "preflight": {
+      "ok": true,
+      "checks": [
+        {
+          "code": "owner_approval",
+          "ok": true,
+          "message": "Explicit owner approval token required"
+        },
+        {
+          "code": "database_target",
+          "ok": true,
+          "message": "Verified database target required (got primary)"
+        },
+        {
+          "code": "durable_sql_store",
+          "ok": true,
+          "message": "Durable SqlStore required — memory fallback forbidden"
+        },
+        {
+          "code": "quota_available",
+          "ok": true,
+          "message": "Authorized quota must be available"
+        },
+        {
+          "code": "schema_constraints",
+          "ok": true,
+          "message": "Required schema constraints / SqlStore advisory path must be satisfied"
+        },
+        {
+          "code": "provider_capability",
+          "ok": true,
+          "message": "Provider capability must be verified"
+        },
+        {
+          "code": "normalizer_ready",
+          "ok": true,
+          "message": "Normalizer readiness for openfootball"
+        },
+        {
+          "code": "writers_ready",
+          "ok": true,
+          "message": "All requested entity writers are production-ready"
+        },
+        {
+          "code": "dependencies_ready",
+          "ok": true,
+          "message": "Dependency readiness required (countries → competitions → seasons → clubs → matches)"
+        },
+        {
+          "code": "storage_protection",
+          "ok": true,
+          "message": "Storage protection / guard must pass"
+        },
+        {
+          "code": "batch_size",
+          "ok": true,
+          "message": "Batch size 40 must be <= 100"
+        },
+        {
+          "code": "max_requests",
+          "ok": true,
+          "message": "Estimated API requests 21 within max 25"
+        },
+        {
+          "code": "max_records",
+          "ok": true,
+          "message": "Estimated records 779 within max 1280"
+        },
+        {
+          "code": "backup_or_waiver",
+          "ok": true,
+          "message": "Recoverable backup + restore verification accepted"
+        },
+        {
+          "code": "backup_waiver_not_silent",
+          "ok": true,
+          "message": "Backup waiver must not be silent — token match required when approved"
+        }
+      ]
+    },
+    "counters": {
+      "inserted": 762,
+      "updated": 0,
+      "unchanged": 6,
+      "rejected": 0,
+      "deferred": 0,
+      "conflicts": 0,
+      "ingestionRecords": 768,
+      "physicalRowsEstimate": 3822
+    },
+    "importedSeasons": [
+      {
+        "code": "PL",
+        "name": "Premier League",
+        "season": "2026/27",
+        "competitionDomainId": "cf763c9d-e58b-44c8-bc6b-3f93499908a8",
+        "competitionSeasonId": "9b71fa81-5614-41c2-afe2-7e9c87e162a9",
+        "provider": "football_data"
+      },
+      {
+        "code": "PD",
+        "name": "La Liga",
+        "season": "2026/27",
+        "competitionDomainId": "519db626-0c0a-43fd-9c4f-f59427c02880",
+        "competitionSeasonId": "c21551c5-dcb1-4c6c-84e5-660f23822f11",
+        "provider": "football_data"
+      },
+      {
+        "code": "SA",
+        "name": "Serie A",
+        "season": "2026/27",
+        "competitionDomainId": "ec0fead1-09d8-4901-a694-d8628bb7d45d",
+        "competitionSeasonId": "827ea8bb-9ae7-4c9b-989b-7f00a7961130",
+        "provider": "football_data"
+      },
+      {
+        "code": "BL1",
+        "name": "Bundesliga",
+        "season": "2026/27",
+        "competitionDomainId": "ecda8dc1-59a2-4863-9389-731999729d2a",
+        "competitionSeasonId": "9baede69-fbf0-4e10-84d8-e746f4dc0f3d",
+        "provider": "football_data"
+      },
+      {
+        "code": "FL1",
+        "name": "Ligue 1",
+        "season": "2026/27",
+        "competitionDomainId": "cad6c85a-1b40-4261-ae08-98070882b537",
+        "competitionSeasonId": "f8649849-52ea-4d90-ae36-3b4d6bbeff2d",
+        "provider": "football_data"
+      },
+      {
+        "code": "BSA",
+        "name": "Campeonato Brasileiro Série A",
+        "season": "2026",
+        "competitionDomainId": "93f46bd0-b9e8-4e10-854a-3203895bc46a",
+        "competitionSeasonId": "61aad006-59b1-4e84-83a0-9c6010b6e615",
+        "provider": "football_data"
+      },
+      {
+        "code": "SPL",
+        "name": "Saudi Pro League",
+        "season": "2026",
+        "competitionDomainId": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+        "competitionSeasonId": "ce83276e-e7ed-4cbc-9db2-1222d03b9cb1",
+        "provider": "api_football"
+      },
+      {
+        "code": "PL",
+        "name": "Premier League",
+        "season": "2024/25",
+        "competitionDomainId": "cf763c9d-e58b-44c8-bc6b-3f93499908a8",
+        "competitionSeasonId": "c53c4ad7-fcd4-4e2d-91f4-280922f6642e",
+        "provider": "openfootball",
+        "historical": true
+      }
+    ],
+    "openfootball": {
+      "name": "English Premier League 2024/25",
+      "matchesAvailable": 380,
+      "matchesProcessed": 380,
+      "fixturesInserted": 380,
+      "fixturesUnchanged": 0,
+      "fixturesRejected": 0,
+      "sha256": "205ac3d5d7a8c25973e72cb248bbdc5b0b0f314660372cec5f4067f0fa60adeb",
+      "license": "CC0-1.0",
+      "dataset": "openfootball/football.json/master/2024-25/en.1.json"
+    },
+    "sizeBefore": {
+      "databaseBytes": 12820480,
+      "migrationHashes": [
+        "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+        "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+      ],
+      "counts": {
+        "countries": 0,
+        "regions": 0,
+        "competitions": 0,
+        "competition_seasons": 0,
+        "teams": 0,
+        "stadiums": 0,
+        "participants": 0,
+        "matches": 0,
+        "external_ids": 0,
+        "provenance": 0,
+        "conflicts": 0,
+        "entity_registry": 0
+      }
+    },
+    "sizeAfter": {
+      "databaseBytes": 14778368,
+      "migrationHashes": [
+        "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+        "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+      ],
+      "counts": {
+        "countries": 12,
+        "regions": 2,
+        "competitions": 7,
+        "competition_seasons": 8,
+        "teams": 120,
+        "stadiums": 113,
+        "participants": 120,
+        "matches": 380,
+        "external_ids": 765,
+        "provenance": 768,
+        "conflicts": 0,
+        "entity_registry": 762
+      }
+    },
+    "durationMs": 2193237.4734,
+    "stageReport": {
+      "A_countries": {
+        "countryIds": [
+          "GB",
+          "ES",
+          "IT",
+          "DE",
+          "FR",
+          "BR",
+          "SA",
+          "PT",
+          "NL",
+          "TR",
+          "BE",
+          "AT"
+        ]
+      },
+      "teams_PL": 20,
+      "teams_PD": 20,
+      "teams_SA": 20,
+      "teams_BL1": 18,
+      "teams_FL1": 18,
+      "teams_BSA": 20
+    },
+    "replayUnchanged": 3,
+    "externalRequests": 10
+  },
+  "inspectionSql": [
+    "select iso2, name from core.countries order by iso2;",
+    "select code, name from core.regions order by code;",
+    "select slug, name, competition_type from core.competitions order by name;",
+    "select cs.id, c.name, s.label from core.competition_seasons cs join core.competitions c on c.id = cs.competition_id join core.seasons s on s.id = cs.season_id order by c.name, s.label;",
+    "select slug, name, team_kind from core.teams order by name limit 100;",
+    "select slug, name, city from core.stadiums order by name limit 100;",
+    "select count(*) from core.competition_participants;",
+    "select count(*) from matches.matches;",
+    "select provider_code, entity_kind, count(*) from ingestion.external_entity_ids group by 1,2 order by 1,2;",
+    "select count(*) from ingestion.source_provenance;",
+    "select pg_database_size(current_database());"
+  ]
+}
