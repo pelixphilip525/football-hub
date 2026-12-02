@@ -4,34 +4,32 @@ Last updated: 2026-12-02
 
 ## Current phase
 
-**Phase 6.2 — primary coverage completion & secondary expansion** — **Complete** (execution + verification; fresh backup uploaded, restore verification pending)
+**Phase 6.3B — first controlled player/coach/squad import** — **Complete** (7 EU clubs; Al Nassr quarantined; backup uploaded, restore pending)
 
-## Phase 6.2 execution summary
+## Phase 6.3B summary
 
 | Item | Result |
 | --- | --- |
-| Approvals | `OWNER_PHASE62_HISTORICAL_OK` / `API_OK` / `IMPORT_OK` (not `OWNER_IMPORT_OK`) |
-| Historical PL 2024/25 participation | 4 → **20** (+16); total participants mid-repair **136** |
-| External API requests | **19** / 40 |
-| Ingestion records (shared TEST+prod) | **758** / 1500 (approx across stages) |
-| Saudi | 2025/2026 current seasons **restricted** on free plan; imported **2024** roster (18 clubs); 7/8 priority name hints matched (`Al Taawon` spelling) |
-| PPL / DED | Current **2026/27**, 18 clubs each |
-| TR / SCO / BE / AT | Current seasons restricted; imported free-plan **2024** rosters |
-| Club identities / profiles | **237 / 237** (0 missing) |
-| Matches / FT scores preserved | **380 / 380** |
-| Identity repair | German BL1 restored; Austrian split; Saudi duplicate archived |
-| Backup | `postgres/2026-12-02/phase62-post-repair-final.dump` uploaded; checksum verified; **`backupRecoverable=false`** until isolated restore |
-| Tests | **129/129** |
+| Approvals | `OWNER_PHASE63B_API_OK` / `OWNER_PHASE63B_IMPORT_OK` + backup dump/upload YES |
+| External requests | **14** / 30 (all API-Football; FD daily quota exhausted 10/10) |
+| Ingestion records | **598** / 1000 |
+| Storage growth | **933,888** bytes (~0.89 MiB) / 5 MiB |
+| Clubs imported | Arsenal, Man City, Liverpool, Real Madrid, Barcelona, Bayern, PSG |
+| Al Nassr | Quarantined (open AF competition conflict 307) |
+| Players / coaches | **228** / **13** |
+| Memberships / appointments | **228** observation-dated (null season) / **13** |
+| Player nationalities | **0** (AF `/players/squads` omits nationality/DOB) |
+| Batch path | `batchInsertPlayers` executed (293 batch player ops incl. TEST) |
+| Idempotency | Cached Arsenal replay: 5/5 unchanged, player count 228→228 |
+| Backup | `postgres/2026-12-02/phase63b-post-import.dump` uploaded; `backupRecoverable=false` until isolated restore |
+| Tests | lint / typecheck / test **145/145** / build / db:verify / db:check-generate OK |
 
-Evidence: `docs/ops/phase62-import-evidence.json`, `docs/ops/phase62-backup-evidence.json`, `docs/ops/phase62-historical-participation-applied.json`, `docs/ops/phase62-competition-identity-repair.json`
+Evidence: `docs/ops/phase63b-import-evidence.json`
 
-## Phase 6.1.1 (complete)
+## Phase 6.3A (complete)
 
-120 club profiles repaired; website/stadium 116; post-repair backup independently restore-verified.
+Restore-verified phase62 dump; competition identity; player/coach writers; TEST benchmarks; planning only.
 
-## Next (Phase 6.3 — not started)
+## Next (Phase 6.3C — not started)
 
-1. Isolated restore-verify of `phase62-post-repair-final.dump` → mark recoverable.
-2. Country-aware competition slug strategy (prevent `Bundesliga` collisions).
-3. Current-season coverage when provider plan allows 2025/2026 (or alternative permitted sources).
-4. Optional: Al Taawoun alias normalization; city backfill for FD clubs.
+Expand player/coach coverage with richer metadata (FD person / AF players season) under new owner authorization; resolve open conflicts 307/1374 and Bundesliga country association under separate write approval; isolated restore of phase63b dump.

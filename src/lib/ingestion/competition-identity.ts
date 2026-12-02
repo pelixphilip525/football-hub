@@ -98,7 +98,7 @@ export function buildCompetitionIdentity(
 
   // Prefer explicit presentation slug; otherwise country-qualify when country known
   // so DE/AT Bundesliga never share a presentation slug by default.
-  let presentationSlug =
+  const presentationSlug =
     (input.presentationSlug?.trim() && slugify(input.presentationSlug)) ||
     (countryIso2 ? `${nameSlug}-${countryIso2}` : nameSlug);
 

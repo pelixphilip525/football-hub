@@ -8,6 +8,12 @@
 - **`npm run auth:check`** — live Supabase auth + Neon profile checks
 - **`npm run db:verify`** — distinguishes Phase 2 applied vs Phase 3 pending
 - **`npm run db:check-generate`** — isolated no-change migration generate proof
+- **`npm run db:phase63a-restore-verify`** — restore `phase62-post-repair-final.dump` into `football_hub_phase62_restore`
+- **`npm run db:phase63a-integrity-audit`** — read-only production integrity audit
+- **`npm run db:phase63a-db-benchmark`** — TEST-only player batch benchmark
+- **`npm run db:phase63b-import`** — Phase 6.3B controlled player/coach import (requires phase-specific owner tokens + `--execute`)
+- Phase 6.3A tests: `tests/phase63a-*.test.ts` (competition identity, player identity, TEST persistence)
+- Phase 6.3B: TEST rehearsal before each production club slice; cached Arsenal idempotency replay; orphan/duplicate SQL audit in evidence `postVerify`
 
 ## Phase 2 coverage
 

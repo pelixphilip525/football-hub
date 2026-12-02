@@ -19,6 +19,10 @@ Orchestrator: `src/lib/ingestion/ingestion-engine.ts` (in-process library). Stag
 
 Phase 4 delivers **retrieve** (API engine + adapters). Phase 5 implements normalize → resolve → merge → conditional upsert helpers, checkpoints, provenance, and conflict routing. **Workers are not started in Phase 5** — call sites remain server scripts/tests only.
 
+Phase 6.3A adds production writers for **players**, **coaches**, **player season memberships**, and **coach appointments**, plus country-qualified competition identity (`competition-identity.ts`) and `batchInsertPlayers`. Provider capability matrix: `src/lib/ingestion/provider-capabilities.ts`.
+
+**Phase 6.3B** (`npm run db:phase63b-import -- --execute`): first live player/coach import for seven EU clubs via AF squads/coaches with TEST rehearsal → production, explicit `batchInsertPlayers`, observation-dated memberships (no invented season), Al Nassr quarantined on open AF 307 conflict. Approvals: `OWNER_PHASE63B_API_OK` / `OWNER_PHASE63B_IMPORT_OK`. Evidence: `docs/ops/phase63b-import-evidence.json`.
+
 Phase 3 DB foundations (ingestion tables exist; live fetch still gated):
 
 - `ingestion.providers`, `external_entity_ids`, `entity_aliases`, `source_provenance`

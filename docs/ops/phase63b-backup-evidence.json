@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "objectKey": "postgres/2026-12-02/phase63b-post-import.dump",
+  "checksumSha256": "f79849946e3291530b1e689c6abc449e77e7bc67ff1c234aa8e923936c6116d1",
+  "byteSize": 825130,
+  "uploaded": true,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "f79849946e3291530b1e689c6abc449e77e7bc67ff1c234aa8e923936c6116d1"
+  },
+  "backupRecoverable": false,
+  "restorePlan": "Create new empty DB on phase53-restore-verify (do not overwrite prior restore DBs). Mark recoverable only after isolated restore."
+}

@@ -31,6 +31,30 @@ Phase 4 engine adds process-local response cache + single-flight dedupe (not dis
 
 Phase 4.1 observed API-Football free-plan headers: 100 requests/day and 10/minute. Cache-before-reserve remains the primary way to avoid burning quota on repeated identical reads.
 
+## Phase 6.3A player batch throughput (TEST Neon Postgres)
+
+| Path | Measured |
+| --- | --- |
+| `batchInsertPlayers` (n=100, postgres.js TX + savepoints) | ~0.85 players/s |
+| Per-entity `persistCanonical` player sample (n=10) | ~0.30 players/s |
+| Unchanged replay (n=100) | ~4.6 players/s |
+
+Root cause of Phase 6.2 ~0.18 clubs/s production: import scripts mostly called per-entity Neon HTTP writers instead of the transactional batch helpers. Batch path is production-capable for integrity (rollback/savepoints) but still Neon-latency bound; multi-row SQL inserts remain a follow-up optimization.
+
+## Phase 6.3B production import throughput
+
+| Metric | Measured |
+| --- | --- |
+| Wall time | ~1304 s |
+| API wait | ~7.9 s (14 AF requests) |
+| Persist (incl. TEST + prod + dependents) | ~1157 s |
+| Players inserted (primary delta) | 228 (~0.20 players/s over persist window) |
+| Coaches inserted | 13 |
+| Ingestion records | 598 (~0.46 records/s wall) |
+| Batch path | Executed (`batchInsertPlayers`; ~2065 SQL statement estimate) |
+
+Includes full Arsenal TEST rehearsal + per-club sample TEST; not a synthetic micro-benchmark.
+
 ## Phase 6.2 ingestion throughput (TEST Neon Postgres)
 
 Phase 6.1 production observed ~**0.35 records/s** (per-entity writers + Neon HTTP latency).

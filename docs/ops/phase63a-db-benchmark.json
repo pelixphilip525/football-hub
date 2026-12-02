@@ -1,0 +1,37 @@
+{
+  "phase": "6.3a",
+  "target": "test",
+  "measuredAt": "2026-12-02T03:40:26.256Z",
+  "results": [
+    {
+      "size": 100,
+      "batch": {
+        "inserted": 100,
+        "unchanged": 0,
+        "failed": 0,
+        "elapsedMs": 314282.4,
+        "playersPerSecond": 0.318,
+        "roundTripsEstimate": 601
+      },
+      "replay": {
+        "inserted": 0,
+        "unchanged": 100,
+        "elapsedMs": 123881.65
+      },
+      "perEntitySample": {
+        "sampleSize": 10,
+        "inserted": 10,
+        "elapsedMs": 57316.11,
+        "playersPerSecond": 0.174
+      },
+      "rollbackOk": true,
+      "databaseBytes": 17260544
+    }
+  ],
+  "batchPathReadyForProduction": false,
+  "bottlenecks": [
+    "Per-entity Neon HTTP writers still dominate when batch helper is unused",
+    "Registry + nationality + position still per-row inside batch TX (acceptable vs HTTP)",
+    "Production import scripts must call batchInsertPlayers / batchInsertClubsWithProfiles explicitly"
+  ]
+}

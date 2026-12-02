@@ -9,6 +9,9 @@
 - Nullable metrics — never coerce unknown stats to zero
 - Monetary amounts use `numeric(14,2)` + currency code
 - High-volume identity columns use PostgreSQL `bigint` with Drizzle `mode: "bigint"` (never `Number()`)
+- Competition identity is country/association-qualified (Phase 6.3A); presentation slugs may differ from registry canonical keys
+- Players/coaches/memberships/appointments use existing `core` tables — no migration 0002
+- Phase 6.3B production counts (post-import): 228 players, 13 coaches, 228 observation-dated memberships (`competition_season_id` null), 13 appointments, 14 countries; matches/scores still 380/380; open conflicts still 2
 
 ## Connections
 

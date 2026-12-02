@@ -2,6 +2,27 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-037 — Phase 6.3B observation-dated squads + AF fallback
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** When a provider returns a current squad without a reliable competition season, persist memberships with the observation date and `competition_season_id = null` rather than attaching players to an inferred season. Prefer Football-Data.org team squads when SqlStore quota remains; on FD daily exhaustion, use API-Football `/players/squads` and `/coachs` after name-verifying team ID hints and writing verified club external mappings. Quarantine Al Nassr while AF competition conflict 307 is open. Do not auto-merge competition/stadium conflicts or invent nationality/DOB when the squad endpoint omits them.
+- **Consequences:** Phase 6.3B imported 228 players / 13 coaches for seven EU clubs within 14 requests; richer player metadata and Saudi coverage wait for Phase 6.3C + conflict repairs under new approvals.
+
+## ADR-036 — Country-qualified competition identity
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Competition canonical registry keys must include geography (country ISO2 and association when needed), competition type, gender, and name slug — never unqualified `competition:${slugify(name)}` alone. Presentation slugs may remain short for URLs when unique; collisions require country-qualified presentation slugs. Existing competition UUIDs are preserved; writers reuse legacy registry rows when present.
+- **Consequences:** German vs Austrian Bundesliga cannot merge by display name; Saudi Pro League vs Scottish Premiership remain distinct; Phase 6.3A adds regression tests and a dry-run-only production correction plan.
+
+## ADR-035 — Player merges require strong identity (never name-only)
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Player cross-provider merges follow exact external ID → verified cross-provider link → strong evidence (name+DOB[+nationality]) → indexed candidates → human review. Name-only matching is rejected. Coach appointments and player memberships are temporal; historical rows must not be treated as current without an open `end_date`.
+- **Consequences:** Phase 6.3A implements production writers for `player`, `coach`, `player_membership`, and `coach_appointment` without authorizing live import.
+
 ## ADR-034 — Phase 6.2 restore DB + explicit target clients
 
 - **Date:** 2026-12-02

@@ -8,6 +8,8 @@
     "ok": true,
     "actualSha256": "6fe61cdabc282973388e56d316a5e4ee380330d5c0af35fb6bfb04677128f85e"
   },
-  "backupRecoverable": false,
-  "restorePlan": "Isolated restore on a new DB name; do not overwrite prior restore DBs. Mark recoverable only after restore succeeds."
+  "backupRecoverable": true,
+  "restorePlan": "Isolated restore on a new DB name; do not overwrite prior restore DBs. Mark recoverable only after restore succeeds.",
+  "restoreEvidence": "docs/ops/phase63a-phase62-restore-evidence.json",
+  "restoreVerifiedAt": "2026-12-02T02:41:07.139Z"
 }

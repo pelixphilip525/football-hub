@@ -28,6 +28,9 @@ Statuses: supported / unsupported / restricted / unknown / temporarily_unavailab
 - StatsBomb events/lineups: supported for open data only  
 - Wikidata: enrichment, not live  
 - Do not invent coverage; prefer `unknown` / `restricted` when unverified  
+- **Phase 6.3A:** AF free-plan `/teams` observed limited to seasons **2022–2024**; player/coach/squad ops classified in `src/lib/ingestion/provider-capabilities.ts` (no new live probes in 6.3A)  
+- **Phase 6.3B:** AF `/players/squads` and `/coachs` **permitted** for probed EU clubs (Arsenal team 42+) and Al-Nassr 2939; squads omit DOB/nationality. Football-Data.org `/teams/{id}` preferred but **daily SqlStore quota exhausted** (10/10 shared group) during 6.3B — fell back to AF without credential rotation. Name-verified AF club external IDs written for the seven imported clubs. 
+
 
 See `provider-capabilities.ts` for the full matrix.
 

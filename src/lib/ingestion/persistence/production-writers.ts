@@ -26,6 +26,17 @@ import { upsertMatchWithScores, type MatchUpsertInput } from "@/lib/db/repositor
 import { upsertClubProfile } from "@/lib/db/repositories/club-profiles";
 import { upsertStadium } from "@/lib/db/repositories/stadiums";
 import { upsertTeam } from "@/lib/db/repositories/teams";
+import {
+  upsertPlayer,
+  upsertPlayerNationality,
+  upsertPlayerPosition,
+  upsertPlayerSeasonMembership,
+} from "@/lib/db/repositories/players";
+import {
+  upsertCoach,
+  upsertCoachAppointment,
+  upsertCoachNationality,
+} from "@/lib/db/repositories/coaches";
 import { parseSeasonLabel, normalizeMatchStatus } from "../normalizers/shared";
 import {
   buildCompetitionIdentity,
@@ -1007,6 +1018,273 @@ async function persistMatch(
   }
 }
 
+async function persistPlayer(
+  input: PersistCanonicalInput,
+  cache: PersistSessionCache,
+): Promise<PersistCanonicalResult> {
+  const fullName = asString(input.merged.fullName) ?? asString(input.merged.name);
+  const displayName =
+    asString(input.merged.displayName) ?? fullName;
+  if (!fullName || !displayName) {
+    return { ok: false, reason: "invalid", message: "player requires fullName" };
+  }
+  const slug = asString(input.merged.slug) ?? slugify(displayName);
+  const dob = asString(input.merged.dateOfBirth);
+  // Slug alone is not identity — include DOB fragment when present to reduce collisions
+  const canonicalKey = dob
+    ? `player:${slug}:${dob}`
+    : `player:${slug}:unknown-dob`;
+
+  let existingRegistry = cache.registryByCanonicalKey.get(canonicalKey);
+  if (existingRegistry === undefined) {
+    existingRegistry = await findEntityByCanonicalKey(canonicalKey);
+    cache.registryByCanonicalKey.set(canonicalKey, existingRegistry);
+  }
+  const registry = existingRegistry
+    ? await upsertEntityRegistryByCanonicalKey({
+        entityKind: "player",
+        canonicalKey,
+        slug,
+        displayName,
+      })
+    : {
+        row: await createEntityRegistryRow({
+          id: isUuid(input.canonicalId) ? input.canonicalId : undefined,
+          entityKind: "player",
+          canonicalKey,
+          slug,
+          displayName,
+        }),
+        action: "insert" as const,
+      };
+  cache.registryByCanonicalKey.set(canonicalKey, registry.row);
+
+  const player = await upsertPlayer({
+    entityId: registry.row.id,
+    slug,
+    fullName,
+    displayName,
+    dateOfBirth: dob,
+    placeOfBirth: asString(input.merged.placeOfBirth),
+    heightCm: asInt(input.merged.heightCm),
+    weightKg: asInt(input.merged.weightKg),
+    preferredFoot: asString(input.merged.preferredFoot),
+    status: asString(input.merged.status) ?? "active",
+  });
+
+  // Nationalities — optional; missing countries do not fail the player write
+  const nationalityIso2 = input.merged.nationalityIso2;
+  const isoList = Array.isArray(nationalityIso2)
+    ? nationalityIso2.map((v) => String(v))
+    : asString(nationalityIso2)
+      ? [asString(nationalityIso2)!]
+      : [];
+  for (let i = 0; i < isoList.length; i++) {
+    const countryId = await resolveCountryIdCached(cache, null, isoList[i]!);
+    if (countryId) {
+      await upsertPlayerNationality({
+        playerId: player.row.id,
+        countryId,
+        isPrimary: i === 0,
+      });
+    }
+  }
+
+  const primaryPos = asString(input.merged.primaryPositionCode);
+  if (primaryPos) {
+    await upsertPlayerPosition({
+      playerId: player.row.id,
+      positionCode: primaryPos,
+      isPrimary: true,
+    });
+  }
+  const secondary = input.merged.secondaryPositionCodes;
+  if (Array.isArray(secondary)) {
+    for (const code of secondary) {
+      const c = asString(code);
+      if (c) {
+        await upsertPlayerPosition({
+          playerId: player.row.id,
+          positionCode: c,
+          isPrimary: false,
+        });
+      }
+    }
+  }
+
+  return {
+    ok: true,
+    canonicalId: registry.row.id,
+    domainId: player.row.id,
+    action: mergeAction(input.action, player.action),
+  };
+}
+
+async function persistCoach(
+  input: PersistCanonicalInput,
+  cache: PersistSessionCache,
+): Promise<PersistCanonicalResult> {
+  const fullName = asString(input.merged.fullName) ?? asString(input.merged.name);
+  const displayName = asString(input.merged.displayName) ?? fullName;
+  if (!fullName || !displayName) {
+    return { ok: false, reason: "invalid", message: "coach requires fullName" };
+  }
+  const slug = asString(input.merged.slug) ?? slugify(displayName);
+  const dob = asString(input.merged.dateOfBirth);
+  const canonicalKey = dob ? `coach:${slug}:${dob}` : `coach:${slug}:unknown-dob`;
+
+  let existingRegistry = cache.registryByCanonicalKey.get(canonicalKey);
+  if (existingRegistry === undefined) {
+    existingRegistry = await findEntityByCanonicalKey(canonicalKey);
+    cache.registryByCanonicalKey.set(canonicalKey, existingRegistry);
+  }
+  const registry = existingRegistry
+    ? await upsertEntityRegistryByCanonicalKey({
+        entityKind: "coach",
+        canonicalKey,
+        slug,
+        displayName,
+      })
+    : {
+        row: await createEntityRegistryRow({
+          id: isUuid(input.canonicalId) ? input.canonicalId : undefined,
+          entityKind: "coach",
+          canonicalKey,
+          slug,
+          displayName,
+        }),
+        action: "insert" as const,
+      };
+  cache.registryByCanonicalKey.set(canonicalKey, registry.row);
+
+  const coach = await upsertCoach({
+    entityId: registry.row.id,
+    slug,
+    fullName,
+    displayName,
+    dateOfBirth: dob,
+    status: asString(input.merged.status) ?? "active",
+  });
+
+  const nationalityIso2 = input.merged.nationalityIso2;
+  const isoList = Array.isArray(nationalityIso2)
+    ? nationalityIso2.map((v) => String(v))
+    : asString(nationalityIso2)
+      ? [asString(nationalityIso2)!]
+      : [];
+  for (let i = 0; i < isoList.length; i++) {
+    const countryId = await resolveCountryIdCached(cache, null, isoList[i]!);
+    if (countryId) {
+      await upsertCoachNationality({
+        coachId: coach.row.id,
+        countryId,
+        isPrimary: i === 0,
+      });
+    }
+  }
+
+  return {
+    ok: true,
+    canonicalId: registry.row.id,
+    domainId: coach.row.id,
+    action: mergeAction(input.action, coach.action),
+  };
+}
+
+async function persistPlayerMembership(
+  input: PersistCanonicalInput,
+): Promise<PersistCanonicalResult> {
+  const playerId = isUuid(input.merged.playerId) ? input.merged.playerId : null;
+  const teamId = isUuid(input.merged.teamId) ? input.merged.teamId : null;
+  const startDate = asString(input.merged.startDate);
+  if (!playerId || !teamId || !startDate) {
+    return {
+      ok: false,
+      reason: "missing_dependency",
+      message: "player_membership requires playerId, teamId, and startDate",
+    };
+  }
+  const membership = await upsertPlayerSeasonMembership({
+    playerId,
+    teamId,
+    competitionSeasonId: isUuid(input.merged.competitionSeasonId)
+      ? input.merged.competitionSeasonId
+      : null,
+    shirtNumber: asInt(input.merged.shirtNumber ?? input.merged.squadNumber),
+    role: asString(input.merged.role) ?? "player",
+    startDate,
+    endDate: asString(input.merged.endDate),
+  });
+  const registryKey = `player_membership:${playerId}:${teamId}:${startDate}`;
+  const existing = await findEntityByCanonicalKey(registryKey);
+  const registry = existing
+    ? await upsertEntityRegistryByCanonicalKey({
+        entityKind: "player_membership",
+        canonicalKey: registryKey,
+        metadata: { membershipId: membership.row.id },
+      })
+    : {
+        row: await createEntityRegistryRow({
+          id: isUuid(input.canonicalId) ? input.canonicalId : undefined,
+          entityKind: "player_membership",
+          canonicalKey: registryKey,
+          metadata: { membershipId: membership.row.id },
+        }),
+        action: "insert" as const,
+      };
+  return {
+    ok: true,
+    canonicalId: registry.row.id,
+    domainId: membership.row.id,
+    action: mergeAction(input.action, membership.action),
+  };
+}
+
+async function persistCoachAppointmentEntity(
+  input: PersistCanonicalInput,
+): Promise<PersistCanonicalResult> {
+  const coachId = isUuid(input.merged.coachId) ? input.merged.coachId : null;
+  const teamId = isUuid(input.merged.teamId) ? input.merged.teamId : null;
+  const startDate = asString(input.merged.startDate);
+  if (!coachId || !teamId || !startDate) {
+    return {
+      ok: false,
+      reason: "missing_dependency",
+      message: "coach_appointment requires coachId, teamId, and startDate",
+    };
+  }
+  const appointment = await upsertCoachAppointment({
+    coachId,
+    teamId,
+    role: asString(input.merged.role) ?? "head_coach",
+    startDate,
+    endDate: asString(input.merged.endDate),
+  });
+  const registryKey = `coach_appointment:${coachId}:${teamId}:${startDate}`;
+  const existing = await findEntityByCanonicalKey(registryKey);
+  const registry = existing
+    ? await upsertEntityRegistryByCanonicalKey({
+        entityKind: "coach_appointment",
+        canonicalKey: registryKey,
+        metadata: { appointmentId: appointment.row.id },
+      })
+    : {
+        row: await createEntityRegistryRow({
+          id: isUuid(input.canonicalId) ? input.canonicalId : undefined,
+          entityKind: "coach_appointment",
+          canonicalKey: registryKey,
+          metadata: { appointmentId: appointment.row.id },
+        }),
+        action: "insert" as const,
+      };
+  return {
+    ok: true,
+    canonicalId: registry.row.id,
+    domainId: appointment.row.id,
+    action: mergeAction(input.action, appointment.action),
+  };
+}
+
 async function persistParticipation(
   input: PersistCanonicalInput,
 ): Promise<PersistCanonicalResult> {
@@ -1157,6 +1435,14 @@ export function createProductionPersistCanonical(options?: {
         return persistMatch(input, sql);
       case "participation":
         return persistParticipation(input);
+      case "player":
+        return persistPlayer(input, cache);
+      case "coach":
+        return persistCoach(input, cache);
+      case "player_membership":
+        return persistPlayerMembership(input);
+      case "coach_appointment":
+        return persistCoachAppointmentEntity(input);
       default:
         return { ok: false, reason: "unsupported", message: `Entity kind not supported: ${kind}` };
     }

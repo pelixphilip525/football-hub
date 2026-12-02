@@ -1,0 +1,143 @@
+{
+  "phase": "6.3a",
+  "completedAt": "2026-12-02T03:42:00.000Z",
+  "liveApiRequests": 0,
+  "productionFootballWrites": 0,
+  "baselineVerified": {
+    "countries": 12,
+    "regions": 2,
+    "competitions": 14,
+    "activeCompetitions": 13,
+    "archivedCompetitions": 1,
+    "competitionSeasons": 15,
+    "clubs": 237,
+    "profiles": 237,
+    "missingProfiles": 0,
+    "stadiums": 224,
+    "stadiumRelationships": 233,
+    "websites": 151,
+    "cities": 81,
+    "participants": 253,
+    "matches": 380,
+    "fullTimeScores": 380,
+    "externalIds": 1124,
+    "provenance": 1147,
+    "conflicts": 2,
+    "databaseBytes": 15327232,
+    "testsAtPhase62Exit": "129/129"
+  },
+  "backupRestore": {
+    "objectKey": "postgres/2026-12-02/phase62-post-repair-final.dump",
+    "checksumSha256": "6fe61cdabc282973388e56d316a5e4ee380330d5c0af35fb6bfb04677128f85e",
+    "restoreDatabase": "football_hub_phase62_restore",
+    "branch": "phase53-restore-verify",
+    "backupRecoverable": true,
+    "evidence": "docs/ops/phase63a-phase62-restore-evidence.json",
+    "priorRestoreDbsPreserved": [
+      "football_hub_restore_verify",
+      "football_hub_phase611_restore"
+    ]
+  },
+  "competitionIdentity": {
+    "rootCause": "Unqualified competition:${slug} registry keys + slugify(name) presentation caused Austrian Bundesliga to upsert onto German bundesliga UUID",
+    "code": "src/lib/ingestion/competition-identity.ts + persistCompetition country-qualified keys",
+    "productionUuidChanges": false,
+    "dryRunCorrectionPlan": "docs/ops/phase63a-integrity-audit.json#competitionIdentity.productionCorrectionPlan",
+    "proposedFollowUps": [
+      "Verify austrian-bundesliga.country_id is AT (audit showed shared country_id with German row — confirm/fix under future write approval)",
+      "Optional registry key migration to competition:sa:league:male:* without changing UUIDs"
+    ]
+  },
+  "saudiDuplicate": {
+    "active": { "slug": "pro-league", "shortName": "SPL", "name": "Saudi Pro League" },
+    "archived": { "slug": "saudi-pro-league", "isArchived": true },
+    "seasons": [
+      { "label": "2024", "participants": 18 },
+      { "label": "2026", "participants": 0 }
+    ],
+    "conflict": {
+      "id": "908f2180-f259-4d32-92e9-9b3d677b0dcf",
+      "entityKind": "competition",
+      "field": "external_entity_id",
+      "externalId": "307",
+      "leftCanonical": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+      "rightCanonical": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+      "status": "open",
+      "resolution": "review_required_no_auto_remap"
+    }
+  },
+  "secondConflict": {
+    "id": "76a490eb-d40f-43ff-95b3-55197273ec58",
+    "entityKind": "stadium",
+    "externalId": "1374",
+    "status": "open",
+    "note": "Same AF venue id mapped to two stadium canonical entities during secondary imports — do not auto-remap"
+  },
+  "leagueCoverageAudit": {
+    "evidence": "docs/ops/phase63a-integrity-audit.json#leagueCoverage",
+    "highlights": [
+      "Scottish Premiership 2024 participants=15 — unverified vs 12-team league size (promotion/playoffs/provider season definition)",
+      "Belgian Pro League 2024 participants=17 — unverified vs expected ~16",
+      "Saudi 2026 participants=0 — expected (AF free plan blocked current seasons)",
+      "PL 2024/25 participants=20 — historical repair from matches"
+    ]
+  },
+  "currentSeasonStrategy": {
+    "afFreePlanTeamSeasons": "2022-2024 only (observed)",
+    "alternatives": [
+      "Football-Data.org competition teams for free-tier codes (PPL/DED/PL/…)",
+      "OpenFootball static season JSON where licensed",
+      "Wikidata enrichment for DOB/nationality after club linkage",
+      "StatsBomb Open Data only for open competitions (not current top-flight roster source)"
+    ],
+    "doNot": [
+      "Claim 2025/2026 AF squad access without evidence",
+      "Rotate credentials to bypass plan limits",
+      "Attach 2024 squads to 2026 seasons"
+    ]
+  },
+  "playerCoachImplementation": {
+    "writers": ["player", "coach", "player_membership", "coach_appointment"],
+    "repos": ["src/lib/db/repositories/players.ts", "src/lib/db/repositories/coaches.ts"],
+    "batch": "src/lib/ingestion/persistence/batch-player-insert.ts",
+    "identity": "entity-resolver + candidate-matcher (name-only rejected)",
+    "mediaMetadataOnly": "src/lib/ingestion/media-metadata.ts"
+  },
+  "benchmark": {
+    "evidence": "docs/ops/phase63a-db-benchmark.json",
+    "n100_batch_players_per_second": 0.318,
+    "n100_per_entity_sample_players_per_second": 0.174,
+    "rollbackOk": true,
+    "batchPathIntegrityReady": true,
+    "batchPathThroughputReady": false,
+    "note": "Neon round-trip latency dominates; multi-row INSERT still future work"
+  },
+  "phase63bPlan": {
+    "proposedCeilings": {
+      "maxExternalRequests": 30,
+      "maxIngestionRecords": 1000,
+      "maxStorageBytes": 5242880
+    },
+    "candidateClubs": [
+      "Arsenal",
+      "Manchester City",
+      "Liverpool",
+      "Real Madrid",
+      "Barcelona",
+      "Bayern Munich",
+      "Paris Saint-Germain",
+      "Al Nassr"
+    ],
+    "candidateClubsFoundInDb": 8,
+    "expectedPlayers": 200,
+    "expectedCoaches": 8,
+    "expectedApiRequests": "12-28",
+    "expectedRecords": "450-900",
+    "expectedStorageBytes": "1-3 MiB",
+    "requiredApprovals": [
+      "OWNER_PHASE63B_API_OK",
+      "OWNER_PHASE63B_IMPORT_OK",
+      "OWNER_BACKUP_UPLOAD_APPROVAL=YES (if post-import backup required)"
+    ]
+  }
+}

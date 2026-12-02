@@ -1,0 +1,733 @@
+{
+  "phase": "6.3a",
+  "auditedAt": "2026-12-02T02:43:30.951Z",
+  "productionWrites": 0,
+  "liveApiRequests": 0,
+  "baseline": {
+    "countries": 12,
+    "regions": 2,
+    "competitions": 14,
+    "active_competitions": 13,
+    "archived_competitions": 1,
+    "competition_seasons": 15,
+    "clubs": 237,
+    "profiles": 237,
+    "stadiums": 224,
+    "participants": 253,
+    "matches": 380,
+    "scored": 380,
+    "external_ids": 1124,
+    "provenance": 1147,
+    "conflicts": 2,
+    "database_bytes": 15327232
+  },
+  "competitions": [
+    {
+      "id": "aacf4956-27ad-45bb-aa23-afee2fc8b86e",
+      "entity_id": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
+      "slug": "austrian-bundesliga",
+      "short_name": "AT1",
+      "name": "Austrian Bundesliga",
+      "is_archived": false,
+      "country_id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "ecda8dc1-59a2-4863-9389-731999729d2a",
+      "entity_id": "681861b1-a2dc-4269-8445-77d8ed4172a4",
+      "slug": "bundesliga",
+      "short_name": "BL1",
+      "name": "Bundesliga",
+      "is_archived": false,
+      "country_id": "0e01a241-98e9-4ea6-b81e-1c89fe14b62a",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "93f46bd0-b9e8-4e10-854a-3203895bc46a",
+      "entity_id": "a2913644-f9fb-4b6c-ba7c-9f668f32681b",
+      "slug": "campeonato-brasileiro-s-rie-a",
+      "short_name": "BSA",
+      "name": "Campeonato Brasileiro Série A",
+      "is_archived": false,
+      "country_id": "ebfbbbcc-7931-40cb-9430-2d65e805fbd2",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "aeb88cef-da43-4b59-9be0-1a824f9883b8",
+      "entity_id": "b4f7e414-862a-4d27-853b-aff0ac1ee12d",
+      "slug": "eredivisie",
+      "short_name": "DED",
+      "name": "Eredivisie",
+      "is_archived": false,
+      "country_id": "3098a88c-8f0e-44e0-8506-b5ad22abfa4d",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "19db18b3-f2b7-405f-814c-80eb072fadb9",
+      "entity_id": "b5072e50-dc2b-4c39-940c-bad71d5181a6",
+      "slug": "jupiler-pro-league",
+      "short_name": "BE1",
+      "name": "Jupiler Pro League",
+      "is_archived": false,
+      "country_id": "b82b70ee-3469-4a81-83db-739b3390e94f",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "cad6c85a-1b40-4261-ae08-98070882b537",
+      "entity_id": "2c46c2b1-245f-4c7c-9fa1-7617931f3f1a",
+      "slug": "ligue-1",
+      "short_name": "FL1",
+      "name": "Ligue 1",
+      "is_archived": false,
+      "country_id": "4896697d-b154-4933-a68b-6ad49718b774",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "cf763c9d-e58b-44c8-bc6b-3f93499908a8",
+      "entity_id": "c42051e8-e04e-4cd3-afc6-25f900dad4d0",
+      "slug": "premier-league",
+      "short_name": "PL",
+      "name": "Premier League",
+      "is_archived": false,
+      "country_id": "df6ae48e-af06-42d6-98fb-b2031301f193",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "ad716e51-3eac-4a3a-9085-b37c22bf274b",
+      "entity_id": "08435d21-8ab7-4e00-b9ac-761ac0040531",
+      "slug": "premiership",
+      "short_name": "SPL_SCO",
+      "name": "Premiership",
+      "is_archived": false,
+      "country_id": "df6ae48e-af06-42d6-98fb-b2031301f193",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "aeeb9399-8ab8-4db4-88ea-9e31383ba4be",
+      "entity_id": "9e315774-b1b4-4a4e-ae4f-cf606cee708a",
+      "slug": "primeira-liga",
+      "short_name": "PPL",
+      "name": "Primeira Liga",
+      "is_archived": false,
+      "country_id": "86b3b662-fb02-4b88-89e1-23abb6dc7f6c",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "519db626-0c0a-43fd-9c4f-f59427c02880",
+      "entity_id": "ea9a8ffc-94f2-4d41-b512-e2000b17e961",
+      "slug": "primera-division",
+      "short_name": "PD",
+      "name": "Primera Division",
+      "is_archived": false,
+      "country_id": "478757fa-8285-4e72-8ac2-d6acd3455b41",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+      "entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+      "slug": "pro-league",
+      "short_name": "SPL",
+      "name": "Saudi Pro League",
+      "is_archived": false,
+      "country_id": "5fa366ed-f178-4de1-a744-48836806d394",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+      "entity_id": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+      "slug": "saudi-pro-league",
+      "short_name": "SPL",
+      "name": "Saudi Pro League (duplicate archived)",
+      "is_archived": true,
+      "country_id": "5fa366ed-f178-4de1-a744-48836806d394",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "ec0fead1-09d8-4901-a694-d8628bb7d45d",
+      "entity_id": "c08c2fef-944f-4e18-be54-e4b2f252e770",
+      "slug": "serie-a",
+      "short_name": "SA",
+      "name": "Serie A",
+      "is_archived": false,
+      "country_id": "b4d61502-236e-498a-bf6e-1dbc05fa6703",
+      "competition_type": "league",
+      "gender": "male"
+    },
+    {
+      "id": "e74a7209-df9d-4b97-ade5-cd16e8783f4f",
+      "entity_id": "51b2c441-91c8-4b6f-8f78-963736d5ec02",
+      "slug": "super-lig",
+      "short_name": "TR1",
+      "name": "Süper Lig",
+      "is_archived": false,
+      "country_id": "a531e95f-1651-475e-9ff1-56aa69841168",
+      "competition_type": "league",
+      "gender": "male"
+    }
+  ],
+  "seasons": [
+    {
+      "slug": "austrian-bundesliga",
+      "short_name": "AT1",
+      "name": "Austrian Bundesliga",
+      "is_archived": false,
+      "label": "2024",
+      "participants": 12
+    },
+    {
+      "slug": "bundesliga",
+      "short_name": "BL1",
+      "name": "Bundesliga",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 18
+    },
+    {
+      "slug": "campeonato-brasileiro-s-rie-a",
+      "short_name": "BSA",
+      "name": "Campeonato Brasileiro Série A",
+      "is_archived": false,
+      "label": "2026",
+      "participants": 20
+    },
+    {
+      "slug": "eredivisie",
+      "short_name": "DED",
+      "name": "Eredivisie",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 18
+    },
+    {
+      "slug": "jupiler-pro-league",
+      "short_name": "BE1",
+      "name": "Jupiler Pro League",
+      "is_archived": false,
+      "label": "2024",
+      "participants": 17
+    },
+    {
+      "slug": "ligue-1",
+      "short_name": "FL1",
+      "name": "Ligue 1",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 18
+    },
+    {
+      "slug": "premier-league",
+      "short_name": "PL",
+      "name": "Premier League",
+      "is_archived": false,
+      "label": "2024/25",
+      "participants": 20
+    },
+    {
+      "slug": "premier-league",
+      "short_name": "PL",
+      "name": "Premier League",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 20
+    },
+    {
+      "slug": "premiership",
+      "short_name": "SPL_SCO",
+      "name": "Premiership",
+      "is_archived": false,
+      "label": "2024",
+      "participants": 15
+    },
+    {
+      "slug": "primeira-liga",
+      "short_name": "PPL",
+      "name": "Primeira Liga",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 18
+    },
+    {
+      "slug": "primera-division",
+      "short_name": "PD",
+      "name": "Primera Division",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 20
+    },
+    {
+      "slug": "pro-league",
+      "short_name": "SPL",
+      "name": "Saudi Pro League",
+      "is_archived": false,
+      "label": "2024",
+      "participants": 18
+    },
+    {
+      "slug": "pro-league",
+      "short_name": "SPL",
+      "name": "Saudi Pro League",
+      "is_archived": false,
+      "label": "2026",
+      "participants": 0
+    },
+    {
+      "slug": "serie-a",
+      "short_name": "SA",
+      "name": "Serie A",
+      "is_archived": false,
+      "label": "2026/27",
+      "participants": 20
+    },
+    {
+      "slug": "super-lig",
+      "short_name": "TR1",
+      "name": "Süper Lig",
+      "is_archived": false,
+      "label": "2024",
+      "participants": 19
+    }
+  ],
+  "saudiDuplicate": {
+    "rows": [
+      {
+        "id": "0e35dcf2-fed2-416e-b9dd-b888f83eab29",
+        "entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+        "slug": "pro-league",
+        "short_name": "SPL",
+        "name": "Saudi Pro League",
+        "is_archived": false,
+        "country_id": "5fa366ed-f178-4de1-a744-48836806d394",
+        "competition_type": "league",
+        "gender": "male"
+      },
+      {
+        "id": "4a719c6a-d3da-4991-8e9d-7d63e00bb885",
+        "entity_id": "fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9",
+        "slug": "saudi-pro-league",
+        "short_name": "SPL",
+        "name": "Saudi Pro League (duplicate archived)",
+        "is_archived": true,
+        "country_id": "5fa366ed-f178-4de1-a744-48836806d394",
+        "competition_type": "league",
+        "gender": "male"
+      }
+    ],
+    "seasons": [
+      {
+        "slug": "pro-league",
+        "short_name": "SPL",
+        "name": "Saudi Pro League",
+        "is_archived": false,
+        "label": "2024",
+        "participants": 18
+      },
+      {
+        "slug": "pro-league",
+        "short_name": "SPL",
+        "name": "Saudi Pro League",
+        "is_archived": false,
+        "label": "2026",
+        "participants": 0
+      }
+    ],
+    "mappings": [
+      {
+        "provider_code": "api_football",
+        "entity_kind": "competition",
+        "external_id": "307",
+        "canonical_entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+        "slug": "pro-league",
+        "is_archived": false
+      }
+    ],
+    "activeCanonicalSlug": "pro-league",
+    "archivedSlug": "saudi-pro-league"
+  },
+  "conflicts": [
+    {
+      "id": "908f2180-f259-4d32-92e9-9b3d677b0dcf",
+      "entity_kind": "competition",
+      "canonical_entity_id": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+      "field_name": "external_entity_id",
+      "status": "open",
+      "left_provider": "api_football",
+      "right_provider": "api_football",
+      "left_value": "{\"externalId\": \"307\", \"canonicalEntityId\": \"8d0a1a8f-bccb-457d-9e29-054f7bddd205\"}",
+      "right_value": "{\"externalId\": \"307\", \"canonicalEntityId\": \"fe2c4270-7c4f-4e6b-9bb7-d3ab4bfc31e9\"}",
+      "resolution": "review_required_no_auto_remap"
+    },
+    {
+      "id": "76a490eb-d40f-43ff-95b3-55197273ec58",
+      "entity_kind": "stadium",
+      "canonical_entity_id": "79f237ef-8550-4511-b9e6-9281c75b0d6a",
+      "field_name": "external_entity_id",
+      "status": "open",
+      "left_provider": "api_football",
+      "right_provider": "api_football",
+      "left_value": "{\"externalId\": \"1374\", \"canonicalEntityId\": \"79f237ef-8550-4511-b9e6-9281c75b0d6a\"}",
+      "right_value": "{\"externalId\": \"1374\", \"canonicalEntityId\": \"411d4ab6-172a-429b-82e3-6697e8ff4564\"}",
+      "resolution": "review_required_no_auto_remap"
+    }
+  ],
+  "conflictInterpretation": {
+    "count": 2,
+    "note": "Inspect left/right provider values; do not mark resolved in this phase"
+  },
+  "leagueCoverage": [
+    {
+      "competitionSlug": "austrian-bundesliga",
+      "shortName": "AT1",
+      "seasonLabel": "2024",
+      "participants": 12,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "bundesliga",
+      "shortName": "BL1",
+      "seasonLabel": "2026/27",
+      "participants": 18,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "campeonato-brasileiro-s-rie-a",
+      "shortName": "BSA",
+      "seasonLabel": "2026",
+      "participants": 20,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "eredivisie",
+      "shortName": "DED",
+      "seasonLabel": "2026/27",
+      "participants": 18,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "jupiler-pro-league",
+      "shortName": "BE1",
+      "seasonLabel": "2024",
+      "participants": 17,
+      "note": "Belgian top flight size varies by season/format; 17 may reflect provider season roster — unverified against official league size",
+      "unverified": true
+    },
+    {
+      "competitionSlug": "ligue-1",
+      "shortName": "FL1",
+      "seasonLabel": "2026/27",
+      "participants": 18,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "premier-league",
+      "shortName": "PL",
+      "seasonLabel": "2024/25",
+      "participants": 20,
+      "note": "Historical PL participation repaired in Phase 6.2 from match-derived clubs",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "premier-league",
+      "shortName": "PL",
+      "seasonLabel": "2026/27",
+      "participants": 20,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "premiership",
+      "shortName": "SPL_SCO",
+      "seasonLabel": "2024",
+      "participants": 15,
+      "note": "Scottish Premiership 2024/25 historically involves promotion/relegations and playoffs; 12-team league can show >12 distinct clubs across a calendar year in AF season=2024 payloads — unverified without stage membership metadata",
+      "unverified": true
+    },
+    {
+      "competitionSlug": "primeira-liga",
+      "shortName": "PPL",
+      "seasonLabel": "2026/27",
+      "participants": 18,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "primera-division",
+      "shortName": "PD",
+      "seasonLabel": "2026/27",
+      "participants": 20,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "pro-league",
+      "shortName": "SPL",
+      "seasonLabel": "2024",
+      "participants": 18,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "pro-league",
+      "shortName": "SPL",
+      "seasonLabel": "2026",
+      "participants": 0,
+      "note": "Empty by design: AF free plan blocked 2025/2026 teams; 2024 roster imported separately",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "serie-a",
+      "shortName": "SA",
+      "seasonLabel": "2026/27",
+      "participants": 20,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    },
+    {
+      "competitionSlug": "super-lig",
+      "shortName": "TR1",
+      "seasonLabel": "2024",
+      "participants": 19,
+      "note": "verified_provider_backed_count",
+      "unverified": false
+    }
+  ],
+  "competitionIdentity": {
+    "rootCause": "persistCompetition used canonicalKey=competition:${slug} and presentation slug=slugify(name). Austrian and German 'Bundesliga' shared slug 'bundesliga', causing upsert onto the German competition UUID.",
+    "saudiRootCause": "Phase 6.1 created slug pro-league from AF display name 'Pro League'; Phase 6.2 follow-up created saudi-pro-league from AF_SAUDI.name — duplicate competition rows; later archived duplicate and moved 2024 season onto canonical pro-league.",
+    "codeFix": "src/lib/ingestion/competition-identity.ts + persistCompetition now build country/association-qualified canonical keys and conflict on cross-entity presentation slug reuse.",
+    "productionCorrectionPlan": {
+      "status": "dry_run_only",
+      "steps": [
+        "Already applied in Phase 6.2 repair: German BL1 restored; Austrian split; Saudi duplicate archived — do not re-merge.",
+        "Optional future: migrate registry canonical_key from competition:pro-league to competition:sa:league:male:saudi-pro-league without changing competition UUID.",
+        "Optional future: ensure AF external_id 307 maps only to active Saudi competition entity.",
+        "Do not delete archived saudi-pro-league row.",
+        "Do not auto-resolve data_conflicts without field-level evidence."
+      ],
+      "preserveUuids": true
+    },
+    "examples": {
+      "germanBundesliga": {
+        "canonicalKey": "competition:de:league:male:bundesliga",
+        "presentationSlug": "bundesliga",
+        "nameSlug": "bundesliga",
+        "countryIso2": "de",
+        "associationCode": null,
+        "competitionType": "league",
+        "gender": "male"
+      },
+      "austrianBundesliga": {
+        "canonicalKey": "competition:at:league:male:bundesliga",
+        "presentationSlug": "bundesliga-at",
+        "nameSlug": "bundesliga",
+        "countryIso2": "at",
+        "associationCode": null,
+        "competitionType": "league",
+        "gender": "male"
+      },
+      "saudiProLeague": {
+        "canonicalKey": "competition:sa:league:male:saudi-pro-league",
+        "presentationSlug": "pro-league",
+        "nameSlug": "saudi-pro-league",
+        "countryIso2": "sa",
+        "associationCode": null,
+        "competitionType": "league",
+        "gender": "male"
+      },
+      "scottishPremiership": {
+        "canonicalKey": "competition:gb:sco:league:male:premiership",
+        "presentationSlug": "premiership-gb",
+        "nameSlug": "premiership",
+        "countryIso2": "gb",
+        "associationCode": "sco",
+        "competitionType": "league",
+        "gender": "male"
+      },
+      "faCup": {
+        "canonicalKey": "competition:gb:eng:cup:male:fa-cup",
+        "presentationSlug": "fa-cup-gb",
+        "nameSlug": "fa-cup",
+        "countryIso2": "gb",
+        "associationCode": "eng",
+        "competitionType": "cup",
+        "gender": "male"
+      },
+      "womensSuperLeague": {
+        "canonicalKey": "competition:gb:eng:league:female:women-s-super-league",
+        "presentationSlug": "women-s-super-league-gb",
+        "nameSlug": "women-s-super-league",
+        "countryIso2": "gb",
+        "associationCode": "eng",
+        "competitionType": "league",
+        "gender": "female"
+      }
+    },
+    "regressionVectors": [
+      {
+        "canonicalKey": "competition:de:league:male:bundesliga",
+        "presentationSlug": "bundesliga-de",
+        "nameSlug": "bundesliga",
+        "countryIso2": "de",
+        "associationCode": null,
+        "competitionType": "league",
+        "gender": "male"
+      },
+      {
+        "canonicalKey": "competition:at:league:male:bundesliga",
+        "presentationSlug": "bundesliga-at",
+        "nameSlug": "bundesliga",
+        "countryIso2": "at",
+        "associationCode": null,
+        "competitionType": "league",
+        "gender": "male"
+      }
+    ]
+  },
+  "providerCapabilities": [
+    {
+      "provider": "api_football",
+      "operation": "teams/players (squad by league+season)",
+      "status": "restricted",
+      "notes": "Free plan observed to allow teams endpoint only for seasons 2022–2024; current 2025/2026 squads blocked"
+    },
+    {
+      "provider": "api_football",
+      "operation": "players (by id)",
+      "status": "unknown",
+      "notes": "Credential valid but current-season player detail access not verified in Phase 6.2"
+    },
+    {
+      "provider": "api_football",
+      "operation": "coachs (by team)",
+      "status": "unknown",
+      "notes": "Not exercised in Phase 6.x; treat as unknown until authorized probe"
+    },
+    {
+      "provider": "football_data",
+      "operation": "competition teams (club roster)",
+      "status": "verified_supported",
+      "notes": "Free tier returned PPL/DED/PL etc. team lists in Phase 6.1/6.2"
+    },
+    {
+      "provider": "football_data",
+      "operation": "team squad / players",
+      "status": "restricted",
+      "notes": "Squad/player detail typically requires higher FD tiers; not verified on free keys"
+    },
+    {
+      "provider": "football_data",
+      "operation": "coach",
+      "status": "unsupported",
+      "notes": "No coach entity surface used in this codebase for FD free tier"
+    },
+    {
+      "provider": "openfootball",
+      "operation": "club squads (static JSON)",
+      "status": "unknown",
+      "notes": "Historical club/match datasets used for PL 2024/25; squad files exist upstream but not imported yet"
+    },
+    {
+      "provider": "wikidata",
+      "operation": "player / coach entities",
+      "status": "verified_supported",
+      "notes": "Normalizer present; useful for DOB/nationality enrichment; rate limits apply"
+    },
+    {
+      "provider": "statsbomb",
+      "operation": "open data competitions/events",
+      "status": "verified_supported",
+      "notes": "Open Data competitions are limited; player names in lineups/events where competition is open"
+    },
+    {
+      "provider": "statsbomb",
+      "operation": "current top-flight squads",
+      "status": "unsupported",
+      "notes": "Open Data does not cover current PL/LaLiga/etc. full seasons as a live roster source"
+    }
+  ],
+  "phase63bPlan": {
+    "ceilingsProposed": {
+      "maxExternalRequests": 30,
+      "maxIngestionRecords": 1000,
+      "maxStorageBytes": 5242880
+    },
+    "candidateClubs": [
+      {
+        "id": "6140819e-46d4-436c-a3e7-06560d500bb8",
+        "slug": "al-nassr",
+        "name": "Al-Nassr"
+      },
+      {
+        "id": "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+        "slug": "arsenal-fc",
+        "name": "Arsenal FC"
+      },
+      {
+        "id": "a473b59c-d57e-4567-8514-04c7b4d87364",
+        "slug": "fc-barcelona",
+        "name": "FC Barcelona"
+      },
+      {
+        "id": "a2548010-33ae-462c-8b5f-a7b9404bb911",
+        "slug": "liverpool-fc",
+        "name": "Liverpool FC"
+      },
+      {
+        "id": "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+        "slug": "manchester-city-fc",
+        "name": "Manchester City FC"
+      },
+      {
+        "id": "3915d0fe-9ff7-4ab1-a2f8-e8ee2ab1d92c",
+        "slug": "paris-saint-germain-fc",
+        "name": "Paris Saint-Germain FC"
+      },
+      {
+        "id": "d28ca809-8030-4e7e-8731-1ae76b81bb33",
+        "slug": "rcd-espanyol-de-barcelona",
+        "name": "RCD Espanyol de Barcelona"
+      },
+      {
+        "id": "c4ef2e22-24a6-479b-8ace-d6984aef0358",
+        "slug": "real-madrid-cf",
+        "name": "Real Madrid CF"
+      }
+    ],
+    "missingCandidates": [
+      "Bayern Munich"
+    ],
+    "recommendedSeasonStrategy": "Prefer Football-Data.org current squads where free-tier allows; otherwise AF season 2024 historical squads labeled as 2024 only; Wikidata enrichment for DOB/nationality. Do not claim 2026 roster completeness on free AF.",
+    "estimatedCosts": {
+      "clubs": 8,
+      "playersPerClubApprox": 25,
+      "coachesPerClubApprox": 1,
+      "expectedPlayers": 200,
+      "expectedCoaches": 8,
+      "expectedMemberships": 200,
+      "expectedApiRequests": "12–28 depending on provider mix and cache",
+      "expectedRecords": "450–900 including nationalities/mappings/provenance",
+      "expectedStorageBytes": "1–3 MiB"
+    },
+    "requiredApprovalsFor63b": [
+      "OWNER_PHASE63B_API_OK for live football API requests",
+      "OWNER_PHASE63B_IMPORT_OK for production player/coach writes",
+      "OWNER_BACKUP_UPLOAD_APPROVAL=YES for post-import backup (if required)"
+    ]
+  }
+}

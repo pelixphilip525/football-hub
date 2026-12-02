@@ -23,6 +23,8 @@ Verify license and modification rights before download. Store checksums, dimensi
 - Conflicting remaps throw and should land in `data_conflicts`
 - Entity merges are recorded in `entity_merges` (reversible flag)
 - Do not fabricate missing transfer fees — use `fee_undisclosed` / null amounts
+- Phase 6.3A: competition identity is geography-qualified; player merges require DOB (name-only rejected); open `data_conflicts` are not auto-resolved
+- Phase 6.3B: no auto identity merges; German Bundesliga still incorrectly associated with AT (Bayern imported by club UUID); AF 307/1374 remain open; Al Nassr slice quarantined; AF squads leave player nationality/DOB null rather than fabricating; memberships use observation date with null `competition_season_id`
 
 ## Phase 5 validation statuses
 

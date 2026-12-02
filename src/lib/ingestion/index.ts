@@ -165,6 +165,34 @@ export {
 } from "./persistence/production-writers";
 
 export {
+  buildCompetitionIdentity,
+  choosePresentationSlug,
+  COMPETITION_IDENTITY_EXAMPLES,
+  isCrossCountryPresentationCollision,
+  type CompetitionIdentityInput,
+  type CompetitionIdentityParts,
+} from "./competition-identity";
+
+export {
+  batchInsertPlayers,
+  type PlayerBatchRow,
+  type PlayerBatchResult,
+} from "./persistence/batch-player-insert";
+
+export {
+  PLAYER_COACH_CAPABILITY_MATRIX,
+  capabilityFor,
+  type CapabilityRow,
+  type CapabilityStatus,
+} from "./provider-capabilities";
+
+export {
+  buildMediaMetadataDraft,
+  deterministicMediaObjectKey,
+  type MediaMetadataDraft,
+} from "./media-metadata";
+
+export {
   buildMatchIdentityLockKey,
   withMatchIdentityLock,
 } from "./persistence/match-identity";
