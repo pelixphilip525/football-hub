@@ -176,6 +176,7 @@ No automatic deletion. No additional Neon projects. No paid infrastructure.
 - Env (restore): `RESTORE_NEON_BRANCH_NAME`, `RESTORE_DATABASE_DIRECT_URL` (admin/`neondb` on restore branch), `RESTORE_DATABASE_NAME=football_hub_restore_verify`.
 - Fail-closed gate: `assertRestoreTargetGate()` compares host fingerprints against primary and `phase3-migration-test`; refuses populated targets.
 - Phase 5.3: primary dump restored into empty `football_hub_restore_verify` on branch `phase53-restore-verify`. Evidence: `docs/ops/phase53-restore-evidence.json` (`backupRecoverable=true`).
+- Phase 6.1: first real football rows on primary (12 countries, 7 competitions, 120 clubs, 380 PL 2024/25 matches). Evidence: `docs/ops/phase61-import-evidence.json`.
 - Proposed additive UNIQUE on `system.rate_limit_windows` — see `drizzle/proposals/0002_rate_limit_windows_unique.md` (not applied).
 
 ## Hot / cold archive strategy (design only)

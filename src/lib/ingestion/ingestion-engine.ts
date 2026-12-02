@@ -303,13 +303,23 @@ export function createIngestionEngine(options: IngestionEngineOptions) {
     let canonicalId = resolution.canonicalId;
     let persistAction = decision.action;
 
-    if (decision.action === "insert" || decision.action === "update") {
+    // Club/team identities may be hash-unchanged while required dependents
+    // (club_profiles) are missing — still invoke the writer so it can repair.
+    const dependentRepairKinds = new Set(["club", "team", "national_team"]);
+    const shouldPersist =
+      decision.action === "insert" ||
+      decision.action === "update" ||
+      (decision.action === "unchanged" && dependentRepairKinds.has(input.entityKind));
+
+    if (shouldPersist) {
       if (persistFn) {
+        const persistActionHint: "insert" | "update" =
+          decision.action === "insert" ? "insert" : "update";
         const persisted = await persistFn({
           entityKind: input.entityKind,
           merged: { ...decision.merged, contentHash: decision.contentHash },
           contentHash: decision.contentHash,
-          action: decision.action,
+          action: persistActionHint,
           canonicalId,
           providerCode: input.providerCode,
           externalId: input.externalId,
@@ -336,8 +346,8 @@ export function createIngestionEngine(options: IngestionEngineOptions) {
         }
         canonicalId =
           "canonicalId" in persisted ? persisted.canonicalId : canonicalId;
-        if ("ok" in persisted && persisted.ok && persisted.action === "unchanged") {
-          persistAction = "unchanged";
+        if ("ok" in persisted && persisted.ok) {
+          persistAction = persisted.action;
         }
       } else if (options.mode === "production") {
         return {

@@ -78,6 +78,10 @@ Bottleneck: Neon HTTP/pooled round trips per entity (registry find + upsert + do
 | vs Phase 5.1 clubs-only (~0.415/s) | ~1.7× faster on this bounded run (Neon RTT still dominates) |
 
 Round-trip heavy (registry + domain per entity via Neon). Not a production SLA.
+
+### Phase 6.1 production import duration
+
+Full production stage wall clock ~36.6 minutes (`durationMs` ≈ 2,193,237) for 768 ingestion records (≈0.35 records/s), dominated by per-entity Neon round trips for 380 fixtures with TX locks. External API wait was small (10 requests, payloads cached for replay).
 - Future partition candidates: `match_events`, `player_match_statistics`, `team_match_statistics` (documented only)
 - Free-tier: monitor `system.storage_metrics` + `evaluateStorageUsage()` against `NEON_STORAGE_BUDGET_BYTES`; archive cold seasons to R2 Parquet before multi‑GB growth
 - Phase 3.2 rehearsal measures actual `pg_database_size` / relation sizes on the isolated branch before and after migrate (never auto-delete)

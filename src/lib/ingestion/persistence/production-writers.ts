@@ -22,6 +22,7 @@ import {
   upsertEntityRegistryByCanonicalKey,
 } from "@/lib/db/repositories/entity-registry";
 import { upsertMatchWithScores, type MatchUpsertInput } from "@/lib/db/repositories/matches";
+import { upsertClubProfile } from "@/lib/db/repositories/club-profiles";
 import { upsertStadium } from "@/lib/db/repositories/stadiums";
 import { upsertTeam } from "@/lib/db/repositories/teams";
 import { parseSeasonLabel, normalizeMatchStatus } from "../normalizers/shared";
@@ -403,6 +404,7 @@ async function persistTeamKind(
     countryIdByIso2: new Map(),
     registryByCanonicalKey: new Map(),
   },
+  sql?: postgres.Sql,
 ): Promise<PersistCanonicalResult> {
   const name = asString(input.merged.name);
   if (!name) {
@@ -442,7 +444,8 @@ async function persistTeamKind(
     isUuid(input.merged.countryId) ? input.merged.countryId : null,
     asString(input.merged.countryIso2),
   );
-  const team = await upsertTeam({
+
+  const teamValues = {
     entityId: registry.row.id,
     teamKind,
     slug,
@@ -452,15 +455,177 @@ async function persistTeamKind(
     confederationId: isUuid(input.merged.confederationId) ? input.merged.confederationId : null,
     status: asString(input.merged.status) ?? "active",
     foundedDate: asString(input.merged.foundedDate),
-  });
+  };
+
+  const profileCity = asString(input.merged.city);
+  const profileWebsite = asString(input.merged.websiteUrl ?? input.merged.website);
+  const profileVenueId = isUuid(input.merged.venueStadiumId)
+    ? input.merged.venueStadiumId
+    : null;
+
+  let teamAction: "insert" | "update" | "unchanged" = "unchanged";
+  let profileAction: "insert" | "update" | "unchanged" = "unchanged";
+  let teamId: string;
+
+  if (sql && teamKind === "club") {
+    const txResult = await sql.begin(async (tx) => {
+      const existingTeam = await tx<{
+        id: string;
+        team_kind: string;
+        slug: string;
+        name: string;
+        short_name: string | null;
+        country_id: string | null;
+        confederation_id: string | null;
+        status: string;
+        founded_date: string | null;
+      }[]>`
+        select id, team_kind, slug, name, short_name, country_id, confederation_id, status, founded_date
+        from core.teams
+        where entity_id = ${teamValues.entityId}::uuid
+           or slug = ${teamValues.slug}
+        order by case when entity_id = ${teamValues.entityId}::uuid then 0 else 1 end
+        limit 1
+      `;
+
+      let resolvedTeamId: string;
+      let tAction: "insert" | "update" | "unchanged";
+      if (existingTeam[0]) {
+        const row = existingTeam[0];
+        const unchanged =
+          row.team_kind === teamValues.teamKind &&
+          row.slug === teamValues.slug &&
+          row.name === teamValues.name &&
+          (row.short_name ?? null) === (teamValues.shortName ?? null) &&
+          (row.country_id ?? null) === (teamValues.countryId ?? null) &&
+          (row.confederation_id ?? null) === (teamValues.confederationId ?? null) &&
+          row.status === teamValues.status &&
+          (row.founded_date ?? null) === (teamValues.foundedDate ?? null);
+        if (unchanged) {
+          resolvedTeamId = String(row.id);
+          tAction = "unchanged";
+        } else {
+          const updated = await tx<{ id: string }[]>`
+            update core.teams
+            set entity_id = ${teamValues.entityId}::uuid,
+                team_kind = ${teamValues.teamKind},
+                slug = ${teamValues.slug},
+                name = ${teamValues.name},
+                short_name = ${teamValues.shortName},
+                country_id = ${teamValues.countryId}::uuid,
+                confederation_id = ${teamValues.confederationId}::uuid,
+                status = ${teamValues.status},
+                founded_date = ${teamValues.foundedDate},
+                updated_at = now()
+            where id = ${row.id}::uuid
+            returning id
+          `;
+          resolvedTeamId = String(updated[0]!.id);
+          tAction = "update";
+        }
+      } else {
+        const inserted = await tx<{ id: string }[]>`
+          insert into core.teams (
+            entity_id, team_kind, slug, name, short_name, country_id, confederation_id, status, founded_date
+          ) values (
+            ${teamValues.entityId}::uuid,
+            ${teamValues.teamKind},
+            ${teamValues.slug},
+            ${teamValues.name},
+            ${teamValues.shortName},
+            ${teamValues.countryId}::uuid,
+            ${teamValues.confederationId}::uuid,
+            ${teamValues.status},
+            ${teamValues.foundedDate}
+          )
+          returning id
+        `;
+        resolvedTeamId = String(inserted[0]!.id);
+        tAction = "insert";
+      }
+
+      const existingProfile = await tx<{
+        team_id: string;
+        city: string | null;
+        venue_stadium_id: string | null;
+        website_url: string | null;
+      }[]>`
+        select team_id, city, venue_stadium_id, website_url
+        from core.club_profiles
+        where team_id = ${resolvedTeamId}::uuid
+        limit 1
+      `;
+
+      let pAction: "insert" | "update" | "unchanged";
+      if (!existingProfile[0]) {
+        await tx`
+          insert into core.club_profiles (team_id, city, venue_stadium_id, website_url)
+          values (
+            ${resolvedTeamId}::uuid,
+            ${profileCity},
+            ${profileVenueId}::uuid,
+            ${profileWebsite}
+          )
+        `;
+        pAction = "insert";
+      } else {
+        const prev = existingProfile[0];
+        const nextCity = profileCity ?? prev.city;
+        const nextVenue = profileVenueId ?? prev.venue_stadium_id;
+        const nextWebsite = profileWebsite ?? prev.website_url;
+        if (
+          (prev.city ?? null) === (nextCity ?? null) &&
+          (prev.venue_stadium_id ?? null) === (nextVenue ?? null) &&
+          (prev.website_url ?? null) === (nextWebsite ?? null)
+        ) {
+          pAction = "unchanged";
+        } else {
+          await tx`
+            update core.club_profiles
+            set city = ${nextCity},
+                venue_stadium_id = ${nextVenue}::uuid,
+                website_url = ${nextWebsite},
+                updated_at = now()
+            where team_id = ${resolvedTeamId}::uuid
+          `;
+          pAction = "update";
+        }
+      }
+
+      return { teamId: resolvedTeamId, teamAction: tAction, profileAction: pAction };
+    });
+    teamId = txResult.teamId;
+    teamAction = txResult.teamAction;
+    profileAction = txResult.profileAction;
+  } else {
+    const team = await upsertTeam(teamValues);
+    teamId = team.row.id;
+    teamAction = team.action;
+    if (teamKind === "club") {
+      const profile = await upsertClubProfile({
+        teamId,
+        city: profileCity,
+        websiteUrl: profileWebsite,
+        venueStadiumId: profileVenueId,
+        preserveExistingNullables: true,
+      });
+      profileAction = profile.action;
+    }
+  }
+
+  const actions: Array<"insert" | "update" | "unchanged"> = [registry.action, teamAction];
+  if (teamKind === "club") actions.push(profileAction);
+  const domainAction: "insert" | "update" | "unchanged" = actions.includes("insert")
+    ? "insert"
+    : actions.includes("update")
+      ? "update"
+      : "unchanged";
+
   return {
     ok: true,
     canonicalId: registry.row.id,
-    domainId: team.row.id,
-    action: mergeAction(
-      input.action,
-      team.action === "unchanged" && registry.action === "unchanged" ? "unchanged" : team.action,
-    ),
+    domainId: teamId,
+    action: mergeAction(input.action, domainAction),
   };
 }
 
@@ -736,9 +901,36 @@ async function persistMatch(
         values (${newId}, ${upsert.status}, ${"created"})
       `;
       await txClient`
-        insert into matches.match_scores (match_id)
-        values (${newId})
-        on conflict (match_id) do nothing
+        insert into matches.match_scores (
+          match_id,
+          home_score_ft, away_score_ft,
+          home_score_ht, away_score_ht,
+          home_score_et, away_score_et,
+          home_score_pen, away_score_pen,
+          winner_team_id
+        ) values (
+          ${newId},
+          ${upsert.scores?.homeScoreFt ?? null},
+          ${upsert.scores?.awayScoreFt ?? null},
+          ${upsert.scores?.homeScoreHt ?? null},
+          ${upsert.scores?.awayScoreHt ?? null},
+          ${upsert.scores?.homeScoreEt ?? null},
+          ${upsert.scores?.awayScoreEt ?? null},
+          ${upsert.scores?.homeScorePen ?? null},
+          ${upsert.scores?.awayScorePen ?? null},
+          ${upsert.scores?.winnerTeamId ?? null}
+        )
+        on conflict (match_id) do update set
+          home_score_ft = excluded.home_score_ft,
+          away_score_ft = excluded.away_score_ft,
+          home_score_ht = excluded.home_score_ht,
+          away_score_ht = excluded.away_score_ht,
+          home_score_et = excluded.home_score_et,
+          away_score_et = excluded.away_score_et,
+          home_score_pen = excluded.home_score_pen,
+          away_score_pen = excluded.away_score_pen,
+          winner_team_id = excluded.winner_team_id,
+          updated_at = now()
       `;
       const registry = await upsertEntityRegistryByCanonicalKey({
         entityKind: "match",
@@ -880,11 +1072,11 @@ export function createProductionPersistCanonical(options?: {
       case "competition_season":
         return persistCompetitionSeason(input);
       case "club":
-        return persistTeamKind(input, "club", cache);
+        return persistTeamKind(input, "club", cache, sql);
       case "national_team":
-        return persistTeamKind(input, "national", cache);
+        return persistTeamKind(input, "national", cache, sql);
       case "team":
-        return persistTeamKind(input, "club", cache);
+        return persistTeamKind(input, "club", cache, sql);
       case "stadium":
         return persistStadium(input, cache);
       case "match":

@@ -16,7 +16,7 @@ Typed clients: `src/lib/providers/<provider>/operations.ts`
 | `football_data` | Authenticated REST | API key header | Mocked ops; free-tier restrictions documented |
 | `wikidata` | SPARQL | None | Bounded LIMIT queries + User-Agent |
 | `wikimedia_commons` | Public REST | None | Metadata only — no R2 upload |
-| `openfootball` | Static dataset | None | Not a live score source |
+| `openfootball` | Static dataset | None | Phase 6.1 used `2024-25/en.1.json` (380 PL fixtures, CC0) |
 | `statsbomb` | Static dataset | None | Open competitions only |
 | `rss` / `manual` | — | — | Meta only (not Phase 4 adapters) |
 

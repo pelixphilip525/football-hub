@@ -1,0 +1,50 @@
+{
+  "phase": "6.1.1",
+  "verifiedAt": "2026-12-01",
+  "primaryUntouchedByRepair": true,
+  "clubProfiles": {
+    "rootCause": "persistTeamKind upserted core.teams only; no club_profiles writer/repository existed; Phase 6.1 import never wrote profiles.",
+    "importedClubTeamIdentities": 120,
+    "persistedClubProfiles": 0,
+    "missingClubProfiles": 120
+  },
+  "competitionParticipation": {
+    "participants": 120,
+    "distinctTeams": 120,
+    "clubs": 120,
+    "clubsWithoutParticipation": 0,
+    "status": "ok"
+  },
+  "historicalFixtures": {
+    "matches": 380,
+    "scored": 380,
+    "pl2024_25": 380,
+    "matchesMissingTeamFk": 0,
+    "status": "ok"
+  },
+  "databaseRoutingIsolation": {
+    "targetsDistinct": true,
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+    "teamsRole": "core",
+    "matchesRole": "matches",
+    "status": "ok"
+  },
+  "performanceReview": {
+    "databaseBytes": 14778368,
+    "approxMiB": 14.1,
+    "expectedRepairStorageBytes": 24000,
+    "notes": [
+      "Club profile repair is bounded (120 rows, batch 50) and transactional per batch.",
+      "Writer club path uses postgres.js transaction when sql is provided (team + profile).",
+      "No new external API requests required for repair."
+    ],
+    "status": "ok"
+  },
+  "productionRepair": {
+    "dryRunComplete": true,
+    "awaitingOwnerApproval": true,
+    "executeCommand": "OWNER_IMPORT_APPROVAL_TOKEN=OWNER_IMPORT_OK npx tsx scripts/phase611-repair-club-profiles.ts --target=primary --execute",
+    "freshPostImportBackupRequired": true
+  }
+}

@@ -37,6 +37,8 @@
     "db:phase53-restore-verify": "npx tsx scripts/phase53-restore-verify.ts",
     "db:phase53-preflight-status": "npx tsx scripts/phase53-preflight-status.ts",
     "db:phase61-import": "npx tsx scripts/phase61-import.ts",
+    "db:phase611-repair-club-profiles": "npx tsx scripts/phase611-repair-club-profiles.ts",
+    "db:phase611-club-profiles-test": "npx tsx scripts/phase611-club-profiles-test.ts",
     "db:phase41-credential-audit": "npx tsx scripts/phase41-credential-audit.ts",
     "db:phase41-live-smoke": "npx tsx scripts/phase41-live-smoke.ts"
   },

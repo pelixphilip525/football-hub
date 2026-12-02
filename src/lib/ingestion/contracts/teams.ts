@@ -22,6 +22,10 @@ export const canonicalTeamSchema = providerProvenanceSchema.extend({
   confederationId: nullableUuidSchema,
   status: nullableString,
   foundedDate: isoDateSchema,
+  /** Club profile fields (ignored for national teams). */
+  city: nullableString,
+  websiteUrl: nullableString,
+  venueStadiumId: nullableUuidSchema,
 });
 
 export type CanonicalTeam = z.infer<typeof canonicalTeamSchema>;

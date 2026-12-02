@@ -686,6 +686,22 @@ async function main() {
             const team = row.team as Record<string, unknown> | undefined;
             const venue = row.venue as Record<string, unknown> | undefined;
             if (!team?.name) continue;
+            let venueStadiumId: string | null = null;
+            if (venue?.name) {
+              const stadium = await persistOne(bundle, {
+                entityKind: "stadium",
+                providerCode: "api_football",
+                externalId: String(venue.id ?? `${team.id}-venue`),
+                merged: {
+                  name: String(venue.name),
+                  slug: slugify(String(venue.name)),
+                  city: venue.city ? String(venue.city) : null,
+                  countryIso2: "SA",
+                  capacity: venue.capacity != null ? Number(venue.capacity) : null,
+                },
+              });
+              if (stadium.ok && stadium.domainId) venueStadiumId = stadium.domainId;
+            }
             const club = await persistOne(bundle, {
               entityKind: "club",
               providerCode: "api_football",
@@ -697,6 +713,8 @@ async function main() {
                 teamKind: "club",
                 countryId,
                 countryIso2: "SA",
+                city: venue?.city ? String(venue.city) : null,
+                venueStadiumId,
               },
             });
             if (club.ok && club.domainId && cs.ok && cs.domainId) {
@@ -707,20 +725,6 @@ async function main() {
                 merged: {
                   competitionSeasonId: cs.domainId,
                   teamId: club.domainId,
-                },
-              });
-            }
-            if (venue?.name && club.ok) {
-              await persistOne(bundle, {
-                entityKind: "stadium",
-                providerCode: "api_football",
-                externalId: String(venue.id ?? `${team.id}-venue`),
-                merged: {
-                  name: String(venue.name),
-                  slug: slugify(String(venue.name)),
-                  city: venue.city ? String(venue.city) : null,
-                  countryIso2: "SA",
-                  capacity: venue.capacity != null ? Number(venue.capacity) : null,
                 },
               });
             }
@@ -759,6 +763,26 @@ async function main() {
         const t = teams[i]!;
         const name = String(t.name ?? "");
         if (!name) continue;
+        const venueName =
+          typeof t.venue === "string"
+            ? t.venue
+            : t.venue && typeof t.venue === "object"
+              ? String((t.venue as Record<string, unknown>).name ?? "")
+              : "";
+        let venueStadiumId: string | null = null;
+        if (venueName) {
+          const stadium = await persistOne(bundle, {
+            entityKind: "stadium",
+            providerCode: "football_data",
+            externalId: `venue:${league.code}:${t.id}`,
+            merged: {
+              name: venueName,
+              slug: slugify(venueName),
+              countryIso2: league.countryIso2,
+            },
+          });
+          if (stadium.ok && stadium.domainId) venueStadiumId = stadium.domainId;
+        }
         const club = await persistOne(bundle, {
           entityKind: "club",
           providerCode: "football_data",
@@ -770,6 +794,8 @@ async function main() {
             teamKind: "club",
             countryId: countryIds.get(league.countryIso2) ?? null,
             countryIso2: league.countryIso2,
+            websiteUrl: typeof t.website === "string" ? t.website : null,
+            venueStadiumId,
           },
         });
         if (club.ok && club.domainId) {
@@ -781,24 +807,6 @@ async function main() {
             externalId: `${league.code}:${t.id}`,
             merged: { competitionSeasonId: seasonId, teamId: club.domainId },
           });
-          const venueName =
-            typeof t.venue === "string"
-              ? t.venue
-              : t.venue && typeof t.venue === "object"
-                ? String((t.venue as Record<string, unknown>).name ?? "")
-                : "";
-          if (venueName) {
-            await persistOne(bundle, {
-              entityKind: "stadium",
-              providerCode: "football_data",
-              externalId: `venue:${league.code}:${t.id}`,
-              merged: {
-                name: venueName,
-                slug: slugify(venueName),
-                countryIso2: league.countryIso2,
-              },
-            });
-          }
         }
       }
       stageReport[`teams_${league.code}`] = limitTeams;

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "dryRun": true,
+  "target": "test",
+  "hostFingerprint": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+  "databaseName": "neondb",
+  "batchSize": 50,
+  "counts": {
+    "existingClubTeams": 7,
+    "existingProfiles": 7,
+    "missingProfiles": 0,
+    "recoverableWebsite": 0,
+    "recoverableStadium": 0,
+    "recoverableCity": 0,
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 6,
+    "failed": 0
+  },
+  "planned": [],
+  "estimatedStorageBytes": 0,
+  "message": "Dry-run only — no writes. Owner approval required before primary --execute.",
+  "planFingerprint": "c0a3dc8906f80ddca6f547f5bc14760c24f8adbf9176c11cf23141f38d3d5946",
+  "fdMetaCached": 116,
+  "executionCommand": {
+    "dryRunTest": "npx tsx scripts/phase611-repair-club-profiles.ts --target=test",
+    "dryRunPrimary": "npx tsx scripts/phase611-repair-club-profiles.ts --target=primary",
+    "executeTest": "npx tsx scripts/phase611-repair-club-profiles.ts --target=test --execute",
+    "executePrimary": "OWNER_IMPORT_APPROVAL_TOKEN=OWNER_IMPORT_OK npx tsx scripts/phase611-repair-club-profiles.ts --target=primary --execute"
+  },
+  "requiredOwnerApproval": false,
+  "freshPostImportBackupRequired": true
+}

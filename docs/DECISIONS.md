@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-032 — Phase 6.1 controlled import budgets and targeting
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Decision:** Phase 6.1 requires exact `OWNER_IMPORT_APPROVAL_TOKEN` match, ≤25 external requests including TEST, ≤1280 production ingestion records, durable SqlStore quotas, and TEST-before-primary sequencing. Retargeting databases must reset both `resetServerEnvCache()` and `resetDbCache()` so Drizzle does not keep writing to a cached primary URL. Match TX path must persist score columns (not empty `match_scores` rows).
+- **Consequences:** Accidental primary writes from env-cache bugs are cleaned before re-run; OpenFootball PL 2024–25 fixtures land with date-precision kickoffs and FT/HT scores.
+
 ## ADR-031 — Isolated restore database on disposable Neon branch
 
 - **Date:** 2026-12-01

@@ -7,7 +7,7 @@ import { loadLocalEnv } from "../src/lib/env/load-local";
 loadLocalEnv();
 
 import { createHash } from "node:crypto";
-import { mkdtemp, writeFile, readFile, rm } from "node:fs/promises";
+import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";

@@ -75,6 +75,10 @@ Commands:
 
 Do not substitute plain SQL exports. Do not auto-delete the restore branch or R2 objects.
 
+### Phase 6.1 storage observation
+
+Primary grew from ~12.8 MiB to ~14.8 MiB (~1.96 MiB) after the controlled import (still far below the 1 GiB planning budget).
+
 ## Testing
 
 ```bash

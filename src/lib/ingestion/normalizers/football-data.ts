@@ -37,6 +37,8 @@ export function normalizeFootballDataTeam(raw: LooseRecord): Partial<CanonicalTe
     teamKind: pickString(raw.type) === "NATIONAL" ? "national" : "club",
     name: pickString(raw.name) ?? pickString(raw.shortName) ?? "Unknown team",
     shortName: pickString(raw.tla ?? raw.shortName),
+    websiteUrl: pickString(raw.website),
+    // FD exposes address, not a reliable city field — leave city unset.
   };
 }
 

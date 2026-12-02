@@ -80,12 +80,29 @@ function redactArgv(args: string[]): string[] {
 }
 
 async function main() {
-  const args = new Set(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  const args = new Set(argv);
   const executeLocal = args.has("--execute-local");
   const upload = args.has("--upload");
   const usePrimary = args.has("--primary");
   const verifyDownload = args.has("--verify-download");
   const keepTemp = args.has("--keep-temp");
+  const labelArg = argv.find((a) => a.startsWith("--label="))?.slice("--label=".length);
+  const backupLabel =
+    labelArg && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(labelArg)
+      ? labelArg
+      : usePrimary
+        ? "phase53-primary"
+        : "phase53-test";
+  if (labelArg && backupLabel !== labelArg) {
+    console.log(
+      JSON.stringify({
+        ok: false,
+        message: "Invalid --label (use alphanumeric, underscore, hyphen; max 64)",
+      }),
+    );
+    process.exit(2);
+  }
   const tools = checkPgTools(18);
   const restorePlan = buildIsolatedRestorePlan();
   assertBackupsBucketPrivate();
@@ -218,7 +235,7 @@ async function main() {
 
   const prepared = await prepareDatabaseBackup({
     connectionString,
-    label: usePrimary ? "phase53-primary" : "phase53-test",
+    label: backupLabel,
     source,
     databaseBytes,
     migrationHashes,

@@ -35,3 +35,11 @@ Verify license and modification rights before download. Store checksums, dimensi
 - `verifiedCorrection: true` allows intentional corrections (scores, names)
 - Player matching **requires** identity signals beyond display name (DOB, external id, club context)
 - Conflicting external ID remaps → `ingestion.data_conflicts` (no silent remap)
+
+## Phase 6.1 import quality notes
+
+- No identity conflicts recorded during controlled import
+- Historical OF fixtures use `kickoff_precision=date` (time field deferred)
+- FT/HT scores present for all 380 PL 2024/25 matches after writer fix + cached backfill
+- England/Scotland stored as regions under ISO country `GB` (no invented association ISO codes)
+- Replay of three countries reported unchanged — duplicate prevention OK

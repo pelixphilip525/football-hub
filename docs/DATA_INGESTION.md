@@ -121,12 +121,24 @@ Default production engine path wires `createProductionPersistCanonical` (no sile
 - Standings/transfers/players/coaches/events/lineups excluded for 6.1.
 - Rate-limit UNIQUE: recommended, not mandatory when SqlStore advisory path is exclusive (`drizzle/proposals/0002_rate_limit_windows_unique.md`).
 
-### Phase 6.1 exact plan (dry-run only)
+### Phase 6.1 execution (complete)
 
-See planner steps: `countries_scope` → `af_countries` / `competitions_primary` → `af_leagues_fill` → `teams_clubs_current` (+ `af_saudi_clubs`) → `stadiums_wikidata` → `openfootball_pl_2024_25`. Historical participants must be resolved independently of current season clubs. **Do not execute** without owner approval.
+Command: `OWNER_IMPORT_APPROVAL_TOKEN=OWNER_IMPORT_OK npm run db:phase61-import`
 
-## Planned (Phase 6+)
+| Metric | Actual |
+| --- | --- |
+| External requests | 10 / 25 |
+| Production ingestion records | 768 / 1280 |
+| Competitions | 7 (+ PL historical season 2024/25) |
+| Clubs / stadiums / participation | 120 / 113 / 120 |
+| OpenFootball PL fixtures | 380 inserted; scores 380 |
+| Storage Δ | ~1.96 MiB |
+| Evidence | `docs/ops/phase61-import-evidence.json` |
 
-- Execute approved import plan under preflight after verified backup/restore (or waiver)
+Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**; historical OF **2024/25**. Kickoffs stored with `kickoff_precision=date` (OF also publishes `time` — deferred enhancement).
+
+## Planned (Phase 6.2+)
+
 - Continuous sync workers in `workers/` (adaptive intervals)
 - Standings/transfers writers after additive UNIQUE migrations
+- Exact kickoff times when providers supply them

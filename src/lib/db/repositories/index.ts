@@ -1,6 +1,7 @@
 export * as countriesRepo from "./countries";
 export * as competitionsRepo from "./competitions";
 export * as teamsRepo from "./teams";
+export * as clubProfilesRepo from "./club-profiles";
 export * as playersRepo from "./players";
 export * as coachesRepo from "./coaches";
 export * as stadiumsRepo from "./stadiums";

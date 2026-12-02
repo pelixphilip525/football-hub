@@ -66,7 +66,9 @@
 | Phase 5.3 restore verify | `npm run db:phase53-restore-verify` | Empty disposable DB only; never primary/TEST |
 | Phase 5.3 restore target unit tests | `tests/phase53-restore-target.test.ts` | Fail-closed host/database gates |
 | Phase 5.3 preflight status | `npm run db:phase53-preflight-status` | `backupRecoverable` from evidence; owner token still required |
-| Live bulk import / workers | — | **Not started** (Phase 6+) |
+| Phase 6.1 controlled import | `npm run db:phase61-import` | Requires `OWNER_IMPORT_APPROVAL_TOKEN`; TEST then primary |
+| Phase 6.1 score backfill | `npx tsx scripts/phase61-backfill-scores.ts` | Cached OF payload only |
+| Live workers / Phase 6.2 | — | **Not started** |
 | Primary verify | `npm run db:verify` | Production `DATABASE_*` (read-only) |
 
 Fail closed if TEST endpoints are missing or match production. Never print connection strings.
