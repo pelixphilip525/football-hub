@@ -64,6 +64,11 @@ export function assertRestoreTargetGate(
     readTrimmed(env, "RESTORE_NEON_BRANCH_NAME") || "phase53-restore-verify";
   const expectedDatabaseName =
     readTrimmed(env, "RESTORE_DATABASE_NAME") || "football_hub_restore_verify";
+  /** Allowed empty DBs on the restore branch — never overwrite primary/TEST. */
+  const ALLOWED_RESTORE_DATABASES = new Set([
+    "football_hub_restore_verify",
+    "football_hub_phase611_restore",
+  ]);
 
   if (!restoreAdmin) {
     return {
@@ -87,11 +92,11 @@ export function assertRestoreTargetGate(
       message: `Expected RESTORE_NEON_BRANCH_NAME=phase53-restore-verify (got ${expectedBranchName})`,
     };
   }
-  if (expectedDatabaseName !== "football_hub_restore_verify") {
+  if (!ALLOWED_RESTORE_DATABASES.has(expectedDatabaseName)) {
     return {
       ok: false,
       code: "database_name_mismatch",
-      message: `Expected RESTORE_DATABASE_NAME=football_hub_restore_verify (got ${expectedDatabaseName})`,
+      message: `RESTORE_DATABASE_NAME must be one of: ${[...ALLOWED_RESTORE_DATABASES].join(", ")} (got ${expectedDatabaseName})`,
     };
   }
 

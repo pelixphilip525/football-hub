@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-034 — Phase 6.2 restore DB + explicit target clients
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Verify `phase611-post-repair.dump` by restoring into a **new** empty database `football_hub_phase611_restore` on branch `phase53-restore-verify` (preserve `football_hub_restore_verify`). Prefer explicit per-target DB clients (`src/lib/db/target-client.ts`) over mutating global `DATABASE_*` env for dual-target operations. Mark backups recoverable only after independent restore of that exact object key/SHA.
+- **Consequences:** Phase 6.2 preparation can prove recoverability without deleting prior restore DBs; TEST/primary isolation regression tests cover same-process dual handles.
+
 ## ADR-033 — Club profiles required with club team identities
 
 - **Date:** 2026-12-02

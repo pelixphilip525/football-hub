@@ -1,0 +1,137 @@
+/**
+ * Explicit database target clients — avoid mutable global env switching.
+ * Callers must validate identity before writes.
+ */
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
+import postgres from "postgres";
+import * as schema from "./schema";
+import {
+  assertIsolatedTestBranchGate,
+  parseEndpointIdentity,
+  type SafeEndpointIdentity,
+} from "./test-branch";
+
+export type DatabaseTargetKind = "primary" | "test" | "restore" | "custom";
+
+export type DatabaseTargetHandle = {
+  kind: DatabaseTargetKind;
+  identity: SafeEndpointIdentity;
+  pooledUrl: string;
+  directUrl: string;
+  /** Neon HTTP Drizzle client bound to this target only. */
+  db: ReturnType<typeof drizzle<typeof schema>>;
+  /** postgres.js client for transactions (direct URL). */
+  sql: postgres.Sql;
+  end: () => Promise<void>;
+};
+
+function normHost(host: string): string {
+  return host.replace("-pooler", "");
+}
+
+export function assertTargetNotProduction(
+  identity: SafeEndpointIdentity,
+  production: SafeEndpointIdentity,
+  label: string,
+): void {
+  if (normHost(identity.hostFingerprint) === normHost(production.hostFingerprint)) {
+    throw new Error(
+      `Fail-closed: ${label} host matches production (${identity.hostFingerprint})`,
+    );
+  }
+}
+
+/**
+ * Open an explicit target handle. Does not mutate process.env DATABASE_* globals.
+ */
+export function openDatabaseTarget(input: {
+  kind: DatabaseTargetKind;
+  pooledUrl: string;
+  directUrl: string;
+  /** When kind is test, also run isolated-branch gate. */
+  enforceTestIsolation?: boolean;
+}): DatabaseTargetHandle {
+  if (input.enforceTestIsolation !== false && input.kind === "test") {
+    const gate = assertIsolatedTestBranchGate();
+    if (!gate.ok) {
+      throw new Error(`[target-client] ${gate.message}`);
+    }
+  }
+
+  const pooledId = parseEndpointIdentity(input.pooledUrl);
+  const directId = parseEndpointIdentity(input.directUrl);
+  if (normHost(pooledId.hostFingerprint) !== normHost(directId.hostFingerprint)) {
+    throw new Error(
+      `Fail-closed: pooled/direct host mismatch for target ${input.kind}`,
+    );
+  }
+  if (pooledId.databaseName !== directId.databaseName) {
+    throw new Error(
+      `Fail-closed: pooled/direct database name mismatch for target ${input.kind}`,
+    );
+  }
+
+  if (input.kind === "test" || input.kind === "restore") {
+    const prodDirect = process.env.DATABASE_DIRECT_URL?.trim();
+    if (prodDirect) {
+      const prod = parseEndpointIdentity(prodDirect);
+      assertTargetNotProduction(directId, prod, input.kind);
+    }
+  }
+
+  const http = neon(input.pooledUrl);
+  const db = drizzle(http, { schema });
+  const sql = postgres(input.directUrl, {
+    max: 4,
+    idle_timeout: 20,
+    connect_timeout: 30,
+    onnotice: () => undefined,
+  });
+
+  return {
+    kind: input.kind,
+    identity: directId,
+    pooledUrl: input.pooledUrl,
+    directUrl: input.directUrl,
+    db,
+    sql,
+    async end() {
+      await sql.end({ timeout: 5 });
+    },
+  };
+}
+
+/** Convenience: open TEST and PRIMARY handles in one process without env mutation. */
+export function openPrimaryAndTestTargets(env: NodeJS.ProcessEnv = process.env): {
+  primary: DatabaseTargetHandle;
+  test: DatabaseTargetHandle;
+} {
+  const prodPooled = env.DATABASE_URL?.trim();
+  const prodDirect = env.DATABASE_DIRECT_URL?.trim();
+  const testPooled = env.TEST_DATABASE_URL?.trim();
+  const testDirect = env.TEST_DATABASE_DIRECT_URL?.trim();
+  if (!prodPooled || !prodDirect || !testPooled || !testDirect) {
+    throw new Error("primary and TEST URLs required for dual-target open");
+  }
+  const primary = openDatabaseTarget({
+    kind: "primary",
+    pooledUrl: prodPooled,
+    directUrl: prodDirect,
+  });
+  const test = openDatabaseTarget({
+    kind: "test",
+    pooledUrl: testPooled,
+    directUrl: testDirect,
+    enforceTestIsolation: true,
+  });
+  if (
+    normHost(primary.identity.hostFingerprint) ===
+    normHost(test.identity.hostFingerprint)
+  ) {
+    void primary.end();
+    void test.end();
+    throw new Error("Fail-closed: primary and TEST hosts are not distinct");
+  }
+  return { primary, test };
+}

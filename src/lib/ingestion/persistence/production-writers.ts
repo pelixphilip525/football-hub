@@ -17,6 +17,7 @@ import {
 } from "@/lib/db/repositories/competitions";
 import {
   createEntityRegistryRow,
+  findEntitiesByCanonicalKeys,
   findEntityByCanonicalKey,
   findEntityById,
   upsertEntityRegistryByCanonicalKey,
@@ -400,10 +401,7 @@ async function persistCompetitionSeason(
 async function persistTeamKind(
   input: PersistCanonicalInput,
   defaultKind: "club" | "national",
-  cache: PersistSessionCache = {
-    countryIdByIso2: new Map(),
-    registryByCanonicalKey: new Map(),
-  },
+  cache: PersistSessionCache = createPersistSessionCache(),
   sql?: postgres.Sql,
 ): Promise<PersistCanonicalResult> {
   const name = asString(input.merged.name);
@@ -631,10 +629,7 @@ async function persistTeamKind(
 
 async function persistStadium(
   input: PersistCanonicalInput,
-  cache: PersistSessionCache = {
-    countryIdByIso2: new Map(),
-    registryByCanonicalKey: new Map(),
-  },
+  cache: PersistSessionCache = createPersistSessionCache(),
 ): Promise<PersistCanonicalResult> {
   const name = asString(input.merged.name);
   if (!name) {
@@ -682,6 +677,7 @@ async function persistStadium(
         ? input.merged.longitude
         : null,
   });
+  cache.stadiumIdBySlug.set(slug, stadium.row.id);
   return {
     ok: true,
     canonicalId: registry.row.id,
@@ -1019,11 +1015,44 @@ async function persistParticipation(
   };
 }
 
+type RegistryCacheRow = NonNullable<
+  Awaited<ReturnType<typeof findEntityByCanonicalKey>>
+>;
+
 export type PersistSessionCache = {
   countryIdByIso2: Map<string, string | null>;
   /** Avoids repeated registry SELECT by canonical key within one import session. */
-  registryByCanonicalKey: Map<string, Awaited<ReturnType<typeof findEntityByCanonicalKey>>>;
+  registryByCanonicalKey: Map<string, RegistryCacheRow | null>;
+  /** Stadium domain id by slug — avoids repeated stadium SELECT within a session. */
+  stadiumIdBySlug: Map<string, string>;
 };
+
+export function createPersistSessionCache(): PersistSessionCache {
+  return {
+    countryIdByIso2: new Map(),
+    registryByCanonicalKey: new Map(),
+    stadiumIdBySlug: new Map(),
+  };
+}
+
+/** Warm registry cache with one batched lookup before a club/stadium batch. */
+export async function warmRegistryCache(
+  cache: PersistSessionCache,
+  canonicalKeys: string[],
+): Promise<number> {
+  const missing = canonicalKeys.filter((k) => !cache.registryByCanonicalKey.has(k));
+  if (missing.length === 0) return 0;
+  const rows = await findEntitiesByCanonicalKeys(missing);
+  for (const row of rows) {
+    cache.registryByCanonicalKey.set(row.canonicalKey, row);
+  }
+  for (const key of missing) {
+    if (!cache.registryByCanonicalKey.has(key)) {
+      cache.registryByCanonicalKey.set(key, null);
+    }
+  }
+  return rows.length;
+}
 
 async function resolveCountryIdCached(
   cache: PersistSessionCache,
@@ -1050,8 +1079,7 @@ export function createProductionPersistCanonical(options?: {
   cache: PersistSessionCache;
 } {
   const sql = options?.sql;
-  const cache: PersistSessionCache =
-    options?.cache ?? { countryIdByIso2: new Map(), registryByCanonicalKey: new Map() };
+  const cache: PersistSessionCache = options?.cache ?? createPersistSessionCache();
 
   async function persistCanonical(input: PersistCanonicalInput): Promise<PersistCanonicalResult> {
     const kind = input.entityKind;

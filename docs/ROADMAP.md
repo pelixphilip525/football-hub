@@ -17,7 +17,7 @@
 | 5.3 | Final backup execution and recovery verification | **Complete** (`backupRecoverable=true` for phase53 primary dump) |
 | 6.1 | First controlled real football data import | **Complete** (10 API requests; 768 ingestion records; 380 PL fixtures) |
 | 6.1.1 | Club profile integrity correction | **Complete** (120 profiles repaired; website/stadium 116; Saudi participation still 0) |
-| 6.2 | Expanded coverage / sync hardening | **Not started** (ready for authorization discussion; not started) |
+| 6.2 | Primary coverage completion & secondary expansion | **In preparation** (backup recoverable; dry-runs + benchmarks; awaiting new owner auth for APIs/writes) |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

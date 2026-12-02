@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "dryRun": true,
+  "target": {
+    "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb"
+  },
+  "plan": {
+    "competitionSlug": "premier-league",
+    "seasonLabel": "2024/25",
+    "competitionSeasonId": "c53c4ad7-fcd4-4e2d-91f4-280922f6642e",
+    "matchCount": 380,
+    "distinctTeamCount": 20,
+    "existingParticipantCount": 4,
+    "missingTeamIds": [
+      "0bc12283-fc41-4069-a9b9-23d69d60a58f",
+      "1755e8d8-9802-4fe8-ae56-2980ee84334c",
+      "44b5eea0-bbe0-4ae4-8ace-3cd5999cdbb4",
+      "4d2ee70e-e663-4140-b6ea-f0515ec7994d",
+      "6204c13a-578f-4208-a260-cefbb5b095b9",
+      "677baf68-1b83-4cad-a2ad-019f1336cfd1",
+      "8e5ff52d-dd79-4d9a-b291-63f489f59514",
+      "9f80da1a-1349-4485-84d6-70007cde20b1",
+      "a15a040c-05da-49f8-95d9-857668a0dc5a",
+      "a2548010-33ae-462c-8b5f-a7b9404bb911",
+      "b2d43056-464a-4465-8587-a0078955ecd3",
+      "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+      "e64ca417-5116-4beb-91c1-8f9595756598",
+      "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+      "f8c60eea-7a7b-42a4-8160-2da4675cbddd",
+      "fc929921-2125-4332-bca7-aa6d32e3c05e"
+    ],
+    "expectedInserts": 16,
+    "teamIdsFromMatches": [
+      "0bc12283-fc41-4069-a9b9-23d69d60a58f",
+      "1755e8d8-9802-4fe8-ae56-2980ee84334c",
+      "44b5eea0-bbe0-4ae4-8ace-3cd5999cdbb4",
+      "4d2ee70e-e663-4140-b6ea-f0515ec7994d",
+      "517a04d4-538c-4432-b389-8f1766a5668a",
+      "6204c13a-578f-4208-a260-cefbb5b095b9",
+      "677baf68-1b83-4cad-a2ad-019f1336cfd1",
+      "7ea34a58-c0e2-44a0-88c7-ae8ca164d043",
+      "8e5ff52d-dd79-4d9a-b291-63f489f59514",
+      "9e3b630b-90bc-46f1-bc55-d8cfadd73522",
+      "9f80da1a-1349-4485-84d6-70007cde20b1",
+      "a15a040c-05da-49f8-95d9-857668a0dc5a",
+      "a2548010-33ae-462c-8b5f-a7b9404bb911",
+      "b2d43056-464a-4465-8587-a0078955ecd3",
+      "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+      "b652de72-18f5-4065-95dd-a2c63ad38527",
+      "e64ca417-5116-4beb-91c1-8f9595756598",
+      "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+      "f8c60eea-7a7b-42a4-8160-2da4675cbddd",
+      "fc929921-2125-4332-bca7-aa6d32e3c05e"
+    ]
+  },
+  "dryRunCounts": {
+    "inserted": 16,
+    "unchanged": 4,
+    "failed": 0
+  },
+  "missingTeamNames": [
+    {
+      "id": "9f80da1a-1349-4485-84d6-70007cde20b1",
+      "name": "AFC Bournemouth"
+    },
+    {
+      "id": "ea8d7da7-b0a3-440d-b7ae-ebe843684fb3",
+      "name": "Arsenal FC"
+    },
+    {
+      "id": "0bc12283-fc41-4069-a9b9-23d69d60a58f",
+      "name": "Aston Villa FC"
+    },
+    {
+      "id": "6204c13a-578f-4208-a260-cefbb5b095b9",
+      "name": "Brentford FC"
+    },
+    {
+      "id": "1755e8d8-9802-4fe8-ae56-2980ee84334c",
+      "name": "Brighton & Hove Albion FC"
+    },
+    {
+      "id": "f8c60eea-7a7b-42a4-8160-2da4675cbddd",
+      "name": "Chelsea FC"
+    },
+    {
+      "id": "fc929921-2125-4332-bca7-aa6d32e3c05e",
+      "name": "Crystal Palace FC"
+    },
+    {
+      "id": "e64ca417-5116-4beb-91c1-8f9595756598",
+      "name": "Everton FC"
+    },
+    {
+      "id": "b2d43056-464a-4465-8587-a0078955ecd3",
+      "name": "Fulham FC"
+    },
+    {
+      "id": "44b5eea0-bbe0-4ae4-8ace-3cd5999cdbb4",
+      "name": "Ipswich Town FC"
+    },
+    {
+      "id": "a2548010-33ae-462c-8b5f-a7b9404bb911",
+      "name": "Liverpool FC"
+    },
+    {
+      "id": "b4c9bd00-ff2c-44f2-95dc-abdd1936b125",
+      "name": "Manchester City FC"
+    },
+    {
+      "id": "677baf68-1b83-4cad-a2ad-019f1336cfd1",
+      "name": "Manchester United FC"
+    },
+    {
+      "id": "4d2ee70e-e663-4140-b6ea-f0515ec7994d",
+      "name": "Newcastle United FC"
+    },
+    {
+      "id": "a15a040c-05da-49f8-95d9-857668a0dc5a",
+      "name": "Nottingham Forest FC"
+    },
+    {
+      "id": "8e5ff52d-dd79-4d9a-b291-63f489f59514",
+      "name": "Tottenham Hotspur FC"
+    }
+  ],
+  "notes": [
+    "Derived solely from imported matches — no API requests.",
+    "Does not assume current-season participants equal historical participants.",
+    "Production apply requires explicit owner approval (separate token)."
+  ],
+  "executeCommand": "OWNER approval required — not authorized in Phase 6.2 preparation"
+}

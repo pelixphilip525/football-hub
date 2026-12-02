@@ -41,6 +41,9 @@
     "db:phase611-club-profiles-test": "npx tsx scripts/phase611-club-profiles-test.ts",
     "db:phase611-preflight-repair": "npx tsx scripts/phase611-preflight-repair.ts",
     "db:phase611-post-verify": "npx tsx scripts/phase611-post-verify.ts",
+    "db:phase62-restore-verify": "npx tsx scripts/phase62-restore-verify.ts",
+    "db:phase62-historical-participation-dryrun": "npx tsx scripts/phase62-historical-participation-dryrun.ts",
+    "db:phase62-db-benchmark": "npx tsx scripts/phase62-db-benchmark.ts",
     "db:phase41-credential-audit": "npx tsx scripts/phase41-credential-audit.ts",
     "db:phase41-live-smoke": "npx tsx scripts/phase41-live-smoke.ts"
   },

@@ -4,53 +4,31 @@ Last updated: 2026-12-02
 
 ## Current phase
 
-**Phase 6.1.1 — club profile integrity correction** — **Complete**
+**Phase 6.2 — primary coverage completion & secondary expansion** — **Planning / preparation (awaiting owner authorization for live APIs & production writes)**
 
-## Phase 6.1.1 results
-
-| Gate | Result |
-| --- | --- |
-| Owner approval | `OWNER_IMPORT_OK` + backup upload authorized |
-| Pre-repair backup | `postgres/2026-12-02/phase611-pre-repair.dump` (SHA verified, R2 private) |
-| Profiles before → after | **0 → 120** (inserted 120, missing 0) |
-| Website / stadium / city | **116 / 116 / 0** |
-| Idempotency dry-run | Missing 0; expected inserts 0 |
-| Post-repair backup | `postgres/2026-12-02/phase611-post-repair.dump` (SHA verified) |
-| Restore verification | Prepared plan only — not executed (needs disposable target approval) |
-| API requests | **0** |
-| Migration 0002 | Not applied |
-| Phase 6.2 | Not started |
-
-Evidence: `docs/ops/phase611-repair-evidence.json`, `docs/ops/phase611-integrity-audit.json`
-
-### Participation reconciliation (no extra imports)
-
-| Season | Participants |
-| --- | --- |
-| Premier League 2026/27 | 20 |
-| Primera Division 2026/27 | 20 |
-| Serie A 2026/27 | 20 |
-| Bundesliga 2026/27 | 18 |
-| Ligue 1 2026/27 | 18 |
-| Brasileirão 2026 | 20 |
-| Saudi Pro League 2026 | **0** (competition only) |
-| Premier League 2024/25 (historical) | **4** (OF-only clubs) |
-| **Total** | **120** |
-
-Saudi clubs were not persisted in Phase 6.1 (`api_football` club mappings = 0). Historical PL participation is partial by fixture-resolution design, not a full 20-club roster.
-
-## Phase 6.1 results (complete)
+## Phase 6.2 preparation status
 
 | Gate | Result |
 | --- | --- |
-| Club team identities | 120 |
-| Club profiles (after 6.1.1) | 120 |
-| Stadiums / participation | 113 / 120 |
-| PL 2024–25 fixtures | 380 scored |
-| External requests (6.1) | 10 / 25 |
+| Post-repair backup restore | **Recoverable** — restored to `football_hub_phase611_restore` on `phase53-restore-verify` |
+| Live API requests | **0** |
+| Production football writes | **0** |
+| Target isolation | Explicit `openDatabaseTarget` / dual-target handles; regression tests added |
+| Historical PL participation dry-run | 380 matches → 20 teams; **16 missing** participation rows (awaiting approval) |
+| Saudi root cause | AF `/teams` call logged but payload not cached; 0 clubs persisted |
+| Secondary FD confirmed | **PPL + DED** only (from cached competitions) |
+| Secondary unverified | TR / SCO / BE / AT — not in FD free list |
+| DB batch benchmark (TEST) | Per-entity ~0.33 club/s; transactional batch ~1.07 club/s (~3.1× vs 6.1) |
 
-## Next
+Evidence: `docs/ops/phase62-planning-evidence.json`, `docs/ops/phase62-phase611-restore-evidence.json`
 
-1. Optional: isolated restore verification for `phase611-post-repair.dump` (separate approval).
-2. Optional later: Saudi club/participation import (new phase / approval; not 6.1.1).
-3. Phase 6.2 only when requested.
+## Phase 6.1.1 (complete)
+
+120 club profiles repaired; website/stadium 116; post-repair backup now independently restore-verified.
+
+## Next (requires new owner approval)
+
+1. Apply historical PL 2024/25 participation repair (16 inserts, 0 API).
+2. Authorized live AF Saudi teams probe + import if permitted.
+3. Import confirmed secondary leagues (PPL, DED) then verify remaining four.
+4. Do **not** reuse Phase 6.1 `OWNER_IMPORT_OK`.

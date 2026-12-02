@@ -147,8 +147,17 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 - Saudi Pro League still has **0** participation rows (no additional import in 6.1.1).
 - Evidence: `docs/ops/phase611-repair-evidence.json`.
 
-## Planned (Phase 6.2+)
+### Phase 6.2 preparation (no live APIs / no production writes yet)
 
-- Continuous sync workers in `workers/` (adaptive intervals)
+- Restore-verified `phase611-post-repair.dump` → `football_hub_phase611_restore`
+- Historical PL 2024/25 participation dry-run: 16 missing rows derived from 380 matches
+- Session registry warm + stadium slug cache; transactional `batchInsertClubsWithProfiles`
+- Explicit DB target clients (`src/lib/db/target-client.ts`) to reduce env-mutation routing risk
+- Planning evidence: `docs/ops/phase62-planning-evidence.json`
+
+## Planned (Phase 6.2+ after owner auth)
+
+- Apply historical participation repair; Saudi + confirmed secondary league imports
+- Continuous sync workers in `workers/` (adaptive intervals) — not in 6.2 prep
 - Standings/transfers writers after additive UNIQUE migrations
 - Exact kickoff times when providers supply them

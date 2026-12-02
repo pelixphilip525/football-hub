@@ -70,7 +70,11 @@
 | Phase 6.1 score backfill | `npx tsx scripts/phase61-backfill-scores.ts` | Cached OF payload only |
 | Phase 6.1.1 club profile TEST | `npm run db:phase611-club-profiles-test` | Isolated TEST only |
 | Phase 6.1.1 club profile repair | `npm run db:phase611-repair-club-profiles -- --target=test\|primary` | Dry-run default; primary `--execute` needs owner token |
+| Phase 6.2 restore verify | `npm run db:phase62-restore-verify` | New DB `football_hub_phase611_restore` |
+| Phase 6.2 historical participation dry-run | `npm run db:phase62-historical-participation-dryrun` | Read-only primary analysis |
+| Phase 6.2 DB benchmark | `npm run db:phase62-db-benchmark` | TEST Neon throughput |
 | Test-branch isolation gate | `tests/test-branch-gate.test.ts` | Offline fail-closed host checks |
+| Dual-target isolation | `tests/phase62-target-isolation.test.ts` | Same-process primary+TEST handles |
 | Live workers / Phase 6.2 | — | **Not started** |
 | Primary verify | `npm run db:verify` | Production `DATABASE_*` (read-only) |
 

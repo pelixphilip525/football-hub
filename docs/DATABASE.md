@@ -178,6 +178,7 @@ No automatic deletion. No additional Neon projects. No paid infrastructure.
 - Phase 5.3: primary dump restored into empty `football_hub_restore_verify` on branch `phase53-restore-verify`. Evidence: `docs/ops/phase53-restore-evidence.json` (`backupRecoverable=true`).
 - Phase 6.1: first real football rows on primary (12 countries, 7 competitions, 120 club identities, 380 PL 2024/25 matches). Evidence: `docs/ops/phase61-import-evidence.json`.
 - Phase 6.1.1: repaired `core.club_profiles` (120 rows; website/stadium coverage 116). Club writers now persist team + profile; hash-unchanged engine paths still ensure missing dependents. Evidence: `docs/ops/phase611-repair-evidence.json`.
+- Phase 6.2: `phase611-post-repair.dump` restore-verified into `football_hub_phase611_restore` (`backupRecoverable=true`). Explicit target clients in `src/lib/db/target-client.ts`. Historical PL participation gap: 16 missing rows (dry-run only).
 - Proposed additive UNIQUE on `system.rate_limit_windows` — see `drizzle/proposals/0002_rate_limit_windows_unique.md` (not applied).
 
 ## Hot / cold archive strategy (design only)

@@ -85,9 +85,9 @@ Primary grew from ~12.8 MiB to ~14.8 MiB (~1.96 MiB) after the controlled import
 | --- | --- | --- | --- |
 | Prior Phase 5.3 | `postgres/2026-12-01/phase53-primary.dump` | `9b2d9086…` | Yes (isolated restore verified) |
 | Pre-repair | `postgres/2026-12-02/phase611-pre-repair.dump` | `b06c0a7d1f94e0f522e25ac529759ac07545aa8d29319c96b0461d5908c5d1c4` | No — restore test not run |
-| Post-repair | `postgres/2026-12-02/phase611-post-repair.dump` | `b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91` | No — restore test not run |
+| Post-repair | `postgres/2026-12-02/phase611-post-repair.dump` | `b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91` | **Yes** — restored to `football_hub_phase611_restore` |
 
-Primary size after club profile repair: ~14.85 MiB (+~48 KiB vs pre-repair). All three dump objects retained.
+Primary size after club profile repair: ~14.85 MiB (+~48 KiB vs pre-repair). All dump objects retained. Prior restore DB `football_hub_restore_verify` preserved.
 
 ## Testing
 

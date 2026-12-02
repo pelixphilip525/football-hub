@@ -138,22 +138,36 @@ export async function writeSourceProvenance(input: {
   contentHash?: string | null;
   payload?: Record<string, unknown> | null;
 }) {
-  const db = getDb();
-  const rows = await db
-    .insert(sourceProvenance)
-    .values({
-      canonicalEntityId: input.canonicalEntityId
-        ? uuidSchema.parse(input.canonicalEntityId)
-        : null,
-      recordKind: input.recordKind,
-      recordId: input.recordId,
-      providerCode: input.providerCode,
-      fetchedAt: input.fetchedAt ?? new Date(),
-      contentHash: input.contentHash ?? null,
-      payload: input.payload ?? null,
-    })
-    .returning();
+  const rows = await writeSourceProvenanceBatch([input]);
   return rows[0]!;
+}
+
+/** Multi-row provenance insert — one round trip for a bounded batch. */
+export async function writeSourceProvenanceBatch(
+  inputs: Array<{
+    canonicalEntityId?: string | null;
+    recordKind: string;
+    recordId: string;
+    providerCode: string;
+    fetchedAt?: Date | null;
+    contentHash?: string | null;
+    payload?: Record<string, unknown> | null;
+  }>,
+) {
+  if (inputs.length === 0) return [] as (typeof sourceProvenance.$inferSelect)[];
+  const db = getDb();
+  const values = inputs.map((input) => ({
+    canonicalEntityId: input.canonicalEntityId
+      ? uuidSchema.parse(input.canonicalEntityId)
+      : null,
+    recordKind: input.recordKind,
+    recordId: input.recordId,
+    providerCode: input.providerCode,
+    fetchedAt: input.fetchedAt ?? new Date(),
+    contentHash: input.contentHash ?? null,
+    payload: input.payload ?? null,
+  }));
+  return db.insert(sourceProvenance).values(values).returning();
 }
 
 export async function createDataConflict(input: {

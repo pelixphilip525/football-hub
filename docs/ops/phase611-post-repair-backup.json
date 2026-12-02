@@ -11,8 +11,10 @@
   "createdAt": "2026-12-02T01:34:09.420Z",
   "r2Bucket": "football-hub-backups",
   "r2BucketAccess": "private",
-  "restoreValidated": false,
-  "backupRecoverable": false,
+  "restoreValidated": true,
+  "backupRecoverable": true,
+  "restoreEvidence": "docs/ops/phase62-phase611-restore-evidence.json",
+  "restoreDatabase": "football_hub_phase611_restore",
   "preservedBackups": [
     "postgres/2026-12-01/phase53-primary.dump",
     "postgres/2026-12-02/phase611-pre-repair.dump"

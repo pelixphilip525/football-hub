@@ -31,6 +31,17 @@ Phase 4 engine adds process-local response cache + single-flight dedupe (not dis
 
 Phase 4.1 observed API-Football free-plan headers: 100 requests/day and 10/minute. Cache-before-reserve remains the primary way to avoid burning quota on repeated identical reads.
 
+## Phase 6.2 ingestion throughput (TEST Neon Postgres)
+
+Phase 6.1 production observed ~**0.35 records/s** (per-entity writers + Neon HTTP latency).
+
+| Path | Measured clubs/s (TEST, n=20) |
+| --- | --- |
+| Per-entity `persistCanonical` (club+profile) | ~0.33 |
+| Transactional batch `batchInsertClubsWithProfiles` | ~1.07 (~3.1× vs 6.1 baseline) |
+
+Improvements shipped: registry batch warm (`warmRegistryCache`), stadium slug session cache, multi-row provenance helper, explicit target clients, transactional club+profile batch insert. Further gains require multi-row SQL upserts for registry/external maps without sacrificing UUID stability or match advisory locks. Evidence: `docs/ops/phase62-db-benchmark.json`.
+
 ## Phase 3 / 3.1 database performance notes
 
 - Match listing filters (team home/away/either, competition, season, status/window, dates) run in SQL via Drizzle `and`/`or`/`inArray` — **before** pagination

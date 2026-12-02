@@ -56,8 +56,21 @@ Public attribution must credit providers and media licenses. Respect each provid
 | OpenFootball | GitHub raw JSON, CC0 | Season file OK (name + matches) |
 | StatsBomb | GitHub open-data JSON, attribution required | `competitions.json` OK (80 rows) |
 
+## Phase 6.2 coverage notes (cached evidence only)
+
+| Competition | Provider evidence | Status |
+| --- | --- | --- |
+| Saudi Pro League (AF 307) | League+seasons cached; teams payload **missing** after logged request | Clubs not imported — probe on approval |
+| Primeira Liga (`PPL`) | Present in cached FD competitions (`TIER_ONE`) | Confirmed available for planned import |
+| Eredivisie (`DED`) | Present in cached FD competitions (`TIER_ONE`) | Confirmed available for planned import |
+| Süper Lig / Scottish Premiership / Belgian Pro League / Austrian Bundesliga | Absent from cached FD free list (13 competitions) | **Unverified** until authorized live check |
+
+Do not claim free-plan coverage for unverified leagues. Do not bypass AF free-plan errors.
+
 ## Phase boundary
 
 - Phase 4 / 4.1: typed adapters + mocked tests + limited live smoke  
 - Phase 5: canonical normalization, entity matching, persistence  
-- No bulk historical import or live polling  
+- Phase 6.1–6.1.1: controlled primary import + club profile repair  
+- Phase 6.2: coverage completion planning — live APIs/writes require **new** owner authorization  
+

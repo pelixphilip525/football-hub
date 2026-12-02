@@ -1,0 +1,79 @@
+{
+  "phase": "6.2",
+  "preparedAt": "2026-12-02",
+  "liveApiRequestsThisPreparation": 0,
+  "productionFootballWritesThisPreparation": 0,
+  "backupRecovery": {
+    "objectKey": "postgres/2026-12-02/phase611-post-repair.dump",
+    "checksumSha256": "b141700b136e3e159d7b4ab92829da7550d7ac6cb301edeccda425df0871df91",
+    "restoreDatabase": "football_hub_phase611_restore",
+    "restoreBranch": "phase53-restore-verify",
+    "backupRecoverable": true,
+    "evidence": "docs/ops/phase62-phase611-restore-evidence.json"
+  },
+  "historicalParticipationDryRun": {
+    "season": "premier-league/2024/25",
+    "matchCount": 380,
+    "distinctTeamsFromMatches": 20,
+    "existingParticipants": 4,
+    "missingParticipants": 16,
+    "expectedInserts": 16,
+    "apiRequests": 0,
+    "evidence": "docs/ops/phase62-historical-participation-dryrun.json",
+    "awaitingOwnerApproval": true
+  },
+  "saudiRootCause": {
+    "competitionPersisted": true,
+    "seasonPersisted": true,
+    "clubsPersisted": 0,
+    "afClubMappings": 0,
+    "leaguePayloadCached": true,
+    "teamsPayloadCached": false,
+    "teamsRequestLogged": true,
+    "likelyFailure": "api_football /teams?league=307&season=2026 returned provider_error (errors payload) or non-ok adapter result — remember() never ran; zero teamRows persisted",
+    "proposedSeasonProbeOrder": [2025, 2026],
+    "doNotCircumventFreePlan": true
+  },
+  "secondaryLeagues": {
+    "confirmedFootballDataFreeTier": [
+      { "code": "PPL", "name": "Primeira Liga", "expectedClubsApprox": 18 },
+      { "code": "DED", "name": "Eredivisie", "expectedClubsApprox": 18 }
+    ],
+    "unverified": [
+      { "name": "Süper Lig", "countryIso2": "TR", "expectedClubsApprox": 18 },
+      { "name": "Scottish Premiership", "countryIso2": "GB", "expectedClubsApprox": 12 },
+      { "name": "Belgian Pro League", "countryIso2": "BE", "expectedClubsApprox": 16 },
+      { "name": "Austrian Bundesliga", "countryIso2": "AT", "expectedClubsApprox": 12 }
+    ],
+    "note": "Only PPL and DED appear in cached FD competitions (13 total TIER_ONE). Do not claim the other four are available until live verification under a new owner approval."
+  },
+  "proposedBudgets": {
+    "ceilingExternalRequests": 40,
+    "ceilingRecords": 1500,
+    "ceilingStorageBytes": 10485760,
+    "estimatedMinimumViable": {
+      "description": "Historical participation + Saudi clubs (if AF allows) + PPL + DED only",
+      "externalRequests": 12,
+      "records": 220,
+      "storageBytes": 500000
+    },
+    "estimatedIfAllSixSecondaryPlusSaudi": {
+      "externalRequests": 28,
+      "records": 650,
+      "storageBytes": 1500000,
+      "unverifiedLeaguesIncluded": true
+    }
+  },
+  "benchmark": {
+    "evidence": "docs/ops/phase62-db-benchmark.json",
+    "perEntityWriterClubsPerSecond": 0.326,
+    "transactionalBatchClubsPerSecond": 1.068,
+    "vsPhase61Baseline0_35": "~3.1x on batch path"
+  },
+  "requiredOwnerAuthorization": [
+    "New token for production historical participation apply (16 rows)",
+    "New token for live API requests (Saudi teams probe + secondary league fetch)",
+    "New token for production football writes of approved import plan",
+    "Do not reuse OWNER_IMPORT_OK from Phase 6.1"
+  ]
+}

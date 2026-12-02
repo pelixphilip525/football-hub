@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "target": {
+    "kind": "test",
+    "host": "ep-dark-tooth-bi64z5tf.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb"
+  },
+  "batchSize": 20,
+  "perEntityWriter": {
+    "clubsPersisted": 20,
+    "registryWarmHits": 0,
+    "registryWarmMs": 756.31,
+    "insertElapsedMs": 61423.94,
+    "clubsPerSecond": 0.326,
+    "replayUnchanged": 20,
+    "replayElapsedMs": 21436.84
+  },
+  "transactionalBatchWriter": {
+    "insertedTeams": 20,
+    "insertedProfiles": 20,
+    "elapsedMs": 18730.8,
+    "clubsPerSecond": 1.068
+  },
+  "note": "Throughput measured against live TEST Neon Postgres (not in-memory)",
+  "phase61BaselineRecordsPerSecond": 0.35,
+  "improvementHint": "batch path ~3.1x vs Phase 6.1 ~0.35 rps"
+}

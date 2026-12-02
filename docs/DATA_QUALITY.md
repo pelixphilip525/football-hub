@@ -52,3 +52,9 @@ Verify license and modification rights before download. Store checksums, dimensi
 - City left null (0/120) — no reliable city field in permitted cached payloads
 - Four OpenFootball-only clubs have null website and null stadium by design
 - Saudi Pro League still has **0** club participation rows (known coverage gap; not fabricated)
+
+## Phase 6.2 quality / coverage notes
+
+- Historical PL 2024/25: 380 matches imply **20** distinct clubs; only **4** participation rows exist today → dry-run proposes **16** idempotent inserts (no API)
+- Do not equate current PL 2026/27 participants with 2024/25 historical participants
+- Secondary league availability must stay honest: FD cache confirms PPL+DED only
