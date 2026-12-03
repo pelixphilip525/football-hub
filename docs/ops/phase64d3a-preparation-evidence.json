@@ -1,0 +1,16 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:28:00.945Z",
+  "productionFootballWrites": 0,
+  "approvals": {
+    "api": "OWNER_PHASE64D3A_API_OK",
+    "restore": "OWNER_PHASE64D3A_RESTORE_OK",
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "productionFootballImport": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "baselineMatches": true,
+  "createRestoreDatabase": true
+}

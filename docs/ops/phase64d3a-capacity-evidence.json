@@ -1,0 +1,270 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:28:00.945Z",
+  "approvals": {
+    "api": "OWNER_PHASE64D3A_API_OK",
+    "restore": "OWNER_PHASE64D3A_RESTORE_OK",
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "productionFootballImport": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "productionFootballWrites": 0,
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "pooledHost": "ep-holy-rice-bimtgatl-pooler.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "testDirect": "neondb",
+    "testPooled": "neondb",
+    "obsoleteRejected": "ep-dark-tooth-bi64z5tf"
+  },
+  "baseline": {
+    "countsMatch": true,
+    "diffs": [],
+    "counts": {
+      "countries": 27,
+      "regions": 2,
+      "competitions": 18,
+      "active_competitions": 17,
+      "core_seasons": 16,
+      "competition_seasons": 78,
+      "clubs": 404,
+      "club_profiles": 404,
+      "national_teams": 66,
+      "national_profiles": 66,
+      "stadiums": 224,
+      "participants": 1480,
+      "matches": 17787,
+      "scored": 17052,
+      "without_regulation": 735,
+      "extra_time": 44,
+      "shootouts": 36,
+      "players": 951,
+      "coaches": 68,
+      "positions": 944,
+      "player_nationalities": 300,
+      "coach_nationalities": 13,
+      "memberships": 951,
+      "appointments": 41,
+      "external_ids": 19807,
+      "provenance": 20015,
+      "application_tables": 78,
+      "foreign_keys": 114,
+      "database_bytes": "58662912",
+      "champions_league": 503,
+      "international": 345,
+      "copa_2021": 28,
+      "copa_2024": 32,
+      "german_bundesliga": "DE",
+      "austrian_bundesliga": "AT"
+    },
+    "externalIds": 19807,
+    "provenance": 20015,
+    "primarySqlBytes": 58662912,
+    "primarySqlReference": 58662912,
+    "testSqlBytes": 23724032,
+    "testSqlReference": 23724032,
+    "uuidDigests": {
+      "matches": "1b1c7ca7670b129642bc2dfda4dd4fa84c99415a5d548c3aac3ffe81973cc1c4",
+      "clubs": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f",
+      "national_teams": "f9973a14a91b1931e6531152b1a8441696f35693f164d7d738f6a5ad4f486ec6",
+      "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+      "coaches": "2b0dfb0a63b6ad60c41d336e4d0ded932c380b665499bc0407cc0ab364ac2e2a",
+      "scores": "ec8c4cc8d76aff2556f0e6e7e67990a085e3813ff02df86f1f04b72ebaea61df"
+    },
+    "anchors": {
+      "al_hilal": 1,
+      "al_ahli": 1,
+      "saudi_status": "resolved",
+      "stadium_status": "open"
+    },
+    "germanBundesliga": "DE",
+    "austrianBundesliga": "AT"
+  },
+  "inventoryBytes": 484204544,
+  "databases": [
+    {
+      "endpoint": "primary",
+      "name": "neondb",
+      "bytes": 58662912
+    },
+    {
+      "endpoint": "primary",
+      "name": "postgres",
+      "bytes": 8175616
+    },
+    {
+      "endpoint": "primary",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "primary",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "test",
+      "name": "neondb",
+      "bytes": 23724032
+    },
+    {
+      "endpoint": "test",
+      "name": "postgres",
+      "bytes": 8216576
+    },
+    {
+      "endpoint": "test",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "test",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase611_restore",
+      "bytes": 14155776
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase62_restore",
+      "bytes": 14532608
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63b_restore",
+      "bytes": 15286272
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c2_restore",
+      "bytes": 10600448
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3a_restore",
+      "bytes": 15392768
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore",
+      "bytes": 16089088
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore_b",
+      "bytes": 16769024
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4a_restore",
+      "bytes": 16793600
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4b_restore",
+      "bytes": 16777216
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4c_restore",
+      "bytes": 14475264
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore",
+      "bytes": 12279808
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore_b",
+      "bytes": 16949248
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64b_secondary_restore",
+      "bytes": 24403968
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d1f_finalized_restore",
+      "bytes": 50651136
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d2b_international_restore",
+      "bytes": 51281920
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_restore_verify",
+      "bytes": 11829248
+    },
+    {
+      "endpoint": "restore",
+      "name": "neondb",
+      "bytes": 12328960
+    },
+    {
+      "endpoint": "restore",
+      "name": "postgres",
+      "bytes": 8232960
+    },
+    {
+      "endpoint": "restore",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "restore",
+      "name": "template1",
+      "bytes": 7766016
+    }
+  ],
+  "projection": {
+    "projectedBytes": 568090624,
+    "stressedBytes": 852135936,
+    "unstressedReserveBytes": 431909376,
+    "stressedReserveBytes": 147864064,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "authorizedTestGrowthBytes": 5242880,
+  "projectedRestoreBytes": 78643200,
+  "primaryGrowthBytes": 0,
+  "formula": "projected = current inventory + 5 MiB TEST growth + 75 MiB restore projection; stressed = ceil(projected * 1.5); limit = 1000000000",
+  "sqlIsNotBillableStorage": true,
+  "console": {
+    "source": "docs/ops/phase64d2c2r-infrastructure-evidence.json",
+    "capturedAt": "2026-12-03",
+    "freshForThisPhase": true,
+    "liveMeasurement": false,
+    "observedComputeHours": 5.6,
+    "estimatedRemainingComputeHours": 94.4,
+    "unavailable": [
+      "billing period or usage-period label",
+      "project-wide billable storage",
+      "TEST branch displayed storage",
+      "restore branch displayed storage"
+    ],
+    "productionBranchStorageIsNotProjectWide": true
+  },
+  "backupHead": {
+    "bytes": 8187307,
+    "matchesExpectedSize": true,
+    "fullChecksumVerified": false
+  },
+  "createRestoreDatabase": true,
+  "gates": {
+    "targets": true,
+    "baseline": true,
+    "capacity": true,
+    "console": true
+  }
+}
