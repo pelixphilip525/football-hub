@@ -1,0 +1,1110 @@
+{
+  "examined": {
+    "competitions": 17,
+    "clubs": 100,
+    "nationalTeams": 66
+  },
+  "accepted": 0,
+  "deferred": 183,
+  "candidates": [],
+  "deferredCandidates": [
+    {
+      "entityId": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
+      "entityKind": "competition",
+      "slug": "austrian-bundesliga",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "00cf8e04-d2a6-4b1e-90bf-8dcae765b25b",
+      "entityKind": "competition",
+      "slug": "copa-america",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "16bfa27c-81b3-4a92-8451-3bc45701013a",
+      "entityKind": "competition",
+      "slug": "fifa-world-cup",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "b5072e50-dc2b-4c39-940c-bad71d5181a6",
+      "entityKind": "competition",
+      "slug": "jupiler-pro-league",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "08435d21-8ab7-4e00-b9ac-761ac0040531",
+      "entityKind": "competition",
+      "slug": "premiership",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+      "entityKind": "competition",
+      "slug": "pro-league",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "51b2c441-91c8-4b6f-8f78-963736d5ec02",
+      "entityKind": "competition",
+      "slug": "super-lig",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "c55d5ff8-0880-4c94-aa44-5f0b680ca0b8",
+      "entityKind": "competition",
+      "slug": "uefa-european-championship",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "bbce3cae-5f6e-4d45-b2b1-62e6efd5dad5",
+      "entityKind": "club",
+      "slug": "al-ahli-jeddah",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "a9bdbd48-0a47-4413-bad9-513b54fe448c",
+      "entityKind": "club",
+      "slug": "al-hilal-saudi-fc",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "91434193-a78f-4800-b71e-52b4fa95758e",
+      "entityKind": "club",
+      "slug": "al-ittihad-fc",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "bbd20bfe-8774-416f-9dbc-075471f3f290",
+      "entityKind": "club",
+      "slug": "al-nassr",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "da5a105a-9ec5-492e-be81-bb559e327092",
+      "entityKind": "club",
+      "slug": "1-fc-heidenheim-1846-de",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "bfaf8412-b233-4b86-85db-c3176985e160",
+      "entityKind": "club",
+      "slug": "abha-sa",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "5848a3cb-d8f5-4ed6-a921-81afc9dd163a",
+      "entityKind": "club",
+      "slug": "ac-ajaccio-fr",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "a6d86868-6fb8-447f-9030-653b89af3733",
+      "entityKind": "club",
+      "slug": "ac-pisa-1909-it",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "b7aa4a7d-fbc1-4a1e-bb6e-b0b284d2c64a",
+      "entityKind": "club",
+      "slug": "al-adalah-sa",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "6e29db7e-0729-446c-8878-6cae1ed70121",
+      "entityKind": "club",
+      "slug": "al-baten-sa",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "09294949-46f0-4d6c-8925-5f95deb4126d",
+      "entityKind": "club",
+      "slug": "al-ettifaq",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "5da0d3f1-6e86-4224-91db-31111b6137e5",
+      "entityKind": "club",
+      "slug": "al-fateh",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "b04895ee-5898-4ee0-8e9c-1681f5da84b5",
+      "entityKind": "club",
+      "slug": "al-fayha",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "fa8562b0-1963-4191-be05-24f1bd4b1965",
+      "entityKind": "club",
+      "slug": "al-hazm-sa",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "bb3fa931-cb62-48af-94ca-939767b36d74",
+      "entityKind": "club",
+      "slug": "al-khaleej-saihat",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "1c068225-603e-4160-8d41-593eb17ef976",
+      "entityKind": "club",
+      "slug": "al-kholood",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "5b32da44-5fce-4a4c-8f36-3e5253f525f2",
+      "entityKind": "club",
+      "slug": "al-okhdood",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "89f79baf-eedd-47c7-b595-a68e1e3ebc03",
+      "entityKind": "club",
+      "slug": "al-orubah",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "e78de5be-24ef-421b-91a0-814732a88bab",
+      "entityKind": "club",
+      "slug": "al-qadisiyah-fc",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "e9712b89-5dce-4201-bc4d-767cc160afa0",
+      "entityKind": "club",
+      "slug": "al-raed",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "21899d19-931d-43ca-8688-581940268106",
+      "entityKind": "club",
+      "slug": "al-riyadh",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "0589f522-e029-48dc-ab9d-e68a46f11c26",
+      "entityKind": "club",
+      "slug": "al-shabab",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "3d54a596-802b-4e4b-a577-0b9cf8d883dd",
+      "entityKind": "club",
+      "slug": "al-taawon",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "e7e79df5-9c38-42d2-ad16-583fbd541564",
+      "entityKind": "club",
+      "slug": "al-taee-sa",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "02b710d7-3738-45af-8982-2c6203afc6be",
+      "entityKind": "club",
+      "slug": "al-wehda-club",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "7947944a-9c11-4ce0-b9e0-b2000e874ec2",
+      "entityKind": "club",
+      "slug": "america-mineiro-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "fe0fbcfc-0697-4ece-ae8b-4ea13bd32347",
+      "entityKind": "club",
+      "slug": "arminia-bielefeld-de",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "fda904e2-0c7e-4dbd-89f9-3e708a36494f",
+      "entityKind": "club",
+      "slug": "as-monaco-fr",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "ce53fbfe-59e1-4410-94e4-f228c6b5b1d6",
+      "entityKind": "club",
+      "slug": "as-saint-tienne-fr",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "bc17f590-9e67-47d7-86c7-9534c1d61b61",
+      "entityKind": "club",
+      "slug": "atletico-goianiense-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "d3a942f7-069c-492f-b72c-64953de2902a",
+      "entityKind": "club",
+      "slug": "atletico-mg-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "e6299edb-ae30-4a1c-b85d-03f85dbb5129",
+      "entityKind": "club",
+      "slug": "atletico-paranaense-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "68b2b301-478f-438f-942b-cbb529ba7612",
+      "entityKind": "club",
+      "slug": "avai-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "43f6b645-da2d-469f-a0e7-eb9c84ef5fc4",
+      "entityKind": "club",
+      "slug": "botafogo-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "30821380-b51d-47f2-b7fd-6f3ec6f74ccd",
+      "entityKind": "club",
+      "slug": "burnley-fc-gb",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "528cba43-811c-4648-a39a-b39f090134e5",
+      "entityKind": "club",
+      "slug": "c-diz-cf-es",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "c5b4e1c7-790b-446f-97b5-0681fed58fa8",
+      "entityKind": "club",
+      "slug": "cd-legan-s-es",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "3fa2f731-b286-4507-a69a-a30718c1cb90",
+      "entityKind": "club",
+      "slug": "ceara-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "3db6cbfa-babd-4c04-bd1d-209b11be1b20",
+      "entityKind": "club",
+      "slug": "clermont-foot-63-fr",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "1d2d777b-63dd-4f0d-83ce-82541a881180",
+      "entityKind": "club",
+      "slug": "corinthians-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "00bbc64d-f07c-4997-af9a-75bd80b2c29f",
+      "entityKind": "club",
+      "slug": "coritiba-br",
+      "reason": "no_verified_external_id"
+    },
+    {
+      "entityId": "e4e2547d-6234-41a8-84af-889ee30d0096",
+      "entityKind": "club",
+      "slug": "ac-milan",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "a2ca1520-22d6-4963-9319-ed029ced7694",
+      "entityKind": "club",
+      "slug": "arsenal-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "c2adf056-85da-4e98-a184-71e5a7f45543",
+      "entityKind": "club",
+      "slug": "as-monaco-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "e2c72dc8-4ec0-4e6e-9c01-22d73a2adaad",
+      "entityKind": "club",
+      "slug": "as-roma",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "aae1a731-f0ea-401c-9f28-7a16571f85f0",
+      "entityKind": "club",
+      "slug": "bayer-04-leverkusen",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "c51b2cfc-c443-4aa3-a25d-d093627c9c61",
+      "entityKind": "club",
+      "slug": "borussia-dortmund",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "411601d8-47bb-4f27-bd6e-3e704f1d0a23",
+      "entityKind": "club",
+      "slug": "chelsea-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4282c379-7a73-4d8d-8027-b35b0bdfbaa2",
+      "entityKind": "club",
+      "slug": "club-atl-tico-de-madrid",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "7217e1fc-badf-4be6-8fa3-fa7cb9e64efc",
+      "entityKind": "club",
+      "slug": "cr-flamengo",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "2d6271e5-cc70-4703-a2db-b2af6c6772cd",
+      "entityKind": "club",
+      "slug": "fc-barcelona",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "8d3e2f65-f44b-4be3-9391-ebd712cd9cb5",
+      "entityKind": "club",
+      "slug": "fc-bayern-m-nchen",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "d2513a30-885c-4e7d-a5c8-a0b54d618580",
+      "entityKind": "club",
+      "slug": "fc-internazionale-milano",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "c97d63c5-9c0f-4e0b-a245-57e7c302936e",
+      "entityKind": "club",
+      "slug": "juventus-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "6db0da38-da0d-4b0e-aec1-ed19665db6f2",
+      "entityKind": "club",
+      "slug": "liverpool-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "0488f50a-9144-4e86-a14a-5ca00daa75ac",
+      "entityKind": "club",
+      "slug": "manchester-city-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "ae5d0342-848e-432e-882a-96f6d8c8ae83",
+      "entityKind": "club",
+      "slug": "manchester-united-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9834b28d-3bfd-4dbc-b07c-72cf81434ae1",
+      "entityKind": "club",
+      "slug": "newcastle-united-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "49bfee58-2425-4dcd-b899-96505828cc2c",
+      "entityKind": "club",
+      "slug": "olympique-de-marseille",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4a4848e7-ee71-44b1-b214-0efa3cf8b482",
+      "entityKind": "club",
+      "slug": "paris-saint-germain-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "d9ebe1d3-50cc-41fd-be13-8cd6871b0a8c",
+      "entityKind": "club",
+      "slug": "rb-leipzig",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "bc4f7f20-1454-44bc-925a-b402c22f03bb",
+      "entityKind": "club",
+      "slug": "real-madrid-cf",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "e4e1b510-5f45-4b6d-99e2-5418de16104b",
+      "entityKind": "club",
+      "slug": "sc-corinthians-paulista",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "fd3fafe1-50b7-4c3a-9305-7da147e34c71",
+      "entityKind": "club",
+      "slug": "se-palmeiras",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "090fe3cf-8973-4c3d-8c03-7dde0e3dd67f",
+      "entityKind": "club",
+      "slug": "sevilla-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9de9a817-02e5-4648-8b79-8425af32a176",
+      "entityKind": "club",
+      "slug": "ssc-napoli",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "7bab994f-5f1c-4a2e-a8e0-9d407d682344",
+      "entityKind": "club",
+      "slug": "tottenham-hotspur-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "37c6d41d-f207-420b-a1cb-3566c5191ca8",
+      "entityKind": "club",
+      "slug": "1-fc-k-ln",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4c17cdd2-6283-4359-a054-427252f62eec",
+      "entityKind": "club",
+      "slug": "1-fc-union-berlin",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "e0a27da7-c672-49d7-bafc-fb8e19d4fb31",
+      "entityKind": "club",
+      "slug": "1-fsv-mainz-05",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "a408c1a0-15fe-49d0-b883-5b4ce029aa76",
+      "entityKind": "club",
+      "slug": "ac-goianiense-br",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "caaa90e1-8f60-45ec-b1b3-c37f385ddb7d",
+      "entityKind": "club",
+      "slug": "ac-monza",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "f6ae0e81-dea0-48de-b850-39942cd51d1a",
+      "entityKind": "club",
+      "slug": "acf-fiorentina",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "bc841008-da9f-448a-9173-edf6bdd264b6",
+      "entityKind": "club",
+      "slug": "afc-bournemouth",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "55173d0e-307a-4703-84b6-eb80e95a6060",
+      "entityKind": "club",
+      "slug": "aj-auxerre",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "3e6469f4-ee4f-42e2-879f-850c15baaa27",
+      "entityKind": "club",
+      "slug": "am-rica-fc-br",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "742ccd36-d92a-4a9a-b5eb-6cddac0fadec",
+      "entityKind": "club",
+      "slug": "angers-sco",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "24bff69e-e55d-43b5-83fb-57c679e7385a",
+      "entityKind": "club",
+      "slug": "aston-villa-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "ea66f6f3-1d1d-496b-911b-6174922a15a3",
+      "entityKind": "club",
+      "slug": "atalanta-bc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "8c66bd35-dc5a-4d6c-b890-e622480f256e",
+      "entityKind": "club",
+      "slug": "athletic-club",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "d9b9548a-6661-4a83-bfd1-ff6dc8f7b2b4",
+      "entityKind": "club",
+      "slug": "bologna-fc-1909",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "382ea964-96b6-416b-95c4-68602b16b9f4",
+      "entityKind": "club",
+      "slug": "borussia-m-nchengladbach",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "26ec91b3-e7b7-4b5d-9d01-0191c49cd58b",
+      "entityKind": "club",
+      "slug": "botafogo-fr",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "b83ccecf-c846-4d21-a5e9-ff74d09e2ff8",
+      "entityKind": "club",
+      "slug": "brentford-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "3093edf2-08cf-416d-a9cc-4817677633d7",
+      "entityKind": "club",
+      "slug": "brighton-hove-albion-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "59e834f6-c7cd-4569-a117-eedfa3468ac3",
+      "entityKind": "club",
+      "slug": "ca-mineiro",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5516d235-c698-479a-8599-91515a4a79ef",
+      "entityKind": "club",
+      "slug": "ca-osasuna",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "ed5b33d1-703c-4c78-a4eb-091e4ed16568",
+      "entityKind": "club",
+      "slug": "ca-paranaense",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "267092da-a5da-4c88-8d0b-5bff084714f1",
+      "entityKind": "club",
+      "slug": "cagliari-calcio",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "1452e350-cc98-4bd3-834a-78c1a730a17d",
+      "entityKind": "club",
+      "slug": "cear-sc-br",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "d1361729-6f0b-4c2b-b3d8-fe74e40f0dc8",
+      "entityKind": "club",
+      "slug": "chapecoense-af",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "badd6079-698a-4233-a801-92e9d38ee853",
+      "entityKind": "club",
+      "slug": "clube-do-remo",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5c121f85-69ca-46a4-961f-b6e933d67658",
+      "entityKind": "club",
+      "slug": "como-1907",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "84db9367-d478-47b2-931e-c89718bad978",
+      "entityKind": "club",
+      "slug": "coritiba-fbc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "b856be07-6170-41ee-8327-957f54f88639",
+      "entityKind": "club",
+      "slug": "coventry-city-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "486799fb-90be-402a-a833-b0248e011f95",
+      "entityKind": "club",
+      "slug": "cr-vasco-da-gama",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "b74bc348-2964-4764-94cd-dd4bf2544f0e",
+      "entityKind": "club",
+      "slug": "crici-ma-ec-br",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "89b249ac-62bc-40be-ae68-2ca11cd63dd0",
+      "entityKind": "club",
+      "slug": "cruzeiro-ec",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "cc11a8b4-7ed0-4d42-b3a8-1f75b76c5858",
+      "entityKind": "club",
+      "slug": "crystal-palace-fc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4c578157-aada-4341-ae14-c4531042dd72",
+      "entityKind": "club",
+      "slug": "cuiab-ec-br",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "681861b1-a2dc-4269-8445-77d8ed4172a4",
+      "entityKind": "competition",
+      "slug": "bundesliga",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "a2913644-f9fb-4b6c-ba7c-9f668f32681b",
+      "entityKind": "competition",
+      "slug": "campeonato-brasileiro-s-rie-a",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "b4f7e414-862a-4d27-853b-aff0ac1ee12d",
+      "entityKind": "competition",
+      "slug": "eredivisie",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "2c46c2b1-245f-4c7c-9fa1-7617931f3f1a",
+      "entityKind": "competition",
+      "slug": "ligue-1",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "c42051e8-e04e-4cd3-afc6-25f900dad4d0",
+      "entityKind": "competition",
+      "slug": "premier-league",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9e315774-b1b4-4a4e-ae4f-cf606cee708a",
+      "entityKind": "competition",
+      "slug": "primeira-liga",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "ea9a8ffc-94f2-4d41-b512-e2000b17e961",
+      "entityKind": "competition",
+      "slug": "primera-division",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "c08c2fef-944f-4e18-be54-e4b2f252e770",
+      "entityKind": "competition",
+      "slug": "serie-a",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "341a5edf-5805-46e6-aeef-5424ef74309e",
+      "entityKind": "competition",
+      "slug": "uefa-champions-league",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "94762cdd-5234-47ec-bbea-81799f982f07",
+      "entityKind": "national_team",
+      "slug": "national-bra",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "d6084762-9ace-4a5b-baa2-1aa302f301b2",
+      "entityKind": "national_team",
+      "slug": "national-ksa",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "d03216f0-476a-45fe-94f8-37de5bc9be69",
+      "entityKind": "national_team",
+      "slug": "national-alb",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "b16c88ce-411e-4a6c-905c-bf8c3ea00e42",
+      "entityKind": "national_team",
+      "slug": "national-aut",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "f7e6ca0d-3fa8-4145-a76e-59e8b38520fd",
+      "entityKind": "national_team",
+      "slug": "national-bel",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5dff1299-9c88-4a03-a19d-ec6c190f18af",
+      "entityKind": "national_team",
+      "slug": "national-bih",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5513d0ed-ccb9-470e-9e96-3b64e6c72ef4",
+      "entityKind": "national_team",
+      "slug": "national-cro",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "93b1f230-52ca-4b6d-bc22-e0e05e40ddfc",
+      "entityKind": "national_team",
+      "slug": "national-cze",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "19a1940a-3980-4f40-8152-d8538cb1f2e3",
+      "entityKind": "national_team",
+      "slug": "national-den",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "e04ebb97-0cef-4c4c-a3ad-d6b444635fb5",
+      "entityKind": "national_team",
+      "slug": "national-eng",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "1793c030-386b-43b6-be62-c16ee463f8e2",
+      "entityKind": "national_team",
+      "slug": "national-esp",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "89ec8569-faa2-443e-9803-587db4fc512a",
+      "entityKind": "national_team",
+      "slug": "national-fin",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "918fa290-9599-40a3-8a0a-2ebebbad7578",
+      "entityKind": "national_team",
+      "slug": "national-fra",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "90fa7d17-7d79-4871-8b5f-835afd5737c4",
+      "entityKind": "national_team",
+      "slug": "national-geo",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "516970cb-fe50-4f34-8041-a6a8d236382e",
+      "entityKind": "national_team",
+      "slug": "national-ger",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "08f84c75-425b-4ea3-8c6e-f4dd753ca415",
+      "entityKind": "national_team",
+      "slug": "national-gre",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "2d24f122-dbf1-4a85-b442-03b34d187da3",
+      "entityKind": "national_team",
+      "slug": "national-hun",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5b9b6f9a-77d7-4c0d-8202-6422037de53c",
+      "entityKind": "national_team",
+      "slug": "national-irl",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "e0ba238a-b165-4687-9e57-e5aa150949ed",
+      "entityKind": "national_team",
+      "slug": "national-isl",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9617a22e-26bb-49af-b6f2-b8abd962fb4f",
+      "entityKind": "national_team",
+      "slug": "national-ita",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4dbda19c-438d-46b7-b6a2-fdd017bb3175",
+      "entityKind": "national_team",
+      "slug": "national-mkd",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "27c6c53e-276b-4783-a82a-855ab1b9d93c",
+      "entityKind": "national_team",
+      "slug": "national-ned",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "be723958-60ae-4b9c-8e36-f95b2343face",
+      "entityKind": "national_team",
+      "slug": "national-nir",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "6bd70d9e-5a23-49e9-b323-731326838b75",
+      "entityKind": "national_team",
+      "slug": "national-pol",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "3c422176-28be-4272-8e86-2e9418360a9e",
+      "entityKind": "national_team",
+      "slug": "national-por",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "1c771cbd-e323-454f-af97-20b30405da81",
+      "entityKind": "national_team",
+      "slug": "national-rou",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "e51ecda3-d990-4df6-87e4-cf6b54b8c382",
+      "entityKind": "national_team",
+      "slug": "national-rus",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "1eaff2f6-1375-427a-a87e-9dba87e7ea34",
+      "entityKind": "national_team",
+      "slug": "national-sco",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "410152fd-42a2-4937-a73a-f1ac9d33c6ef",
+      "entityKind": "national_team",
+      "slug": "national-srb",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "03b4d020-3f5e-4b3e-b958-2394e6ade8dc",
+      "entityKind": "national_team",
+      "slug": "national-sui",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "cedff3f5-31c8-4390-9bab-b91509711fba",
+      "entityKind": "national_team",
+      "slug": "national-svk",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "efc06846-9144-4370-8b0b-94d89300250f",
+      "entityKind": "national_team",
+      "slug": "national-svn",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5f529a4a-9f2b-434c-9414-ced58ac7aa2c",
+      "entityKind": "national_team",
+      "slug": "national-swe",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "a2375bcf-8f80-4dd2-801d-f2a562b4dfad",
+      "entityKind": "national_team",
+      "slug": "national-tur",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "445b8a9f-a4a7-438f-aff0-0c6d9227230e",
+      "entityKind": "national_team",
+      "slug": "national-ukr",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "0b7924c8-3f82-40b4-86ba-c065d0e3750e",
+      "entityKind": "national_team",
+      "slug": "national-wal",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4d871c02-1c3e-4503-8c20-cbfd7cf5add4",
+      "entityKind": "national_team",
+      "slug": "national-alg",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "6a339c10-4425-4f70-9c6c-9914982bfc93",
+      "entityKind": "national_team",
+      "slug": "national-arg",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "595b31f7-9530-4477-98fa-f296980f9548",
+      "entityKind": "national_team",
+      "slug": "national-aus",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9e004c74-65f8-4515-98c8-91b7e3e55583",
+      "entityKind": "national_team",
+      "slug": "national-bol",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "5d9c197f-796f-4f98-aa00-b01f550f90ec",
+      "entityKind": "national_team",
+      "slug": "national-can",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "0957bc98-1145-4b66-9e46-e549af641f94",
+      "entityKind": "national_team",
+      "slug": "national-chi",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9c9c3c74-4f25-46f8-a4ba-8ad78e811342",
+      "entityKind": "national_team",
+      "slug": "national-civ",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9fe52803-fedb-4138-a000-eaff11b2a405",
+      "entityKind": "national_team",
+      "slug": "national-cmr",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "023629bd-7912-47be-9052-a3b51e782e4f",
+      "entityKind": "national_team",
+      "slug": "national-col",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "eb87786e-9db2-40e3-8644-991b0f6539af",
+      "entityKind": "national_team",
+      "slug": "national-crc",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "2096c8f1-5ea6-4359-8925-3337b803d78f",
+      "entityKind": "national_team",
+      "slug": "national-ecu",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "583f16d6-faca-43ba-9ec4-a936aa715e6d",
+      "entityKind": "national_team",
+      "slug": "national-egy",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "bfe05357-4d99-45a2-bf12-d106c685139d",
+      "entityKind": "national_team",
+      "slug": "national-gha",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "98124085-7e62-4879-a836-e1b022ede999",
+      "entityKind": "national_team",
+      "slug": "national-hon",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "93e4a0e1-45e2-4a3f-9c72-6255914f5f8e",
+      "entityKind": "national_team",
+      "slug": "national-irn",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "f1b14e85-c5dd-406b-8297-a69862dda697",
+      "entityKind": "national_team",
+      "slug": "national-jam",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "1f36896e-ef94-4502-969f-75d9708c3426",
+      "entityKind": "national_team",
+      "slug": "national-jpn",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "9083a2c3-c331-45a2-b951-9d8048491b7d",
+      "entityKind": "national_team",
+      "slug": "national-kor",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "7b3d8979-ecc8-49a4-8811-e33753266b9c",
+      "entityKind": "national_team",
+      "slug": "national-mar",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "baa557db-def7-4c8c-8f46-09298842b683",
+      "entityKind": "national_team",
+      "slug": "national-mex",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "4a1348a3-18d2-4229-b2ef-9622790d4b3a",
+      "entityKind": "national_team",
+      "slug": "national-nga",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "fb33e617-c349-43b2-9368-60b1a4fb6dd7",
+      "entityKind": "national_team",
+      "slug": "national-pan",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "7063aa7d-5797-42f8-af1d-5a4f3ae5f731",
+      "entityKind": "national_team",
+      "slug": "national-par",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "163741bb-3005-4733-9eff-798d1c76dfa8",
+      "entityKind": "national_team",
+      "slug": "national-per",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "da2f1c73-b20d-4a13-a09f-82fbb3218ed0",
+      "entityKind": "national_team",
+      "slug": "national-qat",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "41ad4363-256e-4531-8906-11e608e2b7f6",
+      "entityKind": "national_team",
+      "slug": "national-sen",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "84d30147-b951-4052-8ecb-47c5cf80e1cf",
+      "entityKind": "national_team",
+      "slug": "national-tun",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "eddd0960-80c1-40f6-a74f-3db4fbb9bf4e",
+      "entityKind": "national_team",
+      "slug": "national-uru",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "f120fa38-e543-4dee-9c9f-4512c1db5a8f",
+      "entityKind": "national_team",
+      "slug": "national-usa",
+      "reason": "identifier_property_unverified"
+    },
+    {
+      "entityId": "f56b8525-cee9-49e9-8e32-b4ac4d251f88",
+      "entityKind": "national_team",
+      "slug": "national-ven",
+      "reason": "identifier_property_unverified"
+    }
+  ]
+}

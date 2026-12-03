@@ -1,0 +1,24 @@
+{
+  "properties": [
+    {
+      "id": "P3205",
+      "verified": false,
+      "matchesStoredExternalId": "57"
+    },
+    {
+      "id": null,
+      "verified": false,
+      "matchesStoredExternalId": "2021"
+    },
+    {
+      "id": "P3440",
+      "verified": false,
+      "matchesStoredExternalId": "BRA"
+    }
+  ],
+  "teamProperty": null,
+  "competitionProperty": null,
+  "fifaProperty": null,
+  "nameOnlyMatches": 0,
+  "ambiguous": 0
+}

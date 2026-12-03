@@ -1,0 +1,33 @@
+{
+  "requests": 4,
+  "failed": 1,
+  "retries": 1,
+  "uploads": 0,
+  "uploadBytes": 0,
+  "entries": [
+    {
+      "at": "2026-12-03T14:56:02.701Z",
+      "source": "wikidata-properties",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-03T14:56:48.821Z",
+      "source": "wikidata-properties",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-03T14:57:34.851Z",
+      "source": "wikidata-team-property",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T14:57:36.839Z",
+      "source": "wikidata-fifa-property",
+      "ok": true,
+      "note": "ok"
+    }
+  ]
+}

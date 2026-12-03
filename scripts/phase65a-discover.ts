@@ -155,22 +155,42 @@ async function main() {
       limit 66
     `;
     const candidates = [...competitions, ...clubs, ...nationals];
-    const propertyCall = await request(ledger, "wikidata-properties", () => sparql(`
-      SELECT ?property ?propertyLabel WHERE {
-        ?property rdfs:label ?propertyLabel .
-        FILTER(LANG(?propertyLabel) = "en")
-        FILTER(
-          CONTAINS(LCASE(?propertyLabel), "football-data.org") ||
-          CONTAINS(LCASE(?propertyLabel), "fifa country code")
-        )
-      } LIMIT 20
-    `));
-    let current = propertyCall.ledger;
-    const properties = ((propertyCall.value as { results?: { bindings?: SparqlBinding[] } } | null)?.results?.bindings ?? [])
-      .map((row) => ({ id: row.property?.value?.split("/").pop() ?? "", label: row.propertyLabel?.value ?? "" }));
-    const teamProperty = properties.find((item) => /team id/i.test(item.label))?.id ?? null;
-    const competitionProperty = properties.find((item) => /competition id/i.test(item.label))?.id ?? null;
-    const fifaProperty = properties.find((item) => /fifa country code/i.test(item.label))?.id ?? null;
+    async function propertyId(currentLedger: PersistedLedger, label: string) {
+      const call = await request(currentLedger, `wikidata-label-${label}`, () => sparql(`
+        SELECT ?property WHERE { ?property rdfs:label ${JSON.stringify(label)}@en . } LIMIT 2
+      `));
+      const ids = ((call.value as { results?: { bindings?: SparqlBinding[] } } | null)?.results?.bindings ?? [])
+        .map((row) => row.property?.value?.split("/").pop() ?? "")
+        .filter((id) => /^P\d+$/.test(id));
+      return { ledger: call.ledger, id: ids.length === 1 ? ids[0] : null, matches: ids.length };
+    }
+    const teamLabel = await propertyId(ledger, "football-data.org team ID");
+    const competitionLabel = await propertyId(teamLabel.ledger, "football-data.org competition ID");
+    const fifaLabel = await propertyId(competitionLabel.ledger, "FIFA country code");
+    let current = fifaLabel.ledger;
+    async function valueHits(property: string | null, value: string, source: string) {
+      if (!property) return { ledger: current, hits: 0 };
+      const call = await request(current, source, () => sparql(`
+        SELECT ?item WHERE { ?item wdt:${property} ${JSON.stringify(value)} . } LIMIT 3
+      `));
+      current = call.ledger;
+      return {
+        ledger: current,
+        hits: ((call.value as { results?: { bindings?: SparqlBinding[] } } | null)?.results?.bindings ?? []).length,
+      };
+    }
+    const teamValue = await valueHits(teamLabel.id, "57", "wikidata-team-value");
+    const competitionValue = await valueHits(competitionLabel.id, "2021", "wikidata-competition-value");
+    const fifaValue = await valueHits(fifaLabel.id, "BRA", "wikidata-fifa-value");
+    current = fifaValue.ledger;
+    const teamProperty = teamValue.hits === 1 ? teamLabel.id : null;
+    const competitionProperty = competitionValue.hits === 1 ? competitionLabel.id : null;
+    const fifaProperty = fifaValue.hits === 1 ? fifaLabel.id : null;
+    const properties = [
+      { label: "football-data.org team ID", id: teamLabel.id, labelMatches: teamLabel.matches, valueHits: teamValue.hits, verified: Boolean(teamProperty) },
+      { label: "football-data.org competition ID", id: competitionLabel.id, labelMatches: competitionLabel.matches, valueHits: competitionValue.hits, verified: Boolean(competitionProperty) },
+      { label: "FIFA country code", id: fifaLabel.id, labelMatches: fifaLabel.matches, valueHits: fifaValue.hits, verified: Boolean(fifaProperty) },
+    ];
 
     const accepted: Array<Record<string, unknown>> = [];
     const deferred: Array<Record<string, unknown>> = [];
@@ -196,6 +216,7 @@ async function main() {
       { kind: "national_team", property: fifaProperty, rows: identifiable.filter((row) => row.entityKind === "national_team") },
     ];
 
+    const pendingFiles: Array<{ candidate: Candidate; fileName: string }> = [];
     for (const group of groups) {
       if (!group.property) {
         for (const candidate of group.rows) defer(candidate, "identifier_property_unverified");
@@ -234,94 +255,102 @@ async function main() {
             continue;
           }
           const fileName = decodeURIComponent(logo.split("/").pop() ?? "").replace(/_/g, " ");
-          if (!fileName) {
-            defer(candidate, "logo_not_present");
-            continue;
-          }
-          const infoCall = await request(current, "commons-imageinfo", async () => {
-            const response = await executeHttp({
-              providerCode: "wikimedia_commons",
-              path: "w/api.php",
-              query: {
-                action: "query",
-                format: "json",
-                prop: "imageinfo",
-                iiprop: "url|mime|size|extmetadata",
-                titles: `File:${fileName}`,
-              },
-            });
-            return response.json;
+          if (!fileName) defer(candidate, "logo_not_present");
+          else pendingFiles.push({ candidate, fileName });
+        }
+      }
+    }
+
+    for (let offset = 0; offset < pendingFiles.length; offset += 20) {
+      const slice = pendingFiles.slice(offset, offset + 20);
+      const infoCall = await request(current, "commons-imageinfo", async () => {
+        const response = await executeHttp({
+          providerCode: "wikimedia_commons",
+          path: "w/api.php",
+          query: {
+            action: "query",
+            format: "json",
+            prop: "imageinfo",
+            iiprop: "url|mime|size|extmetadata",
+            titles: slice.map((item) => `File:${item.fileName}`).join("|"),
+          },
+        });
+        return response.json;
+      });
+      current = infoCall.ledger;
+      const pages = Object.values((infoCall.value as { query?: { pages?: Record<string, { title?: string; imageinfo?: Array<Record<string, unknown>> }> } } | null)?.query?.pages ?? {});
+      for (const item of slice) {
+        const page = pages.find((entry) => (entry.title ?? "").replace(/_/g, " ").toLowerCase() === `file:${item.fileName}`.toLowerCase());
+        const info = page?.imageinfo?.[0];
+        const metadata = (info?.extmetadata ?? {}) as Record<string, { value?: string }>;
+        const decision = decideReuseLicense({
+          shortName: metadata.LicenseShortName?.value ?? null,
+          licenseUrl: metadata.LicenseUrl?.value ?? null,
+          author: metadata.Artist?.value ?? null,
+        });
+        licenses.push({
+          entityId: item.candidate.entityId,
+          file: page?.title ?? item.fileName,
+          shortName: metadata.LicenseShortName?.value ?? null,
+          accepted: decision.accepted,
+          reason: decision.accepted ? null : decision.reason,
+        });
+        if (!decision.accepted) {
+          defer(item.candidate, decision.reason);
+          continue;
+        }
+        const url = typeof info?.url === "string" ? info.url : null;
+        if (!url) {
+          defer(item.candidate, "file_url_missing");
+          continue;
+        }
+        if (current.requests >= PHASE65A_LIMITS.requests) {
+          defer(item.candidate, "request_budget_exhausted");
+          continue;
+        }
+        const download = await request(current, "commons-file", () => downloadApproved(url));
+        current = download.ledger;
+        if (!Buffer.isBuffer(download.value)) {
+          defer(item.candidate, "retrieval_failed");
+          validation.push({ entityId: item.candidate.entityId, ok: false, reason: "retrieval_failed" });
+          continue;
+        }
+        try {
+          const image = await optimizeBrandingImage({ bytes: download.value, modificationAllowed: decision.modificationAllowed });
+          const author = stripHtml(metadata.Artist?.value ?? null);
+          await mkdir(CACHE, { recursive: true });
+          await writeFile(join(CACHE, `${image.optimizedHash}.${image.extension}`), image.bytes);
+          originalBytes += download.value.length;
+          optimizedBytes += image.bytes.length;
+          optimizedCount += 1;
+          accepted.push({
+            entityId: item.candidate.entityId,
+            entityKind: item.candidate.entityKind,
+            slug: item.candidate.slug,
+            iso2: item.candidate.iso2,
+            filePage: `https://commons.wikimedia.org/wiki/${encodeURIComponent(page?.title ?? `File:${item.fileName}`)}`,
+            sourceUrl: url,
+            sourceFileId: page?.title ?? `File:${item.fileName}`,
+            author,
+            license: decision.license,
+            licenseUrl: decision.licenseUrl,
+            attribution: attributionText({ author, license: decision.license, licenseUrl: decision.licenseUrl }),
+            trademarkNotice: decision.trademarkNotice,
+            modification: image.modified ? "resized_inside_512_webp" : "unmodified_original",
+            originalHash: image.originalHash,
+            optimizedHash: image.optimizedHash,
+            mimeType: image.mimeType,
+            extension: image.extension,
+            width: image.width,
+            height: image.height,
+            byteSize: image.bytes.length,
+            originalBytes: download.value.length,
           });
-          current = infoCall.ledger;
-          const pages = (infoCall.value as { query?: { pages?: Record<string, { title?: string; imageinfo?: Array<Record<string, unknown>> }> } } | null)?.query?.pages ?? {};
-          const page = Object.values(pages)[0];
-          const info = page?.imageinfo?.[0];
-          const metadata = (info?.extmetadata ?? {}) as Record<string, { value?: string }>;
-          const decision = decideReuseLicense({
-            shortName: metadata.LicenseShortName?.value ?? null,
-            licenseUrl: metadata.LicenseUrl?.value ?? null,
-            author: metadata.Artist?.value ?? null,
-          });
-          licenses.push({
-            entityId: candidate.entityId,
-            file: page?.title ?? fileName,
-            shortName: metadata.LicenseShortName?.value ?? null,
-            accepted: decision.accepted,
-            reason: decision.accepted ? null : decision.reason,
-          });
-          if (!decision.accepted) {
-            defer(candidate, decision.reason);
-            continue;
-          }
-          const url = typeof info?.url === "string" ? info.url : null;
-          if (!url) {
-            defer(candidate, "file_url_missing");
-            continue;
-          }
-          const download = await request(current, "commons-file", () => downloadApproved(url));
-          current = download.ledger;
-          if (!Buffer.isBuffer(download.value)) {
-            defer(candidate, "retrieval_failed");
-            validation.push({ entityId: candidate.entityId, ok: false, reason: "retrieval_failed" });
-            continue;
-          }
-          try {
-            const image = await optimizeBrandingImage({ bytes: download.value, modificationAllowed: decision.modificationAllowed });
-            const author = stripHtml(metadata.Artist?.value ?? null);
-            await mkdir(CACHE, { recursive: true });
-            await writeFile(join(CACHE, `${image.optimizedHash}.${image.extension}`), image.bytes);
-            originalBytes += download.value.length;
-            optimizedBytes += image.bytes.length;
-            optimizedCount += 1;
-            accepted.push({
-              entityId: candidate.entityId,
-              entityKind: candidate.entityKind,
-              slug: candidate.slug,
-              iso2: candidate.iso2,
-              filePage: `https://commons.wikimedia.org/wiki/${encodeURIComponent(page?.title ?? `File:${fileName}`)}`,
-              sourceUrl: url,
-              sourceFileId: page?.title ?? `File:${fileName}`,
-              author,
-              license: decision.license,
-              licenseUrl: decision.licenseUrl,
-              attribution: attributionText({ author, license: decision.license, licenseUrl: decision.licenseUrl }),
-              trademarkNotice: decision.trademarkNotice,
-              modification: image.modified ? "resized_inside_512_webp" : "unmodified_original",
-              originalHash: image.originalHash,
-              optimizedHash: image.optimizedHash,
-              mimeType: image.mimeType,
-              extension: image.extension,
-              width: image.width,
-              height: image.height,
-              byteSize: image.bytes.length,
-              originalBytes: download.value.length,
-            });
-            validation.push({ entityId: candidate.entityId, ok: true, signature: "verified", svg: false });
-          } catch (error) {
-            const reason = error instanceof Error ? error.message : "optimization_failed";
-            defer(candidate, reason);
-            validation.push({ entityId: candidate.entityId, ok: false, reason });
-          }
+          validation.push({ entityId: item.candidate.entityId, ok: true, signature: "verified", svg: image.mimeType === "image/webp" && download.value.subarray(0, 5).toString("utf8").includes("<svg") });
+        } catch (error) {
+          const reason = error instanceof Error ? error.message : "optimization_failed";
+          defer(item.candidate, reason);
+          validation.push({ entityId: item.candidate.entityId, ok: false, reason });
         }
       }
     }
