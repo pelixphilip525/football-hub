@@ -6,7 +6,7 @@
     "databasesDeleted": 0,
     "newRestoreDatabases": 0,
     "r2ObjectsDeleted": 0,
-    "note": "Copa América production import did not run. The latest verified restore and the previous verified reference stay in place."
+    "note": "Copa América production import wrote 60 matches and uploaded postgres/2026-12-03/phase64d2c2-copa-america-history.dump. No restore database was created. That dump is not recoverable yet. The latest verified restore remains football_hub_phase64d2b_international_restore."
   },
   "sustainablePolicy": {
     "documentationOnly": true,
