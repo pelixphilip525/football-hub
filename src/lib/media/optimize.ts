@@ -18,7 +18,7 @@ export async function optimizeBrandingImage(input: {
   const kind = assertSafeImageBytes(input.bytes, { maxBytes: MAX_SOURCE_BYTES });
   const originalHash = sha256(input.bytes);
   if (!input.modificationAllowed) {
-    if (kind === "gif") throw new Error("unmodified_gif_not_served");
+    if (kind === "gif" || kind === "svg") throw new Error("unmodified_format_not_served");
     return {
       bytes: input.bytes,
       mimeType: kind === "png" ? "image/png" : kind === "jpeg" ? "image/jpeg" : "image/webp",

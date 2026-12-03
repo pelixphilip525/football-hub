@@ -1,0 +1,10 @@
+export const MAX_REQUESTS = 200;
+export const MAX_OBJECTS = 200;
+export const MAX_UPLOAD_BYTES = 50_000_000;
+export const MAX_PRIMARY_SQL = 2 * 1024 * 1024;
+export const MAX_TEST_SQL = 3 * 1024 * 1024;
+export const PRIMARY_SQL_REFERENCE = 58_662_912;
+export const TEST_SQL_REFERENCE = 24_166_400;
+export const BACKUP_SHA = "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a";
+export const BACKUP_BYTES = 8_187_307;
+export const RESTORE_DATABASE = "football_hub_phase64d2c2_copa_america_restore";

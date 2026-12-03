@@ -131,3 +131,7 @@ NEON_STORAGE_BUDGET_BYTES=1073741824
 
 # --- Phase 6.4E owner approval (read-only audit; do not reuse 6.4D.3A tokens) ---
 # OWNER_PHASE64E_AUDIT_APPROVAL_TOKEN=OWNER_PHASE64E_AUDIT_OK
+
+# --- Phase 6.5A owner approval (media discovery and verified branding import) ---
+# OWNER_PHASE65A_MEDIA_APPROVAL_TOKEN=OWNER_PHASE65A_MEDIA_OK
+# OWNER_PHASE65A_IMPORT_APPROVAL_TOKEN=OWNER_PHASE65A_IMPORT_OK

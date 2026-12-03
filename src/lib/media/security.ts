@@ -40,21 +40,23 @@ function isBlockedHost(host: string) {
   return false;
 }
 
-export type ImageKind = "png" | "jpeg" | "webp" | "gif";
+export type ImageKind = "png" | "jpeg" | "webp" | "gif" | "svg";
 
 export function detectImageKind(bytes: Buffer): ImageKind | null {
   if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "png";
   if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpeg";
   if (bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") return "webp";
   if (bytes.length >= 6 && (bytes.toString("ascii", 0, 6) === "GIF87a" || bytes.toString("ascii", 0, 6) === "GIF89a")) return "gif";
+  const text = bytes.subarray(0, 400).toString("utf8").trim().toLowerCase();
+  if (text.startsWith("<svg") || (text.startsWith("<?xml") && text.includes("<svg"))) return "svg";
   return null;
 }
 
 export function assertSafeImageBytes(bytes: Buffer, limits: { maxBytes: number }) {
   if (bytes.length === 0 || bytes.length > limits.maxBytes) throw new MediaRetrievalError("oversized_or_empty");
-  const head = bytes.subarray(0, 256).toString("utf8").trim().toLowerCase();
-  if (head.startsWith("<svg") || head.startsWith("<?xml") || head.includes("<script")) {
-    throw new MediaRetrievalError("malicious_or_svg");
+  const sample = bytes.subarray(0, Math.min(bytes.length, 8192)).toString("utf8").toLowerCase();
+  if (/<script|<!entity|foreignobject|javascript:|href\s*=\s*["']https?:|url\(\s*["']?https?:/.test(sample)) {
+    throw new MediaRetrievalError("malicious_svg");
   }
   const kind = detectImageKind(bytes);
   if (!kind) throw new MediaRetrievalError("invalid_signature");

@@ -1,0 +1,129 @@
+{
+  "phase": "6.5a",
+  "at": "2026-12-03T14:52:49.774Z",
+  "approvals": {
+    "media": "OWNER_PHASE65A_MEDIA_OK",
+    "import": "OWNER_PHASE65A_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "footballCorrections": "not_authorized",
+    "cleanup": "not_authorized",
+    "migration": "not_authorized"
+  },
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech"
+  },
+  "counts": {
+    "countries": 27,
+    "regions": 2,
+    "competitions": 18,
+    "active_competitions": 17,
+    "core_seasons": 16,
+    "competition_seasons": 78,
+    "clubs": 404,
+    "club_profiles": 404,
+    "national_teams": 66,
+    "national_profiles": 66,
+    "stadiums": 224,
+    "participants": 1480,
+    "matches": 17787,
+    "scored": 17052,
+    "extra_time": 44,
+    "shootouts": 36,
+    "players": 951,
+    "coaches": 68,
+    "positions": 944,
+    "player_nationalities": 300,
+    "coach_nationalities": 13,
+    "memberships": 951,
+    "appointments": 41,
+    "external_ids": 19807,
+    "provenance": 20015,
+    "media_assets": 0,
+    "entity_media": 0,
+    "application_tables": 78,
+    "database_bytes": "58662912"
+  },
+  "digests": {
+    "matches": "1b1c7ca7670b129642bc2dfda4dd4fa84c99415a5d548c3aac3ffe81973cc1c4",
+    "clubs": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f",
+    "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+    "content": "412762900534c4bb262012c570412914a9293208dfa0373a7218afebdf2a1a91"
+  },
+  "testSqlBytes": 24166400,
+  "inventoryBytes": 535986176,
+  "projection": {
+    "projectedBytes": 541229056,
+    "stressedBytes": 811843584,
+    "unstressedReserveBytes": 458770944,
+    "stressedReserveBytes": 188156416,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "consoleFreshSameDay": true,
+  "consoleLiveMeasurement": false,
+  "backupRecoverable": true,
+  "restoredAgain": false,
+  "mediaColumns": [
+    "id",
+    "bucket_kind",
+    "object_key",
+    "media_category",
+    "mime_type",
+    "byte_size",
+    "width",
+    "height",
+    "content_hash",
+    "source_url",
+    "license",
+    "attribution",
+    "source_provider",
+    "verified_at",
+    "created_at",
+    "updated_at"
+  ],
+  "providerCounts": [
+    {
+      "entity_kind": "club",
+      "provider_code": "api_football",
+      "rows": 123
+    },
+    {
+      "entity_kind": "club",
+      "provider_code": "football_data",
+      "rows": 182
+    },
+    {
+      "entity_kind": "club",
+      "provider_code": "openfootball",
+      "rows": 122
+    },
+    {
+      "entity_kind": "competition",
+      "provider_code": "api_football",
+      "rows": 5
+    },
+    {
+      "entity_kind": "competition",
+      "provider_code": "football_data",
+      "rows": 9
+    },
+    {
+      "entity_kind": "national_team",
+      "provider_code": "openfootball",
+      "rows": 66
+    }
+  ],
+  "r2Buckets": {
+    "media": "football-hub-media",
+    "assets": "football-hub-assets",
+    "history": "football-hub-history",
+    "backups": "football-hub-backups"
+  },
+  "historyAndBackupsPrivate": true,
+  "schemaMigrationRequired": false,
+  "metadataMapping": "Extended license fields are stored in ingestion.source_provenance.payload. media_assets keeps license, attribution, source URL, optimized hash, and verified_at."
+}
