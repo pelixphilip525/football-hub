@@ -79,7 +79,11 @@
     "db:phase64b-restore-verify": "npx tsx scripts/phase64b-restore-verify.ts",
     "db:phase64b-preflight": "npx tsx scripts/phase64b-preflight.ts",
     "db:phase64b-retrieve": "npx tsx scripts/phase64b-retrieve.ts",
-    "db:phase64b-import": "npx tsx scripts/phase64b-import.ts"
+    "db:phase64b-import": "npx tsx scripts/phase64b-import.ts",
+    "db:phase64c-restore-verify": "npx tsx scripts/phase64c-restore-verify.ts",
+    "db:phase64c-preflight": "npx tsx scripts/phase64c-preflight.ts",
+    "db:phase64c-retrieve": "npx tsx scripts/phase64c-retrieve.ts",
+    "db:phase64c-import": "npx tsx scripts/phase64c-import.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",

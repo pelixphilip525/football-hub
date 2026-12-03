@@ -1,0 +1,52 @@
+{
+  "phase": "6.4c",
+  "reconciliationAuthorized": false,
+  "fixturesWithoutVerifiedFt": 726,
+  "byCompetition": [
+    {
+      "slug": "super-lig",
+      "n": 220
+    },
+    {
+      "slug": "premiership",
+      "n": 140
+    },
+    {
+      "slug": "jupiler-pro-league",
+      "n": 136
+    },
+    {
+      "slug": "austrian-bundesliga",
+      "n": 66
+    },
+    {
+      "slug": "serie-a",
+      "n": 46
+    },
+    {
+      "slug": "premier-league",
+      "n": 27
+    },
+    {
+      "slug": "primera-division",
+      "n": 25
+    },
+    {
+      "slug": "ligue-1",
+      "n": 24
+    },
+    {
+      "slug": "primeira-liga",
+      "n": 19
+    },
+    {
+      "slug": "bundesliga",
+      "n": 12
+    },
+    {
+      "slug": "eredivisie",
+      "n": 11
+    }
+  ],
+  "note": "Read-only. No European score or status updates in 6.4C."
+}

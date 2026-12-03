@@ -1,0 +1,149 @@
+{
+  "phase": "6.4c",
+  "imported": [
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "api_football",
+      "providerSeason": 2022,
+      "canonicalSeason": "2022",
+      "clubs": 20,
+      "fixtures": 380,
+      "verifiedFt": 380,
+      "kickoffPrecision": "exact",
+      "rounds": 38,
+      "sha256": "69d8c544984c911763f9fddc4490178b66653c92c8f4144399b4bcc401acc754",
+      "license": "API-Sports terms; free plan seasons 2022-2024"
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "football_data",
+      "providerSeason": 2023,
+      "canonicalSeason": "2023",
+      "clubs": 20,
+      "fixtures": 380,
+      "verifiedFt": 380,
+      "kickoffPrecision": "exact",
+      "rounds": 38,
+      "sha256": "07c42d3205f4987e15c9ed0257b18cacc34f67693fd520e485066f2de0a195e6"
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "football_data",
+      "providerSeason": 2024,
+      "canonicalSeason": "2024",
+      "clubs": 20,
+      "fixtures": 380,
+      "verifiedFt": 380,
+      "kickoffPrecision": "exact",
+      "rounds": 38,
+      "sha256": "c937cce03ddc6d2abe7e00f270dd71b1e6f98439ff6be66e8c1119b3eb18b44b"
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "football_data",
+      "providerSeason": 2025,
+      "canonicalSeason": "2025",
+      "clubs": 20,
+      "fixtures": 380,
+      "verifiedFt": 380,
+      "kickoffPrecision": "exact",
+      "rounds": 38,
+      "sha256": "d0201b55499850f1e663c5314f5ead5f88916da486cd58b0278fe448e957a783"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider": "api_football",
+      "providerSeason": 2022,
+      "canonicalSeason": "2022/23",
+      "semantics": "cross_calendar verified from fixture dates",
+      "clubs": 16,
+      "fixtures": 240,
+      "verifiedFt": 240,
+      "kickoffPrecision": "exact",
+      "rounds": 30,
+      "sha256": "a467bb8792172b51eb8a25fe445927049dfd1181aa481722379fabaa7ccbb69d"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider": "api_football",
+      "providerSeason": 2023,
+      "canonicalSeason": "2023/24",
+      "semantics": "cross_calendar verified from fixture dates",
+      "clubs": 18,
+      "fixtures": 306,
+      "verifiedFt": 306,
+      "kickoffPrecision": "exact",
+      "rounds": 34,
+      "sha256": "4745ae2b2c64b5f4eced6910b6532d472234b4ac92896f5bb193e9defaac27b3"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider": "api_football",
+      "providerSeason": 2024,
+      "canonicalSeason": "2024/25",
+      "semantics": "season=2024 verified as 2024-25 from fixture dates",
+      "clubs": 18,
+      "fixtures": 306,
+      "verifiedFt": 306,
+      "kickoffPrecision": "exact",
+      "rounds": 34,
+      "sha256": "750efac1241ab4b24d6d9afeb099cef81ba04c5870856752d62b74e47d5bfc21"
+    }
+  ],
+  "unsupported": [
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "football_data",
+      "providerSeason": 2021,
+      "reason": "HTTP 403"
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "football_data",
+      "providerSeason": 2022,
+      "reason": "HTTP 403; 2022 imported from API-Football league 71 instead"
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "provider": "api_football",
+      "providerSeason": 2021,
+      "reason": "not requested; free plan message on Saudi 2021 already limits access to 2022-2024"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider": "api_football",
+      "providerSeason": 2021,
+      "reason": "free plan: seasons 2022-2024 only"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider": "api_football",
+      "providerSeason": 2025,
+      "reason": "free plan: seasons 2022-2024 only; one connection failure was retried once and then the plan error was recorded"
+    }
+  ],
+  "openFootball": {
+    "repository": "openfootball/football.json",
+    "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "license": "CC0 for this repository revision, already verified in Phase 6.4A. Not assumed for other OpenFootball repositories.",
+    "brazilPaths": ["2019/br.1.json", "2020/br.1.json", "2025/br.1.json", "2026/br.1.json"],
+    "saudiPaths": [],
+    "usedForImport": false,
+    "note": "Approved Brazilian years 2021-2024 are absent. 2025/2026 files were not fetched because Football-Data.org already supplied 2025 and 2026 is out of scope."
+  },
+  "notImported": ["Série B", "Copa do Brasil", "state championships", "Copa Libertadores", "Copa Sudamericana", "King's Cup", "Saudi Super Cup", "AFC competitions"],
+  "europeanFtGaps": {
+    "fixturesWithoutVerifiedFt": 726,
+    "action": "read-only; no Phase 6.4C requests or score updates"
+  },
+  "requests": {
+    "discovery": 0,
+    "retrieval": 11,
+    "failed": 5,
+    "retries": 0,
+    "testRequests": 0,
+    "quotaBlocked": 0,
+    "remaining": 29,
+    "ceiling": 40
+  }
+}

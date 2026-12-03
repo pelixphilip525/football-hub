@@ -1,0 +1,14 @@
+{
+  "newDumpCreated": true,
+  "uploaded": true,
+  "objectKey": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+  "checksumSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a",
+  "localSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a",
+  "byteSize": 7762079,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a"
+  },
+  "backupRecoverable": false,
+  "restoreStatus": "pending_isolated_restore"
+}

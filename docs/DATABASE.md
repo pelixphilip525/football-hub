@@ -14,7 +14,8 @@
 - Phase 6.3B production counts (post-import): 228 players, 13 coaches, 228 observation-dated memberships (`competition_season_id` null), 13 appointments, 14 countries; matches/scores still 380/380; open conflicts still 2
 - Phase 6.3C.1: `phase63b-post-import.dump` restore-verified into `football_hub_phase63b_restore` (`backupRecoverable=true`). German Bundesliga still incorrectly `country_id=AT` (correction planned, not applied). Multi-row player path: `bulkPersistPlayers`
 - Phase 6.3C.4C production: 951 players, 68 coaches, 237 clubs, 380 matches; DOB 352; player nationalities 300; positions 944 (7 missing); `bulkPersistMatches` added without a schema migration (`kickoff_precision` already exists)
-- Phase 6.4B: secondary European history imported (matches **14507**, FT **13781**, clubs **355**, competition_seasons **60**). Original 8908 match UUIDs preserved. `phase64a-historical.dump` restore-verified into `football_hub_phase64a_historical_restore`. New `phase64b-secondary-history.dump` uploaded (`backupRecoverable=false` until isolated restore).
+- Phase 6.4B: secondary European history imported (matches **14507**, FT **13781**, clubs **355**, competition_seasons **60**). Original 8908 match UUIDs preserved. `phase64a-historical.dump` restore-verified into `football_hub_phase64a_historical_restore`. `phase64b-secondary-history.dump` restore-verified in 6.4C into `football_hub_phase64c_restore`.
+- Phase 6.4C: Brazilian and Saudi history imported (matches **16879**, verified FT **16153**, clubs **387**, competition_seasons **67**, core seasons **11**). Original 14507 match UUIDs preserved. Saudi season label `2024` still has 18 participants. New `phase64c-brazil-saudi-history.dump` uploaded (`backupRecoverable=false` until isolated restore). Partial `football_hub_phase64b_secondary_restore` was not dropped.
 
 ## Connections
 

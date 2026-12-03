@@ -1,0 +1,108 @@
+{
+  "phase": "6.4d-prep",
+  "execute": false,
+  "geographicalScope": "Featured domestic coverage stays Brazil, Saudi Arabia, and the imported European leagues. Non-featured countries may appear only as opponents in an approved international competition.",
+  "licenseBoundary": "openfootball/football.json revision e6744429ee395bc86f247348c6184bb08d4eb361 is CC0. That does not license any other OpenFootball repository. Football-Data.org and API-Football remain under their own terms. API-Football free plan access observed in 6.4C is seasons 2022-2024 only.",
+  "retainedTreeOnly": true,
+  "competitions": [
+    {
+      "name": "FIFA World Cup",
+      "retainedFootballJson": "no matching path",
+      "format": "group stage plus knockout",
+      "identity": "national teams required; club matching must not be reused",
+      "extraTimePenalties": "preserve ET and penalty scores; do not fold them into FT",
+      "nextCheck": "separate repository or provider competition code, with its own license check"
+    },
+    {
+      "name": "UEFA European Championship",
+      "retainedFootballJson": "no matching path",
+      "format": "group stage plus knockout",
+      "identity": "national teams",
+      "extraTimePenalties": "preserve ET and penalty scores"
+    },
+    {
+      "name": "UEFA Champions League",
+      "retainedFootballJson": [
+        "2011-12/uefa.cl.json",
+        "2012-13/uefa.cl.json",
+        "2013-14/uefa.cl.json",
+        "2014-15/uefa.cl.json",
+        "2015-16/uefa.cl.json",
+        "2016-17/uefa.cl.json",
+        "2017-18/uefa.cl.json",
+        "2018-19/uefa.cl.json",
+        "2019-20/uefa.cl.json",
+        "2024-25/uefa.cl.json"
+      ],
+      "format": "group or league phase plus knockout; verify each file before calling a season complete",
+      "identity": "clubs, including non-featured opponents",
+      "extraTimePenalties": "knockout ties need ET and penalty semantics",
+      "expectedRequestsIfApproved": "10 raw file reads at the pinned revision, after re-checking the file license header",
+      "storage": "not measured; count fixtures from each file before import"
+    },
+    {
+      "name": "UEFA Europa League",
+      "retainedFootballJson": "no matching path",
+      "format": "group or league phase plus knockout"
+    },
+    {
+      "name": "UEFA Conference League",
+      "retainedFootballJson": "no matching path",
+      "format": "group or league phase plus knockout"
+    },
+    {
+      "name": "UEFA Nations League",
+      "retainedFootballJson": "no matching path",
+      "format": "groups plus knockout",
+      "identity": "national teams"
+    },
+    {
+      "name": "FIFA Club World Cup",
+      "retainedFootballJson": "no matching path",
+      "format": "group or knockout depending on edition; verify the edition before import"
+    },
+    {
+      "name": "Copa América",
+      "retainedFootballJson": "no matching path",
+      "format": "group stage plus knockout",
+      "identity": "national teams"
+    },
+    {
+      "name": "Copa Libertadores",
+      "retainedFootballJson": ["2025/copa.l.json"],
+      "format": "group stage plus knockout",
+      "identity": "clubs, including non-featured South American opponents",
+      "note": "One retained file is not a historical collection. Do not describe it as complete."
+    },
+    {
+      "name": "Copa Sudamericana",
+      "retainedFootballJson": "no matching path",
+      "format": "group stage plus knockout"
+    },
+    {
+      "name": "Saudi King's Cup",
+      "retainedFootballJson": "no matching path",
+      "format": "knockout",
+      "note": "Do not reuse Pro League AF 307"
+    },
+    {
+      "name": "Saudi Super Cup",
+      "retainedFootballJson": "no matching path",
+      "format": "short knockout or final",
+      "note": "Do not reuse Pro League AF 307"
+    },
+    {
+      "name": "AFC Champions League Elite involving Saudi clubs",
+      "retainedFootballJson": "no matching path",
+      "format": "group or league phase plus knockout",
+      "identity": "Saudi clubs plus non-featured AFC opponents",
+      "note": "League id not verified in 6.4C"
+    }
+  ],
+  "schema": {
+    "roundName": "matches.round_name already stores source round text; group and knockout labels can use it when the source provides them",
+    "scores": "match_scores already has FT, HT, ET, and penalty columns; 6.4D must not invent missing shootout scores",
+    "nationalTeams": "not collected in 6.4C; 6.4D needs a national-team identity path before international tournaments"
+  },
+  "productionImport": false
+}

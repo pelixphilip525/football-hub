@@ -64,6 +64,14 @@ Verify license and modification rights before download. Store checksums, dimensi
 - Do not equate current PL 2026/27 participants with 2024/25 historical participants
 - Secondary league availability must stay honest: FD cache confirms PPL+DED only
 
+## Phase 6.4C quality notes
+
+- Brazil 2022–2025: 20 clubs and 380 fixtures each. Saudi 2022/23: 16 clubs and 240 fixtures. Saudi 2023/24 and 2024/25: 18 clubs and 306 fixtures.
+- Existing Saudi season label `2024` still has 18 participants. The imported 2024–25 season is a separate competition season.
+- All 2372 new matches have exact UTC kickoffs and source `round_name`. No European round backfill and no kickoff-precision repair.
+- 726 pre-existing fixtures still have no verified FT result. They were not updated.
+- Calculated tables remain unofficial. `derived-match-stats.ts` counts only finished or awarded matches with non-null FT scores.
+
 ## Phase 6.4B quality notes
 
 - 134 Big-5 2025–26 matches remain scheduled with null FT because OpenFootball payloads have no score.

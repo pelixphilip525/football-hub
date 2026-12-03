@@ -21,6 +21,7 @@
 - Phase 6.3C.4B: `tests/phase63c4b-enrich.test.ts` (birthplace replay, checkpoint fail-closed, SQL typing empty/single/multi/null, TEST rollback); `npm run db:phase63c4b-restore-verify` / `db:phase63c4b-enrich`
 - Phase 6.3C.4C: `tests/phase63c4c-close.test.ts` (availability contract, match identity, restore allowlist); `npm run db:phase63c4c-restore-verify` / `db:phase63c4c-close` / `db:phase64-match-benchmark`
 - Phase 6.4B: `tests/phase64b.test.ts` + `tests/phase64b-live.test.ts`; `npm run db:phase64b-restore-verify` / `db:phase64b-preflight` / `db:phase64b-retrieve` / `db:phase64b-import`.
+- Phase 6.4C: `tests/phase64c.test.ts` (season mapping, Saudi identity, transliteration ambiguity, missing scores, checkpoint skip, restore isolation). `npm run db:phase64c-restore-verify` / `db:phase64c-preflight` / `db:phase64c-retrieve` / `db:phase64c-import`.
 
 ## Phase 2 coverage
 

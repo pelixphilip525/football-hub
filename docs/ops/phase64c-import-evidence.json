@@ -1,0 +1,210 @@
+{
+  "phase": "6.4c",
+  "at": "2026-12-03T01:59:14.129Z",
+  "approvals": {
+    "api": "OWNER_PHASE64C_API_OK",
+    "import": "OWNER_PHASE64C_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "kickoffRepair": "not_authorized",
+    "resultReconciliation": "not_authorized",
+    "roundBackfill": "not_authorized",
+    "coachCorrection": "not_authorized",
+    "stadiumConflict": "not_authorized"
+  },
+  "productionHistoricalWrites": true,
+  "gates": [
+    {
+      "id": "A",
+      "name": "TEST connectivity",
+      "ok": true,
+      "blocker": "TEST evidence missing"
+    },
+    {
+      "id": "B",
+      "name": "6.4B backup recoverability",
+      "ok": true,
+      "blocker": "6.4B dump not restore-verified"
+    },
+    {
+      "id": "C",
+      "name": "Bulk persistence",
+      "ok": true,
+      "blocker": null
+    },
+    {
+      "id": "D",
+      "name": "Benchmark",
+      "ok": true,
+      "blocker": "benchmark missing"
+    },
+    {
+      "id": "E",
+      "name": "Datasets",
+      "ok": true,
+      "blocker": "no verified datasets"
+    },
+    {
+      "id": "F",
+      "name": "Capacity",
+      "ok": true,
+      "blocker": "capacity not passed"
+    },
+    {
+      "id": "G",
+      "name": "Tests",
+      "ok": true,
+      "blocker": null
+    }
+  ],
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech"
+  },
+  "totals": {
+    "examined": 2372,
+    "inserted": 2372,
+    "unchanged": 0,
+    "updated": 0,
+    "deferred": 0,
+    "rejected": 0,
+    "scores": 2372,
+    "newSeasons": 3,
+    "newClubs": 32,
+    "newProfiles": 32,
+    "newParticipation": 132,
+    "sqlRoundTrips": 203,
+    "persistElapsedMs": 81416.0603
+  },
+  "perSeason": [
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2023",
+      "sha256": "07c42d3205f4987e15c9ed0257b18cacc34f67693fd520e485066f2de0a195e6",
+      "sourceMatches": 380,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 38,
+      "elapsedMs": 10910.662899999996,
+      "sqlRoundTrips": 30
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2024",
+      "sha256": "c937cce03ddc6d2abe7e00f270dd71b1e6f98439ff6be66e8c1119b3eb18b44b",
+      "sourceMatches": 380,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 38,
+      "elapsedMs": 10980.640599999999,
+      "sqlRoundTrips": 30
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2025",
+      "sha256": "d0201b55499850f1e663c5314f5ead5f88916da486cd58b0278fe448e957a783",
+      "sourceMatches": 380,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 38,
+      "elapsedMs": 9009.573799999998,
+      "sqlRoundTrips": 30
+    },
+    {
+      "competition": "Saudi Pro League",
+      "season": "2022/23",
+      "sha256": "a467bb8792172b51eb8a25fe445927049dfd1181aa481722379fabaa7ccbb69d",
+      "sourceMatches": 240,
+      "inserted": 240,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 30,
+      "elapsedMs": 9920.477599999998,
+      "sqlRoundTrips": 23
+    },
+    {
+      "competition": "Saudi Pro League",
+      "season": "2023/24",
+      "sha256": "4745ae2b2c64b5f4eced6910b6532d472234b4ac92896f5bb193e9defaac27b3",
+      "sourceMatches": 306,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 34,
+      "elapsedMs": 10132.739900000015,
+      "sqlRoundTrips": 30
+    },
+    {
+      "competition": "Saudi Pro League",
+      "season": "2024/25",
+      "sha256": "750efac1241ab4b24d6d9afeb099cef81ba04c5870856752d62b74e47d5bfc21",
+      "sourceMatches": 306,
+      "inserted": 306,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 34,
+      "elapsedMs": 21392.450299999997,
+      "sqlRoundTrips": 30
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2022",
+      "sha256": "69d8c544984c911763f9fddc4490178b66653c92c8f4144399b4bcc401acc754",
+      "sourceMatches": 380,
+      "inserted": 380,
+      "unchanged": 0,
+      "deferred": 0,
+      "unresolved": [],
+      "rounds": 38,
+      "elapsedMs": 9069.515199999994,
+      "sqlRoundTrips": 30
+    }
+  ],
+  "counts": {
+    "matches": 16879,
+    "scored": 16153,
+    "clubs": 387,
+    "profiles": 387,
+    "competition_seasons": 67,
+    "seasons": 11,
+    "participants": 1182,
+    "players": 951,
+    "coaches": 68,
+    "external_ids": 18811,
+    "provenance": 19021
+  },
+  "integrity": {
+    "preserved_matches": 14507,
+    "missing_profiles": 0,
+    "orphan_match_teams": 0,
+    "duplicate_mappings": 0,
+    "duplicate_fixtures": 0
+  },
+  "storageBytesBefore": 51011584,
+  "storageBytesAfter": 56246272,
+  "durationMs": 329147,
+  "persistThroughputMatchesPerSec": 29.134300913845617,
+  "backup": {
+    "newDumpCreated": true,
+    "uploaded": true,
+    "objectKey": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+    "checksumSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a",
+    "localSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a",
+    "byteSize": 7762079,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a"
+    },
+    "backupRecoverable": false,
+    "restoreStatus": "pending_isolated_restore"
+  }
+}

@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-043 — Phase 6.4C Brazil and Saudi history; prior tokens do not carry forward
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require `OWNER_PHASE64C_API_OK` and `OWNER_PHASE64C_IMPORT_OK`. Reject 6.4A/6.4B tokens. Import approval does not authorize kickoff repair, European result reconciliation, European round backfill, coach correction, or stadium conflict resolution. Restore the 6.4B dump into a new empty database before production writes. Reuse Brasileirão `campeonato-brasileiro-s-rie-a` and active Saudi `pro-league` (AF 307 only). Map Saudi provider seasons from observed fixture year spans. Persist source round text on new rows via existing `round_name`. Leave the partial preferred restore database in place.
+- **Consequences:** 2372 matches imported. Brazil 2021 and Saudi 2021–22 / 2025–26 stay unsupported on the free plans used. 726 European fixtures remain without verified FT. `phase64c-brazil-saudi-history.dump` is uploaded and not recoverable until its own isolated restore. Phase 6.4D is a source plan only.
+
 ## ADR-042 — Phase 6.4B secondary history; kickoff repair is a dedicated token
 
 - **Date:** 2026-12-02

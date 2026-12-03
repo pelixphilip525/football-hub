@@ -170,4 +170,4 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 
 ## Phase 6.3C.4C
 
-Initial 30-club player collection **closed**. Historical path: `bulkPersistMatches`. Phase **6.4B** added 5599 secondary-league matches (NL/PT/AT 2021–26; BE/SCO/TR 2024–26 where files exist). Missing FT scores stay null. Kickoff display contract: `src/lib/football/kickoff-display.ts`. Derived stats remain unofficial (`split_stage_rules_not_applied`).
+Initial 30-club player collection **closed**. Historical path: `bulkPersistMatches`. Phase **6.4B** added 5599 secondary-league matches (NL/PT/AT 2021–26; BE/SCO/TR 2024–26 where files exist). Phase **6.4C** added 2372 Brazilian and Saudi matches (FD BSA 2023–2025, AF league 71 season 2022, AF league 307 seasons 2022–2024). New rows store source `round_name` and exact UTC kickoffs. Missing FT scores stay null. Kickoff display contract: `src/lib/football/kickoff-display.ts`. Derived stats remain unofficial (`split_stage_rules_not_applied`) and apply to any competition season with verified finished scores.
