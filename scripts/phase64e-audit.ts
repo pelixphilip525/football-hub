@@ -229,7 +229,7 @@ async function main() {
               on a.coach_id = b.coach_id and a.id < b.id
             where a.start_date <= coalesce(b.end_date, date '9999-12-31')
               and b.start_date <= coalesce(a.end_date, date '9999-12-31')
-          ) overlaps) as overlapping_appointments
+          ) appointment_pairs) as overlapping_appointments
       `;
       const provenanceExtras = await tx`
         select coalesce(sum(n - 1), 0)::int as extra_rows, count(*)::int as groups
