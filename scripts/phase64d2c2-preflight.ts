@@ -5,6 +5,7 @@
 import { loadLocalEnv } from "../src/lib/env/load-local";
 loadLocalEnv();
 
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import postgres from "postgres";
@@ -21,6 +22,7 @@ import {
   MAX_TEST_SQL_BYTES,
   MIGRATION_HASHES,
   PRIOR_BACKUP,
+  RETAINED_2021,
   TEST_SQL_AT_PHASE_START,
 } from "./phase64d2c2/scope";
 
@@ -208,6 +210,45 @@ async function main() {
       && restoreNames.includes(PRIOR_BACKUP.database)
       && restoreNames.includes(PRIOR_BACKUP.previousReference)
       && head.ContentLength === PRIOR_BACKUP.bytes;
+    const retained2021 = createHash("sha256").update(await readFile(join(process.cwd(), RETAINED_2021.relativePath))).digest("hex");
+    const retrieved2024 = createHash("sha256").update(await readFile(join(process.cwd(), ".tmp/phase64d2c2/copa-america-2024--usa_copa.txt"))).digest("hex");
+    const rehearsalRows = await test.sql<{
+      fixtures_2021: number;
+      fixtures_2024: number;
+      regulation_2021: number;
+      regulation_2024: number;
+      extra_time_2021: number;
+      extra_time_2024: number;
+      shootouts_2021: number;
+      shootouts_2024: number;
+      new_codes: number;
+      checkpoints: number;
+    }[]>`
+      select
+        (select count(*)::int from ingestion.external_entity_ids where provider_code = 'openfootball' and external_id like 'openfootball:copa-america:2021:%') as fixtures_2021,
+        (select count(*)::int from ingestion.external_entity_ids where provider_code = 'openfootball' and external_id like 'openfootball:copa-america:2024:%') as fixtures_2024,
+        (select count(*)::int from ingestion.external_entity_ids e join matches.match_scores s on s.match_id = e.canonical_entity_id where e.external_id like 'openfootball:copa-america:2021:%' and s.home_score_ft is not null) as regulation_2021,
+        (select count(*)::int from ingestion.external_entity_ids e join matches.match_scores s on s.match_id = e.canonical_entity_id where e.external_id like 'openfootball:copa-america:2024:%' and s.home_score_ft is not null) as regulation_2024,
+        (select count(*)::int from ingestion.external_entity_ids e join matches.match_scores s on s.match_id = e.canonical_entity_id where e.external_id like 'openfootball:copa-america:2021:%' and s.home_score_et is not null) as extra_time_2021,
+        (select count(*)::int from ingestion.external_entity_ids e join matches.match_scores s on s.match_id = e.canonical_entity_id where e.external_id like 'openfootball:copa-america:2024:%' and s.home_score_et is not null) as extra_time_2024,
+        (select count(*)::int from ingestion.external_entity_ids e join matches.match_scores s on s.match_id = e.canonical_entity_id where e.external_id like 'openfootball:copa-america:2021:%' and s.home_score_pen is not null) as shootouts_2021,
+        (select count(*)::int from ingestion.external_entity_ids e join matches.match_scores s on s.match_id = e.canonical_entity_id where e.external_id like 'openfootball:copa-america:2024:%' and s.home_score_pen is not null) as shootouts_2024,
+        (select count(*)::int from core.national_team_profiles where fifa_code in ('BOL', 'PAR', 'VEN', 'JAM')) as new_codes,
+        (select count(*)::int from ingestion.sync_checkpoints where provider = 'openfootball' and workload in ('phase64d2c2_copa_america_2021', 'phase64d2c2_copa_america_2024') and status = 'completed') as checkpoints
+    `;
+    const rehearsal = rehearsalRows[0];
+    const rehearsalOk = retained2021 === RETAINED_2021.sha256
+      && retrieved2024 === "fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc"
+      && Number(rehearsal?.fixtures_2021) === 28
+      && Number(rehearsal?.fixtures_2024) === 32
+      && Number(rehearsal?.regulation_2021) === 28
+      && Number(rehearsal?.regulation_2024) === 32
+      && Number(rehearsal?.extra_time_2021) === 0
+      && Number(rehearsal?.extra_time_2024) === 1
+      && Number(rehearsal?.shootouts_2021) === 3
+      && Number(rehearsal?.shootouts_2024) === 4
+      && Number(rehearsal?.new_codes) === 4
+      && Number(rehearsal?.checkpoints) === 2;
     const consoleFresh = consoleGate.ok;
     const targetsIsolated = String(testDirect[0]?.db) === "neondb" && String(pooledDb[0]?.db) === "neondb";
     const evidence = {
@@ -226,6 +267,7 @@ async function main() {
       remainingPrimaryBytes,
       consumedTestBytes,
       remainingTestBytes,
+      rehearsal: { ok: rehearsalOk, retained2021, retrieved2024, counts: rehearsal },
       formula: "projected = current inventory + remaining primary allowance + remaining TEST allowance; consumed TEST growth is not added again; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
       sqlIsNotBillableStorage: true,
       console: {
@@ -271,9 +313,10 @@ async function main() {
       stressedReserveBytes: projection.stressedReserveBytes,
       backupOk,
       consoleFresh,
+      rehearsalOk,
       productionWritesAllowed: evidence.gates.F,
     }));
-    if (diffs.length > 0 || !targetsIsolated || !backupOk) process.exit(2);
+    if (diffs.length > 0 || !targetsIsolated || !backupOk || !rehearsalOk) process.exit(2);
   } finally {
     await primary.end();
     await test.end();

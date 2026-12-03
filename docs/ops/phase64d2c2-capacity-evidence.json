@@ -1,6 +1,6 @@
 {
   "phase": "6.4d.2c.2",
-  "at": "2026-12-03T11:56:44.299Z",
+  "at": "2026-12-03T12:37:35.869Z",
   "approvals": {
     "api": "OWNER_PHASE64D2C2_API_OK",
     "import": "OWNER_PHASE64D2C2_IMPORT_OK",
@@ -31,20 +31,31 @@
       "coaches": "2b0dfb0a63b6ad60c41d336e4d0ded932c380b665499bc0407cc0ab364ac2e2a"
     }
   },
-  "inventoryBytes": 483631104,
+  "inventoryBytes": 483827712,
   "projection": {
-    "projectedBytes": 489922560,
-    "stressedBytes": 734883840,
-    "unstressedReserveBytes": 510077440,
-    "stressedReserveBytes": 265116160,
+    "projectedBytes": 489734144,
+    "stressedBytes": 734601216,
+    "unstressedReserveBytes": 510265856,
+    "stressedReserveBytes": 265398784,
     "planLimitBytes": 1000000000,
     "stressMultiplier": 1.5,
     "accepted": true
   },
-  "formula": "projected = inventory + primary growth + TEST growth; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
+  "remainingPrimaryBytes": 3145728,
+  "consumedTestBytes": 385024,
+  "remainingTestBytes": 2760704,
+  "formula": "projected = current inventory + remaining primary allowance + remaining TEST allowance; consumed TEST growth is not added again; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
   "sqlIsNotBillableStorage": true,
   "console": {
-    "freshReading": false,
+    "freshReading": true,
+    "observedComputeHours": 5.6,
+    "estimatedRemainingComputeHours": 94.4,
+    "unavailable": [
+      "billing period",
+      "project-wide billable storage",
+      "TEST branch displayed storage",
+      "restore branch displayed storage"
+    ],
     "historicalPlanNotCurrent": {
       "name": "Free",
       "monthlyUsd": 0,
@@ -83,8 +94,8 @@
     "A": true,
     "B": true,
     "F_sql": true,
-    "F_console": false,
+    "F_console": true,
     "F": false
   },
-  "productionFootballWrites": "stopped_until_fresh_console_evidence"
+  "productionFootballWrites": "not_written_by_preflight"
 }
