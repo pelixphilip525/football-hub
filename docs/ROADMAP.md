@@ -27,7 +27,8 @@
 | 6.3C.4A | Player biography enrichment (10 clubs) | **Complete** (64 exact-ID bios; identities remain 951) |
 | 6.3C.4B | Second biography batch + position audit | **Complete** (17 new bios; 4 AF requests; 7 missing positions preserved; identities remain 951) |
 | 6.3C.4C | Player collection closure + historical prep | **Complete** (211 bios; 30-club milestone closed; `bulkPersistMatches` ready; no production history import) |
-| 6.4A | First historical match import | **Complete** (8528 historical matches; new dump pending isolated restore) |
+| 6.4A | First historical match import | **Complete** (8528 historical matches; dump restore-verified in 6.4B) |
+| 6.4B | Secondary European historical matches | **Complete** (5599 matches; new dump pending isolated restore) |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

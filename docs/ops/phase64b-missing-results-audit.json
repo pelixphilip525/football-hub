@@ -1,0 +1,2726 @@
+{
+  "phase": "6.4b",
+  "expectedMissing": 134,
+  "actualMissing": 134,
+  "byCompetition": [
+    [
+      "Bundesliga",
+      12
+    ],
+    [
+      "Ligue 1",
+      24
+    ],
+    [
+      "Premier League",
+      27
+    ],
+    [
+      "Primera Division",
+      25
+    ],
+    [
+      "Serie A",
+      46
+    ]
+  ],
+  "byRootCause": [
+    [
+      "source_coverage_no_ft",
+      134
+    ]
+  ],
+  "byStatus": [
+    [
+      "scheduled",
+      134
+    ]
+  ],
+  "records": [
+    {
+      "matchId": "328c2d4a-3214-4620-8197-4534535d88de",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-08-24 00:00:00+00",
+      "home": "Borussia Mönchengladbach",
+      "away": "Hamburger SV",
+      "externalId": "2025-08-24:borussia monchengladbach:hamburger sv",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "006affbd-8a83-4a0a-b212-272c2a75ad05",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-28 00:00:00+00",
+      "home": "1. FC Union Berlin",
+      "away": "Hamburger SV",
+      "externalId": "2025-09-28:1 fc union berlin:hamburger sv",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "81038a4c-9cfb-4a19-9c1b-17646ffaa23f",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-05 00:00:00+00",
+      "home": "Borussia Mönchengladbach",
+      "away": "SC Freiburg",
+      "externalId": "2025-10-05:borussia monchengladbach:sc freiburg",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "cada8c35-9a22-421e-b728-c20c15af7383",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-01 00:00:00+00",
+      "home": "1. FC Union Berlin",
+      "away": "SC Freiburg",
+      "externalId": "2025-11-01:1 fc union berlin:sc freiburg",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "bf281994-120e-4a60-b2af-7290ebb4edb8",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-28 00:00:00+00",
+      "home": "Borussia Mönchengladbach",
+      "away": "RB Leipzig",
+      "externalId": "2025-11-28:borussia monchengladbach:rb leipzig",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "3c4025ee-c303-4d4e-8b3f-a9e69b82ecfa",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-20 00:00:00+00",
+      "home": "FC Augsburg",
+      "away": "SV Werder Bremen",
+      "externalId": "2025-12-20:fc augsburg:sv werder bremen",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "8c500020-cf23-4aed-b1e7-31f03c635119",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-20 00:00:00+00",
+      "home": "VfB Stuttgart",
+      "away": "TSG 1899 Hoffenheim",
+      "externalId": "2025-12-20:vfb stuttgart:tsg 1899 hoffenheim",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "49bb53ea-f048-48d3-809a-726b4e34513e",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-21 00:00:00+00",
+      "home": "1. FSV Mainz 05",
+      "away": "FC St. Pauli 1910",
+      "externalId": "2025-12-21:1 fsv mainz 05:fc st pauli 1910",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f2014448-6e24-45bb-83c0-d7a59ce8e97a",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-17 00:00:00+00",
+      "home": "Hamburger SV",
+      "away": "Borussia Mönchengladbach",
+      "externalId": "2026-01-17:hamburger sv:borussia monchengladbach",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "1504f0c5-b370-4ec5-946d-1e9a2f78845a",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-23 00:00:00+00",
+      "home": "FC St. Pauli 1910",
+      "away": "Hamburger SV",
+      "externalId": "2026-01-23:fc st pauli 1910:hamburger sv",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c9641906-d59a-4714-8e41-ca27e6ea349e",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-08 00:00:00+00",
+      "home": "FC St. Pauli 1910",
+      "away": "Eintracht Frankfurt",
+      "externalId": "2026-03-08:fc st pauli 1910:eintracht frankfurt",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "2197399e-4536-46ea-aeb6-90c9915b5830",
+      "competition": "Bundesliga",
+      "competitionSlug": "bundesliga",
+      "competitionSeason": "Bundesliga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-25 00:00:00+00",
+      "home": "VfL Wolfsburg",
+      "away": "Borussia Mönchengladbach",
+      "externalId": "2026-04-25:vfl wolfsburg:borussia monchengladbach",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_de.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "b344d339-0377-4960-87d0-1531dfbf1d27",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-28 00:00:00+00",
+      "home": "FC Metz",
+      "away": "Le Havre AC",
+      "externalId": "2025-09-28:fc metz:le havre ac",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "827af020-fbd7-4522-8282-6f3878958e2b",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-28 00:00:00+00",
+      "home": "Stade Rennais FC 1901",
+      "away": "Racing Club de Lens",
+      "externalId": "2025-09-28:stade rennais fc 1901:racing club de lens",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "11b2928f-9c39-49d2-8cf3-62395b102539",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-04 00:00:00+00",
+      "home": "Stade Brestois 29",
+      "away": "FC Nantes",
+      "externalId": "2025-10-04:stade brestois 29:fc nantes",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "fd848e45-059b-41da-9ac4-f6956ad58c9e",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-02 00:00:00+00",
+      "home": "Stade Brestois 29",
+      "away": "Olympique Lyonnais",
+      "externalId": "2025-11-02:stade brestois 29:olympique lyonnais",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "00c629d6-71f0-40d6-841c-6d56578edfee",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-02 00:00:00+00",
+      "home": "Toulouse FC",
+      "away": "Le Havre AC",
+      "externalId": "2025-11-02:toulouse fc:le havre ac",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "0e8a0967-1ab3-4be5-b3da-20a9279f5661",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-23 00:00:00+00",
+      "home": "AJ Auxerre",
+      "away": "Olympique Lyonnais",
+      "externalId": "2025-11-23:aj auxerre:olympique lyonnais",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "e6b0752e-50da-4830-8d36-8ea678c8b4ea",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-07 00:00:00+00",
+      "home": "Le Havre AC",
+      "away": "Paris FC",
+      "externalId": "2025-12-07:le havre ac:paris fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d0e4ed51-33ad-4315-8c66-75e4134fdd9b",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-14 00:00:00+00",
+      "home": "RC Strasbourg Alsace",
+      "away": "FC Lorient",
+      "externalId": "2025-12-14:rc strasbourg alsace:fc lorient",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "97db5e10-6432-48f4-a531-5762708971fd",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-24 00:00:00+00",
+      "home": "Le Havre AC",
+      "away": "AS Monaco FC",
+      "externalId": "2026-01-24:le havre ac:as monaco fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "04677cfd-495d-44aa-8436-012fe63e626c",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-25 00:00:00+00",
+      "home": "Paris FC",
+      "away": "Angers SCO",
+      "externalId": "2026-01-25:paris fc:angers sco",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "32e72f89-e646-41cf-8c02-e052462b4df6",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-01 00:00:00+00",
+      "home": "Toulouse FC",
+      "away": "AJ Auxerre",
+      "externalId": "2026-02-01:toulouse fc:aj auxerre",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "cdcea3ce-cfd7-4128-ae59-140ac531d239",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-06 00:00:00+00",
+      "home": "FC Metz",
+      "away": "Lille OSC",
+      "externalId": "2026-02-06:fc metz:lille osc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "10f6e65e-7e38-4102-966c-254a4a4e895c",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-08 00:00:00+00",
+      "home": "AJ Auxerre",
+      "away": "Paris FC",
+      "externalId": "2026-02-08:aj auxerre:paris fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "ab9c6c84-e7ea-48e7-ab7f-d3ab071212b6",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-08 00:00:00+00",
+      "home": "OGC Nice",
+      "away": "AS Monaco FC",
+      "externalId": "2026-02-08:ogc nice:as monaco fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d92c72ac-86ab-4843-b110-ec6b522794ba",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-07 00:00:00+00",
+      "home": "AJ Auxerre",
+      "away": "RC Strasbourg Alsace",
+      "externalId": "2026-03-07:aj auxerre:rc strasbourg alsace",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "02d557df-4f65-455c-86ec-8bb0839920bb",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-15 00:00:00+00",
+      "home": "Le Havre AC",
+      "away": "Olympique Lyonnais",
+      "externalId": "2026-03-15:le havre ac:olympique lyonnais",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "790f723a-375e-49e7-9168-5e2da76c16b6",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-15 00:00:00+00",
+      "home": "RC Strasbourg Alsace",
+      "away": "Paris FC",
+      "externalId": "2026-03-15:rc strasbourg alsace:paris fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f0263df4-97f6-4404-99f1-d00224e19c1e",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-22 00:00:00+00",
+      "home": "Stade Rennais FC 1901",
+      "away": "FC Metz",
+      "externalId": "2026-03-22:stade rennais fc 1901:fc metz",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "6b9a80f0-bc59-4b5f-9139-aa302ea502b3",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-05 00:00:00+00",
+      "home": "FC Metz",
+      "away": "FC Nantes",
+      "externalId": "2026-04-05:fc metz:fc nantes",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d29ffdbb-345e-40be-b588-548a2a764284",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-05 00:00:00+00",
+      "home": "Angers SCO",
+      "away": "Olympique Lyonnais",
+      "externalId": "2026-04-05:angers sco:olympique lyonnais",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "454d1a04-71ca-49df-b8f0-21c02217e645",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-11 00:00:00+00",
+      "home": "AJ Auxerre",
+      "away": "FC Nantes",
+      "externalId": "2026-04-11:aj auxerre:fc nantes",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "a237c629-a7b7-4058-9b23-eb7a81cd4b76",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-18 00:00:00+00",
+      "home": "Lille OSC",
+      "away": "OGC Nice",
+      "externalId": "2026-04-18:lille osc:ogc nice",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "9a91d360-92c5-4385-9a9b-c7a483169a6d",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-17 00:00:00+00",
+      "home": "OGC Nice",
+      "away": "FC Metz",
+      "externalId": "2026-05-17:ogc nice:fc metz",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "ef180c62-ecd8-4647-b386-e914fd36d429",
+      "competition": "Ligue 1",
+      "competitionSlug": "ligue-1",
+      "competitionSeason": "Ligue 1 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-17 00:00:00+00",
+      "home": "FC Nantes",
+      "away": "Toulouse FC",
+      "externalId": "2026-05-17:fc nantes:toulouse fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "cancelled",
+      "sourceFile": "2025-26_fr.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f68692c3-9f63-4afa-a69c-a8dd0dd58e6f",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-08-16 00:00:00+00",
+      "home": "Aston Villa FC",
+      "away": "Newcastle United FC",
+      "externalId": "2025-08-16:aston villa fc:newcastle united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "199a3c92-7af4-4c80-9d7a-26e75ff096c2",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-08-17 00:00:00+00",
+      "home": "Chelsea FC",
+      "away": "Crystal Palace FC",
+      "externalId": "2025-08-17:chelsea fc:crystal palace fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "21c65ee3-be56-46e7-86db-97c8a46ce68e",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-08-30 00:00:00+00",
+      "home": "Leeds United FC",
+      "away": "Newcastle United FC",
+      "externalId": "2025-08-30:leeds united fc:newcastle united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "62a09d6b-96a4-4ed3-bdc3-8fe0e2b7a9cf",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-13 00:00:00+00",
+      "home": "Everton FC",
+      "away": "Aston Villa FC",
+      "externalId": "2025-09-13:everton fc:aston villa fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "424269f2-1baa-48e2-8d74-ebf9c688d843",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-13 00:00:00+00",
+      "home": "Crystal Palace FC",
+      "away": "Sunderland AFC",
+      "externalId": "2025-09-13:crystal palace fc:sunderland afc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c355c988-5af1-4d2a-8241-2a230e3f9784",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-21 00:00:00+00",
+      "home": "AFC Bournemouth",
+      "away": "Newcastle United FC",
+      "externalId": "2025-09-21:afc bournemouth:newcastle united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "1c23f7a7-dadd-45ad-803c-d0ea7a8a4d07",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-09 00:00:00+00",
+      "home": "Crystal Palace FC",
+      "away": "Brighton & Hove Albion FC",
+      "externalId": "2025-11-09:crystal palace fc:brighton hove albion fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d74a0673-df87-4032-81f6-27c178b3cc8c",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-06 00:00:00+00",
+      "home": "AFC Bournemouth",
+      "away": "Chelsea FC",
+      "externalId": "2025-12-06:afc bournemouth:chelsea fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "6febb97d-35f3-4e44-8662-ed44dee08d22",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-20 00:00:00+00",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Sunderland AFC",
+      "externalId": "2025-12-20:brighton hove albion fc:sunderland afc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "2421062c-4c89-4770-9d81-9ed62aa67ff5",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-27 00:00:00+00",
+      "home": "Burnley FC",
+      "away": "Everton FC",
+      "externalId": "2025-12-27:burnley fc:everton fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "412f573e-7120-4139-8a1c-cd844978ebdf",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-01 00:00:00+00",
+      "home": "Brentford FC",
+      "away": "Tottenham Hotspur FC",
+      "externalId": "2026-01-01:brentford fc:tottenham hotspur fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "57225a28-f10f-4c88-bd4e-aaf071b7073f",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-01 00:00:00+00",
+      "home": "Sunderland AFC",
+      "away": "Manchester City FC",
+      "externalId": "2026-01-01:sunderland afc:manchester city fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c9e7c3ba-d515-4efa-ac75-20b2b08d8f6f",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-01 00:00:00+00",
+      "home": "Liverpool FC",
+      "away": "Leeds United FC",
+      "externalId": "2026-01-01:liverpool fc:leeds united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d44028e2-43c6-4e21-bb44-69d026119bf1",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-07 00:00:00+00",
+      "home": "Crystal Palace FC",
+      "away": "Aston Villa FC",
+      "externalId": "2026-01-07:crystal palace fc:aston villa fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "37ba2502-5e76-4472-b279-4bf01b67af48",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-08 00:00:00+00",
+      "home": "Arsenal FC",
+      "away": "Liverpool FC",
+      "externalId": "2026-01-08:arsenal fc:liverpool fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d7ad2372-990b-4899-81c4-39ce05ca7117",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-17 00:00:00+00",
+      "home": "Nottingham Forest FC",
+      "away": "Arsenal FC",
+      "externalId": "2026-01-17:nottingham forest fc:arsenal fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "fa0f815b-5458-4411-8de3-25bc008ba9d3",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-18 00:00:00+00",
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Newcastle United FC",
+      "externalId": "2026-01-18:wolverhampton wanderers fc:newcastle united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "9e66856d-113c-42bf-a652-bedfa6c911bc",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-11 00:00:00+00",
+      "home": "Nottingham Forest FC",
+      "away": "Wolverhampton Wanderers FC",
+      "externalId": "2026-02-11:nottingham forest fc:wolverhampton wanderers fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "00df1613-2e90-45db-9454-a724696404dc",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-21 00:00:00+00",
+      "home": "West Ham United FC",
+      "away": "AFC Bournemouth",
+      "externalId": "2026-02-21:west ham united fc:afc bournemouth",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "9e1d9ee5-eb1b-4819-850a-a7d8d5ff69dc",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-03 00:00:00+00",
+      "home": "AFC Bournemouth",
+      "away": "Brentford FC",
+      "externalId": "2026-03-03:afc bournemouth:brentford fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f2c39657-e43c-4120-860e-dd0d030a1032",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-14 00:00:00+00",
+      "home": "Burnley FC",
+      "away": "AFC Bournemouth",
+      "externalId": "2026-03-14:burnley fc:afc bournemouth",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "91f0067b-8af8-411d-9e77-4dcf181448f2",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-15 00:00:00+00",
+      "home": "Nottingham Forest FC",
+      "away": "Fulham FC",
+      "externalId": "2026-03-15:nottingham forest fc:fulham fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "48536534-eeda-4569-90d9-c39088e133e4",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-15 00:00:00+00",
+      "home": "Crystal Palace FC",
+      "away": "Leeds United FC",
+      "externalId": "2026-03-15:crystal palace fc:leeds united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "0bf5bbcb-51cd-4944-b5e9-138d12f03a7b",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-21 00:00:00+00",
+      "home": "Leeds United FC",
+      "away": "Brentford FC",
+      "externalId": "2026-03-21:leeds united fc:brentford fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f2fc88c5-686e-43e6-ae41-84668a24692d",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-18 00:00:00+00",
+      "home": "Brentford FC",
+      "away": "Fulham FC",
+      "externalId": "2026-04-18:brentford fc:fulham fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "44b2d8a5-f630-4a31-9840-b34108f08881",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-20 00:00:00+00",
+      "home": "Crystal Palace FC",
+      "away": "West Ham United FC",
+      "externalId": "2026-04-20:crystal palace fc:west ham united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f4a9ec34-82cb-4caa-9566-33e56ed57406",
+      "competition": "Premier League",
+      "competitionSlug": "premier-league",
+      "competitionSeason": "Premier League 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-09 00:00:00+00",
+      "home": "Sunderland AFC",
+      "away": "Manchester United FC",
+      "externalId": "2026-05-09:sunderland afc:manchester united fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_en.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "2204d536-835c-4395-a396-01c9776a3e64",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-23 00:00:00+00",
+      "home": "Real Betis Balompié",
+      "away": "Valencia CF",
+      "externalId": "2025-05-23:real betis balompie:valencia cf",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "2de2b1ae-aa90-4872-862a-bcad06257172",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "Deportivo Alavés",
+      "away": "CA Osasuna",
+      "externalId": "2025-05-24:deportivo alaves:ca osasuna",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "aca775c5-e3ca-4a95-aeb9-fc3b95456443",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "Real Madrid CF",
+      "away": "Real Sociedad de Fútbol",
+      "externalId": "2025-05-24:real madrid cf:real sociedad de futbol",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "8cd31749-d5ea-4286-a471-de23b8afb8a6",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "Getafe CF",
+      "away": "RC Celta de Vigo",
+      "externalId": "2025-05-24:getafe cf:rc celta de vigo",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "1707a21e-7bc5-4f9c-8ce1-8355bc6d209d",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "RCD Espanyol de Barcelona",
+      "away": "UD Las Palmas",
+      "externalId": "2025-05-24:rcd espanyol de barcelona:ud las palmas",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "45fbbfc2-e56d-41f0-8902-cce3634b16a7",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "CD Leganés",
+      "away": "Real Valladolid CF",
+      "externalId": "2025-05-24:cd leganes:real valladolid cf",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "86a79edc-c749-425f-9cea-6552cef5937b",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "Rayo Vallecano de Madrid",
+      "away": "RCD Mallorca",
+      "externalId": "2025-05-24:rayo vallecano de madrid:rcd mallorca",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "25a976db-444e-47ef-bb18-a9c571d08fc7",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Villarreal CF",
+      "away": "Sevilla FC",
+      "externalId": "2025-05-25:villarreal cf:sevilla fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "cee1a38e-3038-4eaa-a768-ac55e4a02e78",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Athletic Club",
+      "away": "FC Barcelona",
+      "externalId": "2025-05-25:athletic club:fc barcelona",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d20bfb2b-d48d-451c-9f90-2c91b4e9f93e",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Girona FC",
+      "away": "Club Atlético de Madrid",
+      "externalId": "2025-05-25:girona fc:club atletico de madrid",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c464dfb8-f049-4b13-894c-d403ff083e2a",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-26 00:00:00+00",
+      "home": "Girona FC",
+      "away": "RCD Espanyol de Barcelona",
+      "externalId": "2025-09-26:girona fc:rcd espanyol de barcelona",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "1d5a3c9a-9a7c-408a-95b2-8a2be8f6ec2d",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-19 00:00:00+00",
+      "home": "Elche CF",
+      "away": "Athletic Club",
+      "externalId": "2025-10-19:elche cf:athletic club",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "b9d28aeb-b9e9-4b70-b3ef-dec7a6814425",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-20 00:00:00+00",
+      "home": "Deportivo Alavés",
+      "away": "Valencia CF",
+      "externalId": "2025-10-20:deportivo alaves:valencia cf",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "96d14ac1-f75b-4b50-afa9-6b5a0e83d36e",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-03 00:00:00+00",
+      "home": "Real Oviedo",
+      "away": "CA Osasuna",
+      "externalId": "2025-11-03:real oviedo:ca osasuna",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "53fdd14a-4f82-4368-8239-89b40017102d",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-09 00:00:00+00",
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Real Madrid CF",
+      "externalId": "2025-11-09:rayo vallecano de madrid:real madrid cf",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "8c3624d4-67c0-4df0-afbd-10e99be999cb",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-23 00:00:00+00",
+      "home": "Real Oviedo",
+      "away": "Rayo Vallecano de Madrid",
+      "externalId": "2025-11-23:real oviedo:rayo vallecano de madrid",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "877a7c70-515c-4d86-b0a1-7a1601c18a38",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-05 00:00:00+00",
+      "home": "Real Oviedo",
+      "away": "RCD Mallorca",
+      "externalId": "2025-12-05:real oviedo:rcd mallorca",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "89a52ff7-6713-4036-b93d-7778c0521fe5",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-15 00:00:00+00",
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Real Betis Balompié",
+      "externalId": "2025-12-15:rayo vallecano de madrid:real betis balompie",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "ee3a4f3b-cbe1-4aea-bb3b-ba38579e2ede",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-20 00:00:00+00",
+      "home": "Real Oviedo",
+      "away": "RC Celta de Vigo",
+      "externalId": "2025-12-20:real oviedo:rc celta de vigo",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "52e5b0c1-7d07-4af6-862e-ac00124e91a4",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-31 00:00:00+00",
+      "home": "Levante UD",
+      "away": "Club Atlético de Madrid",
+      "externalId": "2026-01-31:levante ud:club atletico de madrid",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c4c86b5e-205b-400b-a496-cbe71a56a9df",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-01 00:00:00+00",
+      "home": "Getafe CF",
+      "away": "RC Celta de Vigo",
+      "externalId": "2026-02-01:getafe cf:rc celta de vigo",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "3894b973-666e-44cf-b35d-e62e8044de80",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-13 00:00:00+00",
+      "home": "Elche CF",
+      "away": "CA Osasuna",
+      "externalId": "2026-02-13:elche cf:ca osasuna",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "37ead6c6-cae9-4f58-a3e3-146b05fa72fd",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-04 00:00:00+00",
+      "home": "Real Betis Balompié",
+      "away": "RCD Espanyol de Barcelona",
+      "externalId": "2026-04-04:real betis balompie:rcd espanyol de barcelona",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f0702144-848e-49fe-a6ea-4a77ae780348",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-27 00:00:00+00",
+      "home": "RCD Espanyol de Barcelona",
+      "away": "Levante UD",
+      "externalId": "2026-04-27:rcd espanyol de barcelona:levante ud",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "b6b6af83-2015-4d08-bd84-7f1864c6e310",
+      "competition": "Primera Division",
+      "competitionSlug": "primera-division",
+      "competitionSeason": "La Liga 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-10 00:00:00+00",
+      "home": "Real Oviedo",
+      "away": "Getafe CF",
+      "externalId": "2026-05-10:real oviedo:getafe cf",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_es.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d9fb338b-aedc-401e-8a55-6fb2347e1187",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-23 00:00:00+00",
+      "home": "Como 1907",
+      "away": "FC Internazionale Milano",
+      "externalId": "2025-05-23:como 1907:fc internazionale milano",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "e7e58895-2291-4ba6-b8ff-6f747db6d457",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-23 00:00:00+00",
+      "home": "SSC Napoli",
+      "away": "Cagliari Calcio",
+      "externalId": "2025-05-23:ssc napoli:cagliari calcio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "8ec0fa29-bbcb-455c-a529-f053a3051108",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "AC Milan",
+      "away": "AC Monza",
+      "externalId": "2025-05-24:ac milan:ac monza",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "38e41f83-e5de-42ca-b7fc-89ccca03059d",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-24 00:00:00+00",
+      "home": "Bologna FC 1909",
+      "away": "Genoa CFC",
+      "externalId": "2025-05-24:bologna fc 1909:genoa cfc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d4fa72e8-7def-4060-abcf-8c10ed4897ea",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Atalanta BC",
+      "away": "Parma Calcio 1913",
+      "externalId": "2025-05-25:atalanta bc:parma calcio 1913",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "1a20c891-078e-4409-82f4-1e942f12fff2",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Udinese Calcio",
+      "away": "ACF Fiorentina",
+      "externalId": "2025-05-25:udinese calcio:acf fiorentina",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c832a736-2330-44df-a6c2-7f141341bfbc",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Empoli FC",
+      "away": "Hellas Verona FC",
+      "externalId": "2025-05-25:empoli fc:hellas verona fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "67377891-5bfb-431c-887e-17d1fa1064ab",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Venezia FC",
+      "away": "Juventus FC",
+      "externalId": "2025-05-25:venezia fc:juventus fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "5703acc5-b5d9-44f6-b5b6-5da2add47984",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "Torino FC",
+      "away": "AS Roma",
+      "externalId": "2025-05-25:torino fc:as roma",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "4bbd1e13-dca8-4180-8d3b-b4fce0ff43c8",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2024-25",
+      "status": "scheduled",
+      "kickoffAt": "2025-05-25 00:00:00+00",
+      "home": "SS Lazio",
+      "away": "US Lecce",
+      "externalId": "2025-05-25:ss lazio:us lecce",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2024-25_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "7f9bb2ae-734f-45eb-977a-ef6dfd573238",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-08-23 00:00:00+00",
+      "home": "Genoa CFC",
+      "away": "US Lecce",
+      "externalId": "2025-08-23:genoa cfc:us lecce",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "98cb0416-9814-4265-b208-ff6d8f07f6f0",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-08-31 00:00:00+00",
+      "home": "Torino FC",
+      "away": "ACF Fiorentina",
+      "externalId": "2025-08-31:torino fc:acf fiorentina",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "5284a991-82a6-4692-bfea-94407d56196e",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-15 00:00:00+00",
+      "home": "Hellas Verona FC",
+      "away": "US Cremonese",
+      "externalId": "2025-09-15:hellas verona fc:us cremonese",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "6830b97e-e923-4f1b-b26d-71a189c74945",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-21 00:00:00+00",
+      "home": "US Cremonese",
+      "away": "Parma Calcio 1913",
+      "externalId": "2025-09-21:us cremonese:parma calcio 1913",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "c0f0b232-3828-4038-b3ca-0d79aaa36152",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-09-28 00:00:00+00",
+      "home": "AC Pisa 1909",
+      "away": "ACF Fiorentina",
+      "externalId": "2025-09-28:ac pisa 1909:acf fiorentina",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "be214e4b-6937-48d8-8e2b-952f68a30c4c",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-05 00:00:00+00",
+      "home": "Juventus FC",
+      "away": "AC Milan",
+      "externalId": "2025-10-05:juventus fc:ac milan",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "47c984e7-2eb7-4779-acc8-d538c5a5251e",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-18 00:00:00+00",
+      "home": "US Lecce",
+      "away": "US Sassuolo Calcio",
+      "externalId": "2025-10-18:us lecce:us sassuolo calcio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "473eb0e9-7ffd-46f6-bc22-338e93d65d60",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-18 00:00:00+00",
+      "home": "AC Pisa 1909",
+      "away": "Hellas Verona FC",
+      "externalId": "2025-10-18:ac pisa 1909:hellas verona fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "1ea2d16b-657d-4163-bf3d-2cf1b98e3be5",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-19 00:00:00+00",
+      "home": "Atalanta BC",
+      "away": "SS Lazio",
+      "externalId": "2025-10-19:atalanta bc:ss lazio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "f10e4216-6bbe-4277-9136-7e0c53a3e4be",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-19 00:00:00+00",
+      "home": "Genoa CFC",
+      "away": "Parma Calcio 1913",
+      "externalId": "2025-10-19:genoa cfc:parma calcio 1913",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "b975cf22-6e4a-45b4-9f88-0279a0f0eb04",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-25 00:00:00+00",
+      "home": "Parma Calcio 1913",
+      "away": "Como 1907",
+      "externalId": "2025-10-25:parma calcio 1913:como 1907",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "86b28451-c65e-453f-b65e-4211a468594d",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-29 00:00:00+00",
+      "home": "Bologna FC 1909",
+      "away": "Torino FC",
+      "externalId": "2025-10-29:bologna fc 1909:torino fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "cd46f3af-1bdc-441a-8d28-8077be6b879b",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-10-30 00:00:00+00",
+      "home": "AC Pisa 1909",
+      "away": "SS Lazio",
+      "externalId": "2025-10-30:ac pisa 1909:ss lazio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "006b9ce1-eda4-401e-ae1a-71f230d81cd1",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-01 00:00:00+00",
+      "home": "SSC Napoli",
+      "away": "Como 1907",
+      "externalId": "2025-11-01:ssc napoli:como 1907",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "7b7363d5-97b6-4eb2-bb31-4ce806d2fccf",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-08 00:00:00+00",
+      "home": "US Lecce",
+      "away": "Hellas Verona FC",
+      "externalId": "2025-11-08:us lecce:hellas verona fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "b653e6e0-5327-4e9a-9fb5-280224607d7c",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-08 00:00:00+00",
+      "home": "Juventus FC",
+      "away": "Torino FC",
+      "externalId": "2025-11-08:juventus fc:torino fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "28e60b39-070e-4248-8375-f1ceed92a35d",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-11-08 00:00:00+00",
+      "home": "Como 1907",
+      "away": "Cagliari Calcio",
+      "externalId": "2025-11-08:como 1907:cagliari calcio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "dbbe56cb-0507-41f2-a382-760eca62d80f",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2025-12-20 00:00:00+00",
+      "home": "SS Lazio",
+      "away": "US Cremonese",
+      "externalId": "2025-12-20:ss lazio:us cremonese",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "d810022f-6fdd-4bba-bf6c-1ae7d2dc8987",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-14 00:00:00+00",
+      "home": "SSC Napoli",
+      "away": "Parma Calcio 1913",
+      "externalId": "2026-01-14:ssc napoli:parma calcio 1913",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "668a0594-beb1-457f-8da5-73c02d2ca28e",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-18 00:00:00+00",
+      "home": "Parma Calcio 1913",
+      "away": "Genoa CFC",
+      "externalId": "2026-01-18:parma calcio 1913:genoa cfc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "2989652f-046b-43ca-9b28-578044ee66fb",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-19 00:00:00+00",
+      "home": "US Cremonese",
+      "away": "Hellas Verona FC",
+      "externalId": "2026-01-19:us cremonese:hellas verona fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "27ea0840-bc9d-4d2f-9edb-a01ba2de248b",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-01-24 00:00:00+00",
+      "home": "US Lecce",
+      "away": "SS Lazio",
+      "externalId": "2026-01-24:us lecce:ss lazio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "5e52fd25-4637-4c34-b859-97275d28985a",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-01 00:00:00+00",
+      "home": "Como 1907",
+      "away": "Atalanta BC",
+      "externalId": "2026-02-01:como 1907:atalanta bc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "511ccedd-77ca-4662-a4ec-978cbae200e2",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-06 00:00:00+00",
+      "home": "Hellas Verona FC",
+      "away": "AC Pisa 1909",
+      "externalId": "2026-02-06:hellas verona fc:ac pisa 1909",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "9c5ce018-4fe9-42ed-a89f-0e8e35393347",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-15 00:00:00+00",
+      "home": "US Cremonese",
+      "away": "Genoa CFC",
+      "externalId": "2026-02-15:us cremonese:genoa cfc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "595988d0-cb2f-4c6c-b1bf-06c6d95d847b",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-02-21 00:00:00+00",
+      "home": "Cagliari Calcio",
+      "away": "SS Lazio",
+      "externalId": "2026-02-21:cagliari calcio:ss lazio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "ee66578b-f492-4935-8338-e6057bdadbe9",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-03-08 00:00:00+00",
+      "home": "ACF Fiorentina",
+      "away": "Parma Calcio 1913",
+      "externalId": "2026-03-08:acf fiorentina:parma calcio 1913",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "b56f2185-a74b-4608-b79e-b7ac78b6f9a1",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-06 00:00:00+00",
+      "home": "Udinese Calcio",
+      "away": "Como 1907",
+      "externalId": "2026-04-06:udinese calcio:como 1907",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "3604d552-0351-4281-a20d-08bca4142511",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-19 00:00:00+00",
+      "home": "US Cremonese",
+      "away": "Torino FC",
+      "externalId": "2026-04-19:us cremonese:torino fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "dc1cdcb7-efa2-468a-bf8b-dcfed6f2a014",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-25 00:00:00+00",
+      "home": "Hellas Verona FC",
+      "away": "US Lecce",
+      "externalId": "2026-04-25:hellas verona fc:us lecce",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "82810f9b-14c6-4cc7-b6db-d1dcc151395f",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-26 00:00:00+00",
+      "home": "AC Milan",
+      "away": "Juventus FC",
+      "externalId": "2026-04-26:ac milan:juventus fc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "df774b58-c9af-435f-8f15-4ba08e58929b",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-04-26 00:00:00+00",
+      "home": "ACF Fiorentina",
+      "away": "US Sassuolo Calcio",
+      "externalId": "2026-04-26:acf fiorentina:us sassuolo calcio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "6afcb8d8-f711-4994-ab4d-d2f983e1c767",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-02 00:00:00+00",
+      "home": "Atalanta BC",
+      "away": "Genoa CFC",
+      "externalId": "2026-05-02:atalanta bc:genoa cfc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "28b002ed-c93a-44de-b285-a0af42afc7b1",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-02 00:00:00+00",
+      "home": "Como 1907",
+      "away": "SSC Napoli",
+      "externalId": "2026-05-02:como 1907:ssc napoli",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "60da94f6-63f2-44f8-ae7d-1220690842c4",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-03 00:00:00+00",
+      "home": "Bologna FC 1909",
+      "away": "Cagliari Calcio",
+      "externalId": "2026-05-03:bologna fc 1909:cagliari calcio",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    },
+    {
+      "matchId": "649bebbc-3efd-4bba-b148-ce013b0b543c",
+      "competition": "Serie A",
+      "competitionSlug": "serie-a",
+      "competitionSeason": "Serie A 2025-26",
+      "status": "scheduled",
+      "kickoffAt": "2026-05-10 00:00:00+00",
+      "home": "ACF Fiorentina",
+      "away": "Genoa CFC",
+      "externalId": "2026-05-10:acf fiorentina:genoa cfc",
+      "scoreRowExists": true,
+      "storedFt": {
+        "home": null,
+        "away": null
+      },
+      "sourceScorePresent": false,
+      "sourceStatus": "scheduled_or_unspecified",
+      "sourceFile": "2025-26_it.1.json",
+      "rootCause": "source_coverage_no_ft"
+    }
+  ],
+  "proposal": {
+    "authorized": false,
+    "doNotConvertToZeroZero": true,
+    "action": "Separately approved result reconciliation if a verified source later supplies FT scores."
+  }
+}

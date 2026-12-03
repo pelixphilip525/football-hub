@@ -1,0 +1,155 @@
+{
+  "phase": "6.4b",
+  "kickoffRepairAuthorized": false,
+  "candidateCount": 380,
+  "productionCorrectionApplied": false,
+  "frontendDisplayContract": {
+    "isoDate": "2024-08-16",
+    "showTime": false,
+    "confirmedTime": false,
+    "reason": "exact_midnight_utc_unconfirmed"
+  },
+  "candidates": [
+    {
+      "id": "956ccaec-ed7f-4efb-8c0b-4d83300fd537",
+      "kickoffAt": "2024-08-16 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-16:manchester united fc:fulham fc",
+      "hasFt": true
+    },
+    {
+      "id": "12a9900e-2b9e-4b73-856f-f1720240da19",
+      "kickoffAt": "2024-08-17 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-17:ipswich town fc:liverpool fc",
+      "hasFt": true
+    },
+    {
+      "id": "42864410-1e01-4eaf-bd29-5995b22a3b63",
+      "kickoffAt": "2024-08-17 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-17:arsenal fc:wolverhampton wanderers fc",
+      "hasFt": true
+    },
+    {
+      "id": "0bc9c911-12c9-438b-9aed-977d35716c62",
+      "kickoffAt": "2024-08-17 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-17:everton fc:brighton hove albion fc",
+      "hasFt": true
+    },
+    {
+      "id": "fdb59c9f-674f-4c13-800b-6d2002ee3fed",
+      "kickoffAt": "2024-08-17 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-17:newcastle united fc:southampton fc",
+      "hasFt": true
+    },
+    {
+      "id": "1c890e6c-9ed5-41e4-989b-f0ec8427e1c2",
+      "kickoffAt": "2024-08-17 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-17:nottingham forest fc:afc bournemouth",
+      "hasFt": true
+    },
+    {
+      "id": "81c4d8d3-9269-48fd-96a6-9ea8392474d5",
+      "kickoffAt": "2024-08-17 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-17:west ham united fc:aston villa fc",
+      "hasFt": true
+    },
+    {
+      "id": "92875a51-22b1-4d33-8525-467f300cc7a0",
+      "kickoffAt": "2024-08-18 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-18:brentford fc:crystal palace fc",
+      "hasFt": true
+    },
+    {
+      "id": "cae7d361-9599-4872-aa41-31fa5215c987",
+      "kickoffAt": "2024-08-18 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-18:chelsea fc:manchester city fc",
+      "hasFt": true
+    },
+    {
+      "id": "b1861408-5763-4785-877c-b5803968bd34",
+      "kickoffAt": "2024-08-19 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-19:leicester city fc:tottenham hotspur fc",
+      "hasFt": true
+    },
+    {
+      "id": "f255bb76-633e-4038-9e52-14d873dbbe6f",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:brighton hove albion fc:manchester united fc",
+      "hasFt": true
+    },
+    {
+      "id": "bfa42cf0-3f5d-482e-9250-cf3a87453269",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:crystal palace fc:west ham united fc",
+      "hasFt": true
+    },
+    {
+      "id": "9ce0860b-6ee4-4fe7-98cb-33b0f944478c",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:fulham fc:leicester city fc",
+      "hasFt": true
+    },
+    {
+      "id": "0909ee68-d36b-4197-b8b7-a149d4e897d9",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:manchester city fc:ipswich town fc",
+      "hasFt": true
+    },
+    {
+      "id": "06ebd5f2-9a19-4ee1-9cc6-016585fff212",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:southampton fc:nottingham forest fc",
+      "hasFt": true
+    },
+    {
+      "id": "137b8221-eb3c-48d5-a6ec-7644ab1a9168",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:tottenham hotspur fc:everton fc",
+      "hasFt": true
+    },
+    {
+      "id": "9c49af9a-cb13-407d-8e92-5b71c75350e8",
+      "kickoffAt": "2024-08-24 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-24:aston villa fc:arsenal fc",
+      "hasFt": true
+    },
+    {
+      "id": "5de8ab9e-30b0-4102-b2f1-08554f9a455c",
+      "kickoffAt": "2024-08-25 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-25:afc bournemouth:newcastle united fc",
+      "hasFt": true
+    },
+    {
+      "id": "36602f75-f377-49d9-ae6b-f4e0fa5f20e5",
+      "kickoffAt": "2024-08-25 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-25:wolverhampton wanderers fc:chelsea fc",
+      "hasFt": true
+    },
+    {
+      "id": "29e848d6-6b12-42bc-8f45-73eb502bbe61",
+      "kickoffAt": "2024-08-25 00:00:00+00",
+      "precision": "exact",
+      "externalId": "2024-08-25:liverpool fc:brentford fc",
+      "hasFt": true
+    }
+  ],
+  "note": "Read-only audit. Dedicated token absent or not used; deferred. Do not assume every midnight timestamp is invalid outside this OF date-only set."
+}

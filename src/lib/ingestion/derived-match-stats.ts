@@ -80,7 +80,8 @@ export type CalculatedTableWarning =
   | "possible_points_deductions_not_applied"
   | "awarded_matches_use_recorded_ft_score"
   | "incomplete_season_coverage"
-  | "competition_specific_tiebreakers_not_applied";
+  | "competition_specific_tiebreakers_not_applied"
+  | "split_stage_rules_not_applied";
 
 export const CALCULATED_TABLE_WARNINGS: CalculatedTableWarning[] = [
   "not_official_standings",
@@ -88,6 +89,7 @@ export const CALCULATED_TABLE_WARNINGS: CalculatedTableWarning[] = [
   "awarded_matches_use_recorded_ft_score",
   "incomplete_season_coverage",
   "competition_specific_tiebreakers_not_applied",
+  "split_stage_rules_not_applied",
 ];
 
 /** Last N finished full-time results for a team. Read-only; not persisted. */
@@ -139,4 +141,17 @@ where m.status in ('finished', 'awarded')
     or (m.home_team_id = $2::uuid and m.away_team_id = $1::uuid)
   )
 order by m.kickoff_at desc nulls last
+`;
+
+/** Season-level completed-result summary. Not official standings. */
+export const DERIVED_SEASON_SUMMARY_SQL = `
+select
+  m.competition_season_id,
+  count(*)::int as matches_with_ft,
+  count(*) filter (where m.status in ('finished', 'awarded'))::int as finished_status,
+  count(*) filter (where s.home_score_ft is null or s.away_score_ft is null)::int as missing_ft
+from matches.matches m
+join matches.match_scores s on s.match_id = m.id
+where ($1::uuid is null or m.competition_season_id = $1::uuid)
+group by m.competition_season_id
 `;

@@ -1,0 +1,14 @@
+{
+  "newDumpCreated": true,
+  "uploaded": true,
+  "objectKey": "postgres/2026-12-02/phase64b-secondary-history.dump",
+  "checksumSha256": "38144d7a082be6c67361282b219b45c23a52f217e042ccbd97e6058871c5b845",
+  "localSha256": "38144d7a082be6c67361282b219b45c23a52f217e042ccbd97e6058871c5b845",
+  "byteSize": 6810668,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "38144d7a082be6c67361282b219b45c23a52f217e042ccbd97e6058871c5b845"
+  },
+  "backupRecoverable": false,
+  "restoreStatus": "pending_isolated_restore"
+}

@@ -64,6 +64,14 @@ Verify license and modification rights before download. Store checksums, dimensi
 - Do not equate current PL 2026/27 participants with 2024/25 historical participants
 - Secondary league availability must stay honest: FD cache confirms PPL+DED only
 
+## Phase 6.4B quality notes
+
+- 134 Big-5 2025–26 matches remain scheduled with null FT because OpenFootball payloads have no score.
+- 380 PL 2024/25 exact-midnight labels audited and deferred (no kickoff repair token).
+- Frontend must not show midnight/`date` as a confirmed kickoff (`formatMatchKickoff`).
+- OF `round` fields on match objects were not persisted in this import (extractor initially used `rounds[]` only); fixtures were still keyed by date so split-stage pairs did not collapse.
+- Calculated tables are not official standings; split-stage points rules are not applied.
+
 ## Phase 6.4A quality notes
 
 - Production identities preserved: 951 players, 68 coaches, 380 PL 2024/25 match UUIDs and FT scores.

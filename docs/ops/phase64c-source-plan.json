@@ -1,0 +1,36 @@
+{
+  "phase": "6.4c-prep",
+  "execute": false,
+  "targets": [
+    {
+      "competition": "Brasileirão Série A",
+      "canonicalSlug": "campeonato-brasileiro-s-rie-a",
+      "calendar": "calendar year (e.g. 2021, not 2021-22)",
+      "openFootballCandidates": ["br.1.json in year folders such as 2021/, 2022/ — verify at pinned revision; do not assume European split-year paths"],
+      "footballData": "BSA listed on FD free competition list in prior smoke; historical depth unverified",
+      "apiFootball": "free historical seasons observed 2022–2024 only; do not use per-fixture AF for a full season",
+      "risks": ["year vs split-year folder names", "club identity across accents", "storage growth similar to ~380 matches/season"]
+    },
+    {
+      "competition": "Saudi Pro League",
+      "canonicalSlug": "pro-league",
+      "countryIso2": "SA",
+      "calendar": "cross-calendar European-style seasons (2024/25) plus AF season years",
+      "identity": "AF 307 resolved; archived saudi-pro-league duplicate preserved; do not confuse with Belgian Pro League",
+      "openFootball": "verify sa.1.json or equivalent; may be absent",
+      "footballData": "not on verified FD free list",
+      "apiFootball": "restricted; do not bulk-fixture scrape",
+      "risks": ["competition identity 307", "18-club 2024 participation already present", "Al Hilal/Al Ahli UUID preservation"]
+    }
+  ],
+  "preferredSources": ["OpenFootball CC0 pinned revision", "Football-Data.org competition match lists where verified"],
+  "forbidden": ["new paid providers", "restricted website scraping", "Phase 6.4C production import in this phase"],
+  "requestEstimate": "1 git tree + up to ~10 season files if present; remain under a new 6.4C budget, do not reuse leftover 6.4B budget automatically",
+  "storageEstimateNotMeasurement": "If ~380 matches × 5 Brazilian seasons ≈ 1900 matches, SQL growth likely well under 10 MiB based on 6.4B ~2.2 KiB/match observed (12.1 MiB / 5599)",
+  "requiredApprovals": [
+    "OWNER_PHASE64C_API_APPROVAL_TOKEN",
+    "OWNER_PHASE64C_IMPORT_APPROVAL_TOKEN",
+    "OWNER_BACKUP_DUMP_APPROVAL=YES",
+    "OWNER_BACKUP_UPLOAD_APPROVAL=YES"
+  ]
+}

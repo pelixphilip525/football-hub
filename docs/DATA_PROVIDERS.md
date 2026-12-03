@@ -32,7 +32,7 @@ Statuses: supported / unsupported / restricted / unknown / temporarily_unavailab
 - **Phase 6.3B:** AF `/players/squads` and `/coachs` **permitted** for probed EU clubs (Arsenal team 42+) and Al-Nassr 2939; squads omit DOB/nationality. Football-Data.org `/teams/{id}` preferred but **daily SqlStore quota exhausted** (10/10 shared group) during 6.3B — fell back to AF without credential rotation. Name-verified AF club external IDs written for the seven imported clubs.
 - **Phase 6.3C.1–C.2:** FD 10/10 exhaustion root-caused as **internal** `defaultDailyLimit=10` (not verified provider daily). In-repo FD free-tier signal remains ~10/**min**. Under `OWNER_PHASE63C1_QUOTA_CONFIG_OK`, internal daily safety budget raised to **100** (minute limit 10 retained; counters preserved). AF free `/players?team&season` observed as ~20 players with `paging.total=1` — incomplete vs full squads.  
 - **Phase 6.3C.4C:** AF 2025 still restricted; AF daily quota blocked Newcastle/Sevilla `/players` after Tottenham. Retained FD squads supplied DOB/nationality without extra HTTP. Historical match sources: `docs/ops/phase64-historical-source-plan.json`.
-- **Phase 6.4A-R2:** Retrieved 25 OpenFootball `football.json` season payloads at commit `e6744429ee395bc86f247348c6184bb08d4eb361` (CC0-1.0). 2026-27 excluded. Cumulative HTTP 33/40 (7 discovery + 26 retrieval). No FD/AF historical match HTTP. StatsBomb inventory-only. 
+- **Phase 6.4B:** Pinned-tree discovery of `nl.1`/`pt.1`/`at.1`/`be.1`/`sco.1`/`tr.1` at the same CC0 revision. 21 files retrieved; BE/SCO/TR absent before 2024–25 (recorded gaps, not retried). 1+21 HTTP; remaining 18 of 40. No FD/AF historical match HTTP. 
 
 
 See `provider-capabilities.ts` for the full matrix.

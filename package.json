@@ -75,7 +75,11 @@
     "db:phase64a-capacity": "npx tsx scripts/phase64a-capacity.ts",
     "db:phase64a-pl-replay": "npx tsx scripts/phase64a-pl-replay.ts",
     "db:phase64a-retrieve": "npx tsx scripts/phase64a-retrieve-datasets.ts",
-    "db:phase64a-historical-import": "npx tsx scripts/phase64a-historical-import.ts"
+    "db:phase64a-historical-import": "npx tsx scripts/phase64a-historical-import.ts",
+    "db:phase64b-restore-verify": "npx tsx scripts/phase64b-restore-verify.ts",
+    "db:phase64b-preflight": "npx tsx scripts/phase64b-preflight.ts",
+    "db:phase64b-retrieve": "npx tsx scripts/phase64b-retrieve.ts",
+    "db:phase64b-import": "npx tsx scripts/phase64b-import.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",

@@ -1,0 +1,92 @@
+{
+  "phase": "6.4b",
+  "ownerPlan": {
+    "plan": "Free",
+    "storageBytes": 1073741824,
+    "computeHours": 100,
+    "branches": 10,
+    "priorDisplayedComputeHours": 3.23,
+    "priorDisplayedComputeNote": "historical snapshot, not necessarily current"
+  },
+  "primarySqlBytes": 38879232,
+  "testSqlBytes": 21135360,
+  "restoreInventory": {
+    "hostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "databases": [
+      {
+        "name": "football_hub_phase611_restore",
+        "sqlBytes": 14155776
+      },
+      {
+        "name": "football_hub_phase62_restore",
+        "sqlBytes": 14532608
+      },
+      {
+        "name": "football_hub_phase63b_restore",
+        "sqlBytes": 15286272
+      },
+      {
+        "name": "football_hub_phase63c2_restore",
+        "sqlBytes": 10600448
+      },
+      {
+        "name": "football_hub_phase63c3a_restore",
+        "sqlBytes": 15392768
+      },
+      {
+        "name": "football_hub_phase63c3b_restore",
+        "sqlBytes": 16089088
+      },
+      {
+        "name": "football_hub_phase63c3b_restore_b",
+        "sqlBytes": 16769024
+      },
+      {
+        "name": "football_hub_phase63c4a_restore",
+        "sqlBytes": 16793600
+      },
+      {
+        "name": "football_hub_phase63c4b_restore",
+        "sqlBytes": 16777216
+      },
+      {
+        "name": "football_hub_phase63c4c_restore",
+        "sqlBytes": 14475264
+      },
+      {
+        "name": "football_hub_phase64a_restore",
+        "sqlBytes": 12279808
+      },
+      {
+        "name": "football_hub_phase64a_restore_b",
+        "sqlBytes": 16949248
+      },
+      {
+        "name": "football_hub_restore_verify",
+        "sqlBytes": 11829248
+      },
+      {
+        "name": "neondb",
+        "sqlBytes": 12328960
+      },
+      {
+        "name": "postgres",
+        "sqlBytes": 8232960
+      }
+    ],
+    "sqlBytesSum": 212492288
+  },
+  "estimatedNewRestoreSqlBytes": 38879232,
+  "projectedImportGrowthBytes": 31457280,
+  "sqlInventoryIsNotBillableStorage": true,
+  "consoleProductionStorageMbNotProjectWide": 42.28,
+  "branchExpiration": {
+    "production": "never",
+    "test": "approximately 13 days from 2026-12-02 screenshots",
+    "restore": "approximately 14 days from 2026-12-02 screenshots"
+  },
+  "gateF": {
+    "ok": true,
+    "rationale": "Primary SQL ~37 MiB plus 30 MiB authorized growth and a ~39 MiB isolated restore remain well under the owner-verified 1 GB project storage even if SQL were fully billable. Child-branch Console storage still undisplayed. Combined displayed compute 3.23/100 is historical."
+  }
+}

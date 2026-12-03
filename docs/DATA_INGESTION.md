@@ -170,4 +170,4 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 
 ## Phase 6.3C.4C
 
-Initial 30-club player collection **closed**. Historical path: `bulkPersistMatches`. Phase **6.4A-R2** imported 25 CC0 OpenFootball season files (revision `e6744429`) after Gates A–G: 8528 inserts + 380 unchanged PL 2024/25. New rows use `kickoff_precision=date`. Existing 380 exact+midnight labels were not rewritten. Derived match statistics remain read-only (`DERIVED_MATCH_STATS_SQL`, form, H2H) and are not official standings.
+Initial 30-club player collection **closed**. Historical path: `bulkPersistMatches`. Phase **6.4B** added 5599 secondary-league matches (NL/PT/AT 2021–26; BE/SCO/TR 2024–26 where files exist). Missing FT scores stay null. Kickoff display contract: `src/lib/football/kickoff-display.ts`. Derived stats remain unofficial (`split_stage_rules_not_applied`).

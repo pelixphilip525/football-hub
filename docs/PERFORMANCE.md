@@ -133,6 +133,7 @@ Round-trip heavy (registry + domain per entity via Neon). Not a production SLA.
 - Retained-FD biography persist on production: ~16–27 player updates/s (chunk 100, 4 SQL round trips per club). Not comparable to bulk500 insert benchmarks (update-in-place vs insert).
 - `bulkPersistMatches` TEST (6.4A-R): n=100 ~20.3 matches/s (9 SQL round trips); n=500 ~22.3/s (30); n=1000 ~46.2/s (37). Per-entity persistCanonical ~0.4 matches/s. Objective ≥5 matches/s met on bulk path.
 - Production historical persist (6.4A-R2): ~38.2 inserted matches/s over 223.5s persist time (8528 inserts). Not a production SLA; Neon RTT and season size vary. End-to-end first persist wall ~353s before post-import integrity/backup.
+- Phase 6.4B secondary persist: ~26.7 inserted matches/s over 210.1s persist time (5599 inserts, 609 SQL round trips). End-to-end ~459s including backup. Not a production SLA.
 
 ### Phase 6.1 production import duration
 

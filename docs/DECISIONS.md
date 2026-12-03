@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-042 — Phase 6.4B secondary history; kickoff repair is a dedicated token
+
+- **Date:** 2026-12-02
+- **Status:** Accepted
+- **Decision:** Restore-verify `phase64a-historical.dump` into `football_hub_phase64a_historical_restore` before secondary imports. Import OpenFootball nl.1/pt.1/at.1/be.1/sco.1/tr.1 only where the pinned tree contains the file. Do not infer kickoff-precision repair from 6.4B import approval. Do not convert missing FT scores to 0–0. Display midnight/`date` kickoffs without a confirmed time (`formatMatchKickoff`).
+- **Consequences:** 5599 secondary matches imported; 134 Big-5 2025–26 score gaps remain source coverage; 380 PL midnight labels deferred; 6.4B dump not recoverable until isolated restore.
+
 ## ADR-041 — Phase 6.4A-R2 historical import under owner Free Plan evidence
 
 - **Date:** 2026-12-02
