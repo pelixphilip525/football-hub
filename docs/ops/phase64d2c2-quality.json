@@ -9,13 +9,20 @@
   "npmTest": {
     "files": 41,
     "tests": 279,
+    "firstSerialRun": {
+      "exitCode": 1,
+      "passed": 277,
+      "failed": 2,
+      "cause": "Two live TEST tests timed out during a cold connection. No assertion failed. The rollback test had its own 60 second limit; the enrichment test reached the 120 second project limit."
+    },
     "passed": 279,
     "failed": 0,
     "exitCode": 0,
     "unitParallel": true,
     "integrationSerial": true,
     "integrationTimeoutMs": 120000,
-    "transientRetry": "one extra attempt for CONNECT_TIMEOUT, fetch failed, and TLS handshake disconnect only"
+    "transientRetry": "one extra attempt for CONNECT_TIMEOUT, fetch failed, and TLS handshake disconnect only",
+    "note": "The green 279 count is the post-import suite. The first serial run is recorded above and was not green."
   },
   "postImport": {
     "lint": true,

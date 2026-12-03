@@ -21,7 +21,7 @@ Last updated: 2026-12-03
 | Counts | 17,787 matches, 17,052 regulation scores, 735 still missing a regulation score, 404 clubs, 66 national teams and profiles, 18 competitions (17 active), 78 competition seasons, 16 core seasons, 1,480 participants, 44 extra-time rows, 36 shootouts, 951 players, 68 coaches, 78 tables. |
 | Capacity | December 3 Console readings: Free plan, $0, 1 GB allowance, 100 compute hours, 10 branch allowance, 3 branches, 5.60 displayed CU-hours. Estimated remaining compute is 94.40 hours if those readings cover the current period. Project-wide billable storage and the billing period were not shown. Pre-import inventory 483,950,592. Projected 489,734,144. Stressed reserve 265,398,784. |
 | Backup | `postgres/2026-12-03/phase64d2c2-copa-america-history.dump`, SHA-256 `cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a`, 8,187,307 bytes. Local and downloaded hashes match. `backupRecoverable` stays false. |
-| Quality | The first full run had 12 live Neon/R2 failures. After serial integration tests and one classified connection retry, both the pre-import and post-import suites passed: 41 files, 279 tests, plus lint, typecheck, build, `db:verify`, and `db:check-generate`. |
+| Quality | The parallel run had 12 live Neon/R2 failures. The first serial run then timed out 2 live TEST tests and passed 277. The post-import suite passed all 279, plus lint, typecheck, build, `db:verify`, and `db:check-generate`. |
 | Next | A later phase must restore this dump into an isolated database before it can be called recoverable. No further competition import is authorized here. |
 
 ## Phase 6.4D.2C.1-R summary

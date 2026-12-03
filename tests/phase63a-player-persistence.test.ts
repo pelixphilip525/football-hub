@@ -169,5 +169,5 @@ describe("phase 6.3a player/coach persistence (TEST)", () => {
     } finally {
       await test.end();
     }
-  }, 60_000);
+  }, 120_000);
 });
