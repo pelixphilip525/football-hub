@@ -1,6 +1,6 @@
 {
-  "phase": "6.4d.2c.2",
-  "passed": false,
+  "phase": "6.4d.2c.2-r",
+  "passed": true,
   "lint": true,
   "typecheck": true,
   "build": true,
@@ -8,11 +8,21 @@
   "dbCheckGenerate": true,
   "npmTest": {
     "files": 41,
+    "tests": 279,
+    "passed": 279,
+    "failed": 0,
+    "exitCode": 0,
+    "unitParallel": true,
+    "integrationSerial": true,
+    "integrationTimeoutMs": 120000,
+    "transientRetry": "one extra attempt for CONNECT_TIMEOUT, fetch failed, and TLS handshake disconnect only"
+  },
+  "previousRun": {
+    "passed": false,
+    "files": 41,
     "tests": 276,
-    "latestExitCode": 1,
     "latestPassed": 264,
     "latestFailed": 12,
-    "copaTestsPassed": true,
-    "cause": "Parallel live Neon and R2 tests timed out or lost connections. Isolated reruns of the first two failures passed. No Copa América assertion failed."
+    "cause": "Parallel live Neon and R2 tests timed out at 30 seconds or lost connections. No Copa América assertion failed."
   }
 }

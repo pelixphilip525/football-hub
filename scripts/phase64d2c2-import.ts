@@ -562,11 +562,12 @@ async function main() {
       }
       const scores = await target.sql<{ regulation: number; extra_time: number; shootouts: number }[]>`
         select
-          count(*) filter (where s.home_score_ft is not null)::int as regulation,
-          count(*) filter (where s.home_score_et is not null)::int as extra_time,
-          count(*) filter (where s.home_score_pen is not null)::int as shootouts
+          count(distinct s.match_id) filter (where s.home_score_ft is not null)::int as regulation,
+          count(distinct s.match_id) filter (where s.home_score_et is not null)::int as extra_time,
+          count(distinct s.match_id) filter (where s.home_score_pen is not null)::int as shootouts
         from ingestion.external_entity_ids e
-        join matches.match_scores s on s.match_id = e.canonical_entity_id
+        join ingestion.source_provenance p on p.canonical_entity_id = e.canonical_entity_id and p.record_kind = 'match'
+        join matches.match_scores s on s.match_id = p.record_id::uuid
         where e.provider_code = ${PROVIDER}
           and e.external_id like ${`${PROVIDER}:${COMPETITION.slug}:${item.spec.edition}:%`}
       `;

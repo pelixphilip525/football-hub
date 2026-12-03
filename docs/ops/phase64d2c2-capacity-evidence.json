@@ -1,6 +1,6 @@
 {
   "phase": "6.4d.2c.2",
-  "at": "2026-12-03T12:37:35.869Z",
+  "at": "2026-12-03T13:04:16.561Z",
   "approvals": {
     "api": "OWNER_PHASE64D2C2_API_OK",
     "import": "OWNER_PHASE64D2C2_IMPORT_OK",
@@ -31,7 +31,7 @@
       "coaches": "2b0dfb0a63b6ad60c41d336e4d0ded932c380b665499bc0407cc0ab364ac2e2a"
     }
   },
-  "inventoryBytes": 483827712,
+  "inventoryBytes": 483950592,
   "projection": {
     "projectedBytes": 489734144,
     "stressedBytes": 734601216,
@@ -42,8 +42,25 @@
     "accepted": true
   },
   "remainingPrimaryBytes": 3145728,
-  "consumedTestBytes": 385024,
-  "remainingTestBytes": 2760704,
+  "consumedTestBytes": 507904,
+  "remainingTestBytes": 2637824,
+  "rehearsal": {
+    "ok": true,
+    "retained2021": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4",
+    "retrieved2024": "fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc",
+    "counts": {
+      "fixtures_2021": 28,
+      "fixtures_2024": 32,
+      "regulation_2021": 28,
+      "regulation_2024": 32,
+      "extra_time_2021": 0,
+      "extra_time_2024": 1,
+      "shootouts_2021": 3,
+      "shootouts_2024": 4,
+      "new_codes": 4,
+      "checkpoints": 2
+    }
+  },
   "formula": "projected = current inventory + remaining primary allowance + remaining TEST allowance; consumed TEST growth is not added again; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
   "sqlIsNotBillableStorage": true,
   "console": {
