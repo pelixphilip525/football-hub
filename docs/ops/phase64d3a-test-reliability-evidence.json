@@ -1,0 +1,52 @@
+{
+  "phase": "6.4d.3a",
+  "productionFootballWrites": 0,
+  "history": [
+    {
+      "label": "original full suite",
+      "passed": 264,
+      "failed": 12,
+      "tests": 276,
+      "cause": "Live Neon and R2 files ran in parallel with a 30 second Vitest timeout. postgres.js connect_timeout is 60 seconds, so a cold connection was aborted before the client finished connecting. The failing tests were not the same set on every run."
+    },
+    {
+      "label": "post-import full suite",
+      "passed": 279,
+      "failed": 0,
+      "tests": 279,
+      "cause": "Serial integration project, 120 second project timeout, and a warm database."
+    },
+    {
+      "label": "later full suite",
+      "passed": 277,
+      "failed": 2,
+      "tests": 279,
+      "failures": [
+        {
+          "test": "phase 6.3a batch player insert rolls back on failure",
+          "elapsedMs": 60005,
+          "limitMs": 60000,
+          "class": "test_timeout",
+          "cause": "That test carried its own 60 second limit. The previous test in the same file took 92 seconds on a cold connection. No assertion failed."
+        },
+        {
+          "test": "phase 6.3c.4a TEST enrichment and position repair",
+          "elapsedMs": 120014,
+          "limitMs": 120000,
+          "class": "test_timeout",
+          "cause": "The live query did not return before the 120 second project timeout. A later isolated rerun finished in 14.5 seconds. This was not the same 60 second limit."
+        }
+      ]
+    }
+  ],
+  "notOneRootCause": true,
+  "changes": [
+    "Live database and R2 files stay in one fork. Unit tests stay parallel.",
+    "The rollback test timeout is 120 seconds, the same as the other live tests.",
+    "A read-only SELECT 1 on the explicit TEST direct URL runs before each live file. It may retry once. It does not open production.",
+    "SQL writes, transactions, and begin() are not retried.",
+    "fetch retries only a GET that fails with CONNECT_TIMEOUT, fetch failed, or a TLS handshake disconnect."
+  ],
+  "notRetried": ["authentication", "permission", "assertion", "schema mismatch", "invalid data", "deterministic application error", "write", "transaction"],
+  "fullSuiteThisPhase": "pending"
+}

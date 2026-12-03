@@ -1,0 +1,73 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:38:40.224Z",
+  "ok": true,
+  "database": "football_hub_phase64d2c2_copa_america_restore",
+  "endpoint": "ep-tiny-waterfall-bin0r4v4",
+  "branch": "phase53-restore-verify",
+  "created": true,
+  "backupObject": "postgres/2026-12-03/phase64d2c2-copa-america-history.dump",
+  "checksumSha256": "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a",
+  "byteSize": 8187307,
+  "privateBucket": true,
+  "backupRecoverable": true,
+  "restoreSqlBytes": 51331072,
+  "counts": {
+    "application_tables": 78,
+    "foreign_keys": 114,
+    "matches": 17787,
+    "scored": 17052,
+    "without_regulation": 735,
+    "extra_time": 44,
+    "shootouts": 36,
+    "clubs": 404,
+    "club_profiles": 404,
+    "national_teams": 66,
+    "national_profiles": 66,
+    "competition_seasons": 78,
+    "participants": 1480,
+    "players": 951,
+    "coaches": 68,
+    "mappings": 19807,
+    "provenance": 20015,
+    "duplicate_mappings": 0,
+    "orphan_match_teams": 0,
+    "database_bytes": "51331072"
+  },
+  "copa": {
+    "fixtures_2021": 28,
+    "fixtures_2024": 32,
+    "direct_shootouts": 7,
+    "champions_league": 503,
+    "international": 345
+  },
+  "final2024": {
+    "home_score_ft": 0,
+    "away_score_ft": 0,
+    "home_score_et": 1,
+    "away_score_et": 0,
+    "home_score_pen": null,
+    "away_score_pen": null,
+    "round_name": "Final"
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ],
+  "checkpoints": [
+    {
+      "workload": "phase64d2c2_copa_america_2021",
+      "status": "completed"
+    },
+    {
+      "workload": "phase64d2c2_copa_america_2024",
+      "status": "completed"
+    }
+  ],
+  "primaryAfter": {
+    "matches": 17787,
+    "sqlBytes": 58662912,
+    "digestMatchesPreflight": true,
+    "preflightSqlBytes": 58662912
+  }
+}

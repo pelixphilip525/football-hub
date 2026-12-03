@@ -1,0 +1,113 @@
+{
+  "phase": "6.4d.3b-plan",
+  "execute": false,
+  "ownerApproval": "not_granted",
+  "productionFootballWrites": 0,
+  "proposedLimits": {
+    "maxNewMatches": 0,
+    "maxNewCompetitions": 0,
+    "reason": "No candidate edition is verified_complete with resolved club identities. The suggested 2,000-match batch is not proposed."
+  },
+  "datasetsApprovedForImport": [],
+  "rankedGaps": [
+    {
+      "path": "2000/clubworldcup.txt",
+      "classification": "verified_partial",
+      "fixtures": 14
+    },
+    {
+      "path": "2005/clubworldcup.txt",
+      "classification": "verified_partial",
+      "fixtures": 7
+    },
+    {
+      "path": "2006/clubworldcup.txt",
+      "classification": "verified_partial",
+      "fixtures": 7
+    },
+    {
+      "path": "2007/clubworldcup.txt",
+      "classification": "verified_partial",
+      "fixtures": 7
+    },
+    {
+      "path": "copa-libertadores/2012_copal.txt",
+      "classification": "verified_partial",
+      "fixtures": 138
+    },
+    {
+      "path": "copa-libertadores/2012_copas.txt",
+      "classification": "verified_partial",
+      "fixtures": 92
+    },
+    {
+      "path": "copa-libertadores/2013_copal.txt",
+      "classification": "verified_partial",
+      "fixtures": 138
+    },
+    {
+      "path": "copa-libertadores/2013_copas.txt",
+      "classification": "verified_partial",
+      "fixtures": 92
+    },
+    {
+      "path": null,
+      "classification": "unavailable",
+      "fixtures": null
+    },
+    {
+      "path": "2025/copa.l.json",
+      "classification": "verified_partial",
+      "fixtures": 155
+    },
+    {
+      "path": "2025",
+      "classification": "unavailable",
+      "fixtures": null
+    },
+    {
+      "path": "copa-libertadores/2025_copas.txt",
+      "classification": "blocked",
+      "fixtures": 60
+    },
+    {
+      "path": "copa-libertadores/2025_copal.txt",
+      "classification": "verified_partial",
+      "fixtures": 155
+    },
+    {
+      "path": "copa-sudamericana",
+      "classification": "unavailable",
+      "fixtures": null
+    },
+    {
+      "path": "2025/clubworldcup.txt",
+      "classification": "verified_partial",
+      "fixtures": 64
+    },
+    {
+      "path": "sudamericana",
+      "classification": "unavailable",
+      "fixtures": null
+    }
+  ],
+  "requestBudget": {
+    "discovery": 15,
+    "retrieval": 12,
+    "failed": 2,
+    "retries": 0,
+    "quotaBlocked": 0,
+    "total": 29,
+    "remaining": 11
+  },
+  "backupStrategy": "A production import, when later approved, needs its own dump and a separate isolated restore before that dump is recoverable.",
+  "gates": [
+    "fresh baseline",
+    "verified license",
+    "verified_complete or explicitly accepted partial coverage",
+    "resolved club identities",
+    "score semantics",
+    "capacity",
+    "green quality suite"
+  ]
+}

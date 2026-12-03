@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-053 — Phase 6.4D.3A verifies the Copa América dump and does not import club competitions
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require `OWNER_PHASE64D3A_API_OK` and `OWNER_PHASE64D3A_RESTORE_OK`. Reject 6.4D.2C.2 tokens. Restore only `phase64d2c2-copa-america-history.dump` into empty `football_hub_phase64d2c2_copa_america_restore` when the full-inventory 1.5× projection, including 5 MiB of TEST growth and a 75 MiB restore ceiling, fits under 1 decimal GB. Reuse the December 3 Console readings as same-day evidence, not as a live measurement. Do not retry a database write or transaction after a dropped connection. Do not import Europa League, Conference League, Libertadores, Sudamericana, Club World Cup, King's Cup, Super Cup, or AFC Champions League Elite in this phase.
+- **Consequences:** The Copa América dump is recoverable. Production stays at 17,787 matches. Candidate club files that are licensed CC0 remain partial because club identities are unresolved. No production import batch is proposed.
+
 ## ADR-052 — Phase 6.4D.2C.2-R accepts the December 3 Console readings and imports Copa América
 
 - **Date:** 2026-12-03

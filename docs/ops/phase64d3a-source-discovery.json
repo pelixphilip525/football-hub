@@ -11,13 +11,13 @@
   },
   "retainedPlanRequests": 0,
   "requests": {
-    "discovery": 12,
-    "retrieval": 9,
-    "failed": 0,
+    "discovery": 15,
+    "retrieval": 12,
+    "failed": 2,
     "retries": 0,
     "quotaBlocked": 0,
-    "total": 21,
-    "remaining": 19
+    "total": 29,
+    "remaining": 11
   },
   "requestLog": [
     {
@@ -124,6 +124,46 @@
       "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025/copa.l.json",
       "kind": "retrieval",
       "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/contents/2025?ref=673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/contents/copa-libertadores?ref=f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2025_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2025_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/contents/copa-sudamericana?ref=f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "kind": "discovery",
+      "status": 404
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/contents/2025?ref=673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2025/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/contents/sudamericana?ref=f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "kind": "discovery",
+      "status": 404
     }
   ],
   "datasets": [
@@ -356,6 +396,102 @@
       "ambiguousOrDeferred": 15,
       "classification": "verified_partial",
       "note": "One retained 2025 path. This is not a 2021-2025 historical collection. The football.json license is not applied to any other repository."
+    },
+    {
+      "competition": "FIFA Club World Cup",
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "path": "2025",
+      "classification": "unavailable",
+      "fixtures": null,
+      "note": "The directory exists, but it has no 2021-2025 fixture file at this revision."
+    },
+    {
+      "competition": "Copa Libertadores",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2025_copas.txt",
+      "path": "copa-libertadores/2025_copas.txt",
+      "sha256": "7e118c27f290ae87d2019ea524c5cfe993431ebbac3896fdeff6a03dd208cdf9",
+      "byteSize": 9540,
+      "retrievedAt": "2026-12-03T13:39:36.538Z",
+      "fixtures": 60,
+      "participants": 47,
+      "regulationScores": 60,
+      "extraTimeScores": 0,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 0,
+      "classification": "blocked",
+      "note": "Retrieved in the 2021-2025 follow-up. Club names are not production identities. This file alone is not a complete multi-year collection."
+    },
+    {
+      "competition": "Copa Libertadores",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2025_copal.txt",
+      "path": "copa-libertadores/2025_copal.txt",
+      "sha256": "a83944dfbc0ecd0eedc3b43ad9004f0b9ade64dbcd7fca41e183ec763bca03ff",
+      "byteSize": 13176,
+      "retrievedAt": "2026-12-03T13:39:37.683Z",
+      "fixtures": 155,
+      "participants": 54,
+      "regulationScores": 149,
+      "extraTimeScores": 0,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 6,
+      "classification": "verified_partial",
+      "note": "Retrieved in the 2021-2025 follow-up. Club names are not production identities. This file alone is not a complete multi-year collection."
+    },
+    {
+      "competition": "Copa Sudamericana",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "path": "copa-sudamericana",
+      "classification": "unavailable",
+      "fixtures": null,
+      "note": "The 2021-2025 directory listing was not present at the pinned revision."
+    },
+    {
+      "competition": "FIFA Club World Cup",
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2025/clubworldcup.txt",
+      "path": "2025/clubworldcup.txt",
+      "sha256": "82d609db0b8c7291b2015edaa4db7c718450d3d9177c7c6855d14a20f8d47911",
+      "byteSize": 5623,
+      "retrievedAt": "2026-12-03T13:40:24.280Z",
+      "fixtures": 64,
+      "participants": 33,
+      "regulationScores": 64,
+      "extraTimeScores": 4,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 0,
+      "classification": "verified_partial",
+      "note": "2025 directory. 63 matches and 32 participants is the validation target, not a generated fixture list."
+    },
+    {
+      "competition": "Copa Sudamericana",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "path": "sudamericana",
+      "classification": "unavailable",
+      "fixtures": null,
+      "note": "copa-sudamericana and sudamericana were both absent at the pinned revision. The 2025 Sudamericana file is stored under copa-libertadores/2025_copas.txt and the current parser does not accept its full score notation."
     }
   ],
   "retainedGaps": [

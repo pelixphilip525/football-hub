@@ -4,7 +4,22 @@ Last updated: 2026-12-03
 
 ## Current phase
 
-**Phase 6.4D.2C.2 — Copa América historical import** — **Complete**. Production now has 17,787 matches, 66 national teams, and the CONMEBOL Copa América 2021 and 2024 editions. The new private dump is uploaded and is not recoverable until a later isolated restore.
+**Phase 6.4D.3A — Club-competition preparation** — **Complete as preparation**. The Copa América backup is recoverable in `football_hub_phase64d2c2_copa_america_restore`. Production remains 17,787 matches. No additional competition was imported.
+
+## Phase 6.4D.3A summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D3A_API_OK` and `OWNER_PHASE64D3A_RESTORE_OK`. Earlier tokens are rejected. Cleanup and production import are not authorized. |
+| Targets | Primary `ep-blue-frog-bi1rmaxd`, TEST `ep-holy-rice-bimtgatl`, restore `ep-tiny-waterfall-bin0r4v4`. `ep-dark-tooth-bi64z5tf` is rejected. |
+| Baseline | Production counts match, including 17,787 matches, 17,052 regulation scores, 66 national teams, and 404 clubs. External mappings 19,807. Provenance 20,015. Primary SQL 58,662,912. TEST SQL 23,724,032. |
+| Capacity | Inventory 484,204,544. Projected 568,090,624 with 5 MiB TEST growth and a 75 MiB restore ceiling. Stressed reserve 147,864,064. December 3 Console readings are same-day evidence, not a live measurement. |
+| Restore | `postgres/2026-12-03/phase64d2c2-copa-america-history.dump`, SHA-256 `cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a`, 8,187,307 bytes. Restore SQL 51,331,072. `backupRecoverable=true`. |
+| Sources | 15 discovery, 12 retrieval, 2 failed, 11 requests remaining. Club World Cup 2025 parsed to 64 fixtures and 33 participants, short of the 63/32 target. Libertadores 2025 text has 155 fixtures and 6 deferred scores. Europa League, Conference League, King's Cup, Super Cup, and AFC Champions League Elite have no permitted bulk file. |
+| TEST | Rollback probe committed 0 rows. No clubs were created from names. SQL growth 0. |
+| Next | Frontend work can start from the current production data. A production club-competition import needs a new approval after identities and the 2025 Club World Cup count are resolved. |
+
+**Phase 6.4D.2C.2 — Copa América historical import** — **Complete**. Production has 17,787 matches, 66 national teams, and the CONMEBOL Copa América 2021 and 2024 editions. The private dump was later restore-verified in Phase 6.4D.3A.
 
 ## Phase 6.4D.2C.2 summary
 

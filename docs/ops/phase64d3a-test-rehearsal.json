@@ -1,0 +1,23 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:41:39.987Z",
+  "ok": true,
+  "approvals": {
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "productionFootballImport": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "productionFootballWrites": 0,
+  "clubRowsCreated": 0,
+  "reason": "Candidate club names have no exact provider mapping. No club, competition, or match row was created from a name.",
+  "representativeDatasets": 12,
+  "rollbackCommitted": false,
+  "testSqlBytesBefore": 23724032,
+  "testSqlBytesAfter": 23724032,
+  "sqlGrowthBytes": 0,
+  "ceilingBytes": 5242880,
+  "primaryMatches": 17787,
+  "primaryDigestPreserved": true
+}

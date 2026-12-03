@@ -1,7 +1,13 @@
 {
   "phase": "6.4d.2c.1-r",
   "execute": false,
-  "updatedByPhase": "6.4d.2c.2",
+  "updatedByPhase": "6.4d.3a",
+  "phase64d3a": {
+    "databasesDeleted": 0,
+    "newRestoreDatabases": 1,
+    "r2ObjectsDeleted": 0,
+    "note": "Created football_hub_phase64d2c2_copa_america_restore after a full download and checksum of the Copa América dump. No database was deleted."
+  },
   "phase64d2c2": {
     "databasesDeleted": 0,
     "newRestoreDatabases": 0,
@@ -12,15 +18,16 @@
     "documentationOnly": true,
     "additionalDatabasesDeletedThisPhase": false,
     "keepAllPrivateR2Backups": true,
-    "keepLatestVerifiedRestore": "football_hub_phase64d2b_international_restore",
-    "keepAtLeastOnePreviousVerifiedRecoveryReference": "football_hub_phase64d1f_finalized_restore",
+    "keepLatestVerifiedRestore": "football_hub_phase64d2c2_copa_america_restore",
+    "keepAtLeastOnePreviousVerifiedRecoveryReference": "football_hub_phase64d2b_international_restore",
     "futureVerification": "Use a temporary isolated restore database for the next verification, then require a new named approval before deleting it.",
     "deletion": "Require an explicit approval that names each database. Never automatically delete an incomplete, unknown, or unassociated database."
   },
-  "latestVerifiedBackup": "postgres/2026-12-03/phase64d2b-international-history.dump",
-  "latestVerifiedRestoreDatabase": "football_hub_phase64d2b_international_restore",
-  "latestVerifiedBackupBeforeThisRestore": "postgres/2026-12-03/phase64d1-uefa-history.dump",
-  "proposal": "Keep every private R2 backup, the latest verified restore football_hub_phase64d2b_international_restore, and the previous verified reference football_hub_phase64d1f_finalized_restore. Keep neondb, postgres, template databases, and the incomplete football_hub_phase64b_secondary_restore. Unassociated restore databases stay listed and are not approved for deletion.",
+  "latestVerifiedBackup": "postgres/2026-12-03/phase64d2c2-copa-america-history.dump",
+  "latestVerifiedRestoreDatabase": "football_hub_phase64d2c2_copa_america_restore",
+  "previousVerifiedRestoreDatabase": "football_hub_phase64d2b_international_restore",
+  "latestVerifiedBackupBeforeThisRestore": "postgres/2026-12-03/phase64d2b-international-history.dump",
+  "proposal": "Keep every private R2 backup. The latest verified restore is football_hub_phase64d2c2_copa_america_restore. Keep football_hub_phase64d2b_international_restore and football_hub_phase64d1f_finalized_restore. No cleanup is approved. Keep neondb, postgres, template databases, and the incomplete football_hub_phase64b_secondary_restore.",
   "reclaimableSqlBytes": {
     "verifiedRedundantRestoreCopies": 178503680,
     "includedDatabases": [
@@ -35,6 +42,17 @@
   },
   "databases": [
     {
+      "name": "football_hub_phase64d2c2_copa_america_restore",
+      "sqlBytes": 51331072,
+      "backupObject": "postgres/2026-12-03/phase64d2c2-copa-america-history.dump",
+      "checksumSha256": "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a",
+      "existsInR2": true,
+      "complete": true,
+      "verificationStatus": "restore_verified_in_6.4d.3a",
+      "requiredForCurrentOperations": true,
+      "cleanupCandidate": false
+    },
+    {
       "name": "football_hub_phase64d2b_international_restore",
       "sqlBytes": 51265536,
       "backupObject": "postgres/2026-12-03/phase64d2b-international-history.dump",
@@ -42,7 +60,8 @@
       "existsInR2": true,
       "complete": true,
       "verificationStatus": "restore_verified_in_6.4d.2c.1-r",
-      "requiredForCurrentOperations": true,
+      "requiredForCurrentOperations": false,
+      "previousVerifiedReference": true,
       "cleanupCandidate": false
     },
     {
@@ -250,6 +269,14 @@
     }
   ],
   "backupPresence": [
+    {
+      "key": "postgres/2026-12-03/phase64d2c2-copa-america-history.dump",
+      "database": "football_hub_phase64d2c2_copa_america_restore",
+      "status": "restore_verified_in_6.4d.3a",
+      "existsInR2": true,
+      "checksumSha256": "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a",
+      "bytes": 8187307
+    },
     {
       "key": "postgres/2026-12-03/phase64d2b-international-history.dump",
       "database": "football_hub_phase64d2b_international_restore",

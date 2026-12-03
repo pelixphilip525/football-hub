@@ -112,7 +112,10 @@ async function inspectRepo(repo: string, wanted: RegExp) {
       await writeFile(join(CACHE, `${repo}--${licensePath.replace(/[^\w.]+/g, "_")}`), file.body);
     }
   }
-  const selected = paths.filter((path) => wanted.test(path)).slice(0, 4);
+  const selected = paths
+    .filter((path) => wanted.test(path) && /202[1-5]/.test(path))
+    .sort((left, right) => Number(right.match(/20\d{2}/)?.[0] ?? 0) - Number(left.match(/20\d{2}/)?.[0] ?? 0))
+    .slice(0, 2);
   return { revision, paths, selected, license, truncated: treeJson.truncated === true };
 }
 
