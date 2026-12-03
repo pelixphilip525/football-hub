@@ -1,24 +1,8 @@
 {
   "phase": "6.4d.2c.2",
-  "at": "2026-12-03T12:09:20.937Z",
-  "productionFootballWrites": 0,
-  "stopped": true,
-  "missingGates": [
-    "consoleFresh",
-    "qualityPassed"
-  ],
-  "reason": "Production football writes stay closed until every mandatory gate passes. Fresh Neon Console evidence is still required.",
-  "missingConsoleValues": [
-    "current plan",
-    "current storage limit",
-    "current displayed storage usage",
-    "whether storage is project-wide or branch-specific",
-    "current compute consumption",
-    "current compute limit",
-    "current branch count",
-    "TEST branch expiration",
-    "restore branch expiration"
-  ],
+  "at": "2026-12-03T13:06:54.307Z",
+  "ok": true,
+  "mode": "production",
   "approvals": {
     "api": "OWNER_PHASE64D2C2_API_OK",
     "import": "OWNER_PHASE64D2C2_IMPORT_OK",
@@ -30,14 +14,127 @@
     "schemaMigration": "not_authorized",
     "unrelatedCorrection": "not_authorized"
   },
-  "datasets": [
+  "results": [
     {
       "edition": "2021",
-      "classification": "verified_complete"
+      "imported": true,
+      "classification": "verified_complete",
+      "examined": 28,
+      "inserted": 28,
+      "unchanged": 0,
+      "updated": 0,
+      "deferred": 0,
+      "rejected": 0,
+      "elapsedMs": 55912.6091,
+      "sqlRoundTrips": 92,
+      "matchesPerSecond": 0.5,
+      "newTeams": 3,
+      "newProfiles": 3,
+      "seasonAction": "inserted",
+      "competitionAction": "inserted",
+      "countryGaps": [
+        "ARG",
+        "CHI",
+        "PAR",
+        "BOL",
+        "URU",
+        "VEN",
+        "COL",
+        "ECU",
+        "PER"
+      ]
     },
     {
       "edition": "2024",
-      "classification": "verified_complete"
+      "imported": true,
+      "classification": "verified_complete",
+      "examined": 32,
+      "inserted": 32,
+      "unchanged": 0,
+      "updated": 0,
+      "deferred": 0,
+      "rejected": 0,
+      "elapsedMs": 55709.1168,
+      "sqlRoundTrips": 121,
+      "matchesPerSecond": 0.57,
+      "newTeams": 1,
+      "newProfiles": 1,
+      "seasonAction": "reused",
+      "competitionAction": "reused",
+      "countryGaps": [
+        "ARG",
+        "CAN",
+        "PER",
+        "CHI",
+        "ECU",
+        "VEN",
+        "MEX",
+        "JAM",
+        "USA",
+        "BOL",
+        "URU",
+        "PAN",
+        "COL",
+        "PAR",
+        "CRC"
+      ]
     }
-  ]
+  ],
+  "replayInserted": 0,
+  "replayProfiles": 0,
+  "insertedMatches": 60,
+  "newTeams": 4,
+  "newProfiles": 4,
+  "newCompetitions": 1,
+  "newSeasons": 1,
+  "records": 139,
+  "elapsedMs": 153623.4555,
+  "sqlBytesBefore": 58490880,
+  "sqlBytesAfter": 58662912,
+  "sqlGrowthBytes": 172032,
+  "neutralVenue": "Source files do not declare neutrality. The boolean column stores false. The read model keeps that state unknown.",
+  "stageId": "round_name is stored. match.stage_id stays null because the bulk writer has no stage column. Existing international stage_id values were not backfilled.",
+  "requests": {
+    "discovery": 3,
+    "retrieval": 1,
+    "failed": 1,
+    "retries": 0,
+    "quotaBlocked": 0,
+    "total": 4,
+    "remaining": 11
+  },
+  "productionFootballWrites": 60,
+  "stopped": false,
+  "counts": {
+    "matches": 17787,
+    "scored": 17052,
+    "without_regulation": 735,
+    "clubs": 404,
+    "national_teams": 66,
+    "national_profiles": 66,
+    "competitions": 18,
+    "active_competitions": 17,
+    "competition_seasons": 78,
+    "core_seasons": 16,
+    "participants": 1480,
+    "extra_time": 44,
+    "shootouts": 36,
+    "players": 951,
+    "coaches": 68,
+    "application_tables": 78
+  },
+  "backup": {
+    "newDumpCreated": true,
+    "objectKey": "postgres/2026-12-03/phase64d2c2-copa-america-history.dump",
+    "checksumSha256": "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a",
+    "localSha256": "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a",
+    "byteSize": 8187307,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a"
+    },
+    "backupRecoverable": false,
+    "reason": "No isolated restore of this dump is authorized in this phase."
+  },
+  "originalUuidDigestsPreserved": true
 }

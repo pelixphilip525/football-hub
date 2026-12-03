@@ -4,7 +4,7 @@ Last updated: 2026-12-03
 
 ## Current phase
 
-**Phase 6.4D.2C.2 — Copa América historical import** — **Stopped before production writes**. Copa América 2021 and 2024 both parse as verified complete (28 and 32 fixtures). The isolated TEST rehearsal inserted 60 matches. Production remains 17,727 matches because fresh Neon Console evidence is missing.
+**Phase 6.4D.2C.2 — Copa América historical import** — **Complete**. Production now has 17,787 matches, 66 national teams, and the CONMEBOL Copa América 2021 and 2024 editions. The new private dump is uploaded and is not recoverable until a later isolated restore.
 
 ## Phase 6.4D.2C.2 summary
 
@@ -15,12 +15,14 @@ Last updated: 2026-12-03
 | Requests | 3 discovery, 1 retrieval, 1 failed path probe for `LICENSE`, 0 retries, 0 quota blocks. 11 requests remain. The retained 2021 file was not downloaded again. |
 | Datasets | 2021 checksum matches the retained file. 2024 SHA-256 `fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc`, 5,703 bytes. |
 | Scores | 2021: 28 regulation, 3 direct shootouts, 0 extra time. 2024: 32 regulation, 4 direct shootouts, and one extra-time final, Argentina 1–0 after 0–0. |
-| Identity | Jamaica is a 2024 fixture participant and is mapped as `JAM`. Bolivia, Paraguay, Venezuela and Jamaica are not yet production national teams. Country links stay null where no country row exists. |
-| TEST | 60 inserted, 0 rejected, replay inserted 0. SQL growth 188,416 bytes. |
-| Production | Not written. Primary SQL remains 58,490,880. No new dump was created. |
-| Capacity | Inventory after the TEST rehearsal is 483,631,104 bytes. Stressed reserve is 265,116,160 bytes. SQL capacity passes. Console evidence does not. |
-| Quality | Lint, typecheck, build, `db:verify`, and `db:check-generate` passed. The latest full `npm test` was 264 passed and 12 failed out of 276. The failures were live Neon and R2 timeouts. The Copa América tests passed. |
-| Next | Provide the nine current Neon Console values, then rerun the production import after a green full test run. |
+| Identity | Bolivia `BOL`, Paraguay `PAR`, Venezuela `VEN`, and Jamaica `JAM` are the four new production national teams and profiles. Country links stay null where no country row exists. Copa América has no owning country. |
+| TEST | Rehearsal inserted 60 and replay inserted 0. Later live tests consumed 507,904 TEST SQL bytes against the 3,145,728 cumulative ceiling. Remaining TEST allowance before the production run was 2,637,824. |
+| Production | Batch 1 inserted 28 fixtures for 2021, then batch 2 inserted 32 for 2024. Replay inserted 0. Primary SQL 58,490,880 → 58,662,912 (+172,032). Original UUID digests are unchanged. |
+| Counts | 17,787 matches, 17,052 regulation scores, 735 still missing a regulation score, 404 clubs, 66 national teams and profiles, 18 competitions (17 active), 78 competition seasons, 16 core seasons, 1,480 participants, 44 extra-time rows, 36 shootouts, 951 players, 68 coaches, 78 tables. |
+| Capacity | December 3 Console readings: Free plan, $0, 1 GB allowance, 100 compute hours, 10 branch allowance, 3 branches, 5.60 displayed CU-hours. Estimated remaining compute is 94.40 hours if those readings cover the current period. Project-wide billable storage and the billing period were not shown. Pre-import inventory 483,950,592. Projected 489,734,144. Stressed reserve 265,398,784. |
+| Backup | `postgres/2026-12-03/phase64d2c2-copa-america-history.dump`, SHA-256 `cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a`, 8,187,307 bytes. Local and downloaded hashes match. `backupRecoverable` stays false. |
+| Quality | The first full run had 12 live Neon/R2 failures. After serial integration tests and one classified connection retry, both the pre-import and post-import suites passed: 41 files, 279 tests, plus lint, typecheck, build, `db:verify`, and `db:check-generate`. |
+| Next | A later phase must restore this dump into an isolated database before it can be called recoverable. No further competition import is authorized here. |
 
 ## Phase 6.4D.2C.1-R summary
 

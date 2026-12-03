@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-052 — Phase 6.4D.2C.2-R accepts the December 3 Console readings and imports Copa América
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Treat the owner Billing and Branches screenshots as the current Gate F evidence under ADR-040, ADR-041, and the 6.4D.1-R resume. Record the billing period, project-wide billable storage, and child-branch storage as unavailable. Do not treat 82.78 MB as project-wide storage or a storage dash as zero. Count only the unused part of the TEST SQL ceiling after the rehearsal. Run live database and R2 tests one file at a time, with a timeout longer than the database connect timeout, and retry once only for a classified connection failure. Then import Copa América 2021 before 2024. Leave the new dump `backupRecoverable=false`.
+- **Consequences:** Production gained 60 matches, one competition, one new core season, and four national teams. Primary SQL grew by 172,032 bytes. The private dump checksum is `cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a`. The quality backlog was not corrected.
+
 ## ADR-051 — Phase 6.4D.2C.2 prepares Copa América and stops without fresh Console evidence
 
 - **Date:** 2026-12-03

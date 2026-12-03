@@ -57,5 +57,15 @@
     "A storage dash on a child branch is unavailable, not zero.",
     "82.78 MB is the production branch column, not verified project-wide billable storage."
   ],
-  "gatePolicy": "ADR-040, ADR-041 and the 6.4D.1-R resume pass Gate F from owner plan limits, displayed branch compute, and a 1.5× SQL inventory stress under the 1 decimal GB planning limit. Project-wide billable storage and the billing period stay recorded as unavailable. They are not invented and they are not treated as a new blocker beyond that policy."
+  "gatePolicy": "ADR-040, ADR-041 and the 6.4D.1-R resume pass Gate F from owner plan limits, displayed branch compute, and a 1.5× SQL inventory stress under the 1 decimal GB planning limit. Project-wide billable storage and the billing period stay recorded as unavailable. They are not invented and they are not treated as a new blocker beyond that policy.",
+  "gateF": {
+    "ok": true,
+    "evaluatedAt": "2026-12-03T13:04:00Z",
+    "sqlInventoryBytes": 483950592,
+    "projectedBytes": 489734144,
+    "stressedBytes": 734601216,
+    "stressedReserveBytes": 265398784,
+    "planLimitBytes": 1000000000,
+    "blockedRunPreserved": "docs/ops/phase64d2c2r-blocked-run.json"
+  }
 }

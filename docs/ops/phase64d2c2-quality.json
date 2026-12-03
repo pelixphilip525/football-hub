@@ -17,6 +17,17 @@
     "integrationTimeoutMs": 120000,
     "transientRetry": "one extra attempt for CONNECT_TIMEOUT, fetch failed, and TLS handshake disconnect only"
   },
+  "postImport": {
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "dbVerify": true,
+    "dbCheckGenerate": true,
+    "files": 41,
+    "tests": 279,
+    "failed": 0,
+    "exitCode": 0
+  },
   "previousRun": {
     "passed": false,
     "files": 41,
