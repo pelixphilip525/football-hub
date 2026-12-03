@@ -1,0 +1,16 @@
+{
+  "premierLeague2024": {
+    "fixtures": 380,
+    "exact_precision": 380,
+    "utc_midnight_exact": 380,
+    "date_precision": 0
+  },
+  "earlierQuery": "The first query used a canonical key that does not exist. This measurement uses slug premier-league and season 2024/25, compared in UTC.",
+  "proposal": {
+    "classification": "verified_safe_correction",
+    "existing": "kickoff_precision exact and UTC midnight",
+    "proposed": "kickoff_precision date; keep the calendar date; do not invent a clock time",
+    "executed": false,
+    "authorization": "A later owner token is required before any production timestamp or precision update."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "modules": {
+    "dashboard": "ready_with_limitations",
+    "matchCenter": "ready_with_limitations",
+    "matchDetails": "ready_with_limitations",
+    "competitionDirectory": "ready",
+    "leagueStandings": "ready_with_limitations",
+    "competitionBrackets": "ready_with_limitations",
+    "clubProfiles": "ready_with_limitations",
+    "nationalTeamProfiles": "ready_with_limitations",
+    "playerProfiles": "ready_with_limitations",
+    "coachProfiles": "ready_with_limitations",
+    "stadiumProfiles": "ready_with_limitations",
+    "headToHead": "ready_with_limitations",
+    "teamComparisons": "ready_with_limitations",
+    "playerComparisons": "not_collected",
+    "transfers": "not_collected",
+    "awards": "not_collected",
+    "trophies": "not_collected",
+    "historicalRecords": "ready_with_limitations",
+    "news": "not_collected",
+    "calendar": "ready_with_limitations",
+    "search": "ready_with_limitations",
+    "favorites": "ready",
+    "dreamXi": "blocked",
+    "liveScores": "not_collected",
+    "matchEvents": "not_collected",
+    "lineups": "not_collected",
+    "playerMatchStatistics": "not_collected"
+  },
+  "phase7Blocked": false
+}

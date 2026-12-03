@@ -16,7 +16,8 @@ Last updated: 2026-12-03
 | Capacity | Inventory 484,204,544. Projected 568,090,624 with 5 MiB TEST growth and a 75 MiB restore ceiling. Stressed reserve 147,864,064. December 3 Console readings are same-day evidence, not a live measurement. |
 | Restore | `postgres/2026-12-03/phase64d2c2-copa-america-history.dump`, SHA-256 `cce3d3feecf914a1ddfe70673009ad582984a94b535b276584b2c3882014bc1a`, 8,187,307 bytes. Restore SQL 51,331,072. `backupRecoverable=true`. |
 | Sources | 15 discovery, 12 retrieval, 2 failed, 11 requests remaining. Club World Cup 2025 parsed to 64 fixtures and 33 participants, short of the 63/32 target. Libertadores 2025 text has 155 fixtures and 6 deferred scores. Europa League, Conference League, King's Cup, Super Cup, and AFC Champions League Elite have no permitted bulk file. |
-| TEST | Rollback probe committed 0 rows. No clubs were created from names. SQL growth 0. |
+| TEST | Rollback probe committed 0 rows. No clubs were created from names. Rehearsal SQL growth 0. |
+| Quality | Lint, typecheck, build, `db:verify`, and `db:check-generate` passed. Two consecutive full suites each passed 42 files and 282 tests. |
 | Next | Frontend work can start from the current production data. A production club-competition import needs a new approval after identities and the 2025 Club World Cup count are resolved. |
 
 **Phase 6.4D.2C.2 — Copa América historical import** — **Complete**. Production has 17,787 matches, 66 national teams, and the CONMEBOL Copa América 2021 and 2024 editions. The private dump was later restore-verified in Phase 6.4D.3A.

@@ -1,0 +1,22 @@
+{
+  "phase": "6.5-plan",
+  "execute": false,
+  "downloads": 0,
+  "uploads": 0,
+  "assets": [
+    "competition logos",
+    "club crests",
+    "national emblems",
+    "player photographs",
+    "coach photographs",
+    "stadium photographs"
+  ],
+  "license": "Each asset needs its own license. Wikimedia Commons is not one license. A public logo is not unrestricted.",
+  "storage": "Private or public R2 keys under media/{entity-kind}/{uuid}/{checksum}. No paid image CDN.",
+  "budgetProposal": {
+    "objects": 200,
+    "bytes": 50000000,
+    "requests": 200
+  },
+  "placeholders": "neutral"
+}

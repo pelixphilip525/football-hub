@@ -1,0 +1,80 @@
+{
+  "groups": [
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "super-lig",
+      "rows": 220
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "premiership",
+      "rows": 140
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "jupiler-pro-league",
+      "rows": 136
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "austrian-bundesliga",
+      "rows": 66
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "serie-a",
+      "rows": 46
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "premier-league",
+      "rows": 27
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "primera-division",
+      "rows": 25
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "ligue-1",
+      "rows": 24
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "primeira-liga",
+      "rows": 19
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "bundesliga",
+      "rows": 12
+    },
+    {
+      "status": "scheduled",
+      "competition_type": "league",
+      "slug": "eredivisie",
+      "rows": 11
+    },
+    {
+      "status": "finished",
+      "competition_type": "international",
+      "slug": "uefa-european-championship",
+      "rows": 9
+    }
+  ],
+  "scheduledDomestic": 726,
+  "finishedWithoutScore": 9,
+  "nullIsNotZero": true,
+  "note": "Scheduled fixtures are not ingestion defects. Finished rows without a regulation score stay missing until retained evidence names the score."
+}

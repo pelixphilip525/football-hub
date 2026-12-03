@@ -1,0 +1,723 @@
+{
+  "exact": {
+    "core.competition_seasons": 78,
+    "core.coaches": 68,
+    "core.media_assets": 0,
+    "core.competitions": 18,
+    "history.transfers": 0,
+    "matches.match_events": 0,
+    "statistics.player_match_statistics": 0,
+    "core.teams": 470,
+    "core.countries": 27,
+    "core.players": 951,
+    "matches.match_scores": 17787,
+    "ingestion.source_provenance": 20015,
+    "ingestion.external_entity_ids": 19807,
+    "matches.matches": 17787
+  },
+  "tables": [
+    {
+      "schema": "app",
+      "name": "dream_xi_picks",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "app",
+      "name": "dream_xi_squads",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "app",
+      "name": "notification_preferences",
+      "estimatedRows": -1,
+      "totalBytes": 8192,
+      "tableBytes": 0,
+      "indexBytes": 8192,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "app",
+      "name": "user_favorites",
+      "estimatedRows": -1,
+      "totalBytes": 57344,
+      "tableBytes": 0,
+      "indexBytes": 49152,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "app",
+      "name": "user_preferences",
+      "estimatedRows": -1,
+      "totalBytes": 16384,
+      "tableBytes": 0,
+      "indexBytes": 8192,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "app",
+      "name": "user_profiles",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "club_profiles",
+      "estimatedRows": 355,
+      "totalBytes": 114688,
+      "tableBytes": 40960,
+      "indexBytes": 40960,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "coach_appointments",
+      "estimatedRows": -1,
+      "totalBytes": 65536,
+      "tableBytes": 8192,
+      "indexBytes": 49152,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "coach_nationalities",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 8192,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "coaches",
+      "estimatedRows": 55,
+      "totalBytes": 114688,
+      "tableBytes": 16384,
+      "indexBytes": 65536,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "competition_groups",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "competition_participants",
+      "estimatedRows": 1350,
+      "totalBytes": 458752,
+      "tableBytes": 155648,
+      "indexBytes": 262144,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "competition_seasons",
+      "estimatedRows": 44,
+      "totalBytes": 98304,
+      "tableBytes": 16384,
+      "indexBytes": 49152,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "competition_stages",
+      "estimatedRows": -1,
+      "totalBytes": 65536,
+      "tableBytes": 8192,
+      "indexBytes": 49152,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "competitions",
+      "estimatedRows": -1,
+      "totalBytes": 81920,
+      "tableBytes": 8192,
+      "indexBytes": 65536,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "confederations",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "countries",
+      "estimatedRows": -1,
+      "totalBytes": 65536,
+      "tableBytes": 8192,
+      "indexBytes": 49152,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "entity_media",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "entity_registry",
+      "estimatedRows": 19715,
+      "totalBytes": 16285696,
+      "tableBytes": 9052160,
+      "indexBytes": 7192576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "media_assets",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "national_team_profiles",
+      "estimatedRows": 57,
+      "totalBytes": 32768,
+      "tableBytes": 8192,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "player_nationalities",
+      "estimatedRows": 300,
+      "totalBytes": 90112,
+      "tableBytes": 24576,
+      "indexBytes": 40960,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "player_positions",
+      "estimatedRows": 908,
+      "totalBytes": 180224,
+      "tableBytes": 57344,
+      "indexBytes": 90112,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "player_season_memberships",
+      "estimatedRows": 915,
+      "totalBytes": 335872,
+      "tableBytes": 114688,
+      "indexBytes": 188416,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "players",
+      "estimatedRows": 951,
+      "totalBytes": 499712,
+      "tableBytes": 180224,
+      "indexBytes": 278528,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "regions",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "seasons",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "stadium_names",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "stadiums",
+      "estimatedRows": 172,
+      "totalBytes": 155648,
+      "tableBytes": 40960,
+      "indexBytes": 81920,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "team_names",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "team_stadiums",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "core",
+      "name": "teams",
+      "estimatedRows": 387,
+      "totalBytes": 245760,
+      "tableBytes": 73728,
+      "indexBytes": 139264,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "award_winners",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "awards",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "competition_champions",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "historical_milestones",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "rivalries",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "team_achievements",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "transfers",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "history",
+      "name": "trophies",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "data_conflicts",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "entity_aliases",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "entity_merges",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "external_entity_ids",
+      "estimatedRows": 18431,
+      "totalBytes": 6438912,
+      "tableBytes": 2736128,
+      "indexBytes": 3661824,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "import_batches",
+      "estimatedRows": -1,
+      "totalBytes": 49152,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "import_errors",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "provider_coverage",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "providers",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "source_provenance",
+      "estimatedRows": 19168,
+      "totalBytes": 8003584,
+      "tableBytes": 5013504,
+      "indexBytes": 2949120,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "ingestion",
+      "name": "sync_checkpoints",
+      "estimatedRows": 106,
+      "totalBytes": 114688,
+      "tableBytes": 49152,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_coverage",
+      "estimatedRows": -1,
+      "totalBytes": 16384,
+      "tableBytes": 0,
+      "indexBytes": 8192,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_events",
+      "estimatedRows": -1,
+      "totalBytes": 40960,
+      "tableBytes": 0,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_lineup_players",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_lineups",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_officials",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_scores",
+      "estimatedRows": 17574,
+      "totalBytes": 2064384,
+      "tableBytes": 1359872,
+      "indexBytes": 671744,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "match_status_history",
+      "estimatedRows": 17574,
+      "totalBytes": 2990080,
+      "tableBytes": 1507328,
+      "indexBytes": 1441792,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "matches",
+      "name": "matches",
+      "estimatedRows": 17574,
+      "totalBytes": 7593984,
+      "tableBytes": 3915776,
+      "indexBytes": 3637248,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "coach_season_statistics",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "player_match_statistics",
+      "estimatedRows": -1,
+      "totalBytes": 40960,
+      "tableBytes": 0,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "player_season_statistics",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "ranking_entries",
+      "estimatedRows": -1,
+      "totalBytes": 16384,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "rankings",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "standing_rows",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "standings",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "statistic_definitions",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "team_match_statistics",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "statistics",
+      "name": "team_season_statistics",
+      "estimatedRows": -1,
+      "totalBytes": 32768,
+      "tableBytes": 0,
+      "indexBytes": 24576,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "api_credential_refs",
+      "estimatedRows": 6,
+      "totalBytes": 65536,
+      "tableBytes": 8192,
+      "indexBytes": 49152,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "api_quota_groups",
+      "estimatedRows": 6,
+      "totalBytes": 81920,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "api_usage_daily",
+      "estimatedRows": 2,
+      "totalBytes": 81920,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "distributed_locks",
+      "estimatedRows": 82,
+      "totalBytes": 122880,
+      "tableBytes": 32768,
+      "indexBytes": 57344,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "infrastructure_meta",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "job_runs",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "rate_limit_windows",
+      "estimatedRows": 52,
+      "totalBytes": 40960,
+      "tableBytes": 8192,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "storage_metrics",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "sync_jobs",
+      "estimatedRows": -1,
+      "totalBytes": 40960,
+      "tableBytes": 0,
+      "indexBytes": 32768,
+      "populated": "estimated_populated"
+    },
+    {
+      "schema": "system",
+      "name": "system_logs",
+      "estimatedRows": -1,
+      "totalBytes": 24576,
+      "tableBytes": 0,
+      "indexBytes": 16384,
+      "populated": "estimated_populated"
+    }
+  ],
+  "emptyIsNotAVerifiedZero": true
+}

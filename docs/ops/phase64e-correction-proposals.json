@@ -1,0 +1,42 @@
+{
+  "executed": 0,
+  "items": [
+    {
+      "id": "cl-shootouts",
+      "classification": "insufficient_evidence",
+      "count": 4
+    },
+    {
+      "id": "missing-regulation",
+      "classification": "requires_additional_evidence",
+      "count": 735
+    },
+    {
+      "id": "pl-midnight",
+      "classification": "verified_safe_correction",
+      "season": "2024/25",
+      "measurement": {
+        "fixtures": 380,
+        "exact_precision": 380,
+        "utc_midnight_exact": 380,
+        "date_precision": 0
+      },
+      "executed": false
+    },
+    {
+      "id": "saudi-season-labels",
+      "classification": "deferred",
+      "action": "do not merge"
+    },
+    {
+      "id": "stadium-af-1374",
+      "classification": "deferred",
+      "status": "open"
+    },
+    {
+      "id": "provenance-identical-hash",
+      "classification": "requires_additional_evidence",
+      "action": "do not delete"
+    }
+  ]
+}

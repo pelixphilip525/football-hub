@@ -112,7 +112,8 @@
     "db:phase64d3a-preflight": "npx tsx scripts/phase64d3a-preflight.ts",
     "db:phase64d3a-restore": "npx tsx scripts/phase64d3a-restore.ts",
     "db:phase64d3a-discover": "npx tsx scripts/phase64d3a-discover.ts",
-    "db:phase64d3a-rehearsal": "npx tsx scripts/phase64d3a-rehearsal.ts"
+    "db:phase64d3a-rehearsal": "npx tsx scripts/phase64d3a-rehearsal.ts",
+    "db:phase64e-audit": "npx tsx scripts/phase64e-audit.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",

@@ -1,0 +1,11 @@
+{
+  "rows": 20015,
+  "identicalHashGroups": 20,
+  "extraRows": {
+    "extra_rows": 28,
+    "groups": 20
+  },
+  "proposal": "requires_additional_evidence",
+  "deleted": 0,
+  "note": "Identical hashes can be independent observations. No row is deleted in this phase."
+}

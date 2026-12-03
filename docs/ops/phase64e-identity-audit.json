@@ -1,0 +1,68 @@
+{
+  "duplicate_mappings": 0,
+  "orphan_teams": 0,
+  "missing_club_profiles": 0,
+  "missing_national_profiles": 0,
+  "al_hilal": 1,
+  "al_ahli": 1,
+  "saudi_status": "resolved",
+  "stadium_status": "open",
+  "german_iso2": "DE",
+  "austrian_iso2": "AT",
+  "national_teams_without_country": 56,
+  "player_dob": 352,
+  "player_birthplace": 146,
+  "player_height": 146,
+  "player_weight": 146,
+  "player_foot": 0,
+  "players_without_position": 7,
+  "coach_dob": 49,
+  "open_appointments": 28,
+  "identical_hash_groups": 20,
+  "anchors": {
+    "champions_league": 503,
+    "world_cup_and_euro": 345,
+    "copa_america": 60,
+    "copa_without_country": 1,
+    "duplicate_season_labels": 0
+  },
+  "saudiSeasons": [
+    {
+      "slug": "pro-league",
+      "is_archived": false,
+      "canonical_key": "competition:pro-league",
+      "label": "2022/23"
+    },
+    {
+      "slug": "pro-league",
+      "is_archived": false,
+      "canonical_key": "competition:pro-league",
+      "label": "2023/24"
+    },
+    {
+      "slug": "pro-league",
+      "is_archived": false,
+      "canonical_key": "competition:pro-league",
+      "label": "2024"
+    },
+    {
+      "slug": "pro-league",
+      "is_archived": false,
+      "canonical_key": "competition:pro-league",
+      "label": "2024/25"
+    },
+    {
+      "slug": "pro-league",
+      "is_archived": false,
+      "canonical_key": "competition:pro-league",
+      "label": "2026"
+    },
+    {
+      "slug": "saudi-pro-league",
+      "is_archived": true,
+      "canonical_key": "competition:saudi-pro-league",
+      "label": null
+    }
+  ],
+  "merges": 0
+}

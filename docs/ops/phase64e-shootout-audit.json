@@ -1,0 +1,62 @@
+{
+  "records": [
+    {
+      "id": "96836c5d-02d0-4d32-80da-2dd4ec4a29ce",
+      "status": "finished",
+      "round_name": "LAST_16",
+      "stage_id": null,
+      "home_score_ft": 1,
+      "away_score_ft": 0,
+      "home_score_et": 1,
+      "away_score_et": 0,
+      "home_score_pen": 2,
+      "away_score_pen": 4,
+      "home_name": "Club Atlético de Madrid",
+      "away_name": "Real Madrid CF"
+    },
+    {
+      "id": "d919bf28-11a3-46a6-9b3c-651599dda505",
+      "status": "finished",
+      "round_name": "LAST_16",
+      "stage_id": null,
+      "home_score_ft": 2,
+      "away_score_ft": 1,
+      "home_score_et": 2,
+      "away_score_et": 1,
+      "home_score_pen": 3,
+      "away_score_pen": 2,
+      "home_name": "Club Atlético de Madrid",
+      "away_name": "FC Internazionale Milano"
+    },
+    {
+      "id": "f60eff22-8ebb-48c4-8605-96de6aab28b7",
+      "status": "finished",
+      "round_name": "LAST_16",
+      "stage_id": null,
+      "home_score_ft": 0,
+      "away_score_ft": 1,
+      "home_score_et": 0,
+      "away_score_et": 1,
+      "home_score_pen": 1,
+      "away_score_pen": 4,
+      "home_name": "Liverpool FC",
+      "away_name": "Paris Saint-Germain FC"
+    },
+    {
+      "id": "4c8a1fa3-c29f-4572-b61f-1cb4bbec6ab6",
+      "status": "finished",
+      "round_name": "LAST_16",
+      "stage_id": null,
+      "home_score_ft": 1,
+      "away_score_ft": 0,
+      "home_score_et": 1,
+      "away_score_et": 0,
+      "home_score_pen": 4,
+      "away_score_pen": 2,
+      "home_name": "Arsenal FC",
+      "away_name": "FC Porto"
+    }
+  ],
+  "classification": "insufficient_evidence",
+  "reason": "An untied match score can still be a valid shootout when the two-leg aggregate is tied. Retained first-leg payloads were not re-fetched. No production correction is proposed."
+}

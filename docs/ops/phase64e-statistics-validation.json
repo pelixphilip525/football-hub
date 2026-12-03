@@ -1,0 +1,5 @@
+{
+  "calculationVersion": "6.4e.1",
+  "semantics": "League tables use regulation scores. Shootout goals are excluded. Results are not official standings.",
+  "syntheticTests": "tests/phase64e.test.ts"
+}

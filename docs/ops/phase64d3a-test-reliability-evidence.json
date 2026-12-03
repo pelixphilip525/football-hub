@@ -48,5 +48,13 @@
     "fetch retries only a GET that fails with CONNECT_TIMEOUT, fetch failed, or a TLS handshake disconnect."
   ],
   "notRetried": ["authentication", "permission", "assertion", "schema mismatch", "invalid data", "deterministic application error", "write", "transaction"],
-  "fullSuiteThisPhase": "pending"
+  "fullSuiteThisPhase": [
+    { "run": 1, "files": 42, "tests": 282, "failed": 0, "exitCode": 0, "durationSeconds": 129.71 },
+    { "run": 2, "files": 42, "tests": 282, "failed": 0, "exitCode": 0, "durationSeconds": 140.94 }
+  ],
+  "lint": true,
+  "typecheck": true,
+  "build": true,
+  "dbVerify": true,
+  "dbCheckGenerate": true
 }
