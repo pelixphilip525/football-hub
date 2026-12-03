@@ -1,3 +1,123 @@
 {
-  "items": []
+  "items": [
+    {
+      "entityId": "94762cdd-5234-47ec-bbea-81799f982f07",
+      "file": "File:Brazilian Football Confederation logo.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "d03216f0-476a-45fe-94f8-37de5bc9be69",
+      "file": "File:Stema e Fanellës së Kombëtares.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "e04ebb97-0cef-4c4c-a3ad-d6b444635fb5",
+      "file": "File:Arms of The Football Association (include star).svg",
+      "shortName": "CC BY-SA 4.0",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "89ec8569-faa2-443e-9803-587db4fc512a",
+      "file": "File:Finland national football team logo.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "08f84c75-425b-4ea3-8c6e-f4dd753ca415",
+      "file": "File:Greece National Football Team.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "6bd70d9e-5a23-49e9-b323-731326838b75",
+      "file": "File:Herb Polski.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "a2375bcf-8f80-4dd2-801d-f2a562b4dfad",
+      "file": "File:Türk millî takımlar göğüs arması.png",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "445b8a9f-a4a7-438f-aff0-0c6d9227230e",
+      "file": "File:Logo Fédération Ukraine Football 2016.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "595b31f7-9530-4477-98fa-f296980f9548",
+      "file": "File:Australia national football team badge.svg",
+      "shortName": "CC BY-SA 4.0",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "0957bc98-1145-4b66-9e46-e549af641f94",
+      "file": "File:Federación de Fútbol de Chile logo.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "2096c8f1-5ea6-4359-8925-3337b803d78f",
+      "file": "File:Logo de la Federación Ecuatoriana de Fútbol.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "93e4a0e1-45e2-4a3f-9c72-6255914f5f8e",
+      "file": "File:Flag of Iran (official).svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "baa557db-def7-4c8c-8f46-09298842b683",
+      "file": "File:Flag of Mexico.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "7063aa7d-5797-42f8-af1d-5a4f3ae5f731",
+      "file": "File:Asociación Paraguaya de Fútbol logo.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "163741bb-3005-4733-9eff-798d1c76dfa8",
+      "file": "File:Logotipo FPF 2016.png",
+      "shortName": "CC BY-SA 4.0",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "f120fa38-e543-4dee-9c9f-4512c1db5a8f",
+      "file": "File:United States Soccer Federation logo.svg",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    },
+    {
+      "entityId": "f56b8525-cee9-49e9-8e32-b4ac4d251f88",
+      "file": "File:Venezuela football association.png",
+      "shortName": "Public domain",
+      "accepted": true,
+      "reason": null
+    }
+  ]
 }

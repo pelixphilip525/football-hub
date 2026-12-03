@@ -4,9 +4,309 @@
     "clubs": 100,
     "nationalTeams": 66
   },
-  "accepted": 0,
-  "deferred": 183,
-  "candidates": [],
+  "accepted": 13,
+  "deferred": 170,
+  "candidates": [
+    {
+      "entityId": "94762cdd-5234-47ec-bbea-81799f982f07",
+      "entityKind": "national_team",
+      "slug": "national-bra",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3ABrazilian%20Football%20Confederation%20logo.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Brazilian_Football_Confederation_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Brazilian Football Confederation logo.svg",
+      "author": "Confederação Brasileira de Futebol",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Confederação Brasileira de Futebol. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "419c0cf75a735fc224a2692a8fd5d5393a8c622d4d0a78b4509ce8894fbdc053",
+      "optimizedHash": "8555abd58b3dca3037968fb2c58acb78e10bf603ba7d2b592282f6fdb353d26a",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 159,
+      "height": 227,
+      "byteSize": 7830,
+      "originalBytes": 13910
+    },
+    {
+      "entityId": "d03216f0-476a-45fe-94f8-37de5bc9be69",
+      "entityKind": "national_team",
+      "slug": "national-alb",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AStema%20e%20Fanell%C3%ABs%20s%C3%AB%20Komb%C3%ABtares.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Stema_e_Fanell%C3%ABs_s%C3%AB_Komb%C3%ABtares.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Stema e Fanellës së Kombëtares.svg",
+      "author": "Vectorized by Kj1595",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Vectorized by Kj1595. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "580ba833736270630bbb55fd7d6574fdedbb0a1c9e273fbb8bfc0fb02f3fb086",
+      "optimizedHash": "8faee038c513b4672029401c47bb2bea7c1a82d0615f15111e3313ebe62d64f5",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 250,
+      "height": 333,
+      "byteSize": 9016,
+      "originalBytes": 12294
+    },
+    {
+      "entityId": "e04ebb97-0cef-4c4c-a3ad-d6b444635fb5",
+      "entityKind": "national_team",
+      "slug": "national-eng",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AArms%20of%20The%20Football%20Association%20(include%20star).svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Arms_of_The_Football_Association_%28include_star%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Arms of The Football Association (include star).svg",
+      "author": "Sangjinhwa (originally America06 )",
+      "license": "CC-BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "Sangjinhwa (originally America06 ). License: CC-BY-SA. https://creativecommons.org/licenses/by-sa/4.0. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "3b435b3fa00c969a556376c0795cefe978946924e9bf734b1cc58c8448f67493",
+      "optimizedHash": "dfcab428d2ff634692d54035028f1244c62aa7f06ee4c66768b360411641a0d2",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 307,
+      "height": 437,
+      "byteSize": 28574,
+      "originalBytes": 763366
+    },
+    {
+      "entityId": "89ec8569-faa2-443e-9803-587db4fc512a",
+      "entityKind": "national_team",
+      "slug": "national-fin",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AFinland%20national%20football%20team%20logo.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Finland_national_football_team_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Finland national football team logo.svg",
+      "author": "Suomen Palloliitto",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Suomen Palloliitto. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "6cfb56bfeea2fb3355ecc52935d14fa8b91e7c136774de5ee3672151b107c6fd",
+      "optimizedHash": "051c4db269cf3d0e5c60a8d4d305d28c7cd7866864e43ab90fbf7537e9a62bde",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 395,
+      "height": 512,
+      "byteSize": 13442,
+      "originalBytes": 10126
+    },
+    {
+      "entityId": "08f84c75-425b-4ea3-8c6e-f4dd753ca415",
+      "entityKind": "national_team",
+      "slug": "national-gre",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AGreece%20National%20Football%20Team.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Greece_National_Football_Team.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Greece National Football Team.svg",
+      "author": "Greece National Football Association",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Greece National Football Association. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "58067bb94c84b83087b348b9680d11c43d6828a6d600a854d268b3718e0e7ca5",
+      "optimizedHash": "38f548abce70cb3820863da2f28bd99a67343d7335bd83b986f0385393b4d4bf",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 310,
+      "height": 512,
+      "byteSize": 4072,
+      "originalBytes": 5176
+    },
+    {
+      "entityId": "6bd70d9e-5a23-49e9-b323-731326838b75",
+      "entityKind": "national_team",
+      "slug": "national-pol",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AHerb%20Polski.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Herb_Polski.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Herb Polski.svg",
+      "author": "Zygmunt Kamiński / Andrzej Heidrich",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Zygmunt Kamiński / Andrzej Heidrich. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "1a914454039b089475084a2eef8a3ab919a809aa944c146e6173bdd086ae5bea",
+      "optimizedHash": "ce02905efc325babd8ebf375c1f696be3ce7c6599e44192c5b0a6cc847327cda",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 435,
+      "height": 512,
+      "byteSize": 29044,
+      "originalBytes": 99749
+    },
+    {
+      "entityId": "a2375bcf-8f80-4dd2-801d-f2a562b4dfad",
+      "entityKind": "national_team",
+      "slug": "national-tur",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AT%C3%BCrk%20mill%C3%AE%20tak%C4%B1mlar%20g%C3%B6%C4%9F%C3%BCs%20armas%C4%B1.png",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/T%C3%BCrk_mill%C3%AE_tak%C4%B1mlar_g%C3%B6%C4%9F%C3%BCs_armas%C4%B1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Türk millî takımlar göğüs arması.png",
+      "author": "Cobija",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Cobija. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "5e6aa9543c0a5c2f0d0057d4b83fdd2065378b33fb744affad59399d1687f707",
+      "optimizedHash": "d7040e96b71afaf9d8ba12a1e6a9dae67c2907255d6fd3f653a9cffd62e0a3a7",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 450,
+      "height": 448,
+      "byteSize": 12552,
+      "originalBytes": 40142
+    },
+    {
+      "entityId": "445b8a9f-a4a7-438f-aff0-0c6d9227230e",
+      "entityKind": "national_team",
+      "slug": "national-ukr",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3ALogo%20F%C3%A9d%C3%A9ration%20Ukraine%20Football%202016.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Logo_F%C3%A9d%C3%A9ration_Ukraine_Football_2016.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Logo Fédération Ukraine Football 2016.svg",
+      "author": "Chabe01",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Chabe01. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "17c28af7acf2300efa27a2a14929e307a522733255bdff337941f660c8602f84",
+      "optimizedHash": "91d295b8dc5e9767b4233e7169381c371431460b371587800065af08bf536a1a",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 303,
+      "height": 512,
+      "byteSize": 20558,
+      "originalBytes": 37704
+    },
+    {
+      "entityId": "595b31f7-9530-4477-98fa-f296980f9548",
+      "entityKind": "national_team",
+      "slug": "national-aus",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AAustralia%20national%20football%20team%20badge.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Australia_national_football_team_badge.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Australia national football team badge.svg",
+      "author": "vectored by FOX 52",
+      "license": "CC-BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "vectored by FOX 52. License: CC-BY-SA. https://creativecommons.org/licenses/by-sa/4.0. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "e52b3887e78b134c8018917d4821d74351c803ef9a54c19a5e800e8a9b3f2be7",
+      "optimizedHash": "afdefa41319edd68b06cf91402b996be6d3d645279c7de584a58d173ee066fcf",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 507,
+      "height": 512,
+      "byteSize": 32690,
+      "originalBytes": 285968
+    },
+    {
+      "entityId": "0957bc98-1145-4b66-9e46-e549af641f94",
+      "entityKind": "national_team",
+      "slug": "national-chi",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AFederaci%C3%B3n%20de%20F%C3%BAtbol%20de%20Chile%20logo.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Federaci%C3%B3n_de_F%C3%BAtbol_de_Chile_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Federación de Fútbol de Chile logo.svg",
+      "author": "Original by the Football Federation of Chile Vectorized by ReneeWrites",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Original by the Football Federation of Chile Vectorized by ReneeWrites. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "b50287c98df970cedf44f59bfb790100c3cf31fd64dc99a798a10b0ae4d2cfb5",
+      "optimizedHash": "257b6c83c79cd420ff31a04159737a46612fdcee0db3e81bfe687f115c46b447",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 512,
+      "height": 512,
+      "byteSize": 28634,
+      "originalBytes": 7976
+    },
+    {
+      "entityId": "2096c8f1-5ea6-4359-8925-3337b803d78f",
+      "entityKind": "national_team",
+      "slug": "national-ecu",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3ALogo%20de%20la%20Federaci%C3%B3n%20Ecuatoriana%20de%20F%C3%BAtbol.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Logo_de_la_Federaci%C3%B3n_Ecuatoriana_de_F%C3%BAtbol.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Logo de la Federación Ecuatoriana de Fútbol.svg",
+      "author": "Federación Ecuatoriana de Fútbol",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Federación Ecuatoriana de Fútbol. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "63448d847e67d58209f9a0ec346ca64bfcd9b385c3ee75e9e36cd618d25e2415",
+      "optimizedHash": "0c3ce7b69e9348ca9d1dd4412b2ec10d12b8f63905748e5931d7ebed5c8f972d",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 100,
+      "height": 49,
+      "byteSize": 2352,
+      "originalBytes": 18214
+    },
+    {
+      "entityId": "93e4a0e1-45e2-4a3f-9c72-6255914f5f8e",
+      "entityKind": "national_team",
+      "slug": "national-irn",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AFlag%20of%20Iran%20(official).svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Flag_of_Iran_%28official%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Flag of Iran (official).svg",
+      "author": "SVG file: SiBr 4 Designer: Hamid Nadimi Construction: ISIRI",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "SVG file: SiBr 4 Designer: Hamid Nadimi Construction: ISIRI. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "fe01f0e0a3e600aff4dcdf65b7dcc0bf3f5f4acf44eb9efd6c008d2e2ea03f84",
+      "optimizedHash": "d3c70ed4b50647c17dcb944ec1a081eebc248600a20abd816849a18fd823924b",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 512,
+      "height": 293,
+      "byteSize": 10130,
+      "originalBytes": 1407
+    },
+    {
+      "entityId": "baa557db-def7-4c8c-8f46-09298842b683",
+      "entityKind": "national_team",
+      "slug": "national-mex",
+      "iso2": null,
+      "filePage": "https://commons.wikimedia.org/wiki/File%3AFlag%20of%20Mexico.svg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Flag_of_Mexico.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceFileId": "File:Flag of Mexico.svg",
+      "author": "Omar Alejandro Covarrubias Neri , 9 April 2006. Based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán.",
+      "license": "public_domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Omar Alejandro Covarrubias Neri , 9 April 2006. Based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán.. License: public_domain. https://creativecommons.org/publicdomain/mark/1.0/. Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "trademarkNotice": "Copyright permission does not grant trademark rights and does not imply official affiliation, sponsorship, or endorsement.",
+      "modification": "resized_inside_512_webp",
+      "originalHash": "bcfebaa9d94827919e65c5414e4ee35a076f89520a1b57d75e0949e1ca81c3b9",
+      "optimizedHash": "941ef92ca109bc4b5b1b739118ff7f506c7b2eb5028dad6d8c4a423426041387",
+      "mimeType": "image/webp",
+      "extension": "webp",
+      "width": 512,
+      "height": 293,
+      "byteSize": 5652,
+      "originalBytes": 117180
+    }
+  ],
   "deferredCandidates": [
     {
       "entityId": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
@@ -711,400 +1011,322 @@
       "reason": "identifier_property_unverified"
     },
     {
-      "entityId": "94762cdd-5234-47ec-bbea-81799f982f07",
-      "entityKind": "national_team",
-      "slug": "national-bra",
-      "reason": "identifier_property_unverified"
-    },
-    {
       "entityId": "d6084762-9ace-4a5b-baa2-1aa302f301b2",
       "entityKind": "national_team",
       "slug": "national-ksa",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "d03216f0-476a-45fe-94f8-37de5bc9be69",
-      "entityKind": "national_team",
-      "slug": "national-alb",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "b16c88ce-411e-4a6c-905c-bf8c3ea00e42",
       "entityKind": "national_team",
       "slug": "national-aut",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "f7e6ca0d-3fa8-4145-a76e-59e8b38520fd",
       "entityKind": "national_team",
       "slug": "national-bel",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "5dff1299-9c88-4a03-a19d-ec6c190f18af",
       "entityKind": "national_team",
       "slug": "national-bih",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "5513d0ed-ccb9-470e-9e96-3b64e6c72ef4",
       "entityKind": "national_team",
       "slug": "national-cro",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "93b1f230-52ca-4b6d-bc22-e0e05e40ddfc",
       "entityKind": "national_team",
       "slug": "national-cze",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "19a1940a-3980-4f40-8152-d8538cb1f2e3",
       "entityKind": "national_team",
       "slug": "national-den",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "e04ebb97-0cef-4c4c-a3ad-d6b444635fb5",
-      "entityKind": "national_team",
-      "slug": "national-eng",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "1793c030-386b-43b6-be62-c16ee463f8e2",
       "entityKind": "national_team",
       "slug": "national-esp",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "89ec8569-faa2-443e-9803-587db4fc512a",
-      "entityKind": "national_team",
-      "slug": "national-fin",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "918fa290-9599-40a3-8a0a-2ebebbad7578",
       "entityKind": "national_team",
       "slug": "national-fra",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "90fa7d17-7d79-4871-8b5f-835afd5737c4",
       "entityKind": "national_team",
       "slug": "national-geo",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "516970cb-fe50-4f34-8041-a6a8d236382e",
       "entityKind": "national_team",
       "slug": "national-ger",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "08f84c75-425b-4ea3-8c6e-f4dd753ca415",
-      "entityKind": "national_team",
-      "slug": "national-gre",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "2d24f122-dbf1-4a85-b442-03b34d187da3",
       "entityKind": "national_team",
       "slug": "national-hun",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "5b9b6f9a-77d7-4c0d-8202-6422037de53c",
       "entityKind": "national_team",
       "slug": "national-irl",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "e0ba238a-b165-4687-9e57-e5aa150949ed",
       "entityKind": "national_team",
       "slug": "national-isl",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "9617a22e-26bb-49af-b6f2-b8abd962fb4f",
       "entityKind": "national_team",
       "slug": "national-ita",
-      "reason": "identifier_property_unverified"
+      "reason": "ambiguous_identity"
     },
     {
       "entityId": "4dbda19c-438d-46b7-b6a2-fdd017bb3175",
       "entityKind": "national_team",
       "slug": "national-mkd",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "27c6c53e-276b-4783-a82a-855ab1b9d93c",
       "entityKind": "national_team",
       "slug": "national-ned",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "be723958-60ae-4b9c-8e36-f95b2343face",
       "entityKind": "national_team",
       "slug": "national-nir",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "6bd70d9e-5a23-49e9-b323-731326838b75",
-      "entityKind": "national_team",
-      "slug": "national-pol",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "3c422176-28be-4272-8e86-2e9418360a9e",
       "entityKind": "national_team",
       "slug": "national-por",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "1c771cbd-e323-454f-af97-20b30405da81",
       "entityKind": "national_team",
       "slug": "national-rou",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "e51ecda3-d990-4df6-87e4-cf6b54b8c382",
       "entityKind": "national_team",
       "slug": "national-rus",
-      "reason": "identifier_property_unverified"
+      "reason": "ambiguous_identity"
     },
     {
       "entityId": "1eaff2f6-1375-427a-a87e-9dba87e7ea34",
       "entityKind": "national_team",
       "slug": "national-sco",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "410152fd-42a2-4937-a73a-f1ac9d33c6ef",
       "entityKind": "national_team",
       "slug": "national-srb",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "03b4d020-3f5e-4b3e-b958-2394e6ade8dc",
       "entityKind": "national_team",
       "slug": "national-sui",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "cedff3f5-31c8-4390-9bab-b91509711fba",
       "entityKind": "national_team",
       "slug": "national-svk",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "efc06846-9144-4370-8b0b-94d89300250f",
       "entityKind": "national_team",
       "slug": "national-svn",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "5f529a4a-9f2b-434c-9414-ced58ac7aa2c",
       "entityKind": "national_team",
       "slug": "national-swe",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "a2375bcf-8f80-4dd2-801d-f2a562b4dfad",
-      "entityKind": "national_team",
-      "slug": "national-tur",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "445b8a9f-a4a7-438f-aff0-0c6d9227230e",
-      "entityKind": "national_team",
-      "slug": "national-ukr",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "0b7924c8-3f82-40b4-86ba-c065d0e3750e",
       "entityKind": "national_team",
       "slug": "national-wal",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "4d871c02-1c3e-4503-8c20-cbfd7cf5add4",
       "entityKind": "national_team",
       "slug": "national-alg",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "6a339c10-4425-4f70-9c6c-9914982bfc93",
       "entityKind": "national_team",
       "slug": "national-arg",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "595b31f7-9530-4477-98fa-f296980f9548",
-      "entityKind": "national_team",
-      "slug": "national-aus",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "9e004c74-65f8-4515-98c8-91b7e3e55583",
       "entityKind": "national_team",
       "slug": "national-bol",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "5d9c197f-796f-4f98-aa00-b01f550f90ec",
       "entityKind": "national_team",
       "slug": "national-can",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "0957bc98-1145-4b66-9e46-e549af641f94",
-      "entityKind": "national_team",
-      "slug": "national-chi",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "9c9c3c74-4f25-46f8-a4ba-8ad78e811342",
       "entityKind": "national_team",
       "slug": "national-civ",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "9fe52803-fedb-4138-a000-eaff11b2a405",
       "entityKind": "national_team",
       "slug": "national-cmr",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "023629bd-7912-47be-9052-a3b51e782e4f",
       "entityKind": "national_team",
       "slug": "national-col",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "eb87786e-9db2-40e3-8644-991b0f6539af",
       "entityKind": "national_team",
       "slug": "national-crc",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "2096c8f1-5ea6-4359-8925-3337b803d78f",
-      "entityKind": "national_team",
-      "slug": "national-ecu",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "583f16d6-faca-43ba-9ec4-a936aa715e6d",
       "entityKind": "national_team",
       "slug": "national-egy",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "bfe05357-4d99-45a2-bf12-d106c685139d",
       "entityKind": "national_team",
       "slug": "national-gha",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "98124085-7e62-4879-a836-e1b022ede999",
       "entityKind": "national_team",
       "slug": "national-hon",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "93e4a0e1-45e2-4a3f-9c72-6255914f5f8e",
-      "entityKind": "national_team",
-      "slug": "national-irn",
-      "reason": "identifier_property_unverified"
+      "reason": "logo_not_present"
     },
     {
       "entityId": "f1b14e85-c5dd-406b-8297-a69862dda697",
       "entityKind": "national_team",
       "slug": "national-jam",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "1f36896e-ef94-4502-969f-75d9708c3426",
       "entityKind": "national_team",
       "slug": "national-jpn",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "9083a2c3-c331-45a2-b951-9d8048491b7d",
       "entityKind": "national_team",
       "slug": "national-kor",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "7b3d8979-ecc8-49a4-8811-e33753266b9c",
       "entityKind": "national_team",
       "slug": "national-mar",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "baa557db-def7-4c8c-8f46-09298842b683",
-      "entityKind": "national_team",
-      "slug": "national-mex",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "4a1348a3-18d2-4229-b2ef-9622790d4b3a",
       "entityKind": "national_team",
       "slug": "national-nga",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "fb33e617-c349-43b2-9368-60b1a4fb6dd7",
       "entityKind": "national_team",
       "slug": "national-pan",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "7063aa7d-5797-42f8-af1d-5a4f3ae5f731",
-      "entityKind": "national_team",
-      "slug": "national-par",
-      "reason": "identifier_property_unverified"
-    },
-    {
-      "entityId": "163741bb-3005-4733-9eff-798d1c76dfa8",
-      "entityKind": "national_team",
-      "slug": "national-per",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "da2f1c73-b20d-4a13-a09f-82fbb3218ed0",
       "entityKind": "national_team",
       "slug": "national-qat",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "41ad4363-256e-4531-8906-11e608e2b7f6",
       "entityKind": "national_team",
       "slug": "national-sen",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "84d30147-b951-4052-8ecb-47c5cf80e1cf",
       "entityKind": "national_team",
       "slug": "national-tun",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
     },
     {
       "entityId": "eddd0960-80c1-40f6-a74f-3db4fbb9bf4e",
       "entityKind": "national_team",
       "slug": "national-uru",
-      "reason": "identifier_property_unverified"
+      "reason": "flag_is_not_an_emblem"
+    },
+    {
+      "entityId": "7063aa7d-5797-42f8-af1d-5a4f3ae5f731",
+      "entityKind": "national_team",
+      "slug": "national-par",
+      "reason": "retrieval_failed"
+    },
+    {
+      "entityId": "163741bb-3005-4733-9eff-798d1c76dfa8",
+      "entityKind": "national_team",
+      "slug": "national-per",
+      "reason": "retrieval_failed"
     },
     {
       "entityId": "f120fa38-e543-4dee-9c9f-4512c1db5a8f",
       "entityKind": "national_team",
       "slug": "national-usa",
-      "reason": "identifier_property_unverified"
+      "reason": "retrieval_failed"
     },
     {
       "entityId": "f56b8525-cee9-49e9-8e32-b4ac4d251f88",
       "entityKind": "national_team",
       "slug": "national-ven",
-      "reason": "identifier_property_unverified"
+      "reason": "retrieval_failed"
     }
   ]
 }

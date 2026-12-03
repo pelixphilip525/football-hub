@@ -1,0 +1,89 @@
+{
+  "results": [
+    {
+      "source": "p3205-label",
+      "bindings": [
+        {
+          "label": "patient of"
+        }
+      ]
+    },
+    {
+      "source": "p3205-value",
+      "bindings": []
+    },
+    {
+      "source": "fifa-classes",
+      "bindings": [
+        {
+          "team": "http://www.wikidata.org/entity/Q244754",
+          "classLabel": "nonprofit organization"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q244754",
+          "classLabel": "association football federation"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q757014",
+          "classLabel": "national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q2308235",
+          "classLabel": "national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q4958687",
+          "classLabel": "national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q16845544",
+          "classLabel": "national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q23013382",
+          "classLabel": "national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q116782511",
+          "classLabel": "national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q899189",
+          "classLabel": "association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q2402747",
+          "classLabel": "national youth football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q899189",
+          "classLabel": "national Olympic football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q2402747",
+          "classLabel": "national under-17 association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q4958687",
+          "classLabel": "national under-15 association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q2311844",
+          "classLabel": "national beach soccer team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q26898121",
+          "classLabel": "national futsal team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q83459",
+          "classLabel": "men's national association football team"
+        },
+        {
+          "team": "http://www.wikidata.org/entity/Q2150795",
+          "classLabel": "women's national futsal team"
+        }
+      ]
+    }
+  ]
+}

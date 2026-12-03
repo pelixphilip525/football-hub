@@ -155,42 +155,21 @@ async function main() {
       limit 66
     `;
     const candidates = [...competitions, ...clubs, ...nationals];
-    async function propertyId(currentLedger: PersistedLedger, label: string) {
-      const call = await request(currentLedger, `wikidata-label-${label}`, () => sparql(`
-        SELECT ?property WHERE { ?property rdfs:label ${JSON.stringify(label)}@en . } LIMIT 2
-      `));
-      const ids = ((call.value as { results?: { bindings?: SparqlBinding[] } } | null)?.results?.bindings ?? [])
-        .map((row) => row.property?.value?.split("/").pop() ?? "")
-        .filter((id) => /^P\d+$/.test(id));
-      return { ledger: call.ledger, id: ids.length === 1 ? ids[0] : null, matches: ids.length };
-    }
-    const teamLabel = await propertyId(ledger, "football-data.org team ID");
-    const competitionLabel = await propertyId(teamLabel.ledger, "football-data.org competition ID");
-    const fifaLabel = await propertyId(competitionLabel.ledger, "FIFA country code");
-    let current = fifaLabel.ledger;
-    async function valueHits(property: string | null, value: string, source: string) {
-      if (!property) return { ledger: current, hits: 0 };
-      const call = await request(current, source, () => sparql(`
-        SELECT ?item WHERE { ?item wdt:${property} ${JSON.stringify(value)} . } LIMIT 3
-      `));
-      current = call.ledger;
-      return {
-        ledger: current,
-        hits: ((call.value as { results?: { bindings?: SparqlBinding[] } } | null)?.results?.bindings ?? []).length,
-      };
-    }
-    const teamValue = await valueHits(teamLabel.id, "57", "wikidata-team-value");
-    const competitionValue = await valueHits(competitionLabel.id, "2021", "wikidata-competition-value");
-    const fifaValue = await valueHits(fifaLabel.id, "BRA", "wikidata-fifa-value");
-    current = fifaValue.ledger;
-    const teamProperty = teamValue.hits === 1 ? teamLabel.id : null;
-    const competitionProperty = competitionValue.hits === 1 ? competitionLabel.id : null;
-    const fifaProperty = fifaValue.hits === 1 ? fifaLabel.id : null;
-    const properties = [
-      { label: "football-data.org team ID", id: teamLabel.id, labelMatches: teamLabel.matches, valueHits: teamValue.hits, verified: Boolean(teamProperty) },
-      { label: "football-data.org competition ID", id: competitionLabel.id, labelMatches: competitionLabel.matches, valueHits: competitionValue.hits, verified: Boolean(competitionProperty) },
-      { label: "FIFA country code", id: fifaLabel.id, labelMatches: fifaLabel.matches, valueHits: fifaValue.hits, verified: Boolean(fifaProperty) },
+    const savedIdentity = JSON.parse(await readFile(join(OPS, "phase65a-identity-evidence.json"), "utf8").catch(() => "null")) as {
+      properties?: Array<{ label?: string; id?: string | null; labelMatches?: number }>;
+    } | null;
+    const savedFifa = savedIdentity?.properties?.find((item) => item.label === "FIFA country code");
+    let current = ledger;
+    const teamProperty: string | null = null;
+    const competitionProperty: string | null = null;
+    const fifaProperty: string | null = savedFifa?.id === "P3441" && savedFifa.labelMatches === 1 ? "P3441" : null;
+    const properties: Array<Record<string, unknown>> = [
+      ...(savedIdentity?.properties ?? []),
+      {
+        rule: "A FIFA code is accepted only when exactly one item is a men's national association football team. Club and competition football-data labels were not found, so those crests stay deferred.",
+      },
     ];
+    const nationalClass = "men's national association football team";
 
     const accepted: Array<Record<string, unknown>> = [];
     const deferred: Array<Record<string, unknown>> = [];
@@ -225,10 +204,14 @@ async function main() {
       for (let offset = 0; offset < group.rows.length; offset += 40) {
         const slice = group.rows.slice(offset, offset + 40);
         const values = slice.map((row) => `"${(row.entityKind === "national_team" ? row.fifaCode : row.externalId) ?? ""}"`).join(" ");
+        const classClause = group.kind === "national_team"
+          ? `?item wdt:P31 ?class . ?class rdfs:label ${JSON.stringify(nationalClass)}@en .`
+          : "";
         const call = await request(current, `wikidata-${group.kind}`, () => sparql(`
           SELECT ?external ?item ?logo ?flag WHERE {
             VALUES ?external { ${values} }
             ?item wdt:${group.property} ?external .
+            ${classClause}
             OPTIONAL { ?item wdt:P154 ?logo }
             OPTIONAL { ?item wdt:P41 ?flag }
           } LIMIT 80

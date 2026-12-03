@@ -1,8 +1,8 @@
 {
-  "optimizedCount": 0,
-  "originalBytes": 0,
-  "optimizedBytes": 0,
-  "averageOriginalBytes": null,
-  "averageOptimizedBytes": null,
-  "bytesSaved": 0
+  "optimizedCount": 13,
+  "originalBytes": 1413212,
+  "optimizedBytes": 204546,
+  "averageOriginalBytes": 108709,
+  "averageOptimizedBytes": 15734,
+  "bytesSaved": 1208666
 }

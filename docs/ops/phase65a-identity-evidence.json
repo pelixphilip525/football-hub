@@ -1,24 +1,33 @@
 {
   "properties": [
     {
-      "id": "P3205",
-      "verified": false,
-      "matchesStoredExternalId": "57"
-    },
-    {
+      "label": "football-data.org team ID",
       "id": null,
-      "verified": false,
-      "matchesStoredExternalId": "2021"
+      "labelMatches": 0,
+      "valueHits": 0,
+      "verified": false
     },
     {
-      "id": "P3440",
-      "verified": false,
-      "matchesStoredExternalId": "BRA"
+      "label": "football-data.org competition ID",
+      "id": null,
+      "labelMatches": 0,
+      "valueHits": 0,
+      "verified": false
+    },
+    {
+      "label": "FIFA country code",
+      "id": "P3441",
+      "labelMatches": 1,
+      "valueHits": 3,
+      "verified": false
+    },
+    {
+      "rule": "A FIFA code is accepted only when exactly one item is a men's national association football team. Club and competition football-data labels were not found, so those crests stay deferred."
     }
   ],
   "teamProperty": null,
   "competitionProperty": null,
-  "fifaProperty": null,
+  "fifaProperty": "P3441",
   "nameOnlyMatches": 0,
-  "ambiguous": 0
+  "ambiguous": 2
 }
