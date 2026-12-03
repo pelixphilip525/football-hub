@@ -1,0 +1,222 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:31:32.423Z",
+  "productionFootballWrites": 0,
+  "approvals": {
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "productionFootballImport": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "retainedPlanRequests": 0,
+  "requests": {
+    "discovery": 12,
+    "retrieval": 9,
+    "failed": 0,
+    "retries": 0,
+    "quotaBlocked": 0,
+    "total": 21,
+    "remaining": 19
+  },
+  "requestLog": [
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/git/trees/673cb88e24e687f57a2e658b64cc4c1a222ad9fc?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2000/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2005/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2006/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2007/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/git/trees/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/europe/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/europe/git/trees/63df627f3c87ce71708f016522ea236cf74332c3?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/europe/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/football.json/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/football.json/git/trees/e6744429ee395bc86f247348c6184bb08d4eb361?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025/copa.l.json",
+      "kind": "retrieval",
+      "status": 200
+    }
+  ],
+  "rule": "Each repository is licensed only by its own file. A CC0 grant is not copied onto another repository.",
+  "datasets": [
+    {
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/europe",
+      "revision": "63df627f3c87ce71708f016522ea236cf74332c3",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    },
+    {
+      "repository": "openfootball/football.json",
+      "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "commercialUse": true,
+      "redistribution": true,
+      "attributionRequired": false
+    }
+  ]
+}

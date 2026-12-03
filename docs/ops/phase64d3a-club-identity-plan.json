@@ -1,0 +1,997 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:31:32.423Z",
+  "productionFootballWrites": 0,
+  "approvals": {
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "productionFootballImport": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "retainedPlanRequests": 0,
+  "requests": {
+    "discovery": 12,
+    "retrieval": 9,
+    "failed": 0,
+    "retries": 0,
+    "quotaBlocked": 0,
+    "total": 21,
+    "remaining": 19
+  },
+  "requestLog": [
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/git/trees/673cb88e24e687f57a2e658b64cc4c1a222ad9fc?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2000/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2005/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2006/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2007/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/git/trees/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/europe/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/europe/git/trees/63df627f3c87ce71708f016522ea236cf74332c3?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/europe/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/football.json/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/football.json/git/trees/e6744429ee395bc86f247348c6184bb08d4eb361?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025/copa.l.json",
+      "kind": "retrieval",
+      "status": 200
+    }
+  ],
+  "productionMappingsApplied": false,
+  "merges": 0,
+  "profilesCreated": 0,
+  "resolutionOrder": [
+    "exact provider mapping",
+    "verified cross-provider identity",
+    "strong compatible evidence",
+    "indexed candidate matching",
+    "ambiguous review"
+  ],
+  "nameOnlyRejected": true,
+  "candidates": [
+    {
+      "name": "AC Milan (ITA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Al Ahly SC (EGY)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Al Ittihad (KSA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Al Nassr (KSA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Alianza Lima (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Argentinos Juniors (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Arsenal de Sarandí (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Atlético Goianiense (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Atlético Junior (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Atlético Mineiro (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Atlético Nacional (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Auckland City FC (NZL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Bahia BA (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Barcelona (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Barcelona SC (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Belgrano de Córdoba (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Blooming (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Boca Juniors (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Bolívar (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Botafogo FR (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Botafogo RJ (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Boca Juniors (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Boston River (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Bucaramanga (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Central Córdoba (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Peñarol (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA River Plate (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Talleres (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CA Vélez Sarsfield (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CAR Independiente del Valle (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CD Blooming (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CD Iquique (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CD Nublense (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CD Tolima (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CDC Atlético Nacional (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CF América (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CF Pachuca (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CF Universidad de Chile (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CR Flamengo (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CS Cristal (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CSCyD El Nacional (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "CSD Colo-Colo (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Carabobo FC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Caracas FC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Cerro Largo (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Cerro Porteño (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Alianza Lima (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Aurora (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Bolívar (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Cerro Porteño (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club León (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Libertad Asuncion (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Nacional (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Nacional de Football (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Necaxa (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Olimpia (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club San José (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Social y Deportivo Independiente José Terán (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club The Strongest (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Tijuana (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Club Universitario de Deportes (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Cobreloa (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Colo-Colo (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Colón de Santa Fe (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Corinthians SP (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Coritiba PR (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Criciúma SC (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Cruz Azul (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Danubio (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Defensor SC (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Defensor Sporting (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportes Iquique (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportes Tolima (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Anzoátegui (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Guadalajara (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Lara (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Pasto (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Quito (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Saprissa (CRC)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Toluca (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Táchira (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Deportivo Táchira FC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "EC Bahia (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "El Nacional (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "El Tanque Sisley (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Emelec (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Envigado FC (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Estudiantes de La Plata (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "FBC Melgar (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "FC Barcelona (ESP)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Figueirense SC (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Flamengo RJ (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Fluminense RJ (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Fortaleza EC (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Godoy Cruz (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Grêmio Porto Alegre (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Guaraní (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Huachipato (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Independiente (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Independiente Santa Fe (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Internacional (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Inti Gas (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Itagüi Ditaires (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Jeonbuk FC (KOR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Juan Aurich (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "LDU Quito (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "LDU de Quito (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "La Equidad (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Lanús (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "León de Huánuco (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Libertad (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Liga de Loja (ECU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Liverpool (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Liverpool FC (ENG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Manchester United (ENG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Millonarios (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Mineros de Guayana (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Monagas (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Monagas SC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Montevideo Wanderers (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Nacional (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Newell's Old Boys (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Náutico PE (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "O'Higgins (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Olimpia Asuncion (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Once Caldas (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Oriente Petrolero (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Palmeiras (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Peñarol (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Ponte Preta (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Portuguesa SP (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Racing Club (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Raja Casablanca (MAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Real Garcilaso (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Real Madrid (ESP)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Real Potosí (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "River Plate (URU)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "SC Corinthians Paulista (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "SC Internacional (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "SE Palmeiras (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "San Antonio Bulo Bulo (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "San Lorenzo (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Santa Fe (COL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Santos FC (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Sepahan FC (IRN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "South Melbourne Lakers (AUS)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Sport Huancayo (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Sport Recife PE (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Sporting Cristal (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Sydney FC (AUS)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "São Paulo FC (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Tacuary (PAR)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "The Strongest (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Tigre (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Trujillanos FC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "UANL Tigres (MEX)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Universidad Católica (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Universidad Central de Venezuela FC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Universidad Cesar Vallejo (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Universidad San Martín (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Universidad de Chile (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Universitario de Sucre (BOL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Unión Comercio (PER)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Unión Española (CHI)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Urawa Red Diamonds (JPN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Vasco da Gama RJ (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Vitória BA (BRA)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Vélez Sarsfield (ARG)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Waitakere United (NZL)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Zamora FC (VEN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    },
+    {
+      "name": "Étoile du Sahel (TUN)",
+      "resolution": "ambiguous",
+      "reason": "The name appears in a candidate file and has no exact provider mapping in this phase."
+    }
+  ]
+}

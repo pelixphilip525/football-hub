@@ -1,0 +1,363 @@
+{
+  "phase": "6.4d.3a",
+  "at": "2026-12-03T13:31:32.423Z",
+  "productionFootballWrites": 0,
+  "approvals": {
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "productionFootballImport": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "retainedPlanRequests": 0,
+  "requests": {
+    "discovery": 12,
+    "retrieval": 9,
+    "failed": 0,
+    "retries": 0,
+    "quotaBlocked": 0,
+    "total": 21,
+    "remaining": 19
+  },
+  "requestLog": [
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/club-worldcup/git/trees/673cb88e24e687f57a2e658b64cc4c1a222ad9fc?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2000/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2005/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2006/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2007/clubworldcup.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/south-america/git/trees/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copal.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copas.txt",
+      "kind": "retrieval",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/europe/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/europe/git/trees/63df627f3c87ce71708f016522ea236cf74332c3?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/europe/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/football.json/commits/master",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://api.github.com/repos/openfootball/football.json/git/trees/e6744429ee395bc86f247348c6184bb08d4eb361?recursive=1",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+      "kind": "discovery",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025/copa.l.json",
+      "kind": "retrieval",
+      "status": 200
+    }
+  ],
+  "retainedFixtures": 650,
+  "ceiling": 5000,
+  "datasets": [
+    {
+      "competition": "FIFA Club World Cup",
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2000/clubworldcup.txt",
+      "path": "2000/clubworldcup.txt",
+      "sha256": "702ea9d39f43c41956c4440192fd2a6552f1f23448dc74eb37135dc569e26398",
+      "byteSize": 1368,
+      "retrievedAt": "2026-12-03T13:28:25.843Z",
+      "fixtures": 14,
+      "participants": 8,
+      "regulationScores": 13,
+      "extraTimeScores": 1,
+      "shootouts": 1,
+      "ambiguousOrDeferred": 1,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "FIFA Club World Cup",
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2005/clubworldcup.txt",
+      "path": "2005/clubworldcup.txt",
+      "sha256": "9df1cfd3d79ad6cfed06e7cf28d9cdc9d0995931da123e87d91c91c89404cb0e",
+      "byteSize": 828,
+      "retrievedAt": "2026-12-03T13:28:30.163Z",
+      "fixtures": 7,
+      "participants": 6,
+      "regulationScores": 7,
+      "extraTimeScores": 0,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 0,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "FIFA Club World Cup",
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2006/clubworldcup.txt",
+      "path": "2006/clubworldcup.txt",
+      "sha256": "a38801352ee6618d8166770d1dbc54a43069743f42b141c9bf6fa9c02597ded0",
+      "byteSize": 826,
+      "retrievedAt": "2026-12-03T13:30:23.958Z",
+      "fixtures": 7,
+      "participants": 6,
+      "regulationScores": 7,
+      "extraTimeScores": 0,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 0,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "FIFA Club World Cup",
+      "repository": "openfootball/club-worldcup",
+      "revision": "673cb88e24e687f57a2e658b64cc4c1a222ad9fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/club-worldcup/673cb88e24e687f57a2e658b64cc4c1a222ad9fc/2007/clubworldcup.txt",
+      "path": "2007/clubworldcup.txt",
+      "sha256": "3e8aacd428dcbb97b2ab0c1924ff728a092e558707a0dd90dc05cc69b92bb1af",
+      "byteSize": 839,
+      "retrievedAt": "2026-12-03T13:30:28.256Z",
+      "fixtures": 7,
+      "participants": 7,
+      "regulationScores": 7,
+      "extraTimeScores": 1,
+      "shootouts": 1,
+      "ambiguousOrDeferred": 0,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "Copa Libertadores and Copa Sudamericana",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copal.txt",
+      "path": "copa-libertadores/2012_copal.txt",
+      "sha256": "c1cd8c4fc324e2b5f5e322272c414c48878cb7a6040fb06407bc0398cce9e1f4",
+      "byteSize": 12133,
+      "retrievedAt": "2026-12-03T13:30:50.580Z",
+      "fixtures": 138,
+      "participants": 38,
+      "regulationScores": 126,
+      "extraTimeScores": 1,
+      "shootouts": 1,
+      "ambiguousOrDeferred": 12,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "Copa Libertadores and Copa Sudamericana",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2012_copas.txt",
+      "path": "copa-libertadores/2012_copas.txt",
+      "sha256": "03e7bde24ddf451d27ab31d32e9ba131b09b44fa4c0a4c755299e26a6d3a4119",
+      "byteSize": 7700,
+      "retrievedAt": "2026-12-03T13:30:54.009Z",
+      "fixtures": 92,
+      "participants": 47,
+      "regulationScores": 82,
+      "extraTimeScores": 0,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 10,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "Copa Libertadores and Copa Sudamericana",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copal.txt",
+      "path": "copa-libertadores/2013_copal.txt",
+      "sha256": "db2985d3e6889238ee945c9bb37176b4f136ac5ad9acb915d9794f92d833575f",
+      "byteSize": 12058,
+      "retrievedAt": "2026-12-03T13:30:57.459Z",
+      "fixtures": 138,
+      "participants": 38,
+      "regulationScores": 127,
+      "extraTimeScores": 1,
+      "shootouts": 1,
+      "ambiguousOrDeferred": 11,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "Copa Libertadores and Copa Sudamericana",
+      "repository": "openfootball/south-america",
+      "revision": "f51b2dcf5e0fab9f0abd5206ab8c24a413e67277",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/south-america/f51b2dcf5e0fab9f0abd5206ab8c24a413e67277/copa-libertadores/2013_copas.txt",
+      "path": "copa-libertadores/2013_copas.txt",
+      "sha256": "16e487a2198e007e3c6ba2cbb7e7ffdf170e7c2b7756cc883a04bd34ce321348",
+      "byteSize": 7676,
+      "retrievedAt": "2026-12-03T13:31:01.479Z",
+      "fixtures": 92,
+      "participants": 46,
+      "regulationScores": 83,
+      "extraTimeScores": 0,
+      "shootouts": 0,
+      "ambiguousOrDeferred": 9,
+      "classification": "verified_partial",
+      "note": "A retrieved file is not a complete historical collection. Club names are not production identities. Classification stays partial until edition structure and identity are verified."
+    },
+    {
+      "competition": "UEFA Europa League and UEFA Conference League",
+      "repository": "openfootball/europe",
+      "revision": "63df627f3c87ce71708f016522ea236cf74332c3",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://github.com/openfootball/europe/tree/63df627f3c87ce71708f016522ea236cf74332c3",
+      "path": null,
+      "sha256": null,
+      "byteSize": null,
+      "retrievedAt": null,
+      "fixtures": null,
+      "participants": null,
+      "regulationScores": null,
+      "extraTimeScores": null,
+      "shootouts": null,
+      "ambiguousOrDeferred": null,
+      "classification": "unavailable",
+      "note": "The pinned tree does not contain a matching fixture path. No other repository's license was reused."
+    },
+    {
+      "competition": "Copa Libertadores",
+      "repository": "openfootball/football.json",
+      "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "licensePermitsCommercialUse": true,
+      "licensePermitsRedistribution": true,
+      "attributionRequired": false,
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2025/copa.l.json",
+      "path": "2025/copa.l.json",
+      "sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f",
+      "byteSize": 47169,
+      "retrievedAt": "2026-12-03T13:31:32.423Z",
+      "fixtures": 155,
+      "participants": 47,
+      "regulationScores": 140,
+      "extraTimeScores": 0,
+      "shootouts": 6,
+      "ambiguousOrDeferred": 15,
+      "classification": "verified_partial",
+      "note": "One retained 2025 path. This is not a 2021-2025 historical collection. The football.json license is not applied to any other repository."
+    }
+  ]
+}
