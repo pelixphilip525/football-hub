@@ -66,6 +66,49 @@ export function observeCopaRules(fixtures: ParsedFixture[]) {
   };
 }
 
+/**
+ * Gate F under ADR-040, ADR-041 and the 6.4D.1-R resume.
+ * Plan limits, branch compute, and a positive 1.5× SQL reserve are required.
+ * A missing billing period or project-wide storage figure does not become a fabricated value.
+ */
+export function evaluateNeonConsoleGate(input: {
+  planName: string;
+  monthlyUsd: number;
+  storageAllowance: string;
+  computeLimitHours: number;
+  branchLimit: number;
+  branchCount: number;
+  productionComputeHours: number;
+  testComputeHours: number;
+  restoreComputeHours: number;
+  stressedReserveBytes: number;
+}) {
+  const computeHours = Number((input.productionComputeHours + input.testComputeHours + input.restoreComputeHours).toFixed(2));
+  const unavailable = [
+    "billing period",
+    "project-wide billable storage",
+    "TEST branch displayed storage",
+    "restore branch displayed storage",
+  ];
+  const limitsOk = input.planName === "Free Plan"
+    && input.monthlyUsd === 0
+    && input.storageAllowance === "1 GB per project"
+    && input.computeLimitHours === 100
+    && input.branchLimit === 10
+    && input.branchCount > 0
+    && input.branchCount <= input.branchLimit
+    && [input.productionComputeHours, input.testComputeHours, input.restoreComputeHours].every((value) => Number.isFinite(value) && value >= 0);
+  const computeOk = computeHours < input.computeLimitHours;
+  const sqlOk = input.stressedReserveBytes > 0;
+  return {
+    ok: limitsOk && computeOk && sqlOk,
+    computeHours,
+    estimatedRemainingComputeHours: Number((input.computeLimitHours - computeHours).toFixed(2)),
+    unavailable,
+    productionBranchStorageIsNotProjectWide: true,
+  };
+}
+
 export function productionImportAllowed(input: {
   targetsIsolated: boolean;
   backupRecoverable: boolean;

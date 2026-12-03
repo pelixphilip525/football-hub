@@ -7,6 +7,7 @@
 import { loadLocalEnv } from "../src/lib/env/load-local";
 loadLocalEnv();
 
+import { createHash } from "node:crypto";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type postgres from "postgres";
@@ -16,6 +17,7 @@ import { upsertSyncCheckpoint } from "../src/lib/db/repositories/ingestion-ops";
 import { deriveGroupTable } from "../src/lib/football/international-read-models";
 import { productionImportAllowed } from "../src/lib/football/copa-edition";
 import { resolveAssociation, type Association } from "../src/lib/football/fifa-associations";
+import { prepareDatabaseBackup, verifyBackupObjectChecksum } from "../src/lib/ingestion/backup-ops";
 import { insertIdentityProvenance } from "../src/lib/ingestion/identity-provenance";
 import { bulkPersistMatches, type BulkMatchInput } from "../src/lib/ingestion/persistence/bulk-match-persist";
 import { assertAllPhase64d2c2Approvals } from "./phase64d2c2/approvals";
@@ -29,7 +31,7 @@ import {
   MAX_NATIONAL_TEAMS,
   MAX_NEW_MATCHES,
   MAX_PRIMARY_SQL_BYTES,
-  MAX_TEST_SQL_BYTES,
+  MIGRATION_HASHES,
   PROVIDER,
 } from "./phase64d2c2/scope";
 
@@ -342,6 +344,7 @@ async function main() {
   const capacity = JSON.parse(await readFile(join(OPS, "phase64d2c2-capacity-evidence.json"), "utf8")) as {
     gates: { A: boolean; B: boolean; F_sql: boolean; F_console: boolean };
     baseline: { uuidDigests: Record<string, string> };
+    remainingTestBytes?: number;
     console: { requiredValues: string[] };
   };
   if (!inventory.license.permitsUse) throw new Error("copa-america license at the pinned revision does not permit use");
@@ -518,7 +521,8 @@ async function main() {
       if (newTeams > MAX_NATIONAL_TEAMS) throw new Error("national team ceiling");
       if (records > MAX_INGESTION_RECORDS) throw new Error("ingestion record ceiling");
       const sizeNow = Number((await target.sql`select pg_database_size(current_database())::bigint as b`)[0]?.b ?? 0);
-      if (sizeNow - sizeBefore > (testMode ? MAX_TEST_SQL_BYTES : MAX_PRIMARY_SQL_BYTES)) throw new Error("sql growth ceiling");
+      const growthCeiling = testMode ? (capacity.remainingTestBytes ?? 0) : MAX_PRIMARY_SQL_BYTES;
+      if (sizeNow - sizeBefore > growthCeiling) throw new Error("sql growth ceiling");
       const saved = await persistEdition(target.sql, item.spec, item.edition, countries);
       if (saved.competitionAction === "inserted") newCompetitions += 1;
       if (saved.seasonAction === "inserted") newSeasons += 1;
@@ -555,6 +559,23 @@ async function main() {
       if (Number(check[0]?.missing_profiles) !== 0) throw new Error("national team missing profile");
       if (fullCoverage && Number(check[0]?.fixtures) !== item.spec.expectedFixtures) {
         throw new Error(`fixture coverage ${String(check[0]?.fixtures)} for ${item.spec.edition}`);
+      }
+      const scores = await target.sql<{ regulation: number; extra_time: number; shootouts: number }[]>`
+        select
+          count(*) filter (where s.home_score_ft is not null)::int as regulation,
+          count(*) filter (where s.home_score_et is not null)::int as extra_time,
+          count(*) filter (where s.home_score_pen is not null)::int as shootouts
+        from ingestion.external_entity_ids e
+        join matches.match_scores s on s.match_id = e.canonical_entity_id
+        where e.provider_code = ${PROVIDER}
+          and e.external_id like ${`${PROVIDER}:${COMPETITION.slug}:${item.spec.edition}:%`}
+      `;
+      if (
+        Number(scores[0]?.regulation) !== item.edition.summary.regulationScores
+        || Number(scores[0]?.extra_time) !== item.edition.summary.extraTimeScores
+        || Number(scores[0]?.shootouts) !== item.edition.summary.shootoutScores
+      ) {
+        throw new Error(`score semantics mismatch for ${item.spec.edition}`);
       }
       results.push({
         edition: item.spec.edition,
@@ -638,6 +659,101 @@ async function main() {
       ) {
         throw new Error("original UUID digest or count changed");
       }
+      const finalCounts = await primary.sql<Record<string, number>[]>`
+        select
+          (select count(*)::int from matches.matches) as matches,
+          (select count(*)::int from matches.match_scores where home_score_ft is not null and away_score_ft is not null) as scored,
+          (select count(*)::int from matches.matches) - (select count(*)::int from matches.match_scores where home_score_ft is not null and away_score_ft is not null) as without_regulation,
+          (select count(*)::int from core.teams where team_kind = 'club') as clubs,
+          (select count(*)::int from core.teams where team_kind = 'national') as national_teams,
+          (select count(*)::int from core.national_team_profiles) as national_profiles,
+          (select count(*)::int from core.competitions) as competitions,
+          (select count(*)::int from core.competitions where is_archived = false) as active_competitions,
+          (select count(*)::int from core.competition_seasons) as competition_seasons,
+          (select count(*)::int from core.seasons) as core_seasons,
+          (select count(*)::int from core.competition_participants) as participants,
+          (select count(*)::int from matches.match_scores where home_score_et is not null) as extra_time,
+          (select count(*)::int from matches.match_scores where home_score_pen is not null) as shootouts,
+          (select count(*)::int from core.players) as players,
+          (select count(*)::int from core.coaches) as coaches,
+          (select count(*)::int from information_schema.tables
+            where table_schema in ('app','core','matches','statistics','history','ingestion','system')
+              and table_type = 'BASE TABLE') as application_tables
+      `;
+      const expectedFinal: Record<string, number> = {
+        matches: 17_787,
+        scored: 17_052,
+        without_regulation: 735,
+        clubs: 404,
+        national_teams: 66,
+        national_profiles: 66,
+        competitions: 18,
+        active_competitions: 17,
+        competition_seasons: 78,
+        core_seasons: 16,
+        participants: 1_480,
+        extra_time: 44,
+        shootouts: 36,
+        players: 951,
+        coaches: 68,
+        application_tables: 78,
+      };
+      const countDiffs = Object.entries(expectedFinal).filter(([key, value]) => Number(finalCounts[0]?.[key]) !== value);
+      if (countDiffs.length > 0) {
+        throw new Error(`post-import counts ${countDiffs.map(([key]) => `${key}:${String(finalCounts[0]?.[key])}`).join(",")}`);
+      }
+      const integrity = await primary.sql<{ duplicate_fixtures: number; missing_profiles: number; new_codes: number }[]>`
+        select
+          (select count(*)::int from (
+            select external_id from ingestion.external_entity_ids
+            where provider_code = ${PROVIDER} and external_id like 'openfootball:copa-america:%'
+            group by external_id having count(*) > 1
+          ) duplicates) as duplicate_fixtures,
+          (select count(*)::int from core.teams t
+            where t.team_kind = 'national'
+              and not exists (select 1 from core.national_team_profiles p where p.team_id = t.id)) as missing_profiles,
+          (select count(*)::int from core.national_team_profiles where fifa_code in ('BOL', 'PAR', 'VEN', 'JAM')) as new_codes
+      `;
+      if (Number(integrity[0]?.duplicate_fixtures) !== 0 || Number(integrity[0]?.missing_profiles) !== 0 || Number(integrity[0]?.new_codes) !== 4) {
+        throw new Error("post-import identity check failed");
+      }
+      let backup: Record<string, unknown> | null = null;
+      if (insertedMatches > 0) {
+        const prepared = await prepareDatabaseBackup({
+          connectionString: primary.directUrl,
+          label: "phase64d2c2-copa-america-history",
+          source: "neon_primary",
+          databaseBytes: sizeAfter,
+          migrationHashes: [...MIGRATION_HASHES],
+          uploadToR2: true,
+          ownerUploadApproval: true,
+        });
+        const body = await readFile(prepared.localDumpPath);
+        const localSha256 = createHash("sha256").update(body).digest("hex");
+        const downloadVerification = await verifyBackupObjectChecksum({
+          objectKey: prepared.objectKey,
+          expectedSha256: prepared.manifest.checksum,
+        });
+        backup = {
+          newDumpCreated: true,
+          objectKey: prepared.objectKey,
+          checksumSha256: prepared.manifest.checksum,
+          localSha256,
+          byteSize: prepared.manifest.byteSize,
+          downloadVerification,
+          backupRecoverable: false,
+          reason: "No isolated restore of this dump is authorized in this phase.",
+        };
+        await writeFile(join(OPS, "phase64d2c2-backup-evidence.json"), JSON.stringify({ phase: "6.4d.2c.2", at: new Date().toISOString(), ...backup }, null, 2));
+      }
+      await writeFile(join(OPS, "phase64d2c2-import-evidence.json"), JSON.stringify({
+        ...evidence,
+        productionFootballWrites: insertedMatches,
+        stopped: false,
+        counts: finalCounts[0],
+        backup,
+        originalUuidDigestsPreserved: true,
+      }, null, 2));
     }
     console.log(JSON.stringify({
       ok: true,

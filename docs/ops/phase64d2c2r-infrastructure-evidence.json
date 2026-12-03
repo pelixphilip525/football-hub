@@ -1,0 +1,61 @@
+{
+  "phase": "6.4d.2c.2-r",
+  "capturedAt": "2026-12-03",
+  "source": "Owner Neon Billing and Branches screenshots supplied for this resume.",
+  "project": "football-hub",
+  "observed": {
+    "plan": "Free Plan",
+    "monthlySubscriptionUsd": 0,
+    "storageAllowance": "1 GB per project",
+    "computeAllowanceHours": 100,
+    "branchAllowance": 10,
+    "branchCount": 3,
+    "autoscaling": "0.25-2 CU",
+    "branches": [
+      {
+        "name": "production",
+        "default": true,
+        "displayedStorage": "82.78 MB",
+        "storageScope": "production branch column",
+        "computeHours": 3.61,
+        "status": "Idle",
+        "primaryCompute": "0.25-2 CU",
+        "expiration": "none displayed"
+      },
+      {
+        "name": "phase3-migration-test",
+        "displayedStorage": null,
+        "computeHours": 0.78,
+        "status": "Idle",
+        "primaryCompute": "0.25-2 CU",
+        "expiration": "13 days"
+      },
+      {
+        "name": "phase53-restore-verify",
+        "displayedStorage": null,
+        "computeHours": 1.21,
+        "status": "Idle",
+        "primaryCompute": "0.25-2 CU",
+        "expiration": "13 days"
+      }
+    ]
+  },
+  "calculated": {
+    "displayedBranchComputeHours": 5.6,
+    "calculation": "3.61 + 0.78 + 1.21",
+    "estimatedRemainingComputeHours": 94.4,
+    "estimatedComputeUtilization": 0.056,
+    "assumption": "Remaining allowance assumes the displayed branch readings belong to the current allowance period and cover every branch."
+  },
+  "unavailable": [
+    "billing period or usage-period label",
+    "project-wide billable storage",
+    "TEST branch displayed storage",
+    "restore branch displayed storage"
+  ],
+  "notInterpreted": [
+    "A storage dash on a child branch is unavailable, not zero.",
+    "82.78 MB is the production branch column, not verified project-wide billable storage."
+  ],
+  "gatePolicy": "ADR-040, ADR-041 and the 6.4D.1-R resume pass Gate F from owner plan limits, displayed branch compute, and a 1.5× SQL inventory stress under the 1 decimal GB planning limit. Project-wide billable storage and the billing period stay recorded as unavailable. They are not invented and they are not treated as a new blocker beyond that policy."
+}

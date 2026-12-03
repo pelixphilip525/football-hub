@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { classifyCopaEdition, observeCopaRules, productionImportAllowed } from "../src/lib/football/copa-edition";
+import { classifyCopaEdition, evaluateNeonConsoleGate, observeCopaRules, productionImportAllowed } from "../src/lib/football/copa-edition";
 import { resolveAssociation } from "../src/lib/football/fifa-associations";
 import { parseOpenFootballText } from "../src/lib/football/openfootball-text";
+import { isTransientInfrastructureError } from "../src/lib/db/transient";
 import { projectCapacity } from "../src/lib/infrastructure/capacity";
 import { summarizeFixtures } from "../src/lib/football/tournament-parse-summary";
 import { assertPhase64d2c2Approval } from "../scripts/phase64d2c2/approvals";
@@ -28,6 +29,45 @@ describe("phase 6.4D.2C.2", () => {
     expect(projection.stressedBytes).toBe(734_601_216);
     expect(projection.stressedReserveBytes).toBe(265_398_784);
     expect(projection.accepted).toBe(true);
+  });
+
+  it("does not count consumed TEST growth twice", () => {
+    const consumedTestBytes = 188_416;
+    const projection = projectCapacity({
+      inventoryBytes: 483_442_688 + consumedTestBytes,
+      authorizedGrowthBytes: 3_145_728 + (3_145_728 - consumedTestBytes),
+      projectedRestoreBytes: 0,
+    });
+    expect(projection.projectedBytes).toBe(489_734_144);
+    expect(projection.stressedReserveBytes).toBe(265_398_784);
+  });
+
+  it("accepts the December 3 console readings under the existing Gate F policy", () => {
+    const gate = evaluateNeonConsoleGate({
+      planName: "Free Plan",
+      monthlyUsd: 0,
+      storageAllowance: "1 GB per project",
+      computeLimitHours: 100,
+      branchLimit: 10,
+      branchCount: 3,
+      productionComputeHours: 3.61,
+      testComputeHours: 0.78,
+      restoreComputeHours: 1.21,
+      stressedReserveBytes: 265_398_784,
+    });
+    expect(gate.ok).toBe(true);
+    expect(gate.computeHours).toBe(5.6);
+    expect(gate.estimatedRemainingComputeHours).toBe(94.4);
+    expect(gate.unavailable).toContain("project-wide billable storage");
+    expect(gate.unavailable).toContain("billing period");
+  });
+
+  it("retries only a classified connection failure", () => {
+    expect(isTransientInfrastructureError(new Error("write CONNECT_TIMEOUT"))).toBe(true);
+    expect(isTransientInfrastructureError(new Error("TypeError: fetch failed"))).toBe(true);
+    expect(isTransientInfrastructureError(new Error("Client network socket disconnected before secure TLS connection was established"))).toBe(true);
+    expect(isTransientInfrastructureError(new Error("password authentication failed for user 28P01"))).toBe(false);
+    expect(isTransientInfrastructureError(new Error("expected 0 to be 2"))).toBe(false);
   });
 
   it("refuses production writes without fresh console evidence", () => {

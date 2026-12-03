@@ -11,7 +11,7 @@ import postgres from "postgres";
 import { openPrimaryAndTestTargets } from "../src/lib/db/target-client";
 import { parseEndpointIdentity } from "../src/lib/db/test-branch";
 import { dedupeInventory, projectCapacity } from "../src/lib/infrastructure/capacity";
-import { productionImportAllowed } from "../src/lib/football/copa-edition";
+import { evaluateNeonConsoleGate, productionImportAllowed } from "../src/lib/football/copa-edition";
 import { assertBackupsBucketPrivate, headBackupObject } from "../src/lib/storage/backup-upload";
 import { assertAllPhase64d2c2Approvals } from "./phase64d2c2/approvals";
 import {
@@ -21,6 +21,7 @@ import {
   MAX_TEST_SQL_BYTES,
   MIGRATION_HASHES,
   PRIOR_BACKUP,
+  TEST_SQL_AT_PHASE_START,
 } from "./phase64d2c2/scope";
 
 const OPS = join(process.cwd(), "docs", "ops");
@@ -147,10 +148,38 @@ async function main() {
       listDatabases(restore, "restore"),
     ]);
     const inventory = dedupeInventory([...primaryDbs, ...testDbs, ...restoreDbs]);
+    const testSqlBytes = testDbs.find((row) => row.name === "neondb")?.bytes ?? 0;
+    const consumedTestBytes = Math.max(0, testSqlBytes - TEST_SQL_AT_PHASE_START);
+    const remainingTestBytes = Math.max(0, MAX_TEST_SQL_BYTES - consumedTestBytes);
+    const remainingPrimaryBytes = MAX_PRIMARY_SQL_BYTES;
     const projection = projectCapacity({
       inventoryBytes: inventory.totalBytes,
-      authorizedGrowthBytes: MAX_PRIMARY_SQL_BYTES + MAX_TEST_SQL_BYTES,
+      authorizedGrowthBytes: remainingPrimaryBytes + remainingTestBytes,
       projectedRestoreBytes: 0,
+    });
+    const consoleEvidence = JSON.parse(await readFile(join(OPS, "phase64d2c2r-infrastructure-evidence.json"), "utf8")) as {
+      observed: {
+        plan: string;
+        monthlySubscriptionUsd: number;
+        storageAllowance: string;
+        computeAllowanceHours: number;
+        branchAllowance: number;
+        branchCount: number;
+        branches: Array<{ name: string; computeHours: number }>;
+      };
+    };
+    const branchCompute = Object.fromEntries(consoleEvidence.observed.branches.map((row) => [row.name, row.computeHours]));
+    const consoleGate = evaluateNeonConsoleGate({
+      planName: consoleEvidence.observed.plan,
+      monthlyUsd: consoleEvidence.observed.monthlySubscriptionUsd,
+      storageAllowance: consoleEvidence.observed.storageAllowance,
+      computeLimitHours: consoleEvidence.observed.computeAllowanceHours,
+      branchLimit: consoleEvidence.observed.branchAllowance,
+      branchCount: consoleEvidence.observed.branchCount,
+      productionComputeHours: branchCompute.production,
+      testComputeHours: branchCompute["phase3-migration-test"],
+      restoreComputeHours: branchCompute["phase53-restore-verify"],
+      stressedReserveBytes: projection.stressedReserveBytes,
     });
     const prior = JSON.parse(await readFile(join(OPS, "phase64d2c1r-restore-evidence.json"), "utf8")) as {
       backupRecoverable?: boolean;
@@ -179,7 +208,7 @@ async function main() {
       && restoreNames.includes(PRIOR_BACKUP.database)
       && restoreNames.includes(PRIOR_BACKUP.previousReference)
       && head.ContentLength === PRIOR_BACKUP.bytes;
-    const consoleFresh = false;
+    const consoleFresh = consoleGate.ok;
     const targetsIsolated = String(testDirect[0]?.db) === "neondb" && String(pooledDb[0]?.db) === "neondb";
     const evidence = {
       phase: "6.4d.2c.2",
@@ -194,10 +223,16 @@ async function main() {
       },
       inventoryBytes: inventory.totalBytes,
       projection,
-      formula: "projected = inventory + primary growth + TEST growth; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
+      remainingPrimaryBytes,
+      consumedTestBytes,
+      remainingTestBytes,
+      formula: "projected = current inventory + remaining primary allowance + remaining TEST allowance; consumed TEST growth is not added again; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
       sqlIsNotBillableStorage: true,
       console: {
         freshReading: consoleFresh,
+        observedComputeHours: consoleGate.computeHours,
+        estimatedRemainingComputeHours: consoleGate.estimatedRemainingComputeHours,
+        unavailable: consoleGate.unavailable,
         historicalPlanNotCurrent: { name: "Free", monthlyUsd: 0, storage: "1 decimal GB", computeHours: 100, branches: 10, autoscaling: "0.25-2 CU" },
         requiredValues: CONSOLE_REQUIRED,
       },
@@ -224,7 +259,7 @@ async function main() {
           qualityPassed: false,
         }),
       },
-      productionFootballWrites: "stopped_until_fresh_console_evidence",
+      productionFootballWrites: "not_written_by_preflight",
     };
     await writeFile(join(OPS, "phase64d2c2-capacity-evidence.json"), JSON.stringify(evidence, null, 2));
     console.log(JSON.stringify({

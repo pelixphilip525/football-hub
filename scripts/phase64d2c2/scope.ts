@@ -12,6 +12,8 @@ export const MAX_COMPETITION_SEASONS = 2;
 export const MAX_INGESTION_RECORDS = 500;
 export const MAX_PRIMARY_SQL_BYTES = 3 * MIB;
 export const MAX_TEST_SQL_BYTES = 3 * MIB;
+/** TEST neondb size before the 6.4D.2C.2 rehearsal, from the prior integrity check. */
+export const TEST_SQL_AT_PHASE_START = 23_134_208;
 export const MAX_NEW_RESTORE_DATABASES = 0;
 export const MAX_DATABASE_DELETIONS = 0;
 
