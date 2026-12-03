@@ -1,0 +1,67 @@
+import type { DataAvailability } from "@/lib/frontend/data-availability";
+import type { AcceptedLicense } from "./policy";
+
+export type MediaAssetDto = {
+  assetId: string | null;
+  entityId: string;
+  assetType: "competition_logo" | "club_crest" | "national_emblem";
+  publicUrl: string | null;
+  width: number | null;
+  height: number | null;
+  mimeType: string | null;
+  availability: DataAvailability;
+  attribution: string | null;
+  license: AcceptedLicense | null;
+  licenseUrl: string | null;
+  sourceFilePage: string | null;
+  verifiedAt: string | null;
+  trademarkNotice: string | null;
+};
+
+export function mediaAssetDto(input: {
+  assetId: string | null;
+  entityId: string;
+  assetType: MediaAssetDto["assetType"];
+  publicUrl: string | null;
+  width: number | null;
+  height: number | null;
+  mimeType: string | null;
+  attribution: string | null;
+  license: AcceptedLicense | null;
+  licenseUrl: string | null;
+  sourceFilePage: string | null;
+  verifiedAt: string | null;
+  objectVerified: boolean;
+  trademarkNotice: string | null;
+}): MediaAssetDto {
+  const available = Boolean(input.assetId && input.objectVerified && input.publicUrl && input.license);
+  return {
+    assetId: input.assetId,
+    entityId: input.entityId,
+    assetType: input.assetType,
+    publicUrl: available ? input.publicUrl : null,
+    width: input.width,
+    height: input.height,
+    mimeType: input.mimeType,
+    availability: available ? "available" : input.assetId ? "unverified" : "not_collected",
+    attribution: available ? input.attribution : null,
+    license: available ? input.license : null,
+    licenseUrl: available ? input.licenseUrl : null,
+    sourceFilePage: available ? input.sourceFilePage : null,
+    verifiedAt: input.verifiedAt,
+    trademarkNotice: available ? input.trademarkNotice : null,
+  };
+}
+
+export type PlaceholderKind = "competition" | "club" | "national_team" | "player" | "coach" | "stadium";
+
+export function placeholderLabel(kind: PlaceholderKind, initials: string | null) {
+  const safe = (initials ?? "").replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase();
+  return {
+    kind,
+    text: safe || kind.slice(0, 1).toUpperCase(),
+    officialMark: false,
+    usesAnotherEntityAsset: false,
+    usesCountryFlagAsEmblem: false,
+  };
+}
