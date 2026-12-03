@@ -219,5 +219,22 @@
   "consoleFreshSameDay": true,
   "consoleLiveMeasurement": false,
   "backupRecoverable": true,
-  "restoredAgain": false
+  "restoredAgain": false,
+  "postSuite": {
+    "tests": 288,
+    "files": 43,
+    "failed": 0,
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "dbVerify": true,
+    "dbCheckGenerate": true,
+    "applicationTables": 78,
+    "migrationHashesUnchanged": true,
+    "primarySqlBytes": 58662912,
+    "testSqlBytes": 24166400,
+    "testGrowthBytes": 188416,
+    "productionFootballWrites": 0,
+    "digestsMatchAudit": true
+  }
 }

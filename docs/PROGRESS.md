@@ -21,6 +21,7 @@ Last updated: 2026-12-03
 | Statistics | Regulation calculations live in `src/lib/statistics/`. Version `6.4e.1`. They are not written to production. |
 | Queries | Season aggregates use the competition-season index. Database execution is about 3 ms. Client round trip is about 250 ms after the first call. Player prefix search scans 951 rows in 0.266 ms. No index was added. |
 | Corrections | None executed. |
+| Quality | Lint, typecheck, build, `db:verify`, and `db:check-generate` passed. Full suite: 43 files, 288 tests, 0 failed. TEST SQL 23,977,984 → 24,166,400 (+188,416) from live tests. Primary SQL stayed 58,662,912. |
 
 ## Phase 6.4D.3A summary
 

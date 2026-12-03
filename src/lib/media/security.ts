@@ -1,0 +1,62 @@
+/** Bounded image retrieval checks. Rejected bytes are not stored. */
+
+const APPROVED_HOSTS = new Set(["commons.wikimedia.org", "upload.wikimedia.org"]);
+
+export class MediaRetrievalError extends Error {
+  constructor(readonly reason: string) {
+    super(reason);
+  }
+}
+
+export function assertApprovedImageUrl(raw: string) {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new MediaRetrievalError("unsafe_url");
+  }
+  if (url.protocol !== "https:") throw new MediaRetrievalError("unsafe_url");
+  if (url.username || url.password) throw new MediaRetrievalError("unsafe_url");
+  const host = url.hostname.toLowerCase();
+  if (!APPROVED_HOSTS.has(host)) throw new MediaRetrievalError("unapproved_host");
+  if (isBlockedHost(host)) throw new MediaRetrievalError("unsafe_url");
+  return url;
+}
+
+export function assertRedirectTarget(location: string, current: URL) {
+  const next = new URL(location, current);
+  return assertApprovedImageUrl(next.toString());
+}
+
+function isBlockedHost(host: string) {
+  if (host === "localhost" || host.endsWith(".localhost") || host === "metadata.google.internal") return true;
+  const ipv4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!ipv4) return false;
+  const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
+  if (a === 10 || a === 127 || a === 0) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  return false;
+}
+
+export type ImageKind = "png" | "jpeg" | "webp" | "gif";
+
+export function detectImageKind(bytes: Buffer): ImageKind | null {
+  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return "png";
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "jpeg";
+  if (bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") return "webp";
+  if (bytes.length >= 6 && (bytes.toString("ascii", 0, 6) === "GIF87a" || bytes.toString("ascii", 0, 6) === "GIF89a")) return "gif";
+  return null;
+}
+
+export function assertSafeImageBytes(bytes: Buffer, limits: { maxBytes: number }) {
+  if (bytes.length === 0 || bytes.length > limits.maxBytes) throw new MediaRetrievalError("oversized_or_empty");
+  const head = bytes.subarray(0, 256).toString("utf8").trim().toLowerCase();
+  if (head.startsWith("<svg") || head.startsWith("<?xml") || head.includes("<script")) {
+    throw new MediaRetrievalError("malicious_or_svg");
+  }
+  const kind = detectImageKind(bytes);
+  if (!kind) throw new MediaRetrievalError("invalid_signature");
+  return kind;
+}

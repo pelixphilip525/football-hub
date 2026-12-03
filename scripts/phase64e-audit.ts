@@ -402,8 +402,8 @@ async function main() {
       },
       "phase64e-missing-score-audit.json": {
         groups: evidence.missing,
-        scheduledDomestic: (evidence.missing as Array<{ status: string; rows: number }>).filter((row) => row.status === "scheduled").reduce((sum, row) => sum + row.rows, 0),
-        finishedWithoutScore: (evidence.missing as Array<{ status: string; rows: number }>).filter((row) => row.status === "finished").reduce((sum, row) => sum + row.rows, 0),
+        scheduledDomestic: (evidence.missing as unknown as Array<{ status: string; rows: number }>).filter((row) => row.status === "scheduled").reduce((sum, row) => sum + row.rows, 0),
+        finishedWithoutScore: (evidence.missing as unknown as Array<{ status: string; rows: number }>).filter((row) => row.status === "finished").reduce((sum, row) => sum + row.rows, 0),
         nullIsNotZero: true,
         note: "Scheduled fixtures are not ingestion defects. Finished rows without a regulation score stay missing until retained evidence names the score.",
       },
