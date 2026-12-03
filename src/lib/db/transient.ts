@@ -7,11 +7,18 @@ export function isTransientInfrastructureError(error: unknown): boolean {
   return TRANSIENT_CONNECT.test(message);
 }
 
-export async function retryTransient<T>(run: () => Promise<T>): Promise<T> {
+export type RetryOperation = "read" | "write" | "transaction";
+
+/** A write or transaction is not replayed after a dropped connection. The server may already have committed. */
+export function retryAllowed(operation: RetryOperation, error: unknown): boolean {
+  return operation === "read" && isTransientInfrastructureError(error);
+}
+
+export async function retryTransientRead<T>(run: () => Promise<T>): Promise<T> {
   try {
     return await run();
   } catch (error) {
-    if (!isTransientInfrastructureError(error)) throw error;
+    if (!retryAllowed("read", error)) throw error;
     return run();
   }
 }

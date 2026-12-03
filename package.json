@@ -108,7 +108,11 @@
     "db:phase64d2c1r-integrity": "npx tsx scripts/phase64d2c1r-integrity.ts",
     "db:phase64d2c2-retrieve": "npx tsx scripts/phase64d2c2-retrieve.ts",
     "db:phase64d2c2-preflight": "npx tsx scripts/phase64d2c2-preflight.ts",
-    "db:phase64d2c2-import": "npx tsx scripts/phase64d2c2-import.ts"
+    "db:phase64d2c2-import": "npx tsx scripts/phase64d2c2-import.ts",
+    "db:phase64d3a-preflight": "npx tsx scripts/phase64d3a-preflight.ts",
+    "db:phase64d3a-restore": "npx tsx scripts/phase64d3a-restore.ts",
+    "db:phase64d3a-discover": "npx tsx scripts/phase64d3a-discover.ts",
+    "db:phase64d3a-rehearsal": "npx tsx scripts/phase64d3a-rehearsal.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",

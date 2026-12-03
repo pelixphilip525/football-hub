@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { classifyCopaEdition, evaluateNeonConsoleGate, observeCopaRules, productionImportAllowed } from "../src/lib/football/copa-edition";
 import { resolveAssociation } from "../src/lib/football/fifa-associations";
 import { parseOpenFootballText } from "../src/lib/football/openfootball-text";
-import { isTransientInfrastructureError } from "../src/lib/db/transient";
+import { isTransientInfrastructureError, retryAllowed } from "../src/lib/db/transient";
 import { projectCapacity } from "../src/lib/infrastructure/capacity";
 import { summarizeFixtures } from "../src/lib/football/tournament-parse-summary";
 import { assertPhase64d2c2Approval } from "../scripts/phase64d2c2/approvals";
@@ -68,6 +68,9 @@ describe("phase 6.4D.2C.2", () => {
     expect(isTransientInfrastructureError(new Error("Client network socket disconnected before secure TLS connection was established"))).toBe(true);
     expect(isTransientInfrastructureError(new Error("password authentication failed for user 28P01"))).toBe(false);
     expect(isTransientInfrastructureError(new Error("expected 0 to be 2"))).toBe(false);
+    expect(retryAllowed("read", new Error("write CONNECT_TIMEOUT"))).toBe(true);
+    expect(retryAllowed("write", new Error("write CONNECT_TIMEOUT"))).toBe(false);
+    expect(retryAllowed("transaction", new Error("write CONNECT_TIMEOUT"))).toBe(false);
   });
 
   it("refuses production writes without fresh console evidence", () => {

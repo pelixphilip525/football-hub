@@ -11,7 +11,6 @@ import {
   parseEndpointIdentity,
   type SafeEndpointIdentity,
 } from "./test-branch";
-import { retryTransient } from "./transient";
 
 export type DatabaseTargetKind = "primary" | "test" | "restore" | "custom";
 
@@ -38,21 +37,6 @@ function createDirectSql(directUrl: string): postgres.Sql {
     keep_alive: 20,
     onnotice: () => undefined,
   });
-}
-
-function retryingSql(sql: postgres.Sql): postgres.Sql {
-  return new Proxy(sql, {
-    apply(target, thisArg, args) {
-      return retryTransient(() => Reflect.apply(target, thisArg, args) as Promise<unknown>);
-    },
-    get(target, prop, receiver) {
-      const value = Reflect.get(target, prop, receiver);
-      if ((prop === "begin" || prop === "unsafe") && typeof value === "function") {
-        return (...args: unknown[]) => retryTransient(() => value.apply(target, args) as Promise<unknown>);
-      }
-      return typeof value === "function" ? value.bind(target) : value;
-    },
-  }) as postgres.Sql;
 }
 
 function normHost(host: string): string {
@@ -117,14 +101,14 @@ export function openDatabaseTarget(input: {
     pooledUrl: input.pooledUrl,
     directUrl: input.directUrl,
     db,
-    sql: retryingSql(createDirectSql(input.directUrl)),
+    sql: createDirectSql(input.directUrl),
     async reconnectSql() {
       try {
         await handle.sql.end({ timeout: 2 });
       } catch {
         /* ignore close errors */
       }
-      handle.sql = retryingSql(createDirectSql(input.directUrl));
+      handle.sql = createDirectSql(input.directUrl);
     },
     async end() {
       await handle.sql.end({ timeout: 5 });

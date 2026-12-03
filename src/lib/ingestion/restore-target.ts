@@ -88,6 +88,7 @@ export function assertRestoreTargetGate(
     "football_hub_phase64d1_uefa_restore",
     "football_hub_phase64d1f_finalized_restore",
     "football_hub_phase64d2b_international_restore",
+    "football_hub_phase64d2c2_copa_america_restore",
   ]);
 
   if (!restoreAdmin) {
