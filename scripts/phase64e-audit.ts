@@ -229,7 +229,13 @@ async function main() {
               on a.coach_id = b.coach_id and a.id < b.id
             where a.start_date <= coalesce(b.end_date, date '9999-12-31')
               and b.start_date <= coalesce(a.end_date, date '9999-12-31')
-          ) appointment_pairs) as overlapping_appointments
+          ) appointment_pairs) as overlapping_appointments,
+          (select count(*)::int from (
+            select team_id from core.coach_appointments
+            where end_date is null
+            group by team_id
+            having count(*) > 1
+          ) open_clubs) as clubs_with_multiple_open_appointments
       `;
       const provenanceExtras = await tx`
         select coalesce(sum(n - 1), 0)::int as extra_rows, count(*)::int as groups
@@ -381,7 +387,12 @@ async function main() {
         backupRecoverable: backupOk,
         restoredAgain: false,
       },
-      "phase64e-table-inventory.json": { exact: exactMap, tables: tableInventory, emptyIsNotAVerifiedZero: true },
+      "phase64e-table-inventory.json": {
+        exact: exactMap,
+        tables: tableInventory,
+        emptyIsNotAVerifiedZero: true,
+        estimateWarning: "A reltuples estimate of 0 includes tables that have rows. Exact counts override the estimate. An empty table is not a verified zero statistic.",
+      },
       "phase64e-competition-coverage.json": {
         seasons: seasonRows.length,
         reliableLeagueStandings: reliableStandings.length,

@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-054 — Phase 6.4E audits production and calculates statistics without writing them
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require `OWNER_PHASE64E_AUDIT_OK` and reject 6.4D.3A and 6.4D.2C.2 tokens. Read production football data in a read-only transaction. Calculate league tables from regulation scores in `src/lib/statistics/`. Keep the existing extra-time-coalesced SQL for its current callers. Do not materialize standings, correct scores, repair midnight kickoffs, merge Saudi seasons, delete provenance, or request another football source. Leave Phase 6.4D.3B deferred.
+- **Consequences:** Production stays at 17,787 matches and 58,662,912 SQL bytes. Derived standings are labeled unofficial. Frontend modules that need lineups, events, player statistics, transfers, or live scores stay not collected.
+
 ## ADR-053 — Phase 6.4D.3A verifies the Copa América dump and does not import club competitions
 
 - **Date:** 2026-12-03

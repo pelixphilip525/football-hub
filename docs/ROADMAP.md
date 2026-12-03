@@ -37,6 +37,8 @@
 | 6.4D.2C.1-R | Restore cleanup and international recovery | **Complete**. Four named restore databases dropped. International dump restore-verified. Copa América parser prepared. No production football writes. |
 | 6.4D.2C.2 | Copa América import | **Complete**. Production has Copa América 2021 (28) and 2024 (32). Matches 17,787. National teams 66. |
 | 6.4D.3A | Club-competition preparation | **Complete as preparation**. The Copa América dump is recoverable. No production club-competition import. |
+| 6.4D.3B | Additional club competitions | **Deferred**. No candidate passed the production import gates. |
+| 6.4E | Historical statistics and frontend data readiness | **Complete as a read-only audit**. No production football writes and no statistics materialization. |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

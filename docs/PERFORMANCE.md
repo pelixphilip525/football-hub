@@ -136,6 +136,10 @@ Round-trip heavy (registry + domain per entity via Neon). Not a production SLA.
 - Phase 6.4B secondary persist: ~26.7 inserted matches/s over 210.1s persist time (5599 inserts, 609 SQL round trips). End-to-end ~459s including backup. Not a production SLA.
 - Phase 6.4C Brazil/Saudi persist: ~29.1 inserted matches/s over 81.4s persist time (2372 inserts, 203 SQL round trips). End-to-end ~329s including backup. About 2.2 KiB SQL per inserted match. Not a production SLA.
 
+### Phase 6.4E read-only statistics queries
+
+Measured on primary with `EXPLAIN ANALYZE` inside one read-only transaction. Database execution for a Premier League, Bundesliga, or Saudi season aggregate is about 3.1 ms and uses `matches_competition_season_idx`. The client round trip is about 470 ms on the first call and about 240–250 ms afterward. Player prefix search scans 951 rows in 0.266 ms. No index was added. These are measurements, not a latency promise.
+
 ### Phase 6.1 production import duration
 
 Full production stage wall clock ~36.6 minutes (`durationMs` ≈ 2,193,237) for 768 ingestion records (≈0.35 records/s), dominated by per-entity Neon round trips for 380 fixtures with TX locks. External API wait was small (10 requests, payloads cached for replay).

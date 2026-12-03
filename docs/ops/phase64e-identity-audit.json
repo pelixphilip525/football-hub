@@ -26,6 +26,12 @@
     "copa_without_country": 1,
     "duplicate_season_labels": 0
   },
+  "relationships": {
+    "observation_memberships": 951,
+    "player_nationality_rows": 300,
+    "overlapping_appointments": 0,
+    "clubs_with_multiple_open_appointments": 4
+  },
   "saudiSeasons": [
     {
       "slug": "pro-league",

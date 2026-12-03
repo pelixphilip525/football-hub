@@ -4,7 +4,23 @@ Last updated: 2026-12-03
 
 ## Current phase
 
-**Phase 6.4D.3A — Club-competition preparation** — **Complete as preparation**. The Copa América backup is recoverable in `football_hub_phase64d2c2_copa_america_restore`. Production remains 17,787 matches. No additional competition was imported.
+**Phase 6.4E — Historical statistics and data-quality audit** — **Complete as a read-only audit**. Production football rows were not changed. Derived standings are calculated in the application and are not official. Phase 6.4D.3B stays deferred.
+
+## Phase 6.4E summary
+
+| Item | Result |
+| --- | --- |
+| Approval | `OWNER_PHASE64E_AUDIT_OK`. Earlier tokens are rejected. Production writes, corrections, materialization, cleanup, a new restore, and provider requests are not authorized. |
+| Targets | Primary `ep-blue-frog-bi1rmaxd`, TEST `ep-holy-rice-bimtgatl`, restore `ep-tiny-waterfall-bin0r4v4`. `ep-dark-tooth-bi64z5tf` is rejected. |
+| Baseline | 27 countries, 18 competitions (17 active), 78 competition seasons, 404 clubs, 66 national teams, 17,787 matches, 17,052 regulation scores, 735 missing regulation scores, 951 players, 68 coaches, 19,807 mappings, 20,015 provenance rows, 78 tables. Primary SQL 58,662,912. TEST SQL 23,977,984. |
+| Capacity | Measured inventory 535,797,760. The earlier 535,789,568 figure was an estimate. Stressed bytes 803,696,640. Stressed reserve 196,303,360 against 1 decimal GB. December 3 Console readings are same-day evidence, not a live measurement. |
+| Backup | Existing Copa América dump remains recoverable. It was not restored again. Restore SQL remains 51,331,072. |
+| Scores | 726 missing regulation scores are scheduled domestic fixtures. 9 are finished European Championship fixtures. |
+| Kickoffs | Premier League 2024/25 has 380 exact UTC-midnight timestamps. Precision correction is proposed and not applied. |
+| Shootouts | Four Champions League rows remain `insufficient_evidence`. |
+| Statistics | Regulation calculations live in `src/lib/statistics/`. Version `6.4e.1`. They are not written to production. |
+| Queries | Season aggregates use the competition-season index. Database execution is about 3 ms. Client round trip is about 250 ms after the first call. Player prefix search scans 951 rows in 0.266 ms. No index was added. |
+| Corrections | None executed. |
 
 ## Phase 6.4D.3A summary
 

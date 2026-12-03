@@ -1,5 +1,21 @@
 # Data quality
 
+## Phase 6.4E audit
+
+Read-only production audit on 2026-12-03. No football row was inserted, updated, or deleted.
+
+- Counts match the post-Copa baseline: 17,787 matches, 17,052 regulation scores, 735 without a regulation score, 404 clubs, 66 national teams, 951 players, 68 coaches, 78 competition seasons, 1,480 participants, 19,807 mappings, 20,015 provenance rows.
+- Of the 735 missing regulation scores, 726 are scheduled domestic fixtures and 9 are finished European Championship fixtures. Scheduled gaps are not ingestion defects. Null scores were not converted to 0–0.
+- Premier League 2024/25 has 380 fixtures stored as exact UTC midnight. The proposed correction is `kickoff_precision=date`, keeping the calendar date. It was not applied.
+- Four Champions League last-16 rows have a shootout beside an untied score. Classification is `insufficient_evidence` because a tied aggregate can still produce penalties. No score was changed.
+- German Bundesliga remains DE. Austrian Bundesliga remains AT. Saudi `2024` and `2024/25` stay separate. The archived `competition:saudi-pro-league` identity stays separate. Copa América has no owning country. World Cup and Euro stay distinct. No duplicate season label exists inside one competition.
+- 56 national teams have no country row. No country was created.
+- Players: date of birth 352, birthplace 146, height 146, weight 146, preferred foot 0, positions missing 7. All 951 memberships are observation memberships. Match statistics and images are not collected.
+- Coach date-of-birth rows: 49 of 68. Open appointments: 28. Same-coach date overlaps: 0. Clubs with more than one open appointment: 4. No appointment was corrected.
+- Provenance has 20 identical-hash groups and 28 extra rows. None were deleted.
+- Stadium conflict `76a490eb-d40f-43ff-95b3-55197273ec58` remains open. Al Hilal and Al Ahli UUIDs are unchanged.
+- `pg_class.reltuples` reports 0 for tables that have rows. Exact counts override that estimate.
+
 ## Rules
 
 - No fabricated football facts

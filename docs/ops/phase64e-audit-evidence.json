@@ -1,6 +1,6 @@
 {
   "phase": "6.4e",
-  "at": "2026-12-03T14:15:44.685Z",
+  "at": "2026-12-03T14:17:55.906Z",
   "approvals": {
     "audit": "OWNER_PHASE64E_AUDIT_OK",
     "productionFootballWrites": "not_authorized",
@@ -58,8 +58,155 @@
       "match_scores": "412762900534c4bb262012c570412914a9293208dfa0373a7218afebdf2a1a91"
     }
   },
-  "elapsedMs": 11592,
+  "elapsedMs": 23395,
   "inventoryBytes": 535797760,
+  "databases": [
+    {
+      "endpoint": "primary",
+      "name": "postgres",
+      "bytes": 8175616
+    },
+    {
+      "endpoint": "primary",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "primary",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "primary",
+      "name": "neondb",
+      "bytes": 58662912
+    },
+    {
+      "endpoint": "test",
+      "name": "postgres",
+      "bytes": 8216576
+    },
+    {
+      "endpoint": "test",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "test",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "test",
+      "name": "neondb",
+      "bytes": 23977984
+    },
+    {
+      "endpoint": "restore",
+      "name": "postgres",
+      "bytes": 8232960
+    },
+    {
+      "endpoint": "restore",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "restore",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "restore",
+      "name": "neondb",
+      "bytes": 12328960
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_restore_verify",
+      "bytes": 11829248
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase611_restore",
+      "bytes": 14155776
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase62_restore",
+      "bytes": 14532608
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63b_restore",
+      "bytes": 15286272
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c2_restore",
+      "bytes": 10600448
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3a_restore",
+      "bytes": 15392768
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore",
+      "bytes": 16089088
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore_b",
+      "bytes": 16769024
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4a_restore",
+      "bytes": 16801792
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4b_restore",
+      "bytes": 16777216
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4c_restore",
+      "bytes": 14475264
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore",
+      "bytes": 12279808
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore_b",
+      "bytes": 16949248
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64b_secondary_restore",
+      "bytes": 24403968
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d1f_finalized_restore",
+      "bytes": 50651136
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d2b_international_restore",
+      "bytes": 51281920
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d2c2_copa_america_restore",
+      "bytes": 51331072
+    }
+  ],
   "projection": {
     "projectedBytes": 535797760,
     "stressedBytes": 803696640,

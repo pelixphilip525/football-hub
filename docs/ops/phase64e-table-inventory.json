@@ -719,5 +719,6 @@
       "populated": "estimated_populated"
     }
   ],
-  "emptyIsNotAVerifiedZero": true
+  "emptyIsNotAVerifiedZero": true,
+  "estimateWarning": "A reltuples estimate of 0 includes tables that have rows. Exact counts override the estimate. An empty table is not a verified zero statistic."
 }

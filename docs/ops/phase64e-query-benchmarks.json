@@ -2,10 +2,10 @@
   "benchmarks": {
     "premierLeague": {
       "label": "premier league 2024/25",
-      "elapsedMs": 470,
+      "elapsedMs": 590,
       "value": [
         {
-          "QUERY PLAN": "HashAggregate  (cost=886.32..889.36 rows=243 width=20) (actual time=3.104..3.110 rows=20.00 loops=1)"
+          "QUERY PLAN": "HashAggregate  (cost=886.32..889.36 rows=243 width=20) (actual time=3.230..3.237 rows=20.00 loops=1)"
         },
         {
           "QUERY PLAN": "  Group Key: m.home_team_id"
@@ -17,7 +17,7 @@
           "QUERY PLAN": "  Buffers: shared hit=181"
         },
         {
-          "QUERY PLAN": "  ->  Hash Join  (cost=495.90..884.55 rows=354 width=16) (actual time=0.182..3.039 rows=380.00 loops=1)"
+          "QUERY PLAN": "  ->  Hash Join  (cost=495.90..884.55 rows=354 width=16) (actual time=0.192..3.164 rows=380.00 loops=1)"
         },
         {
           "QUERY PLAN": "        Hash Cond: (s.match_id = m.id)"
@@ -26,7 +26,7 @@
           "QUERY PLAN": "        Buffers: shared hit=181"
         },
         {
-          "QUERY PLAN": "        ->  Seq Scan on match_scores s  (cost=0.00..343.88 rows=17053 width=16) (actual time=0.012..1.540 rows=17052.00 loops=1)"
+          "QUERY PLAN": "        ->  Seq Scan on match_scores s  (cost=0.00..343.88 rows=17053 width=16) (actual time=0.017..1.572 rows=17052.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Filter: (home_score_ft IS NOT NULL)"
@@ -38,7 +38,7 @@
           "QUERY PLAN": "              Buffers: shared hit=166"
         },
         {
-          "QUERY PLAN": "        ->  Hash  (cost=491.28..491.28 rows=369 width=32) (actual time=0.166..0.167 rows=380.00 loops=1)"
+          "QUERY PLAN": "        ->  Hash  (cost=491.28..491.28 rows=369 width=32) (actual time=0.170..0.171 rows=380.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Buckets: 1024  Batches: 1  Memory Usage: 32kB"
@@ -47,7 +47,7 @@
           "QUERY PLAN": "              Buffers: shared hit=15"
         },
         {
-          "QUERY PLAN": "              ->  Bitmap Heap Scan on matches m  (cost=11.27..491.28 rows=369 width=32) (actual time=0.041..0.114 rows=380.00 loops=1)"
+          "QUERY PLAN": "              ->  Bitmap Heap Scan on matches m  (cost=11.27..491.28 rows=369 width=32) (actual time=0.039..0.116 rows=380.00 loops=1)"
         },
         {
           "QUERY PLAN": "                    Recheck Cond: (competition_season_id = 'c53c4ad7-fcd4-4e2d-91f4-280922f6642e'::uuid)"
@@ -62,7 +62,7 @@
           "QUERY PLAN": "                    Buffers: shared hit=15"
         },
         {
-          "QUERY PLAN": "                    ->  Bitmap Index Scan on matches_competition_season_idx  (cost=0.00..11.17 rows=385 width=0) (actual time=0.019..0.020 rows=380.00 loops=1)"
+          "QUERY PLAN": "                    ->  Bitmap Index Scan on matches_competition_season_idx  (cost=0.00..11.17 rows=385 width=0) (actual time=0.022..0.023 rows=380.00 loops=1)"
         },
         {
           "QUERY PLAN": "                          Index Cond: (competition_season_id = 'c53c4ad7-fcd4-4e2d-91f4-280922f6642e'::uuid)"
@@ -80,19 +80,19 @@
           "QUERY PLAN": "  Buffers: shared hit=16"
         },
         {
-          "QUERY PLAN": "Planning Time: 1.651 ms"
+          "QUERY PLAN": "Planning Time: 1.781 ms"
         },
         {
-          "QUERY PLAN": "Execution Time: 3.164 ms"
+          "QUERY PLAN": "Execution Time: 3.301 ms"
         }
       ]
     },
     "bundesliga": {
       "label": "bundesliga 2021/22",
-      "elapsedMs": 250,
+      "elapsedMs": 350,
       "value": [
         {
-          "QUERY PLAN": "HashAggregate  (cost=854.81..857.45 rows=211 width=20) (actual time=3.093..3.099 rows=18.00 loops=1)"
+          "QUERY PLAN": "HashAggregate  (cost=854.81..857.45 rows=211 width=20) (actual time=3.093..3.100 rows=18.00 loops=1)"
         },
         {
           "QUERY PLAN": "  Group Key: m.home_team_id"
@@ -104,7 +104,7 @@
           "QUERY PLAN": "  Buffers: shared hit=178"
         },
         {
-          "QUERY PLAN": "  ->  Hash Join  (cost=464.73..853.38 rows=285 width=16) (actual time=0.412..3.041 rows=306.00 loops=1)"
+          "QUERY PLAN": "  ->  Hash Join  (cost=464.73..853.38 rows=285 width=16) (actual time=0.403..3.038 rows=306.00 loops=1)"
         },
         {
           "QUERY PLAN": "        Hash Cond: (s.match_id = m.id)"
@@ -113,7 +113,7 @@
           "QUERY PLAN": "        Buffers: shared hit=178"
         },
         {
-          "QUERY PLAN": "        ->  Seq Scan on match_scores s  (cost=0.00..343.88 rows=17053 width=16) (actual time=0.019..1.576 rows=17052.00 loops=1)"
+          "QUERY PLAN": "        ->  Seq Scan on match_scores s  (cost=0.00..343.88 rows=17053 width=16) (actual time=0.012..1.580 rows=17052.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Filter: (home_score_ft IS NOT NULL)"
@@ -125,7 +125,7 @@
           "QUERY PLAN": "              Buffers: shared hit=166"
         },
         {
-          "QUERY PLAN": "        ->  Hash  (cost=461.02..461.02 rows=297 width=32) (actual time=0.131..0.132 rows=306.00 loops=1)"
+          "QUERY PLAN": "        ->  Hash  (cost=461.02..461.02 rows=297 width=32) (actual time=0.128..0.129 rows=306.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Buckets: 1024  Batches: 1  Memory Usage: 28kB"
@@ -134,7 +134,7 @@
           "QUERY PLAN": "              Buffers: shared hit=12"
         },
         {
-          "QUERY PLAN": "              ->  Bitmap Heap Scan on matches m  (cost=10.69..461.02 rows=297 width=32) (actual time=0.028..0.089 rows=306.00 loops=1)"
+          "QUERY PLAN": "              ->  Bitmap Heap Scan on matches m  (cost=10.69..461.02 rows=297 width=32) (actual time=0.026..0.086 rows=306.00 loops=1)"
         },
         {
           "QUERY PLAN": "                    Recheck Cond: (competition_season_id = '7c3e4079-7dd5-499c-a86d-eb0be033f4d5'::uuid)"
@@ -149,7 +149,7 @@
           "QUERY PLAN": "                    Buffers: shared hit=12"
         },
         {
-          "QUERY PLAN": "                    ->  Bitmap Index Scan on matches_competition_season_idx  (cost=0.00..10.61 rows=310 width=0) (actual time=0.018..0.018 rows=306.00 loops=1)"
+          "QUERY PLAN": "                    ->  Bitmap Index Scan on matches_competition_season_idx  (cost=0.00..10.61 rows=310 width=0) (actual time=0.016..0.016 rows=306.00 loops=1)"
         },
         {
           "QUERY PLAN": "                          Index Cond: (competition_season_id = '7c3e4079-7dd5-499c-a86d-eb0be033f4d5'::uuid)"
@@ -167,19 +167,19 @@
           "QUERY PLAN": "  Buffers: shared hit=16"
         },
         {
-          "QUERY PLAN": "Planning Time: 2.603 ms"
+          "QUERY PLAN": "Planning Time: 1.999 ms"
         },
         {
-          "QUERY PLAN": "Execution Time: 3.153 ms"
+          "QUERY PLAN": "Execution Time: 3.156 ms"
         }
       ]
     },
     "saudi": {
       "label": "saudi 2022/23",
-      "elapsedMs": 240,
+      "elapsedMs": 430,
       "value": [
         {
-          "QUERY PLAN": "HashAggregate  (cost=807.72..809.93 rows=177 width=20) (actual time=3.049..3.054 rows=16.00 loops=1)"
+          "QUERY PLAN": "HashAggregate  (cost=807.72..809.93 rows=177 width=20) (actual time=4.465..4.470 rows=16.00 loops=1)"
         },
         {
           "QUERY PLAN": "  Group Key: m.home_team_id"
@@ -191,7 +191,7 @@
           "QUERY PLAN": "  Buffers: shared hit=177"
         },
         {
-          "QUERY PLAN": "  ->  Hash Join  (cost=417.95..806.61 rows=223 width=16) (actual time=2.633..3.005 rows=240.00 loops=1)"
+          "QUERY PLAN": "  ->  Hash Join  (cost=417.95..806.61 rows=223 width=16) (actual time=4.043..4.419 rows=240.00 loops=1)"
         },
         {
           "QUERY PLAN": "        Hash Cond: (s.match_id = m.id)"
@@ -200,7 +200,7 @@
           "QUERY PLAN": "        Buffers: shared hit=177"
         },
         {
-          "QUERY PLAN": "        ->  Seq Scan on match_scores s  (cost=0.00..343.88 rows=17053 width=16) (actual time=0.013..1.610 rows=17052.00 loops=1)"
+          "QUERY PLAN": "        ->  Seq Scan on match_scores s  (cost=0.00..343.88 rows=17053 width=16) (actual time=0.013..1.561 rows=17052.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Filter: (home_score_ft IS NOT NULL)"
@@ -212,7 +212,7 @@
           "QUERY PLAN": "              Buffers: shared hit=166"
         },
         {
-          "QUERY PLAN": "        ->  Hash  (cost=415.04..415.04 rows=233 width=32) (actual time=0.113..0.114 rows=240.00 loops=1)"
+          "QUERY PLAN": "        ->  Hash  (cost=415.04..415.04 rows=233 width=32) (actual time=0.134..0.135 rows=240.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Buckets: 1024  Batches: 1  Memory Usage: 23kB"
@@ -221,7 +221,7 @@
           "QUERY PLAN": "              Buffers: shared hit=11"
         },
         {
-          "QUERY PLAN": "              ->  Bitmap Heap Scan on matches m  (cost=6.17..415.04 rows=233 width=32) (actual time=0.030..0.079 rows=240.00 loops=1)"
+          "QUERY PLAN": "              ->  Bitmap Heap Scan on matches m  (cost=6.17..415.04 rows=233 width=32) (actual time=0.032..0.099 rows=240.00 loops=1)"
         },
         {
           "QUERY PLAN": "                    Recheck Cond: (competition_season_id = '5e092e68-88e7-4b00-a5b2-d19f3125344e'::uuid)"
@@ -236,7 +236,7 @@
           "QUERY PLAN": "                    Buffers: shared hit=11"
         },
         {
-          "QUERY PLAN": "                    ->  Bitmap Index Scan on matches_competition_season_idx  (cost=0.00..6.11 rows=243 width=0) (actual time=0.019..0.019 rows=240.00 loops=1)"
+          "QUERY PLAN": "                    ->  Bitmap Index Scan on matches_competition_season_idx  (cost=0.00..6.11 rows=243 width=0) (actual time=0.019..0.020 rows=240.00 loops=1)"
         },
         {
           "QUERY PLAN": "                          Index Cond: (competition_season_id = '5e092e68-88e7-4b00-a5b2-d19f3125344e'::uuid)"
@@ -254,25 +254,25 @@
           "QUERY PLAN": "  Buffers: shared hit=16"
         },
         {
-          "QUERY PLAN": "Planning Time: 1.415 ms"
+          "QUERY PLAN": "Planning Time: 1.433 ms"
         },
         {
-          "QUERY PLAN": "Execution Time: 3.114 ms"
+          "QUERY PLAN": "Execution Time: 4.533 ms"
         }
       ]
     },
     "search": {
       "label": "player prefix",
-      "elapsedMs": 250,
+      "elapsedMs": 440,
       "value": [
         {
-          "QUERY PLAN": "Limit  (cost=34.05..34.08 rows=10 width=16) (actual time=0.246..0.247 rows=2.00 loops=1)"
+          "QUERY PLAN": "Limit  (cost=34.05..34.08 rows=10 width=16) (actual time=0.238..0.239 rows=2.00 loops=1)"
         },
         {
           "QUERY PLAN": "  Buffers: shared hit=22"
         },
         {
-          "QUERY PLAN": "  ->  Sort  (cost=34.05..34.08 rows=10 width=16) (actual time=0.245..0.245 rows=2.00 loops=1)"
+          "QUERY PLAN": "  ->  Sort  (cost=34.05..34.08 rows=10 width=16) (actual time=0.237..0.238 rows=2.00 loops=1)"
         },
         {
           "QUERY PLAN": "        Sort Key: id"
@@ -284,7 +284,7 @@
           "QUERY PLAN": "        Buffers: shared hit=22"
         },
         {
-          "QUERY PLAN": "        ->  Seq Scan on players  (cost=0.00..33.89 rows=10 width=16) (actual time=0.105..0.238 rows=2.00 loops=1)"
+          "QUERY PLAN": "        ->  Seq Scan on players  (cost=0.00..33.89 rows=10 width=16) (actual time=0.102..0.225 rows=2.00 loops=1)"
         },
         {
           "QUERY PLAN": "              Filter: (display_name ~~* 'Ar%'::text)"
@@ -302,10 +302,10 @@
           "QUERY PLAN": "  Buffers: shared hit=2"
         },
         {
-          "QUERY PLAN": "Planning Time: 0.138 ms"
+          "QUERY PLAN": "Planning Time: 0.145 ms"
         },
         {
-          "QUERY PLAN": "Execution Time: 0.266 ms"
+          "QUERY PLAN": "Execution Time: 0.260 ms"
         }
       ]
     }
@@ -317,5 +317,6 @@
     "standings": 500,
     "summary": 1000
   },
-  "note": "elapsedMs is the client round trip. QUERY PLAN actual time is database execution. Network latency is the difference."
+  "note": "elapsedMs is the client round trip. QUERY PLAN actual time is database execution. Network latency is the difference.",
+  "indexProposal": "Player name search is a sequential scan of 951 rows and finishes in well under 100 ms. A prefix or trigram index is optional and is not created in this phase."
 }
