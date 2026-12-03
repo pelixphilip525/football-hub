@@ -1,0 +1,12 @@
+{
+  "phase": "6.4d.2c.1",
+  "databaseCreated": false,
+  "database": null,
+  "backupObject": "postgres/2026-12-03/phase64d2b-international-history.dump",
+  "checksumSha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+  "byteSize": 8156464,
+  "checksumMatches": true,
+  "privateBucket": true,
+  "backupRecoverable": false,
+  "reason": "The corrected capacity projection is 674,267,136 bytes. At 1.5x that is 1,011,400,704 bytes, 11,400,704 bytes over the 1 decimal GB limit. No restore database was created."
+}

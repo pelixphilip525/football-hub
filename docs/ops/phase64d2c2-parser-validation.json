@@ -1,0 +1,455 @@
+{
+  "phase": "6.4d.2c.2",
+  "at": "2026-12-03T12:09:20.934Z",
+  "productionPersisted": false,
+  "editions": [
+    {
+      "edition": "2021",
+      "classification": "verified_complete",
+      "structureOk": true,
+      "sha256": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4",
+      "byteSize": 4518,
+      "summary": {
+        "matches": 28,
+        "participants": 10,
+        "participantNames": [
+          "Argentina",
+          "Bolivia",
+          "Brazil",
+          "Chile",
+          "Colombia",
+          "Ecuador",
+          "Paraguay",
+          "Peru",
+          "Uruguay",
+          "Venezuela"
+        ],
+        "groupMatches": 20,
+        "knockoutMatches": 8,
+        "thirdPlace": 1,
+        "final": 1,
+        "regulationScores": 28,
+        "extraTimeScores": 0,
+        "directShootouts": 3,
+        "shootoutScores": 3,
+        "ambiguousOrDeferred": 0,
+        "exactKickoffs": 28,
+        "dateKickoffs": 0,
+        "unknownKickoffs": 0,
+        "duplicateKeys": []
+      },
+      "unresolved": [],
+      "errors": [],
+      "groups": {
+        "A": {
+          "rows": [
+            {
+              "teamId": "Argentina",
+              "played": 4,
+              "wins": 3,
+              "draws": 1,
+              "losses": 0,
+              "goalsFor": 7,
+              "goalsAgainst": 2,
+              "goalDifference": 5,
+              "points": 10,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Uruguay",
+              "played": 4,
+              "wins": 2,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 4,
+              "goalsAgainst": 2,
+              "goalDifference": 2,
+              "points": 7,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Paraguay",
+              "played": 4,
+              "wins": 2,
+              "draws": 0,
+              "losses": 2,
+              "goalsFor": 5,
+              "goalsAgainst": 3,
+              "goalDifference": 2,
+              "points": 6,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Chile",
+              "played": 4,
+              "wins": 1,
+              "draws": 2,
+              "losses": 1,
+              "goalsFor": 3,
+              "goalsAgainst": 4,
+              "goalDifference": -1,
+              "points": 5,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Bolivia",
+              "played": 4,
+              "wins": 0,
+              "draws": 0,
+              "losses": 4,
+              "goalsFor": 2,
+              "goalsAgainst": 10,
+              "goalDifference": -8,
+              "points": 0,
+              "rankAvailability": "unverified"
+            }
+          ],
+          "basis": "regulation_time_only",
+          "official": false,
+          "tiebreak": "not_applied",
+          "limitation": "Points, goal difference and goals for order the derived table. Head-to-head and competition-specific tiebreakers are not applied, so equal rows are not an official ranking."
+        },
+        "B": {
+          "rows": [
+            {
+              "teamId": "Brazil",
+              "played": 4,
+              "wins": 3,
+              "draws": 1,
+              "losses": 0,
+              "goalsFor": 10,
+              "goalsAgainst": 2,
+              "goalDifference": 8,
+              "points": 10,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Peru",
+              "played": 4,
+              "wins": 2,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 5,
+              "goalsAgainst": 7,
+              "goalDifference": -2,
+              "points": 7,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Colombia",
+              "played": 4,
+              "wins": 1,
+              "draws": 1,
+              "losses": 2,
+              "goalsFor": 3,
+              "goalsAgainst": 4,
+              "goalDifference": -1,
+              "points": 4,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Ecuador",
+              "played": 4,
+              "wins": 0,
+              "draws": 3,
+              "losses": 1,
+              "goalsFor": 5,
+              "goalsAgainst": 6,
+              "goalDifference": -1,
+              "points": 3,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Venezuela",
+              "played": 4,
+              "wins": 0,
+              "draws": 2,
+              "losses": 2,
+              "goalsFor": 2,
+              "goalsAgainst": 6,
+              "goalDifference": -4,
+              "points": 2,
+              "rankAvailability": "unverified"
+            }
+          ],
+          "basis": "regulation_time_only",
+          "official": false,
+          "tiebreak": "not_applied",
+          "limitation": "Points, goal difference and goals for order the derived table. Head-to-head and competition-specific tiebreakers are not applied, so equal rows are not an official ranking."
+        }
+      },
+      "statisticsPersisted": false
+    },
+    {
+      "edition": "2024",
+      "classification": "verified_complete",
+      "structureOk": true,
+      "sha256": "fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc",
+      "byteSize": 5703,
+      "summary": {
+        "matches": 32,
+        "participants": 16,
+        "participantNames": [
+          "Argentina",
+          "Bolivia",
+          "Brazil",
+          "Canada",
+          "Chile",
+          "Colombia",
+          "Costa Rica",
+          "Ecuador",
+          "Jamaica",
+          "Mexico",
+          "Panama",
+          "Paraguay",
+          "Peru",
+          "United States",
+          "Uruguay",
+          "Venezuela"
+        ],
+        "groupMatches": 24,
+        "knockoutMatches": 8,
+        "thirdPlace": 1,
+        "final": 1,
+        "regulationScores": 32,
+        "extraTimeScores": 1,
+        "directShootouts": 4,
+        "shootoutScores": 4,
+        "ambiguousOrDeferred": 0,
+        "exactKickoffs": 32,
+        "dateKickoffs": 0,
+        "unknownKickoffs": 0,
+        "duplicateKeys": []
+      },
+      "unresolved": [],
+      "errors": [],
+      "groups": {
+        "A": {
+          "rows": [
+            {
+              "teamId": "Argentina",
+              "played": 3,
+              "wins": 3,
+              "draws": 0,
+              "losses": 0,
+              "goalsFor": 5,
+              "goalsAgainst": 0,
+              "goalDifference": 5,
+              "points": 9,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Canada",
+              "played": 3,
+              "wins": 1,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 1,
+              "goalsAgainst": 2,
+              "goalDifference": -1,
+              "points": 4,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Chile",
+              "played": 3,
+              "wins": 0,
+              "draws": 2,
+              "losses": 1,
+              "goalsFor": 0,
+              "goalsAgainst": 1,
+              "goalDifference": -1,
+              "points": 2,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Peru",
+              "played": 3,
+              "wins": 0,
+              "draws": 1,
+              "losses": 2,
+              "goalsFor": 0,
+              "goalsAgainst": 3,
+              "goalDifference": -3,
+              "points": 1,
+              "rankAvailability": "unverified"
+            }
+          ],
+          "basis": "regulation_time_only",
+          "official": false,
+          "tiebreak": "not_applied",
+          "limitation": "Points, goal difference and goals for order the derived table. Head-to-head and competition-specific tiebreakers are not applied, so equal rows are not an official ranking."
+        },
+        "B": {
+          "rows": [
+            {
+              "teamId": "Venezuela",
+              "played": 3,
+              "wins": 3,
+              "draws": 0,
+              "losses": 0,
+              "goalsFor": 6,
+              "goalsAgainst": 1,
+              "goalDifference": 5,
+              "points": 9,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Ecuador",
+              "played": 3,
+              "wins": 1,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 4,
+              "goalsAgainst": 3,
+              "goalDifference": 1,
+              "points": 4,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Mexico",
+              "played": 3,
+              "wins": 1,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 1,
+              "goalsAgainst": 1,
+              "goalDifference": 0,
+              "points": 4,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Jamaica",
+              "played": 3,
+              "wins": 0,
+              "draws": 0,
+              "losses": 3,
+              "goalsFor": 1,
+              "goalsAgainst": 7,
+              "goalDifference": -6,
+              "points": 0,
+              "rankAvailability": "unverified"
+            }
+          ],
+          "basis": "regulation_time_only",
+          "official": false,
+          "tiebreak": "not_applied",
+          "limitation": "Points, goal difference and goals for order the derived table. Head-to-head and competition-specific tiebreakers are not applied, so equal rows are not an official ranking."
+        },
+        "C": {
+          "rows": [
+            {
+              "teamId": "Uruguay",
+              "played": 3,
+              "wins": 3,
+              "draws": 0,
+              "losses": 0,
+              "goalsFor": 9,
+              "goalsAgainst": 1,
+              "goalDifference": 8,
+              "points": 9,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Panama",
+              "played": 3,
+              "wins": 2,
+              "draws": 0,
+              "losses": 1,
+              "goalsFor": 6,
+              "goalsAgainst": 5,
+              "goalDifference": 1,
+              "points": 6,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "United States",
+              "played": 3,
+              "wins": 1,
+              "draws": 0,
+              "losses": 2,
+              "goalsFor": 3,
+              "goalsAgainst": 3,
+              "goalDifference": 0,
+              "points": 3,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Bolivia",
+              "played": 3,
+              "wins": 0,
+              "draws": 0,
+              "losses": 3,
+              "goalsFor": 1,
+              "goalsAgainst": 10,
+              "goalDifference": -9,
+              "points": 0,
+              "rankAvailability": "unverified"
+            }
+          ],
+          "basis": "regulation_time_only",
+          "official": false,
+          "tiebreak": "not_applied",
+          "limitation": "Points, goal difference and goals for order the derived table. Head-to-head and competition-specific tiebreakers are not applied, so equal rows are not an official ranking."
+        },
+        "D": {
+          "rows": [
+            {
+              "teamId": "Colombia",
+              "played": 3,
+              "wins": 2,
+              "draws": 1,
+              "losses": 0,
+              "goalsFor": 6,
+              "goalsAgainst": 2,
+              "goalDifference": 4,
+              "points": 7,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Brazil",
+              "played": 3,
+              "wins": 1,
+              "draws": 2,
+              "losses": 0,
+              "goalsFor": 5,
+              "goalsAgainst": 2,
+              "goalDifference": 3,
+              "points": 5,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Costa Rica",
+              "played": 3,
+              "wins": 1,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 2,
+              "goalsAgainst": 4,
+              "goalDifference": -2,
+              "points": 4,
+              "rankAvailability": "unverified"
+            },
+            {
+              "teamId": "Paraguay",
+              "played": 3,
+              "wins": 0,
+              "draws": 0,
+              "losses": 3,
+              "goalsFor": 3,
+              "goalsAgainst": 8,
+              "goalDifference": -5,
+              "points": 0,
+              "rankAvailability": "unverified"
+            }
+          ],
+          "basis": "regulation_time_only",
+          "official": false,
+          "tiebreak": "not_applied",
+          "limitation": "Points, goal difference and goals for order the derived table. Head-to-head and competition-specific tiebreakers are not applied, so equal rows are not an official ranking."
+        }
+      },
+      "statisticsPersisted": false
+    }
+  ]
+}

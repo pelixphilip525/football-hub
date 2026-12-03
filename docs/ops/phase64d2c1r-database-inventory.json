@@ -1,0 +1,291 @@
+{
+  "phase": "6.4d.2c.1-r",
+  "stage": "after_cleanup",
+  "beforeSqlBytes": 610607104,
+  "afterSqlBytes": 432103424,
+  "reclaimedSqlBytes": 178503680,
+  "databases": [
+    {
+      "endpoint": "primary",
+      "name": "neondb",
+      "bytes": 58490880
+    },
+    {
+      "endpoint": "primary",
+      "name": "postgres",
+      "bytes": 8175616
+    },
+    {
+      "endpoint": "primary",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "primary",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "test",
+      "name": "neondb",
+      "bytes": 23076864
+    },
+    {
+      "endpoint": "test",
+      "name": "postgres",
+      "bytes": 8216576
+    },
+    {
+      "endpoint": "test",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "test",
+      "name": "template1",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase611_restore",
+      "bytes": 14155776
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase62_restore",
+      "bytes": 14532608
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63b_restore",
+      "bytes": 15286272
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c2_restore",
+      "bytes": 10600448
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3a_restore",
+      "bytes": 15392768
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore",
+      "bytes": 16089088
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore_b",
+      "bytes": 16769024
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4a_restore",
+      "bytes": 16793600
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4b_restore",
+      "bytes": 16777216
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4c_restore",
+      "bytes": 14475264
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore",
+      "bytes": 12279808
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore_b",
+      "bytes": 16949248
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64b_secondary_restore",
+      "bytes": 24403968
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d1f_finalized_restore",
+      "bytes": 50651136
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_restore_verify",
+      "bytes": 11829248
+    },
+    {
+      "endpoint": "restore",
+      "name": "neondb",
+      "bytes": 12328960
+    },
+    {
+      "endpoint": "restore",
+      "name": "postgres",
+      "bytes": 8232960
+    },
+    {
+      "endpoint": "restore",
+      "name": "template0",
+      "bytes": 7766016
+    },
+    {
+      "endpoint": "restore",
+      "name": "template1",
+      "bytes": 7766016
+    }
+  ],
+  "postRestore": {
+    "at": "2026-12-03T10:39:33.867Z",
+    "totalSqlBytes": 483442688,
+    "note": "Full inventory after the isolated restore and the quality suite. Immediately after the restore it was 483,385,344 bytes. The later 57,344-byte increase is TEST page growth. SQL bytes are not Neon billable storage.",
+    "databases": [
+      {
+        "endpoint": "primary",
+        "name": "neondb",
+        "bytes": 58490880
+      },
+      {
+        "endpoint": "primary",
+        "name": "postgres",
+        "bytes": 8175616
+      },
+      {
+        "endpoint": "primary",
+        "name": "template0",
+        "bytes": 7766016
+      },
+      {
+        "endpoint": "primary",
+        "name": "template1",
+        "bytes": 7766016
+      },
+      {
+        "endpoint": "test",
+        "name": "neondb",
+        "bytes": 23134208
+      },
+      {
+        "endpoint": "test",
+        "name": "postgres",
+        "bytes": 8216576
+      },
+      {
+        "endpoint": "test",
+        "name": "template0",
+        "bytes": 7766016
+      },
+      {
+        "endpoint": "test",
+        "name": "template1",
+        "bytes": 7766016
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase611_restore",
+        "bytes": 14155776
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase62_restore",
+        "bytes": 14532608
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63b_restore",
+        "bytes": 15286272
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c2_restore",
+        "bytes": 10600448
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c3a_restore",
+        "bytes": 15392768
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c3b_restore",
+        "bytes": 16089088
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c3b_restore_b",
+        "bytes": 16769024
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c4a_restore",
+        "bytes": 16793600
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c4b_restore",
+        "bytes": 16777216
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase63c4c_restore",
+        "bytes": 14475264
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase64a_restore",
+        "bytes": 12279808
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase64a_restore_b",
+        "bytes": 16949248
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase64b_secondary_restore",
+        "bytes": 24403968
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase64d1f_finalized_restore",
+        "bytes": 50651136
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_phase64d2b_international_restore",
+        "bytes": 51281920
+      },
+      {
+        "endpoint": "restore",
+        "name": "football_hub_restore_verify",
+        "bytes": 11829248
+      },
+      {
+        "endpoint": "restore",
+        "name": "neondb",
+        "bytes": 12328960
+      },
+      {
+        "endpoint": "restore",
+        "name": "postgres",
+        "bytes": 8232960
+      },
+      {
+        "endpoint": "restore",
+        "name": "template0",
+        "bytes": 7766016
+      },
+      {
+        "endpoint": "restore",
+        "name": "template1",
+        "bytes": 7766016
+      }
+    ]
+  }
+}

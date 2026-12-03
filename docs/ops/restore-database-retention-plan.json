@@ -1,110 +1,298 @@
 {
-  "phase": "6.4a-r",
-  "cleanupAuthorized": false,
-  "branch": "phase53-restore-verify",
-  "proposalOnly": true,
-  "policyProposal": {
-    "retain": [
-      "Latest verified recovery reference",
-      "The immediately previous verified restore if the latest dump is not yet independently restore-verified",
-      "Any restore whose dump has not been restore-verified"
+  "phase": "6.4d.2c.1-r",
+  "execute": false,
+  "updatedByPhase": "6.4d.2c.2",
+  "phase64d2c2": {
+    "databasesDeleted": 0,
+    "newRestoreDatabases": 0,
+    "r2ObjectsDeleted": 0,
+    "note": "Copa América production import did not run. The latest verified restore and the previous verified reference stay in place."
+  },
+  "sustainablePolicy": {
+    "documentationOnly": true,
+    "additionalDatabasesDeletedThisPhase": false,
+    "keepAllPrivateR2Backups": true,
+    "keepLatestVerifiedRestore": "football_hub_phase64d2b_international_restore",
+    "keepAtLeastOnePreviousVerifiedRecoveryReference": "football_hub_phase64d1f_finalized_restore",
+    "futureVerification": "Use a temporary isolated restore database for the next verification, then require a new named approval before deleting it.",
+    "deletion": "Require an explicit approval that names each database. Never automatically delete an incomplete, unknown, or unassociated database."
+  },
+  "latestVerifiedBackup": "postgres/2026-12-03/phase64d2b-international-history.dump",
+  "latestVerifiedRestoreDatabase": "football_hub_phase64d2b_international_restore",
+  "latestVerifiedBackupBeforeThisRestore": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+  "proposal": "Keep every private R2 backup, the latest verified restore football_hub_phase64d2b_international_restore, and the previous verified reference football_hub_phase64d1f_finalized_restore. Keep neondb, postgres, template databases, and the incomplete football_hub_phase64b_secondary_restore. Unassociated restore databases stay listed and are not approved for deletion.",
+  "reclaimableSqlBytes": {
+    "verifiedRedundantRestoreCopies": 178503680,
+    "includedDatabases": [
+      "football_hub_phase64a_historical_restore",
+      "football_hub_phase64c_restore",
+      "football_hub_phase64c_history_restore",
+      "football_hub_phase64d1_uefa_restore"
     ],
-    "eligibleForFutureOwnerCleanup": [
-      "Previously verified historical restores older than the last two verified copies",
-      "Incomplete restores only after owner confirms they are not needed for incident review"
-    ],
-    "neverAutoDelete": true,
-    "requiredApproval": "OWNER_RESTORE_DB_CLEANUP_APPROVAL=YES plus named database list"
+    "droppedInPhase": "6.4d.2c.1-r",
+    "incompleteExcluded": "football_hub_phase64b_secondary_restore",
+    "note": "SQL bytes reclaimed from the four named databases. This is not a Neon billable storage measurement. Their R2 objects remain."
   },
   "databases": [
     {
-      "name": "football_hub_phase64a_restore_b",
-      "class": "latest_verified_recovery_reference",
-      "backupObject": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
-      "sha256": "e40b063a0b1c7dc7b2dacf1dcfa8f2097d9932401545e565816450dccffd2bf7",
-      "evidence": "docs/ops/phase64a-phase63c4c-restore-evidence.json",
-      "bytes": 16949248,
-      "foreignKeys": 114,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c4c_restore",
-      "class": "incomplete_restore",
-      "backupObject": "postgres/2026-12-02/phase63c4c-post-enrich.dump",
-      "note": "Interrupted pg_restore: football counts present, 0 foreign keys. Do not treat as recoverable.",
-      "bytes": 14475264,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase64a_restore",
-      "class": "incomplete_restore",
-      "note": "Partial clone during 6.4A; matches=0; 0 foreign keys.",
-      "bytes": 12279808,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c4b_restore",
-      "class": "previously_verified_historical_restore",
-      "backupObject": "postgres/2026-12-02/phase63c4b-post-enrich.dump",
-      "sha256": "003015a2ba7de83c8d21bc3fbe70f9aae2ee6f721bc0db34719a31a8b55d8f3e",
-      "bytes": 16777216,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c4a_restore",
-      "class": "previously_verified_historical_restore",
-      "backupObject": "postgres/2026-12-02/phase63c4a-post-enrich.dump",
-      "bytes": 16793600,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c3b_restore_b",
-      "class": "previously_verified_historical_restore",
-      "bytes": 16769024,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c3b_restore",
-      "class": "previously_verified_historical_restore",
-      "bytes": 16089088,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c3a_restore",
-      "class": "previously_verified_historical_restore",
-      "bytes": 15392768,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63c2_restore",
-      "class": "previously_verified_historical_restore",
-      "bytes": 10600448,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase63b_restore",
-      "class": "previously_verified_historical_restore",
-      "bytes": 15286272,
-      "retain": true
-    },
-    {
-      "name": "football_hub_phase62_restore",
-      "class": "previously_verified_historical_restore",
-      "bytes": 14532608,
-      "retain": true
+      "name": "football_hub_phase64d2b_international_restore",
+      "sqlBytes": 51265536,
+      "backupObject": "postgres/2026-12-03/phase64d2b-international-history.dump",
+      "checksumSha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+      "existsInR2": true,
+      "complete": true,
+      "verificationStatus": "restore_verified_in_6.4d.2c.1-r",
+      "requiredForCurrentOperations": true,
+      "cleanupCandidate": false
     },
     {
       "name": "football_hub_phase611_restore",
-      "class": "previously_verified_historical_restore",
-      "bytes": 14155776,
-      "retain": true
+      "sqlBytes": 14155776,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase62_restore",
+      "sqlBytes": 14532608,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63b_restore",
+      "sqlBytes": 15286272,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c2_restore",
+      "sqlBytes": 10600448,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c3a_restore",
+      "sqlBytes": 15392768,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c3b_restore",
+      "sqlBytes": 16089088,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c3b_restore_b",
+      "sqlBytes": 16769024,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c4a_restore",
+      "sqlBytes": 16793600,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c4b_restore",
+      "sqlBytes": 16777216,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase63c4c_restore",
+      "sqlBytes": 14475264,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64a_historical_restore",
+      "sqlBytes": 33882112,
+      "backupObject": "postgres/2026-12-02/phase64a-historical.dump",
+      "existsInR2": true,
+      "databasePresent": false,
+      "deletedInPhase": "6.4d.2c.1-r",
+      "complete": true,
+      "verificationStatus": "restore_copy_deleted_backup_retained",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64a_restore",
+      "sqlBytes": 12279808,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64a_restore_b",
+      "sqlBytes": 16949248,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64b_secondary_restore",
+      "sqlBytes": 24403968,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "incomplete_do_not_drop",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64d1f_finalized_restore",
+      "sqlBytes": 50618368,
+      "backupObject": "postgres/2026-12-03/phase64d1f-uefa-finalized.dump",
+      "checksumSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+      "existsInR2": true,
+      "complete": true,
+      "verificationStatus": "restore_verified_in_6.4d.2a",
+      "lastSuccessfulVerification": "2026-12-03T05:07:26.084Z",
+      "requiredForCurrentOperations": false,
+      "role": "previous_verified_recovery_reference",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64d1_uefa_restore",
+      "sqlBytes": 50249728,
+      "backupObject": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+      "checksumSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+      "existsInR2": true,
+      "databasePresent": false,
+      "deletedInPhase": "6.4d.2c.1-r",
+      "complete": true,
+      "verificationStatus": "restore_copy_deleted_backup_retained",
+      "lastSuccessfulVerification": "2026-12-03T04:00:18.346Z",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64c_history_restore",
+      "sqlBytes": 49471488,
+      "backupObject": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+      "existsInR2": true,
+      "databasePresent": false,
+      "deletedInPhase": "6.4d.2c.1-r",
+      "complete": true,
+      "verificationStatus": "restore_copy_deleted_backup_retained",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "football_hub_phase64c_restore",
+      "sqlBytes": 44900352,
+      "backupObject": "postgres/2026-12-02/phase64b-secondary-history.dump",
+      "existsInR2": true,
+      "databasePresent": false,
+      "deletedInPhase": "6.4d.2c.1-r",
+      "complete": true,
+      "verificationStatus": "restore_copy_deleted_backup_retained",
+      "cleanupCandidate": false
     },
     {
       "name": "football_hub_restore_verify",
-      "class": "previously_verified_historical_restore",
-      "note": "Original Phase 5.3 restore-verify database",
-      "bytes": 11829248,
-      "retain": true
+      "sqlBytes": 11829248,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "neondb",
+      "sqlBytes": 12328960,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    },
+    {
+      "name": "postgres",
+      "sqlBytes": 8232960,
+      "backupObject": null,
+      "existsInR2": null,
+      "complete": false,
+      "verificationStatus": "unassociated_branch_database",
+      "cleanupCandidate": false
+    }
+  ],
+  "backupPresence": [
+    {
+      "key": "postgres/2026-12-03/phase64d2b-international-history.dump",
+      "database": "football_hub_phase64d2b_international_restore",
+      "status": "restore_verified_in_6.4d.2c.1-r",
+      "existsInR2": true,
+      "checksumSha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+      "bytes": 8156464
+    },
+    {
+      "key": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+      "database": "football_hub_phase64d1_uefa_restore",
+      "status": "restore_verified_in_6.4d.1-f",
+      "existsInR2": true,
+      "bytes": 7955957
+    },
+    {
+      "key": "postgres/2026-12-03/phase64d1f-uefa-finalized.dump",
+      "database": "football_hub_phase64d1f_finalized_restore",
+      "status": "restore_verified_in_6.4d.2a",
+      "existsInR2": true,
+      "checksumSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+      "bytes": 7979007
+    },
+    {
+      "key": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+      "database": "football_hub_phase64c_history_restore",
+      "status": "restore_verified",
+      "existsInR2": true,
+      "bytes": 7762079
+    },
+    {
+      "key": "postgres/2026-12-02/phase64b-secondary-history.dump",
+      "database": "football_hub_phase64c_restore",
+      "status": "restore_verified_in_6.4c",
+      "existsInR2": true,
+      "bytes": 6810668
+    },
+    {
+      "key": "postgres/2026-12-02/phase64a-historical.dump",
+      "database": "football_hub_phase64a_historical_restore",
+      "status": "restore_verified_in_6.4b",
+      "existsInR2": true,
+      "bytes": 4554442
     }
   ]
 }

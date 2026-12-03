@@ -84,6 +84,10 @@ Storage pressure is gated by configurable `NEON_STORAGE_BUDGET_BYTES` thresholds
 
 Every football entity has one **canonical ID**. External IDs live in provider mapping tables with uniqueness + FK to `entity_registry`. Conflicting maps require review (`data_conflicts` / merges) — no silent remaps. Cross-schema FKs stay inside the same Neon database.
 
+A national team is a `core.teams` row with `team_kind = national` and its own canonical UUID. Its profile stores the FIFA code and association name. `country_id` may be null. England, Scotland, Wales and Northern Ireland are separate associations. A club UUID is never reused for a national team, and a historical association is not automatically replaced by a successor.
+
+A continental competition such as Copa América uses a null owning country. Hosting an edition does not make the host the competition country. The confederation link is used when that confederation already exists. Match `stage_id` stays null when the bulk writer has no stage column; the source round name is stored instead.
+
 ## Data flow (read path)
 
 Visitor → Server Component / Route Handler → domain service → PostgreSQL / cache snapshot → UI.

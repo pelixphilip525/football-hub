@@ -1,0 +1,95 @@
+{
+  "phase": "6.4d.2c.2-plan",
+  "execute": false,
+  "authorized": false,
+  "providerRequestsThisPhase": 0,
+  "productionPersisted": false,
+  "maximumExpectedNewFixtures": 60,
+  "productionTotalIfEveryFixtureValidates": 17787,
+  "currentProductionMatches": 17727,
+  "licenseEvidence": "Phase 6.4D.2A recorded the GitHub repository object for openfootball/copa-america with SPDX CC0-1.0. That is repository metadata, not the football.json license, and it is not the LICENSE blob at a pinned revision. The next import must read the openfootball/copa-america LICENSE at the pinned commit. Do not reuse the World Cup or Euro license.",
+  "revisionStrategy": "One GitHub commits request for openfootball/copa-america, then raw file retrieval at that commit. Store the commit SHA with the checksum. Do not use a moving master URL as the stored revision.",
+  "sourcePaths": {
+    "2021": "2021--brazil/copa.txt",
+    "2024": "2024--usa/copa.txt"
+  },
+  "parserReadiness": {
+    "directShootout": "A tied parenthetical after pen. or pens is the regulation score. The leading pair is the shootout. Extra time stays null. Shootout goals are not added to match goals.",
+    "untiedParenthetical": "Deferred. The score period is not guessed.",
+    "extraTime": "Created only when the retained line states extra time. A shootout alone does not create an extra-time row.",
+    "worldCupAndEuro": "Existing a.e.t. parsing remains in place.",
+    "productionRecordsChanged": false
+  },
+  "editions": [
+    {
+      "edition": "2021",
+      "expectedParticipants": 10,
+      "expectedGroupFixtures": 20,
+      "expectedKnockoutAndPlacementFixtures": 8,
+      "expectedFixtures": 28,
+      "cachedFile": ".tmp/phase64d2a/copa-america-2021--brazil_copa.txt",
+      "sha256": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4",
+      "sourcePath": "2021--brazil/copa.txt",
+      "validation": "docs/ops/phase64d2c1r-copa2021-validation.json",
+      "observed": "28 matches, 10 participants, 20 group, 8 knockout, 1 third-place, 1 final, 28 regulation scores, 0 extra-time scores, 3 direct shootouts, 0 deferred, 28 exact kickoffs.",
+      "rules": "Group matches use the playing score. Knockout lines written as '4-3 pen. (3-3)' are a direct shootout after a tied regulation score. Do not infer extra time. Do not apply this rule to a later edition unless that edition's file supports it.",
+      "downloadedThisPhase": false
+    },
+    {
+      "edition": "2024",
+      "expectedParticipants": 16,
+      "expectedGroupFixtures": 24,
+      "expectedKnockoutAndPlacementFixtures": 8,
+      "expectedFixtures": 32,
+      "sourcePath": "2024--usa/copa.txt",
+      "squadFilesListed": 16,
+      "downloaded": false,
+      "rules": "Separate from 2021. Read the retained 2024 file before deciding extra-time and direct-shootout semantics. Do not copy the 2021 rule onto an unseen line.",
+      "note": "The path was present in the retained repository tree. It was not fetched. 32 fixtures are a planning target, not a parsed count."
+    }
+  ],
+  "identity": {
+    "reuseStoredNationalTeams": true,
+    "fixtureParticipantsAddedToAssociationMapOnly": ["Bolivia BOL", "Paraguay PAR", "Venezuela VEN"],
+    "productionNationalTeamsCreated": false,
+    "productionCountriesCreated": false,
+    "existingIdentitiesRemapped": false,
+    "squadListCandidateNotMapped": "Jamaica JAM appears in retained 2024 squad-list evidence and is not a 2021 fixture participant. It stays unmapped until a fixture file shows participation.",
+    "note": "Association-map rows are not production national teams."
+  },
+  "testRehearsal": [
+    "Normalize the retained 2021 file and the retrieved 2024 file separately.",
+    "Confirm regulation, extra time, and direct shootouts stay in different fields.",
+    "Resolve team identity, including hyphenated names, without score annotations.",
+    "Replay the same fixture batch and confirm duplicate detection.",
+    "Roll the TEST transaction back.",
+    "Confirm provenance replay does not add a redundant row.",
+    "Keep TEST growth within the next phase ceiling."
+  ],
+  "capacityPreflight": "Recalculate the full inventory with the 1.5 stress multiplier against 1 decimal GB before any production insert. The post-cleanup stressed reserve before this restore was 256,244,224 bytes. The measured post-restore inventory is 483,385,344 bytes. Those figures do not authorize the import.",
+  "productionImportGates": [
+    "A new phase token. The 6.4D.2C.1-R parser token does not authorize import.",
+    "Pinned copa-america revision and that revision's own LICENSE.",
+    "Checksum of each retrieved file.",
+    "28 and 32 fixture targets treated as validation targets, not permission to manufacture rows.",
+    "National-team identity resolved for every fixture participant.",
+    "Capacity gate accepted.",
+    "TEST rehearsal passed.",
+    "Backup approval before a new production dump."
+  ],
+  "bulkPersistence": "Use the existing match bulk path inside one transaction per edition checkpoint. Do not persist a deferred or ambiguous score as a regulation result.",
+  "checkpoints": ["phase64d2c2_copa_2021", "phase64d2c2_copa_2024"],
+  "backup": "A new private dump only after a successful import, with its own isolated restore before backupRecoverable can be true.",
+  "budgets": {
+    "footballProviderRequests": 0,
+    "sourceRetrieval": "The next phase must budget its own GitHub commits and raw-file requests. This phase retrieved nothing.",
+    "productionFootballWrites": 0,
+    "schemaMigrations": 0
+  },
+  "nationsLeague": "No verified fixture file. Discovery was not repeated. The gap does not block frontend work.",
+  "nextApprovals": [
+    "A new phase token before any Copa América retrieval or import",
+    "A named approval before any further restore-database deletion",
+    "A backup dump and upload approval before a new production dump"
+  ]
+}

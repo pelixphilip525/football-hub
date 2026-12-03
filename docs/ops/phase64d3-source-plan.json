@@ -1,0 +1,50 @@
+{
+  "phase": "6.4d.3-plan",
+  "execute": false,
+  "externalRequestsThisPhase": 0,
+  "note": "Prepared from retained project evidence only. No new provider request was made for this plan. A listed repository or index row is not a verified fixture file.",
+  "competitions": [
+    {
+      "name": "Copa Libertadores",
+      "retainedEvidence": "openfootball/football.json lists 2025/copa.l.json only. Football-Data.org free list includes CLI Copa Libertadores. Match payloads were not retrieved.",
+      "status": "one retained file, not a historical collection"
+    },
+    {
+      "name": "Copa Sudamericana",
+      "retainedEvidence": "No matching path in the retained football.json tree.",
+      "status": "source not verified"
+    },
+    {
+      "name": "FIFA Club World Cup",
+      "retainedEvidence": "openfootball/club-worldcup is present in the Phase 6.4D.2A organization index with a repository SPDX id. That index is not this repository's LICENSE at a pinned revision, and no fixture file was retrieved.",
+      "status": "repository listed, dataset not verified"
+    },
+    {
+      "name": "UEFA Europa League",
+      "retainedEvidence": "Absent from the Football-Data.org free competition list used in Phase 6.4D.1. football.json has no matching path. A StatsBomb index row exists for 1988/1989 and its event file was not downloaded.",
+      "status": "not available as a permitted bulk historical dataset"
+    },
+    {
+      "name": "UEFA Conference League",
+      "retainedEvidence": "Absent from the Football-Data.org free competition list. No retained football.json path.",
+      "status": "source not verified"
+    },
+    {
+      "name": "Saudi King's Cup",
+      "retainedEvidence": "No retained path. Do not reuse Pro League AF 307.",
+      "status": "source not verified"
+    },
+    {
+      "name": "Saudi Super Cup",
+      "retainedEvidence": "No retained path. Do not reuse Pro League AF 307.",
+      "status": "source not verified"
+    },
+    {
+      "name": "AFC Champions League Elite involving Saudi clubs",
+      "retainedEvidence": "No retained path and no verified league id.",
+      "status": "source not verified"
+    }
+  ],
+  "frontend": "Missing club-competition files do not block frontend development.",
+  "nationsLeague": "Still no verified fixture file. Discovery was not repeated."
+}

@@ -1,0 +1,61 @@
+{
+  "phase": "6.4d.2c.2",
+  "at": "2026-12-03T11:49:07.115Z",
+  "repository": "openfootball/copa-america",
+  "revision": "902e4c51c282244ab924676b3bc471b4040de39a",
+  "revisionStrategy": "GitHub commits API, then raw content at that commit. The moving master URL is not the stored revision.",
+  "license": {
+    "path": "LICENSE.md",
+    "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "byteSize": 6555,
+    "permitsUse": true,
+    "commercialUse": "waived by the CC0 dedication in this revision's license file",
+    "redistribution": "waived by the CC0 dedication in this revision's license file",
+    "attribution": "CC0 waives attribution. The source repository and revision are still recorded.",
+    "excerpt": "CC0 1.0 Universal Statement of Purpose The laws of most jurisdictions throughout the world automatically confer exclusive Copyright and Related Rights (defined below) upon the creator and subsequent owner(s) (each and all, an \"owner\") of an original work of authorship and/or a"
+  },
+  "worldCupLicenseReused": false,
+  "euroLicenseReused": false,
+  "requests": {
+    "discovery": 3,
+    "retrieval": 1,
+    "failed": 1,
+    "retries": 0,
+    "quotaBlocked": 0,
+    "total": 4,
+    "remaining": 11
+  },
+  "failures": [
+    {
+      "url": "https://api.github.com/repos/openfootball/copa-america/contents/LICENSE?ref=902e4c51c282244ab924676b3bc471b4040de39a",
+      "status": 404,
+      "kind": "discovery"
+    }
+  ],
+  "retained2021": {
+    "sourcePath": "2021--brazil/copa.txt",
+    "privateCache": ".tmp/phase64d2a/copa-america-2021--brazil_copa.txt",
+    "sha256": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4",
+    "matchesPreviousEvidence": true,
+    "redownloaded": false
+  },
+  "retrieved2024": {
+    "url": "https://raw.githubusercontent.com/openfootball/copa-america/902e4c51c282244ab924676b3bc471b4040de39a/2024--usa/copa.txt",
+    "revision": "902e4c51c282244ab924676b3bc471b4040de39a",
+    "sourcePath": "2024--usa/copa.txt",
+    "privateCache": ".tmp/phase64d2c2/copa-america-2024--usa_copa.txt",
+    "retrievedAt": "2026-12-03T11:49:07.114Z",
+    "sha256": "fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc",
+    "byteSize": 5703
+  },
+  "excluded": [
+    "2016",
+    "2019",
+    "qualification",
+    "friendlies",
+    "nations-league",
+    "youth",
+    "women"
+  ],
+  "productionImport": false
+}

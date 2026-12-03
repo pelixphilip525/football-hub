@@ -1,0 +1,834 @@
+{
+  "phase": "6.4d.2a",
+  "at": "2026-12-03T05:08:34.282Z",
+  "budget": {
+    "discovery": 11,
+    "retrieval": 18,
+    "failed": 4,
+    "quotaBlocked": 0
+  },
+  "remaining": {
+    "discovery": 1,
+    "retrieval": 0,
+    "external": 1
+  },
+  "failures": [
+    {
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/LICENSE",
+      "status": 404
+    }
+  ],
+  "datasets": [
+    {
+      "provider": "openfootball",
+      "competition": "football.json retained tree",
+      "source": "local .tmp/phase64b-of/tree.json",
+      "requests": 0,
+      "license": "CC0 applies only to the pinned football.json revision, not to other OpenFootball repositories",
+      "matchingPaths": [
+        "2025/copa.l.json"
+      ],
+      "available": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "organization repository index",
+      "sourceUrl": "https://api.github.com/orgs/openfootball/repos",
+      "retrievedAt": "2026-12-03T05:03:33.169Z",
+      "repositoryCount": 36,
+      "interesting": [
+        {
+          "name": "euro",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/euro"
+        },
+        {
+          "name": "north-america-gold-cup",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/north-america-gold-cup"
+        },
+        {
+          "name": "internationals.more",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/internationals.more"
+        },
+        {
+          "name": "worldcup",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/worldcup"
+        },
+        {
+          "name": "south-america",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/south-america"
+        },
+        {
+          "name": "copa-america",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/copa-america"
+        },
+        {
+          "name": "internationals",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/internationals"
+        },
+        {
+          "name": "world.more",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/world.more"
+        },
+        {
+          "name": "club-worldcup",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/club-worldcup"
+        },
+        {
+          "name": "europe",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/europe"
+        },
+        {
+          "name": "world",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/world"
+        },
+        {
+          "name": "euro.json",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/euro.json"
+        },
+        {
+          "name": "worldcup.json",
+          "license": "CC0-1.0",
+          "url": "https://github.com/openfootball/worldcup.json"
+        }
+      ],
+      "note": "A missing SPDX id is not evidence that the repository is unrestricted."
+    },
+    {
+      "provider": "statsbomb",
+      "competition": "open-data competition index",
+      "sourceUrl": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json",
+      "retrievedAt": "2026-12-03T05:03:38.584Z",
+      "sha256": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa",
+      "byteSize": 34887,
+      "license": "NOASSERTION",
+      "description": "Free football data from StatsBomb",
+      "editions": [
+        {
+          "competition": "Copa America",
+          "season": "2024",
+          "matchIndex": "2026-05-13T12:24:48.807600"
+        },
+        {
+          "competition": "FIFA U20 World Cup",
+          "season": "1979",
+          "matchIndex": "2024-02-13T14:20:59.825440"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "2022",
+          "matchIndex": "2026-05-04T01:48:57.914346"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "2018",
+          "matchIndex": "2026-05-15T15:48:12.789440"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "1990",
+          "matchIndex": "2023-06-28T10:58:20.137929"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "1986",
+          "matchIndex": "2026-05-04T01:30:23.212111"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "1974",
+          "matchIndex": "2026-05-15T02:20:43.439689"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "1970",
+          "matchIndex": "2026-05-04T02:09:10.916859"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "1962",
+          "matchIndex": "2026-05-04T02:05:35.653887"
+        },
+        {
+          "competition": "FIFA World Cup",
+          "season": "1958",
+          "matchIndex": "2026-05-04T02:02:41.853159"
+        },
+        {
+          "competition": "UEFA Euro",
+          "season": "2024",
+          "matchIndex": "2026-05-01T19:54:25.846072"
+        },
+        {
+          "competition": "UEFA Euro",
+          "season": "2020",
+          "matchIndex": "2026-05-10T12:59:26.302088"
+        },
+        {
+          "competition": "UEFA Europa League",
+          "season": "1988/1989",
+          "matchIndex": "2026-04-11T12:48:10.012987"
+        },
+        {
+          "competition": "UEFA Women's Euro",
+          "season": "2025",
+          "matchIndex": "2026-04-27T22:02:42.690507"
+        },
+        {
+          "competition": "UEFA Women's Euro",
+          "season": "2022",
+          "matchIndex": "2026-05-05T03:03:04.199896"
+        },
+        {
+          "competition": "Women's World Cup",
+          "season": "2023",
+          "matchIndex": "2026-05-03T13:51:31.021141"
+        },
+        {
+          "competition": "Women's World Cup",
+          "season": "2019",
+          "matchIndex": "2026-05-15T15:31:40.299642"
+        }
+      ],
+      "productionImport": false,
+      "note": "Index only. Event files were not downloaded. Production import requires the license text, not only the repository SPDX field."
+    },
+    {
+      "provider": "football_data",
+      "competition": "free competition list",
+      "sourceUrl": "https://api.football-data.org/v4/competitions",
+      "retrievedAt": "2026-12-03T05:03:52.286Z",
+      "count": 13,
+      "internationalHits": [
+        "EC European Championship",
+        "CLI Copa Libertadores",
+        "WC FIFA World Cup"
+      ],
+      "note": "Match payloads were not requested. Absence from this list is the verified free-plan coverage, not a claim about paid plans."
+    },
+    {
+      "provider": "api_football",
+      "available": false,
+      "requests": 0,
+      "message": "No live API-Football call. Prior project evidence limits free fixture seasons and no retained international tournament file was found. League ids were not guessed."
+    },
+    {
+      "provider": "openfootball",
+      "competition": "worldcup tree",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/openfootball/worldcup",
+      "pathCount": 242,
+      "paths": [
+        "2014--brazil",
+        "2014--brazil/cup.txt",
+        "2014--brazil/cup_finals.txt",
+        "2014--brazil/squads.txt",
+        "2014--brazil/stadiums.csv",
+        "2018--russia",
+        "2018--russia/cup.txt",
+        "2018--russia/cup_finals.txt",
+        "2018--russia/stadiums.csv",
+        "2022--qatar",
+        "2022--qatar/cup.txt",
+        "2022--qatar/cup_finals.txt",
+        "2022--qatar/stadiums.csv",
+        "2026--canada-usa-mexico",
+        "2026--canada-usa-mexico/cup.txt",
+        "2026--canada-usa-mexico/cup_finals.txt",
+        "2026--canada-usa-mexico/quali_playoffs.txt",
+        "2026--canada-usa-mexico/stadiums.csv",
+        "min/2014.txt",
+        "min/2018.txt",
+        "min/2022.txt",
+        "more/2014.txt",
+        "more/2014_full.txt",
+        "more/2014_squads.txt",
+        "more/2018.txt",
+        "more/2018_full.txt",
+        "more/2018_squads.txt",
+        "more/2022.txt",
+        "more/2022_full.txt",
+        "more/2022_squads.txt",
+        "more/2026.txt",
+        "more/2026_full.txt",
+        "more/2026_squads.txt",
+        "rsssf/2014f.txt",
+        "rsssf/2022f.txt",
+        "rsssf/2022q.txt",
+        "wikipedia/2014.txt",
+        "wikipedia/2018.txt",
+        "wikipedia/2022.txt"
+      ]
+    },
+    {
+      "provider": "openfootball",
+      "competition": "euro tree",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/openfootball/euro",
+      "pathCount": 106,
+      "paths": [
+        "2016--france",
+        "2016--france/euro.txt",
+        "2021--europe",
+        "2021--europe/euro.txt",
+        "2021--europe/squads",
+        "2021--europe/squads/austria.txt",
+        "2021--europe/squads/belgium.txt",
+        "2021--europe/squads/croatia.txt",
+        "2021--europe/squads/czech-republic.txt",
+        "2021--europe/squads/denmark.txt",
+        "2021--europe/squads/england.txt",
+        "2021--europe/squads/finland.txt",
+        "2021--europe/squads/france.txt",
+        "2021--europe/squads/germany.txt",
+        "2021--europe/squads/hungary.txt",
+        "2021--europe/squads/italy.txt",
+        "2021--europe/squads/netherlands.txt",
+        "2021--europe/squads/north-macedonia.txt",
+        "2021--europe/squads/poland.txt",
+        "2021--europe/squads/portugal.txt",
+        "2021--europe/squads/russia.txt",
+        "2021--europe/squads/scotland.txt",
+        "2021--europe/squads/slovakia.txt",
+        "2021--europe/squads/spain.txt",
+        "2021--europe/squads/sweden.txt",
+        "2021--europe/squads/switzerland.txt",
+        "2021--europe/squads/turkey.txt",
+        "2021--europe/squads/ukraine.txt",
+        "2021--europe/squads/wales.txt",
+        "2024--germany",
+        "2024--germany/euro.txt",
+        "2024--germany/squads",
+        "2024--germany/squads/albania.txt",
+        "2024--germany/squads/austria.txt",
+        "2024--germany/squads/belgium.txt",
+        "2024--germany/squads/croatia.txt",
+        "2024--germany/squads/czech-republic.txt",
+        "2024--germany/squads/denmark.txt",
+        "2024--germany/squads/england.txt",
+        "2024--germany/squads/france.txt",
+        "2024--germany/squads/georgia.txt",
+        "2024--germany/squads/germany.txt",
+        "2024--germany/squads/hungary.txt",
+        "2024--germany/squads/italy.txt",
+        "2024--germany/squads/netherlands.txt",
+        "2024--germany/squads/poland.txt",
+        "2024--germany/squads/portugal.txt",
+        "2024--germany/squads/romania.txt",
+        "2024--germany/squads/scotland.txt",
+        "2024--germany/squads/serbia.txt",
+        "2024--germany/squads/slovakia.txt",
+        "2024--germany/squads/slovenia.txt",
+        "2024--germany/squads/spain.txt",
+        "2024--germany/squads/switzerland.txt",
+        "2024--germany/squads/turkey.txt",
+        "2024--germany/squads/ukraine.txt",
+        "rsssf/2024e.txt",
+        "wikipedia/2021.wiki.txt"
+      ]
+    },
+    {
+      "provider": "openfootball",
+      "competition": "copa-america tree",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/openfootball/copa-america",
+      "pathCount": 45,
+      "paths": [
+        "2021--brazil",
+        "2021--brazil/copa.txt",
+        "2021--brazil/squads",
+        "2021--brazil/squads/argentina.txt",
+        "2021--brazil/squads/bolivia.txt",
+        "2021--brazil/squads/brazil.txt",
+        "2021--brazil/squads/chile.txt",
+        "2021--brazil/squads/colombia.txt",
+        "2021--brazil/squads/ecuador.txt",
+        "2021--brazil/squads/paraguay.txt",
+        "2021--brazil/squads/peru.txt",
+        "2021--brazil/squads/uruguay.txt",
+        "2021--brazil/squads/venezuela.txt",
+        "2024--usa",
+        "2024--usa/copa.txt",
+        "2024--usa/squads",
+        "2024--usa/squads/argentina.txt",
+        "2024--usa/squads/bolivia.txt",
+        "2024--usa/squads/brazil.txt",
+        "2024--usa/squads/canada.txt",
+        "2024--usa/squads/chile.txt",
+        "2024--usa/squads/colombia.txt",
+        "2024--usa/squads/costa-rica.txt",
+        "2024--usa/squads/ecuador.txt",
+        "2024--usa/squads/jamaica.txt",
+        "2024--usa/squads/mexico.txt",
+        "2024--usa/squads/panama.txt",
+        "2024--usa/squads/paraguay.txt",
+        "2024--usa/squads/peru.txt",
+        "2024--usa/squads/united-states.txt",
+        "2024--usa/squads/uruguay.txt",
+        "2024--usa/squads/venezuela.txt"
+      ]
+    },
+    {
+      "provider": "openfootball",
+      "competition": "europe tree",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/openfootball/europe",
+      "pathCount": 271,
+      "paths": [
+        "albania/2024-25_al1.txt",
+        "andorra/2024-25_ad1.txt",
+        "armenia/2024-25_am1.txt",
+        "azerbaijan/2024-25_az1.txt",
+        "belarus/2024_by1.txt",
+        "bosnia-herzegovina/2024-25_ba1.txt",
+        "bosnia-herzegovina/2024-25_bacup.txt",
+        "bulgaria/2024-25_bg1.txt",
+        "bulgaria/2024-25_bgcup.txt",
+        "croatia/2024-25_hr1.txt",
+        "cyprus/2024-25_cy1.txt",
+        "cyprus/2024-25_cycup.txt",
+        "czech-republic/2018-19_cz1.txt",
+        "czech-republic/2020-21_cz1.txt",
+        "czech-republic/2024-25_cz1.txt",
+        "czech-republic/2024-25_cz2.txt",
+        "czech-republic/2024-25_czcup.txt",
+        "czech-republic/2026-27_cz1.txt",
+        "denmark/2024-25_dk1.txt",
+        "denmark/2024-25_dk2.txt",
+        "denmark/2024-25_dkcup.txt",
+        "estonia/2024_ee1.txt",
+        "faroe-islands/2024_fo1.txt",
+        "finland/2024_fi1.txt",
+        "france/2014-15_fr1.txt",
+        "france/2014-15_fr2.txt",
+        "france/2016-17_fr1.txt",
+        "france/2016-17_fr2.txt",
+        "france/2018-19_fr1.txt",
+        "france/2018-19_fr2.txt",
+        "france/2019-20_fr1.txt",
+        "france/2019-20_fr2.txt",
+        "france/2020-21_fr1.txt",
+        "france/2020-21_fr2.txt",
+        "france/2021-22_fr1.txt",
+        "france/2021-22_fr2.txt",
+        "france/2022-23_fr1.txt",
+        "france/2022-23_fr2.txt",
+        "france/2024-25_fr1.txt",
+        "france/2024-25_fr2.txt",
+        "france/2024-25_frcup.txt",
+        "france/2026-27_fr1.txt",
+        "georgia/2024_ge1.txt",
+        "gibraltar/2024-25_gi1.txt",
+        "greece/2018-19_gr1.txt",
+        "greece/2019-20_gr1.txt",
+        "greece/2020-21_gr1.txt",
+        "greece/2024-25_gr1.txt",
+        "greece/2026-27_gr1.txt",
+        "hungary/2018-19_hu1.txt",
+        "hungary/2020-21_hu1.txt",
+        "hungary/2024-25_hu1.txt",
+        "hungary/2024-25_hucup.txt",
+        "iceland/2024_is1.txt",
+        "ireland/2024_ie1.txt",
+        "kosovo/2024-25_kos1.txt",
+        "latvia/2024_lv1.txt",
+        "liechtenstein/2024-25_licup.txt",
+        "lithuania/2024_lt1.txt",
+        "luxembourg/2024-25_lu1.txt",
+        "malta/2024-25_mt1.txt",
+        "moldova/2024-25_md1.txt",
+        "montenegro/2024-25_me1.txt",
+        "netherlands/2018-19_nl1.txt",
+        "netherlands/2019-20_nl1.txt",
+        "netherlands/2020-21_nl1.txt",
+        "netherlands/2020-21_nl2.txt",
+        "netherlands/2021-22_nl1.txt",
+        "netherlands/2021-22_nl2.txt",
+        "netherlands/2022-23_nl1.txt",
+        "netherlands/2022-23_nl2.txt",
+        "netherlands/2024-25_nl1.txt",
+        "netherlands/2024-25_nl2.txt",
+        "netherlands/2024-25_nlcup.txt",
+        "netherlands/2026-27_nl1.txt",
+        "north-macedonia/2024-25_mk1.txt",
+        "northern-ireland/2024-25_nir1.txt",
+        "norway/2024_no1.txt",
+        "poland/2024-25_pl1.txt",
+        "poland/2024-25_pl2.txt"
+      ]
+    },
+    {
+      "provider": "openfootball",
+      "competition": "FIFA World Cup",
+      "edition": "2014--brazil/cup.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/worldcup/master/2014--brazil/cup.txt",
+      "retrievedAt": "2026-12-03T05:06:38.799Z",
+      "sha256": "b4caeabde6494e1016b9b46f78d3dea826317e690ea89d0f60cbeb599809ea77",
+      "byteSize": 9396,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/worldcup",
+      "privateCache": ".tmp/phase64d2a/worldcup-2014--brazil_cup.txt",
+      "coverage": {
+        "lineCount": 225,
+        "linesWithScorePattern": 48,
+        "namedSidesInScoreLines": 37,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 9,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "FIFA World Cup",
+      "edition": "2014--brazil/cup_finals.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/worldcup/master/2014--brazil/cup_finals.txt",
+      "retrievedAt": "2026-12-03T05:06:39.439Z",
+      "sha256": "13b65adaa850bb8997bc00a291a116d06e7c2cfcb26a17c4f350734522db4904",
+      "byteSize": 3423,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/worldcup",
+      "privateCache": ".tmp/phase64d2a/worldcup-2014--brazil_cup_finals.txt",
+      "coverage": {
+        "lineCount": 87,
+        "linesWithScorePattern": 16,
+        "namedSidesInScoreLines": 8,
+        "extraTimeMentions": 8,
+        "shootoutMentions": 7,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "FIFA World Cup",
+      "edition": "2014--brazil/squads.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/worldcup/master/2014--brazil/squads.txt",
+      "retrievedAt": "2026-12-03T05:06:40.113Z",
+      "sha256": "14ac05f9c44c046188a9e91231c49263cb7f1422560ec3fb3523a7caa858b594",
+      "byteSize": 52353,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/worldcup",
+      "privateCache": ".tmp/phase64d2a/worldcup-2014--brazil_squads.txt",
+      "coverage": {
+        "lineCount": 866,
+        "linesWithScorePattern": 0,
+        "namedSidesInScoreLines": 0,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 0,
+        "parseStatus": "format_not_counted_as_fixtures"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "FIFA World Cup",
+      "edition": "2018--russia/cup.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/worldcup/master/2018--russia/cup.txt",
+      "retrievedAt": "2026-12-03T05:06:40.769Z",
+      "sha256": "ca954efbb01c115528b0dbaf0888e9182b474f94cd7008017ed3c441e19dd7a0",
+      "byteSize": 8179,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/worldcup",
+      "privateCache": ".tmp/phase64d2a/worldcup-2018--russia_cup.txt",
+      "coverage": {
+        "lineCount": 201,
+        "linesWithScorePattern": 48,
+        "namedSidesInScoreLines": 32,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 16,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "UEFA European Championship",
+      "edition": "2016--france/euro.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/euro/master/2016--france/euro.txt",
+      "retrievedAt": "2026-12-03T05:06:41.589Z",
+      "sha256": "65ed3b35d64714814cc08576fd3abefd991a492508f73e2cb033b22da83b5162",
+      "byteSize": 5179,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/euro",
+      "privateCache": ".tmp/phase64d2a/euro-2016--france_euro.txt",
+      "coverage": {
+        "lineCount": 163,
+        "linesWithScorePattern": 51,
+        "namedSidesInScoreLines": 24,
+        "extraTimeMentions": 5,
+        "shootoutMentions": 3,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "UEFA European Championship",
+      "edition": "2024--germany/euro.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/euro/master/2024--germany/euro.txt",
+      "retrievedAt": "2026-12-03T05:06:42.219Z",
+      "sha256": "5ec10c96df17f6339f67c1bc22f2c85855d1a48d8feb2d5f60b6e22b0ccb2876",
+      "byteSize": 9911,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/euro",
+      "privateCache": ".tmp/phase64d2a/euro-2024--germany_euro.txt",
+      "coverage": {
+        "lineCount": 234,
+        "linesWithScorePattern": 51,
+        "namedSidesInScoreLines": 24,
+        "extraTimeMentions": 3,
+        "shootoutMentions": 11,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "UEFA European Championship",
+      "edition": "2024--germany/squads/albania.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/euro/master/2024--germany/squads/albania.txt",
+      "retrievedAt": "2026-12-03T05:06:42.869Z",
+      "sha256": "952768ef7f1796e8ac50c66d861a1fc8d681ec074c3c6c7cfdef20de35ceaf7a",
+      "byteSize": 2356,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/euro",
+      "privateCache": ".tmp/phase64d2a/euro-2024--germany_squads_albania.txt",
+      "coverage": {
+        "lineCount": 35,
+        "linesWithScorePattern": 0,
+        "namedSidesInScoreLines": 0,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 0,
+        "parseStatus": "format_not_counted_as_fixtures"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "UEFA European Championship",
+      "edition": "2024--germany/squads/austria.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/euro/master/2024--germany/squads/austria.txt",
+      "retrievedAt": "2026-12-03T05:06:43.499Z",
+      "sha256": "9128257fbd69f175f71377b13a5757b61a115d71539df52bd9af1063f5e41baa",
+      "byteSize": 2393,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/euro",
+      "privateCache": ".tmp/phase64d2a/euro-2024--germany_squads_austria.txt",
+      "coverage": {
+        "lineCount": 35,
+        "linesWithScorePattern": 0,
+        "namedSidesInScoreLines": 0,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 0,
+        "parseStatus": "format_not_counted_as_fixtures"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "Copa América",
+      "edition": "2021--brazil/copa.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/copa-america/master/2021--brazil/copa.txt",
+      "retrievedAt": "2026-12-03T05:06:44.129Z",
+      "sha256": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4",
+      "byteSize": 4518,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/copa-america",
+      "privateCache": ".tmp/phase64d2a/copa-america-2021--brazil_copa.txt",
+      "coverage": {
+        "lineCount": 113,
+        "linesWithScorePattern": 28,
+        "namedSidesInScoreLines": 10,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 9,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "Copa América",
+      "edition": "2021--brazil/squads/argentina.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/copa-america/master/2021--brazil/squads/argentina.txt",
+      "retrievedAt": "2026-12-03T05:06:44.729Z",
+      "sha256": "bbb3f5c22d5809e2b39716d1e2f79671c2f93a5683c95208decda41f26674b9d",
+      "byteSize": 2639,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/copa-america",
+      "privateCache": ".tmp/phase64d2a/copa-america-2021--brazil_squads_argentina.txt",
+      "coverage": {
+        "lineCount": 37,
+        "linesWithScorePattern": 0,
+        "namedSidesInScoreLines": 0,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 0,
+        "parseStatus": "format_not_counted_as_fixtures"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "Copa América",
+      "edition": "2021--brazil/squads/bolivia.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/copa-america/master/2021--brazil/squads/bolivia.txt",
+      "retrievedAt": "2026-12-03T05:06:45.429Z",
+      "sha256": "09955df20e40006255d6e70daa2bf64eed73999e852e854985b729d4fa281740",
+      "byteSize": 2529,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/copa-america",
+      "privateCache": ".tmp/phase64d2a/copa-america-2021--brazil_squads_bolivia.txt",
+      "coverage": {
+        "lineCount": 36,
+        "linesWithScorePattern": 0,
+        "namedSidesInScoreLines": 0,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 0,
+        "parseStatus": "format_not_counted_as_fixtures"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "openfootball",
+      "competition": "Copa América",
+      "edition": "2021--brazil/squads/brazil.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/copa-america/master/2021--brazil/squads/brazil.txt",
+      "retrievedAt": "2026-12-03T05:06:46.069Z",
+      "sha256": "019705e3d988f6c758a59b39cc9e1653154eaef5c0cc64d8b35c8f8d255323cf",
+      "byteSize": 2273,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/copa-america",
+      "privateCache": ".tmp/phase64d2a/copa-america-2021--brazil_squads_brazil.txt",
+      "coverage": {
+        "lineCount": 33,
+        "linesWithScorePattern": 0,
+        "namedSidesInScoreLines": 0,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 0,
+        "parseStatus": "format_not_counted_as_fixtures"
+      },
+      "confirmed": true
+    },
+    {
+      "provider": "football_data",
+      "competition": "FIFA World Cup",
+      "edition": "2022",
+      "available": false,
+      "httpStatus": 403,
+      "message": "HTTP 403"
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA European Championship",
+      "edition": "2024",
+      "sourceUrl": "https://api.football-data.org/v4/competitions/EC/matches?season=2024",
+      "retrievedAt": "2026-12-03T05:07:03.749Z",
+      "license": "Football-Data.org terms; attribution required; raw payload retained only in the provider cache, not in docs",
+      "sha256": "5b050563ede555f282b06b907168ac0f3cadf09228e8ced92a525beace811f2e",
+      "confirmed": true,
+      "fixtures": 51,
+      "verifiedResults": 51,
+      "extraTime": 5,
+      "shootouts": 3,
+      "ambiguous": 0,
+      "teams": 24,
+      "note": "Checksum covers the count summary, not a redistributed raw payload."
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA European Championship",
+      "edition": "2020",
+      "available": false,
+      "httpStatus": 404,
+      "message": "HTTP 404"
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA European Championship",
+      "edition": "2016",
+      "available": false,
+      "httpStatus": 403,
+      "message": "HTTP 403"
+    },
+    {
+      "provider": "openfootball",
+      "competition": "internationals tree",
+      "license": "CC0-1.0",
+      "sourceUrl": "https://github.com/openfootball/internationals",
+      "nationsLeaguePaths": [
+        "african_cup_of_nations",
+        "african_cup_of_nations/1957_african_cup_of_nations.txt",
+        "african_cup_of_nations/1959_african_cup_of_nations.txt",
+        "african_cup_of_nations/1962_african_cup_of_nations.txt",
+        "african_cup_of_nations/1963_african_cup_of_nations.txt",
+        "african_cup_of_nations/1965_african_cup_of_nations.txt",
+        "african_cup_of_nations/1968_african_cup_of_nations.txt",
+        "african_cup_of_nations/1970_african_cup_of_nations.txt",
+        "african_cup_of_nations/1972_african_cup_of_nations.txt",
+        "african_cup_of_nations/1974_african_cup_of_nations.txt",
+        "african_cup_of_nations/1976_african_cup_of_nations.txt",
+        "african_cup_of_nations/1978_african_cup_of_nations.txt",
+        "african_cup_of_nations/1980_african_cup_of_nations.txt",
+        "african_cup_of_nations/1982_african_cup_of_nations.txt",
+        "african_cup_of_nations/1984_african_cup_of_nations.txt",
+        "african_cup_of_nations/1986_african_cup_of_nations.txt",
+        "african_cup_of_nations/1988_african_cup_of_nations.txt",
+        "african_cup_of_nations/1990_african_cup_of_nations.txt",
+        "african_cup_of_nations/1992_african_cup_of_nations.txt",
+        "african_cup_of_nations/1994_african_cup_of_nations.txt",
+        "african_cup_of_nations/1996_african_cup_of_nations.txt",
+        "african_cup_of_nations/1998_african_cup_of_nations.txt",
+        "african_cup_of_nations/2000_african_cup_of_nations.txt",
+        "african_cup_of_nations/2002_african_cup_of_nations.txt",
+        "african_cup_of_nations/2004_african_cup_of_nations.txt",
+        "african_cup_of_nations/2006_african_cup_of_nations.txt",
+        "african_cup_of_nations/2008_african_cup_of_nations.txt",
+        "african_cup_of_nations/2010_african_cup_of_nations.txt",
+        "african_cup_of_nations/2012_african_cup_of_nations.txt",
+        "african_cup_of_nations/2013_african_cup_of_nations.txt",
+        "african_cup_of_nations/2015_african_cup_of_nations.txt",
+        "african_cup_of_nations/2017_african_cup_of_nations.txt",
+        "african_cup_of_nations/2019_african_cup_of_nations.txt",
+        "african_cup_of_nations/2022_african_cup_of_nations.txt",
+        "african_cup_of_nations/2024_african_cup_of_nations.txt",
+        "african_cup_of_nations/2025_african_cup_of_nations.txt",
+        "african_cup_of_nations/2026_african_cup_of_nations.txt",
+        "african_cup_of_nations_qualification",
+        "african_cup_of_nations_qualification/1961_african_cup_of_nations_qualification.txt",
+        "african_cup_of_nations_qualification/1963_african_cup_of_nations_qualification.txt"
+      ],
+      "nationsLeaguePathCount": 222,
+      "interpretation": "The filter was the substring nation. The saved sample is African Cup of Nations history, not UEFA Nations League. No UEFA Nations League path was in that sample, and no openfootball repository name contained nations league."
+    },
+    {
+      "provider": "openfootball",
+      "competition": "FIFA World Cup",
+      "edition": "2022--qatar/cup.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/worldcup/master/2022--qatar/cup.txt",
+      "retrievedAt": "2026-12-03T05:08:34.281Z",
+      "sha256": "37b3a3027f954f2b9dca76a7a8946cb04ee85d3227058fe79defd7d0d764917b",
+      "byteSize": 8301,
+      "license": "CC0-1.0",
+      "attribution": "openfootball/worldcup",
+      "confirmed": true,
+      "coverage": {
+        "linesWithScorePattern": 48,
+        "extraTimeMentions": 0,
+        "shootoutMentions": 9,
+        "parseStatus": "score_pattern_counted_not_a_normalized_import"
+      }
+    }
+  ],
+  "productionImport": false
+}

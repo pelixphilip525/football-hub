@@ -1,0 +1,29 @@
+{
+  "phase": "6.4d.1",
+  "productionImport": false,
+  "reason": "Gate F did not pass. Current Neon compute-hour consumption is not available, and the December 2 figure was not reused.",
+  "requests": { "discovery": 0, "retrieval": 7, "failed": 2, "retries": 0, "testRequests": 0, "quotaBlocked": 0, "remaining": 33 },
+  "openFootball": {
+    "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "license": "CC0-1.0",
+    "inScope": ["2024-25/uefa.cl.json"],
+    "outOfScopeNotDownloaded": ["2011-12 through 2019-20 uefa.cl.json"],
+    "europaAndConference": "no paths in this tree",
+    "selectedForImport": false,
+    "sha256_2024_25": "12d6dc343a83ec353efbb89f84186a20d3f5c11aee1f10fdebe2219754d4a1b6"
+  },
+  "footballData": {
+    "license": "Football-Data.org terms; attribution required; not unrestricted redistribution",
+    "onFreeList": ["UEFA Champions League (CL)"],
+    "absentFromFreeList": ["UEFA Europa League", "UEFA Conference League"],
+    "championsLeague": {
+      "2021": "HTTP 403",
+      "2022": "HTTP 403",
+      "2023": "main draw, group stage through final, qualification not included",
+      "2024": "league phase through final, qualification not included",
+      "2025": "league phase through final, qualification not included"
+    },
+    "scoreSemantics": "regularTime is 90 minutes. extraTime in the payload is goals in the added period. fullTime during a penalty shootout includes shootout goals and is not stored as the match score."
+  },
+  "apiFootball": "not requested"
+}

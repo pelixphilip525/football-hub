@@ -1,0 +1,38 @@
+{
+  "newDumpCreated": true,
+  "uploaded": true,
+  "objectKey": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+  "checksumSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+  "localSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+  "byteSize": 7955957,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b"
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ],
+  "migrationHashesMatch": true,
+  "backupRecoverable": false,
+  "counts": {
+    "competitions": 15,
+    "active_competitions": 14,
+    "seasons": 11,
+    "competition_seasons": 70,
+    "clubs": 404,
+    "profiles": 404,
+    "missing_profiles": 0,
+    "participants": 1280,
+    "matches": 17331,
+    "scored": 16605,
+    "fixtures_without_ft": 726,
+    "players": 951,
+    "coaches": 68,
+    "memberships": 951,
+    "appointments": 41,
+    "external_ids": 19281,
+    "provenance": 19473,
+    "countries": 27
+  }
+}

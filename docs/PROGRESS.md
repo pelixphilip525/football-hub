@@ -4,7 +4,98 @@ Last updated: 2026-12-03
 
 ## Current phase
 
-**Phase 6.4C — Brazilian and Saudi historical matches** — **Complete** (new dump pending isolated restore)
+**Phase 6.4D.2C.2 — Copa América historical import** — **Stopped before production writes**. Copa América 2021 and 2024 both parse as verified complete (28 and 32 fixtures). The isolated TEST rehearsal inserted 60 matches. Production remains 17,727 matches because fresh Neon Console evidence is missing.
+
+## Phase 6.4D.2C.2 summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D2C2_API_OK`, `OWNER_PHASE64D2C2_IMPORT_OK`, backup dump and upload `YES`. Earlier tokens are rejected. |
+| Source | `openfootball/copa-america` revision `902e4c51c282244ab924676b3bc471b4040de39a`. That revision's `LICENSE.md` is CC0 1.0. The World Cup and Euro licenses were not reused. |
+| Requests | 3 discovery, 1 retrieval, 1 failed path probe for `LICENSE`, 0 retries, 0 quota blocks. 11 requests remain. The retained 2021 file was not downloaded again. |
+| Datasets | 2021 checksum matches the retained file. 2024 SHA-256 `fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc`, 5,703 bytes. |
+| Scores | 2021: 28 regulation, 3 direct shootouts, 0 extra time. 2024: 32 regulation, 4 direct shootouts, and one extra-time final, Argentina 1–0 after 0–0. |
+| Identity | Jamaica is a 2024 fixture participant and is mapped as `JAM`. Bolivia, Paraguay, Venezuela and Jamaica are not yet production national teams. Country links stay null where no country row exists. |
+| TEST | 60 inserted, 0 rejected, replay inserted 0. SQL growth 188,416 bytes. |
+| Production | Not written. Primary SQL remains 58,490,880. No new dump was created. |
+| Capacity | Inventory after the TEST rehearsal is 483,631,104 bytes. Stressed reserve is 265,116,160 bytes. SQL capacity passes. Console evidence does not. |
+| Quality | Lint, typecheck, build, `db:verify`, and `db:check-generate` passed. The latest full `npm test` was 264 passed and 12 failed out of 276. The failures were live Neon and R2 timeouts. The Copa América tests passed. |
+| Next | Provide the nine current Neon Console values, then rerun the production import after a green full test run. |
+
+## Phase 6.4D.2C.1-R summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D2C1R_CLEANUP_OK`, `OWNER_PHASE64D2C1R_RESTORE_OK`, and `OWNER_PHASE64D2C1R_PARSER_OK`. Earlier tokens, including 6.4D.2C.1, are rejected. |
+| Cleanup | Dropped only `football_hub_phase64a_historical_restore`, `football_hub_phase64c_restore`, `football_hub_phase64c_history_restore`, and `football_hub_phase64d1_uefa_restore` on `ep-tiny-waterfall-bin0r4v4`. Reclaimed 178,503,680 SQL bytes. No `FORCE` or `CASCADE`. No R2 deletion. |
+| Capacity | Post-cleanup inventory 432,103,424 bytes. Projected 495,837,184. Stressed 743,755,776. Stressed reserve 256,244,224. Minimum reclamation after cleanup is 0. The earlier stressed overage is not the reclamation figure. |
+| Restore | Empty `football_hub_phase64d2b_international_restore`, 51,265,536 SQL bytes. 78 tables, both migration hashes, 17,727 matches, 503 Champions League, 345 international, six checkpoints. `football_hub_phase64d1f_finalized_restore` remains. |
+| Production | Counts and all five UUID digests match the preflight. Primary SQL stays 58,490,880. TEST SQL stays 23,076,864. |
+| Parser | `4-3 pen. (3-3)` now stores regulation 3–3 and shootout 4–3, with extra time null. Retained Copa América 2021 normalizes to 28 fixtures and was not persisted. |
+| Console | No fresh Neon Console reading. Plan, compute usage, compute limit, displayed storage, branch count, and both expirations are still required before a compute gate can pass. |
+| Next | Phase 6.4D.2C.2 remains plan-only and needs a new token. |
+
+## Phase 6.4D.2C.1 summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D2C1_RESTORE_OK` and `OWNER_PHASE64D2C1_AUDIT_OK`. Earlier tokens are rejected. Neither approval authorizes cleanup. |
+| Baseline | Production counts matched, including 17,727 matches, 16,992 regulation scores, 62 national teams and 58,490,880 SQL bytes. UUID digests were captured. |
+| Capacity | Complete SQL inventory is 610,533,376 bytes. Projected bytes are 674,267,136. Stressed bytes are 1,011,400,704. Stressed reserve is −11,400,704. The 6.4D.2B implementation stressed only the growth ceilings and reported reserve 430,967,296. |
+| Restore | Checksum of `phase64d2b-international-history.dump` matches. No new database was created. |
+| Cleanup proposal | Four older restore databases remain, 178,503,680 SQL bytes, `execute=false`. Dropping them would leave a stressed reserve of 256,354,816 bytes. |
+| Kickoffs | Production is 269 exact and 76 date-only. The earlier total of 281 exact counted only the 64 World Cup 2022 date-only rows. |
+| Scores | Nine international fixtures still have no regulation score. Four existing Champions League rows have a shootout after an untied score. None were changed. |
+| Next | A cleanup approval naming the exact databases is required before the restore can fit the corrected gate. Copa América remains plan-only. |
+
+## Phase 6.4D.2B summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D2B_API_OK`, `OWNER_PHASE64D2B_IMPORT_OK`, backup dump and upload `YES`. Earlier tokens were rejected. Cleanup was not authorized. |
+| Source | OpenFootball `worldcup` revision `25260b1d629c74ade80b5724b0b7e21cd1104458` and `euro` revision `88d150a6c8db43925ea327b87e990f653c999b11`, both CC0-1.0. Five external requests. No quota reset. |
+| Import | World Cup 2014, 2018 and 2022 are verified complete at 64 fixtures each. Euro 2016 and 2024 are verified partial. Euro 2020 keeps edition 2020 and is verified complete at 51 fixtures. Production matches 17,382 → 17,727. |
+| Identity | 62 national teams and profiles. England, Scotland, Wales and Northern Ireland are separate. No United Kingdom team. No new countries. Club, player and coach UUIDs are unchanged. |
+| Scores | 336 new regulation scores. 34 extra-time rows and 23 shootouts in the new matches. England–Slovakia and Spain–Germany 2024 are stored without a score because the source minute is after 90 and the line does not say extra time. |
+| Storage | Primary SQL 57,425,920 → 58,490,880 bytes (+1,064,960). |
+| Backup | `postgres/2026-12-03/phase64d2b-international-history.dump`, SHA-256 `ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc`, 8,156,464 bytes. It was not recoverable in this phase. Phase 6.4D.2C.1-R later verified the isolated restore. |
+
+## Phase 6.4D.2A summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D2A_API_OK` and `OWNER_PHASE64D2A_RESTORE_OK`. Earlier phase tokens are rejected. Neither approval writes production football data or authorizes cleanup. |
+| Baseline | Production counts matched, including 17,382 matches, 16,656 verified regulation results, 404 clubs and 57,327,616 SQL bytes. Match and club UUID digests were captured before any later accounting writes. |
+| Restore | `phase64d1f-uefa-finalized.dump` checksum matched and restored into empty `football_hub_phase64d1f_finalized_restore`. **backupRecoverable=true**. 78 tables, 114 foreign keys, 17,382 matches, 503 Champions League fixtures, four finalized club mappings, completed deferred-fixture checkpoint. SQL size 50,618,368 bytes. |
+| Capacity | Preflight known SQL 502,538,240 bytes excluded the new restore database. Stressed reserve against 1 decimal GB was 154,958,336 bytes. Unstressed reserve against 1 binary GiB was 508,633,088 bytes. Owner compute readings remain the historical 3.65 CU-hours. |
+| Provenance | Identical identity-mapping replay now skips a redundant `source_provenance` row. The four existing production rows were not edited. Match ingestion was not changed. |
+| Sources | OpenFootball World Cup and European Championship files are CC0. Football-Data.org confirmed Euro 2024 as 51 fixtures, 51 results, 5 extra-time and 3 shootouts. World Cup 2022 on that API returned HTTP 403. Nations League and Copa América are not ready for the first import batch. |
+| Next | Phase 6.4D.2B is planned and not executed. |
+
+## Phase 6.4D.1-F summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE64D1F_API_OK` / `OWNER_PHASE64D1F_IMPORT_OK` / `OWNER_PHASE64D1F_IDENTITY_OK`. Identity approval attached four missing Football-Data.org club mappings only. No merges, remaps, or new clubs. |
+| Restore | `phase64d1-uefa-history.dump` verified into empty `football_hub_phase64d1_uefa_restore`. **backupRecoverable=true**. 17,331 matches, 452 Champions League matches, 9 extra-time and 6 shootout rows, 114 foreign keys. |
+| Identity | Celtic FC `78100059-bfe6-472e-a07f-0752cc992c78` → FD 732. Royal Antwerp FC `6a6392cc-d594-49c9-99fe-51e91ebba6f2` → FD 1864. Girona FC `570c8e50-150a-43a4-a23c-1c60cabe2cb7` → FD 298. Club Brugge KV `f2a4239d-da67-45ba-a518-698429c9a756` → FD 851. Retained evidence was sufficient. HTTP 0. |
+| Import | 51 previously deferred fixtures inserted. Replay left them unchanged. Champions League is 125 / 189 / 189 = 503. Production matches 17,382. Verified regulation scores 16,656. Participation 1,286. Clubs remain 404. |
+| Checkpoints | Original three season checkpoints stay completed and now record that completion is not full source coverage. Finalization workload `phase64d1f_ucl_deferred_finalization` is completed with no remaining deferred ids. |
+| Storage | 57,196,544 → 57,327,616 bytes (+131,072 bytes, under the 2 MiB ceiling). |
+| HTTP | 0 new football or identity requests. Durable Football-Data.org ledger unchanged. |
+| Backup | `postgres/2026-12-03/phase64d1f-uefa-finalized.dump` SHA `a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0`, 7,979,007 bytes. Restored in Phase 6.4D.2A into `football_hub_phase64d1f_finalized_restore`. **backupRecoverable=true**. |
+
+## Phase 6.4D.1 summary
+
+| Item | Result |
+| --- | --- |
+| Restore | `phase64c-brazil-saudi-history.dump` verified into `football_hub_phase64c_history_restore`. **backupRecoverable=true**. 16,879 matches, 114 foreign keys. |
+| Baseline | Matched the 6.4C production counts, including 56,246,272 bytes. |
+| Sources | Football-Data.org lists Champions League only. Europa League and Conference League are absent from that list. Champions League 2021 and 2022 returned HTTP 403. 2023/24, 2024/25 and 2025/26 main draws were cached. OpenFootball `2024-25/uefa.cl.json` is CC0 and was not selected beside the Football-Data.org file. |
+| Import | 452 Champions League main-draw matches inserted (113 / 160 / 179). 51 fixtures deferred where Celtic, Royal Antwerp, Girona, or Club Brugge already exist without this Football-Data.org id. 17 new clubs and profiles. No Europa League or Conference League import. |
+| Storage | 56,246,272 → 57,196,544 bytes (+0.91 MiB, under the 5 MiB resume ceiling). |
+| HTTP | Unchanged: 7 retrievals, 2 failures, 33 of 40 remaining. This resume made 0 provider requests. |
+| Backup | `postgres/2026-12-03/phase64d1-uefa-history.dump` SHA `b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b`. `backupRecoverable=false` until its own isolated restore. |
 
 ## Phase 6.4C summary
 
@@ -17,7 +108,7 @@ Last updated: 2026-12-03
 | Counts | Matches 16,879; verified FT 16,153; fixtures without FT still 726; clubs 387; players 951; coaches 68. |
 | Storage | 51,011,584 → 56,246,272 bytes (+4.99 MiB, under the 20 MiB ceiling). |
 | HTTP | 0 discovery + 11 retrieval + 5 failed; remaining 29 of 40. Quota-blocked 0. |
-| Backup | `postgres/2026-12-03/phase64c-brazil-saudi-history.dump` SHA `0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a`. **backupRecoverable=false** until its own isolated restore. |
+| Backup | `postgres/2026-12-03/phase64c-brazil-saudi-history.dump` SHA `0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a`; restore-verified in Phase 6.4D.1 |
 
 ## Phase 6.4B summary
 
@@ -37,7 +128,7 @@ Last updated: 2026-12-03
 
 ## Next
 
-- Phase **6.4D** is planned only (`docs/ops/phase64d-source-plan.json`). No production import.
-- Isolated restore of `phase64c-brazil-saudi-history.dump` before treating it as recoverable.
-- Still unauthorized: legacy kickoff-precision repair, European FT reconciliation (726 fixtures), European round backfill, coach appointment correction, stadium AF 1374.
-- TEST/restore branches expire ~13–14 days from the 2026-12-02 screenshots. Production does not expire.
+- Phase **6.4D.2** remains plan only (`docs/ops/phase64d2-national-team-source-plan.json`). No national-team import. England, Scotland, Wales, and Northern Ireland stay separate associations.
+- Isolated restore of `phase64d1f-uefa-finalized.dump` before treating it as recoverable. Do not create that restore database without a new capacity check.
+- Still unauthorized: legacy kickoff-precision repair, European FT reconciliation (726 fixtures), European round backfill, coach appointment correction, and stadium AF 1374.
+- TEST and restore branches show 13 days on the owner screenshot supplied for 6.4D.1-F. SQL cannot read expiration. Production does not expire. No branch expiration was changed.

@@ -1,0 +1,88 @@
+{
+  "phase": "6.4d.1-f",
+  "at": "2026-12-03T03:53:56.812Z",
+  "approvals": {
+    "api": "OWNER_PHASE64D1F_API_OK",
+    "import": "OWNER_PHASE64D1F_IMPORT_OK",
+    "identity": "OWNER_PHASE64D1F_IDENTITY_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "identityScope": "four_clubs_mapping_attachment_only",
+    "canonicalMerge": "not_authorized",
+    "mappingReassignment": "not_authorized",
+    "kickoffRepair": "not_authorized",
+    "resultReconciliation": "not_authorized",
+    "roundBackfill": "not_authorized",
+    "coachCorrection": "not_authorized",
+    "stadiumConflict": "not_authorized",
+    "saudiSeasonMerge": "not_authorized"
+  },
+  "ownerConsole": {
+    "plan": "Free",
+    "monthlyUsd": 0,
+    "storageLimitBytes": 1073741824,
+    "computeAllowanceHours": 100,
+    "branchesUsed": 3,
+    "branchLimit": 10,
+    "productionDisplayedStorageMb": 75.3,
+    "displayedComputeHours": {
+      "production": 2.85,
+      "test": 0.19,
+      "restore": 0.61,
+      "total": 3.65
+    },
+    "note": "Same owner readings supplied for this phase. They predate the 6.4D.1-R import. That import's wall time is estimated below and is not a new Console reading.",
+    "estimatedAdditionalComputeHoursSinceScreenshot": 0.125,
+    "adjustedUsedHours": 3.775,
+    "estimatedRemainingHours": 96.225
+  },
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "testDirect": "neondb",
+    "testPooled": "neondb"
+  },
+  "gateA": {
+    "ok": true
+  },
+  "baseline": {
+    "footballDiffs": [],
+    "byteDrift": 0,
+    "primarySqlBytes": 57196544
+  },
+  "knownSqlBytes": 444178432,
+  "estimatedNewRestoreBytes": 57196544,
+  "planningBytes": 503472128,
+  "stressBytes": 754159616,
+  "reserveBytes": 570269696,
+  "branchExpiration": {
+    "production": "never",
+    "test": "13 days on the owner screenshot supplied for this phase",
+    "restore": "13 days on the owner screenshot supplied for this phase",
+    "sqlCannotReadExpiration": true,
+    "threatensThisRun": false
+  },
+  "checksums": [
+    {
+      "year": 2023,
+      "sha256": "3584b91d4624d6b79cb90d6d717de6357073a1bdeab8023dd1cbb31490cc29e9",
+      "ok": true
+    },
+    {
+      "year": 2024,
+      "sha256": "1544614455fc30a1b07060dd3221981f3a8654defdb5697fd69730795890bd2e",
+      "ok": true
+    },
+    {
+      "year": 2025,
+      "sha256": "e0492ec52276ca36aaa10f0348638c3f7b0717de6a731cd3bf43b4879cd98a0d",
+      "ok": true
+    }
+  ],
+  "gateF": {
+    "ok": true,
+    "resume": "6.4d.1-f",
+    "sqlIsNotBillableStorage": true
+  }
+}

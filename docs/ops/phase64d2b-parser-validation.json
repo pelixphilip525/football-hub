@@ -1,0 +1,207 @@
+{
+  "phase": "6.4d.2b",
+  "at": "2026-12-03T09:25:21.456Z",
+  "editions": [
+    {
+      "key": "worldcup-2014",
+      "classification": "verified_complete",
+      "counts": {
+        "fixtures": 64,
+        "teams": 32,
+        "unresolvedTeams": [],
+        "group": 48,
+        "knockout": 16,
+        "verifiedRegulation": 64,
+        "regulationUnverified": 0,
+        "deferredScores": 0,
+        "extraTime": 8,
+        "shootouts": 4,
+        "exactKickoffs": 64,
+        "dateKickoffs": 0
+      },
+      "files": [
+        {
+          "relativePath": ".tmp/phase64d2a/worldcup-2014--brazil_cup.txt",
+          "sha256": "b4caeabde6494e1016b9b46f78d3dea826317e690ea89d0f60cbeb599809ea77",
+          "byteSize": 9396,
+          "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+          "license": "CC0-1.0",
+          "fixtures": 48,
+          "errors": []
+        },
+        {
+          "relativePath": ".tmp/phase64d2a/worldcup-2014--brazil_cup_finals.txt",
+          "sha256": "13b65adaa850bb8997bc00a291a116d06e7c2cfcb26a17c4f350734522db4904",
+          "byteSize": 3423,
+          "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+          "license": "CC0-1.0",
+          "fixtures": 16,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "worldcup-2018",
+      "classification": "verified_complete",
+      "counts": {
+        "fixtures": 64,
+        "teams": 32,
+        "unresolvedTeams": [],
+        "group": 48,
+        "knockout": 16,
+        "verifiedRegulation": 64,
+        "regulationUnverified": 0,
+        "deferredScores": 0,
+        "extraTime": 5,
+        "shootouts": 4,
+        "exactKickoffs": 64,
+        "dateKickoffs": 0
+      },
+      "files": [
+        {
+          "relativePath": ".tmp/phase64d2a/worldcup-2018--russia_cup.txt",
+          "sha256": "ca954efbb01c115528b0dbaf0888e9182b474f94cd7008017ed3c441e19dd7a0",
+          "byteSize": 8179,
+          "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+          "license": "CC0-1.0",
+          "fixtures": 48,
+          "errors": []
+        },
+        {
+          "relativePath": ".tmp/phase64d2b/worldcup-2018--russia_cup_finals.txt",
+          "sha256": "d53a812fb596ff45021b3cbed2a93c1718cc4a8d8507782a41ed1a0f180df343",
+          "byteSize": 3203,
+          "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+          "license": "CC0-1.0",
+          "fixtures": 16,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "worldcup-2022",
+      "classification": "verified_complete",
+      "counts": {
+        "fixtures": 64,
+        "teams": 32,
+        "unresolvedTeams": [],
+        "group": 48,
+        "knockout": 16,
+        "verifiedRegulation": 64,
+        "regulationUnverified": 0,
+        "deferredScores": 0,
+        "extraTime": 5,
+        "shootouts": 5,
+        "exactKickoffs": 0,
+        "dateKickoffs": 64
+      },
+      "files": [
+        {
+          "relativePath": ".tmp/phase64d2a/worldcup-2022--qatar_cup.txt",
+          "sha256": "37b3a3027f954f2b9dca76a7a8946cb04ee85d3227058fe79defd7d0d764917b",
+          "byteSize": 8301,
+          "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+          "license": "CC0-1.0",
+          "fixtures": 48,
+          "errors": []
+        },
+        {
+          "relativePath": ".tmp/phase64d2b/worldcup-2022--qatar_cup_finals.txt",
+          "sha256": "4eabfd0d7cb78164e123cad8ecfe0afd4349ed4c4092c2602b2b4327421db0b6",
+          "byteSize": 3261,
+          "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+          "license": "CC0-1.0",
+          "fixtures": 16,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "euro-2016",
+      "classification": "verified_partial",
+      "counts": {
+        "fixtures": 51,
+        "teams": 24,
+        "unresolvedTeams": [],
+        "group": 36,
+        "knockout": 15,
+        "verifiedRegulation": 46,
+        "regulationUnverified": 5,
+        "deferredScores": 0,
+        "extraTime": 5,
+        "shootouts": 3,
+        "exactKickoffs": 45,
+        "dateKickoffs": 6
+      },
+      "files": [
+        {
+          "relativePath": ".tmp/phase64d2a/euro-2016--france_euro.txt",
+          "sha256": "65ed3b35d64714814cc08576fd3abefd991a492508f73e2cb033b22da83b5162",
+          "byteSize": 5179,
+          "revision": "88d150a6c8db43925ea327b87e990f653c999b11",
+          "license": "CC0-1.0",
+          "fixtures": 51,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "euro-2020",
+      "classification": "verified_complete",
+      "counts": {
+        "fixtures": 51,
+        "teams": 24,
+        "unresolvedTeams": [],
+        "group": 36,
+        "knockout": 15,
+        "verifiedRegulation": 51,
+        "regulationUnverified": 0,
+        "deferredScores": 0,
+        "extraTime": 8,
+        "shootouts": 4,
+        "exactKickoffs": 51,
+        "dateKickoffs": 0
+      },
+      "files": [
+        {
+          "relativePath": ".tmp/phase64d2b/euro-2021--europe_euro.txt",
+          "sha256": "eadd1d375b7389db20ad03e004cb60860bf658b58b9741947db5a5ac2edd259a",
+          "byteSize": 8801,
+          "revision": "88d150a6c8db43925ea327b87e990f653c999b11",
+          "license": "CC0-1.0",
+          "fixtures": 51,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "euro-2024",
+      "classification": "verified_partial",
+      "counts": {
+        "fixtures": 51,
+        "teams": 24,
+        "unresolvedTeams": [],
+        "group": 36,
+        "knockout": 15,
+        "verifiedRegulation": 47,
+        "regulationUnverified": 2,
+        "deferredScores": 2,
+        "extraTime": 3,
+        "shootouts": 3,
+        "exactKickoffs": 45,
+        "dateKickoffs": 6
+      },
+      "files": [
+        {
+          "relativePath": ".tmp/phase64d2a/euro-2024--germany_euro.txt",
+          "sha256": "5ec10c96df17f6339f67c1bc22f2c85855d1a48d8feb2d5f60b6e22b0ccb2876",
+          "byteSize": 9911,
+          "revision": "88d150a6c8db43925ea327b87e990f653c999b11",
+          "license": "CC0-1.0",
+          "fixtures": 51,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

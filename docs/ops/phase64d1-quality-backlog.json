@@ -1,0 +1,69 @@
+{
+  "phase": "6.4d.1",
+  "correctionsAuthorized": false,
+  "items": [
+    {
+      "item": "fixtures without verified FT",
+      "count": 726,
+      "action": "document only"
+    },
+    {
+      "item": "legacy PL exact-midnight kickoffs",
+      "count": 380,
+      "action": "not repaired"
+    },
+    {
+      "item": "unstored European domestic round names",
+      "action": "not backfilled"
+    },
+    {
+      "item": "Saudi season label 2024 versus 2024/25",
+      "evidence": [
+        {
+          "label": "2022/23",
+          "participants": 16,
+          "matches": 3840
+        },
+        {
+          "label": "2023/24",
+          "participants": 18,
+          "matches": 5508
+        },
+        {
+          "label": "2024",
+          "participants": 18,
+          "matches": 0
+        },
+        {
+          "label": "2024/25",
+          "participants": 18,
+          "matches": 5508
+        },
+        {
+          "label": "2026",
+          "participants": 0,
+          "matches": 0
+        }
+      ],
+      "action": "do not merge or delete either competition season"
+    },
+    {
+      "item": "players without positions",
+      "count": 7,
+      "action": "document only"
+    },
+    {
+      "item": "incomplete biographies",
+      "action": "not collected in this phase"
+    },
+    {
+      "item": "coach appointment overlaps",
+      "action": "not corrected"
+    },
+    {
+      "item": "stadium AF 1374",
+      "status": "open",
+      "action": "not resolved"
+    }
+  ]
+}

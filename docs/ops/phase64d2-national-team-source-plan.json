@@ -1,0 +1,47 @@
+{
+  "phase": "6.4d.2-prep",
+  "execute": false,
+  "identity": {
+    "teamKind": "core.teams.team_kind already allows 'national' as well as 'club'",
+    "profile": "core.national_team_profiles stores fifa_code and association_name separately from the country row",
+    "countryVersusAssociation": "England, Scotland, Wales and Northern Ireland are football associations. They must not be collapsed into a single United Kingdom team. A country row may exist without being the national team.",
+    "aliases": "core.team_names can store historical names with valid_from and valid_to",
+    "mappings": "ingestion.external_entity_ids can map a national team once entity_kind handling is confirmed for 'national'",
+    "notCollected": "No national teams were imported in 6.4D.1 or 6.4D.1-F. Phase 6.4D.1-F did not execute this plan."
+  },
+  "competitions": [
+    {
+      "name": "FIFA World Cup",
+      "retainedFootballJson": "no path in the pinned football.json tree",
+      "split": "qualification and the final tournament are different datasets and must not be merged",
+      "format": "group stage plus knockout",
+      "identity": "national teams, including non-featured countries as opponents only"
+    },
+    {
+      "name": "UEFA European Championship",
+      "retainedFootballJson": "no path in the pinned tree",
+      "split": "qualification versus the final tournament",
+      "format": "group stage plus knockout"
+    },
+    {
+      "name": "UEFA Nations League",
+      "retainedFootballJson": "no path in the pinned tree",
+      "format": "league groups plus knockout",
+      "note": "Do not reuse club competition codes"
+    },
+    {
+      "name": "Copa América",
+      "retainedFootballJson": "no path in the pinned tree",
+      "format": "group stage plus knockout"
+    }
+  ],
+  "sharedRequirements": [
+    "Neutral venues are expected and must be explicit, not inferred from a home association",
+    "Extra time and penalty shootouts use the same score separation as 6.4D.1",
+    "Domestic leagues of opponent countries stay out of scope",
+    "Historical renamed teams need alias evidence before a new team row",
+    "No production import until a dedicated approval and a verified dataset inventory exist"
+  ],
+  "requestsAndStorage": "Not measured. One bulk season file or endpoint per tournament edition is the intended shape. Counts must come from the file before any storage estimate is treated as a forecast.",
+  "productionImport": false
+}

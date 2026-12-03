@@ -1,0 +1,15 @@
+{
+  "phase": "6.4d.2c.1",
+  "productionMatchesChanged": false,
+  "downloads": 0,
+  "cases": [
+    "A squad line containing Schmid 91' does not erase Austria 0-1 France.",
+    "Kane 91' without an extra-time marker defers England 2-1 Slovakia.",
+    "Merino 119' without an extra-time marker defers Spain 2-1 Germany in the retained Euro 2024 file.",
+    "90+10 stoppage time keeps a regulation score.",
+    "UTC-3 is exact. A clock without an offset is date precision at midnight and is not labeled exact.",
+    "A hash comment containing a score is not a fixture.",
+    "Euro dates passed with calendar year 2021 stay in 2021. The edition label remains the caller's 2020.",
+    "Copa América text '4-3 pen. (3-3)' is currently parsed as a verified 4-3 regulation score, with pen. left in the away name. That parser result is not safe for a Copa import."
+  ]
+}

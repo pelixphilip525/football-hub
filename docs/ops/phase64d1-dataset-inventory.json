@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "phase": "6.4d.1",
+  "requests": {
+    "discovery": 0,
+    "retrieval": 7,
+    "failed": 2,
+    "retries": 0,
+    "testRequests": 0,
+    "quotaBlocked": 0
+  },
+  "remainingBudget": 33,
+  "apiFootballNotRequested": "Used only if Football-Data.org does not cover a competition. Not requested while FD responses are still being evaluated in this run.",
+  "datasets": [
+    {
+      "provider": "openfootball",
+      "competition": "openfootball-inventory",
+      "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "license": "CC0-1.0",
+      "allUefaPaths": [
+        "2011-12/uefa.cl.json",
+        "2012-13/uefa.cl.json",
+        "2013-14/uefa.cl.json",
+        "2014-15/uefa.cl.json",
+        "2015-16/uefa.cl.json",
+        "2016-17/uefa.cl.json",
+        "2017-18/uefa.cl.json",
+        "2018-19/uefa.cl.json",
+        "2019-20/uefa.cl.json",
+        "2024-25/uefa.cl.json"
+      ],
+      "inScopePaths": [
+        "2024-25/uefa.cl.json"
+      ],
+      "outOfScopePaths": [
+        "2011-12/uefa.cl.json",
+        "2012-13/uefa.cl.json",
+        "2013-14/uefa.cl.json",
+        "2014-15/uefa.cl.json",
+        "2015-16/uefa.cl.json",
+        "2016-17/uefa.cl.json",
+        "2017-18/uefa.cl.json",
+        "2018-19/uefa.cl.json",
+        "2019-20/uefa.cl.json"
+      ],
+      "note": "Paths outside 2021-22 through 2025-26 are not downloaded."
+    },
+    {
+      "provider": "openfootball",
+      "competition": "UEFA Champions League",
+      "providerSeason": "2024-25",
+      "canonicalSeason": {
+        "label": "2024/25",
+        "startYear": 2024,
+        "endYear": 2025,
+        "folder": "2024-25",
+        "verified": true
+      },
+      "sourceUrl": "https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/uefa.cl.json",
+      "revision": "e6744429ee395bc86f247348c6184bb08d4eb361",
+      "license": "CC0-1.0",
+      "sha256": "12d6dc343a83ec353efbb89f84186a20d3f5c11aee1f10fdebe2219754d4a1b6",
+      "retrievedAt": "2026-12-03T02:21:40.804Z",
+      "available": false,
+      "partial": true,
+      "rawMatchCount": 189,
+      "validNormalized": 189,
+      "uniqueTeams": 36,
+      "qualification": 0,
+      "group": 0,
+      "leaguePhase": 144,
+      "knockout": 44,
+      "final": 1,
+      "otherStage": 0,
+      "fixturesWithFt": 0,
+      "extraTime": 2,
+      "penalties": 2,
+      "ambiguousScores": 0,
+      "precision": [
+        "date"
+      ],
+      "rounds": [
+        "League, Matchday 1",
+        "League, Matchday 2",
+        "League, Matchday 3",
+        "League, Matchday 4",
+        "League, Matchday 5",
+        "League, Matchday 6",
+        "League, Matchday 7",
+        "League, Matchday 8",
+        "Playoffs, Matchday 1",
+        "Playoffs, Matchday 2",
+        "Finals, Round of 16",
+        "Finals, Quarterfinals",
+        "Finals, Semifinals",
+        "Finals, Final"
+      ],
+      "selectedForImport": false,
+      "note": "CC0 file covers the 2024/25 league phase and knockout. Not selected because the Football-Data.org 2024/25 dataset is the single source for that season. Importing both would duplicate fixtures."
+    },
+    {
+      "provider": "football_data",
+      "competition": "competition-list",
+      "available": true,
+      "matched": [
+        {
+          "code": "CL",
+          "name": "UEFA Champions League"
+        }
+      ],
+      "license": "Football-Data.org terms; attribution required; not unrestricted redistribution",
+      "message": null
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Champions League",
+      "code": "CL",
+      "providerSeason": 2021,
+      "available": false,
+      "restricted": true,
+      "message": "HTTP 403"
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Champions League",
+      "code": "CL",
+      "providerSeason": 2022,
+      "available": false,
+      "restricted": true,
+      "message": "HTTP 403"
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Champions League",
+      "code": "CL",
+      "providerSeason": 2023,
+      "canonicalSeason": {
+        "verified": true,
+        "label": "2023/24",
+        "startYear": 2023,
+        "endYear": 2024,
+        "folder": "2023-24"
+      },
+      "sourceUrl": "https://api.football-data.org/v4/competitions/CL/matches?season=2023",
+      "license": "Football-Data.org terms; attribution required",
+      "sha256": "3584b91d4624d6b79cb90d6d717de6357073a1bdeab8023dd1cbb31490cc29e9",
+      "retrievedAt": "2026-12-03T02:22:58.501Z",
+      "available": true,
+      "rawMatchCount": 125,
+      "validNormalized": 125,
+      "uniqueTeams": 32,
+      "qualification": 0,
+      "group": 96,
+      "leaguePhase": 0,
+      "knockout": 28,
+      "final": 1,
+      "otherStage": 0,
+      "fixturesWithFt": 125,
+      "extraTime": 3,
+      "penalties": 3,
+      "ambiguousScores": 0,
+      "precision": [
+        "exact"
+      ],
+      "rounds": [
+        "GROUP_STAGE",
+        "LAST_16",
+        "QUARTER_FINALS",
+        "SEMI_FINALS",
+        "FINAL"
+      ],
+      "qualificationIncluded": false,
+      "seasonComplete": true
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Champions League",
+      "code": "CL",
+      "providerSeason": 2024,
+      "canonicalSeason": {
+        "verified": true,
+        "label": "2024/25",
+        "startYear": 2024,
+        "endYear": 2025,
+        "folder": "2024-25"
+      },
+      "sourceUrl": "https://api.football-data.org/v4/competitions/CL/matches?season=2024",
+      "license": "Football-Data.org terms; attribution required",
+      "sha256": "1544614455fc30a1b07060dd3221981f3a8654defdb5697fd69730795890bd2e",
+      "retrievedAt": "2026-12-03T02:23:23.332Z",
+      "available": true,
+      "rawMatchCount": 189,
+      "validNormalized": 189,
+      "uniqueTeams": 36,
+      "qualification": 0,
+      "group": 0,
+      "leaguePhase": 144,
+      "knockout": 44,
+      "final": 1,
+      "otherStage": 0,
+      "fixturesWithFt": 189,
+      "extraTime": 3,
+      "penalties": 2,
+      "ambiguousScores": 0,
+      "precision": [
+        "exact"
+      ],
+      "rounds": [
+        "LEAGUE_STAGE",
+        "PLAYOFFS",
+        "LAST_16",
+        "QUARTER_FINALS",
+        "SEMI_FINALS",
+        "FINAL"
+      ],
+      "qualificationIncluded": false,
+      "seasonComplete": true
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Champions League",
+      "code": "CL",
+      "providerSeason": 2025,
+      "canonicalSeason": {
+        "verified": true,
+        "label": "2025/26",
+        "startYear": 2025,
+        "endYear": 2026,
+        "folder": "2025-26"
+      },
+      "sourceUrl": "https://api.football-data.org/v4/competitions/CL/matches?season=2025",
+      "license": "Football-Data.org terms; attribution required",
+      "sha256": "e0492ec52276ca36aaa10f0348638c3f7b0717de6a731cd3bf43b4879cd98a0d",
+      "retrievedAt": "2026-12-03T02:23:29.133Z",
+      "available": true,
+      "rawMatchCount": 189,
+      "validNormalized": 189,
+      "uniqueTeams": 36,
+      "qualification": 0,
+      "group": 0,
+      "leaguePhase": 144,
+      "knockout": 44,
+      "final": 1,
+      "otherStage": 0,
+      "fixturesWithFt": 189,
+      "extraTime": 3,
+      "penalties": 1,
+      "ambiguousScores": 0,
+      "precision": [
+        "exact"
+      ],
+      "rounds": [
+        "LEAGUE_STAGE",
+        "PLAYOFFS",
+        "LAST_16",
+        "QUARTER_FINALS",
+        "SEMI_FINALS"
+      ],
+      "qualificationIncluded": false,
+      "seasonComplete": true
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Europa League",
+      "available": false,
+      "message": "not on the returned competition list"
+    },
+    {
+      "provider": "football_data",
+      "competition": "UEFA Conference League",
+      "available": false,
+      "message": "not on the returned competition list"
+    }
+  ]
+}

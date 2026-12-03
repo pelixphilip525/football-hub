@@ -1,0 +1,30 @@
+{
+  "newDumpCreated": true,
+  "objectKey": "postgres/2026-12-03/phase64d1f-uefa-finalized.dump",
+  "checksumSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+  "localSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+  "byteSize": 7979007,
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0"
+  },
+  "migrationHashesMatch": true,
+  "backupRecoverable": false,
+  "counts": {
+    "matches": 17382,
+    "scored": 16656,
+    "clubs": 404,
+    "profiles": 404,
+    "competitions": 15,
+    "active_competitions": 14,
+    "competition_seasons": 70,
+    "participants": 1286,
+    "players": 951,
+    "coaches": 68,
+    "memberships": 951,
+    "appointments": 41,
+    "external_ids": 19336,
+    "provenance": 19532,
+    "countries": 27
+  }
+}

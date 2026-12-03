@@ -29,8 +29,13 @@
 | 6.3C.4C | Player collection closure + historical prep | **Complete** (211 bios; 30-club milestone closed; `bulkPersistMatches` ready; no production history import) |
 | 6.4A | First historical match import | **Complete** (8528 historical matches; dump restore-verified in 6.4B) |
 | 6.4B | Secondary European historical matches | **Complete** (5599 matches; dump restore-verified in 6.4C) |
-| 6.4C | Brazilian and Saudi historical matches | **Complete** (2372 matches; new dump pending isolated restore) |
-| 6.4D | International and cup history | Plan only (`docs/ops/phase64d-source-plan.json`); not executed |
+| 6.4C | Brazilian and Saudi historical matches | **Complete** (2372 matches; dump restore-verified in 6.4D.1) |
+| 6.4D.1 | UEFA Champions League, Europa League, Conference League | **Complete for cached Champions League main draws** (503 matches after 6.4D.1-F). Europa League and Conference League were not on the free list and were not imported. Both Champions League dumps are restore-verified. |
+| 6.4D.2A | National-team identity and dataset verification | Complete as preparation. |
+| 6.4D.2B | World Cup and European Championship import | **Complete** (345 fixtures, 62 national teams). The dump was restore-verified in 6.4D.2C.1-R. |
+| 6.4D.2C.1 | Recovery verification and quality audit | **Complete as an audit**. Restore was not created in that phase: corrected stressed SQL exceeded 1 decimal GB. |
+| 6.4D.2C.1-R | Restore cleanup and international recovery | **Complete**. Four named restore databases dropped. International dump restore-verified. Copa América parser prepared. No production football writes. |
+| 6.4D.2C.2 | Copa América import | **Stopped before production writes**. 2021 and 2024 validate complete and the TEST rehearsal inserted 60 matches. Fresh Neon Console evidence is required before the production import. |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

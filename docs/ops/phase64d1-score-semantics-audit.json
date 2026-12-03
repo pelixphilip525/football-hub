@@ -1,0 +1,24 @@
+{
+  "phase": "6.4d.1",
+  "footballData": "For REGULAR matches, fullTime is the 90-minute score. For EXTRA_TIME, regularTime is 90 minutes, extraTime is goals in the added period, and the stored extra-time score is regularTime plus that period. For PENALTY_SHOOTOUT, fullTime includes shootout goals and is not stored; regularTime is the regulation score, the extra-time score stays at the post-extra-time score, and penalties are stored separately.",
+  "openFootball": "ft/et/p arrays use the same rule. A prose score string is ambiguous and is not converted into a result.",
+  "apiFootball": "Not used in this retrieval. fulltime would be regulation; extratime below fulltime is ambiguous; penalty is not added to goals.",
+  "winnerTeamId": "Not set. A qualification winner is not stored as the match winner.",
+  "aggregate": "No aggregate column. Two legs remain separate matches.",
+  "resumeRevalidation": {
+    "phase": "6.4d.1-r",
+    "at": "2026-12-03T02:42:35.201Z",
+    "fixtures": 503,
+    "extraTimeScores": 9,
+    "penaltyShootouts": 6,
+    "durations": {
+      "REGULAR": 494,
+      "PENALTY_SHOOTOUT": 6,
+      "EXTRA_TIME": 3
+    },
+    "expectedExtraTime": 9,
+    "expectedPenalties": 6,
+    "countsMatch": true,
+    "rule": "regularTime is the regulation score. extraTime in the payload is the added period only and is stored as regularTime plus that period. PENALTY_SHOOTOUT fullTime includes shootout goals and is not stored."
+  }
+}

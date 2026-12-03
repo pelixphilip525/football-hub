@@ -1,0 +1,52 @@
+{
+  "phase": "6.4d.2b",
+  "at": "2026-12-03T09:15:18.908Z",
+  "license": "CC0-1.0 applies to openfootball/worldcup and openfootball/euro. The football.json license was not reused.",
+  "revisions": {
+    "worldcup": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+    "euro": "88d150a6c8db43925ea327b87e990f653c999b11"
+  },
+  "requests": 5,
+  "failures": [],
+  "retries": 0,
+  "quotaBlocked": 0,
+  "remaining": 15,
+  "retrieved": [
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/worldcup/master/2018--russia/cup_finals.txt",
+      "path": ".tmp/phase64d2b/worldcup-2018--russia_cup_finals.txt",
+      "retrievedAt": "2026-12-03T09:15:17.939Z",
+      "sha256": "d53a812fb596ff45021b3cbed2a93c1718cc4a8d8507782a41ed1a0f180df343",
+      "byteSize": 3203,
+      "license": "CC0-1.0",
+      "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/worldcup/master/2022--qatar/cup_finals.txt",
+      "path": ".tmp/phase64d2b/worldcup-2022--qatar_cup_finals.txt",
+      "retrievedAt": "2026-12-03T09:15:18.428Z",
+      "sha256": "4eabfd0d7cb78164e123cad8ecfe0afd4349ed4c4092c2602b2b4327421db0b6",
+      "byteSize": 3261,
+      "license": "CC0-1.0",
+      "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openfootball/euro/master/2021--europe/euro.txt",
+      "path": ".tmp/phase64d2b/euro-2021--europe_euro.txt",
+      "retrievedAt": "2026-12-03T09:15:18.908Z",
+      "sha256": "eadd1d375b7389db20ad03e004cb60860bf658b58b9741947db5a5ac2edd259a",
+      "byteSize": 8801,
+      "license": "CC0-1.0",
+      "revision": "88d150a6c8db43925ea327b87e990f653c999b11"
+    }
+  ],
+  "cachedWithoutRedownload": [
+    ".tmp/phase64d2a/worldcup-2014--brazil_cup.txt",
+    ".tmp/phase64d2a/worldcup-2014--brazil_cup_finals.txt",
+    ".tmp/phase64d2a/worldcup-2018--russia_cup.txt",
+    ".tmp/phase64d2a/worldcup-2022--qatar_cup.txt",
+    ".tmp/phase64d2a/euro-2016--france_euro.txt",
+    ".tmp/phase64d2a/euro-2024--germany_euro.txt"
+  ],
+  "productionImport": false
+}

@@ -1,0 +1,32 @@
+{
+  "phase": "6.4d.2c.1-r",
+  "at": "2026-12-03T10:30:09.314Z",
+  "formula": "projected = inventory + test growth + restore projection; stressed = ceil(projected * 1.5); limit = 1000000000",
+  "inventoryBytes": 432103424,
+  "projectedRestoreBytes": 58490880,
+  "authorizedTestGrowthBytes": 5242880,
+  "projectedBytes": 495837184,
+  "stressedBytes": 743755776,
+  "unstressedReserveBytes": 504162816,
+  "stressedReserveBytes": 256244224,
+  "planLimitBytes": 1000000000,
+  "stressMultiplier": 1.5,
+  "accepted": true,
+  "projectedIfAllowlistRemoved": {
+    "projectedBytes": 495837184,
+    "stressedBytes": 743755776,
+    "unstressedReserveBytes": 504162816,
+    "stressedReserveBytes": 256244224,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "minimumReclamationBytes": 0,
+  "stressedOverageBytes": 0,
+  "stressedOverageIsNotTheReclamation": true,
+  "restoreFitsCeiling": true,
+  "allowlistSurvivors": [],
+  "createRestoreDatabase": true,
+  "consoleFreshReading": false,
+  "sqlIsNotBillableStorage": true
+}

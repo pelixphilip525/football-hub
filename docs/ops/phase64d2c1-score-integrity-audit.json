@@ -1,0 +1,201 @@
+{
+  "phase": "6.4d.2c.1",
+  "productionChanged": false,
+  "internationalMissingRegulation": [
+    {
+      "id": "430639e5-8714-48f4-9127-0103c6a7167e",
+      "edition": "UEFA Euro 2016",
+      "stage": null,
+      "home": "Croatia",
+      "away": "Portugal",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 0,
+      "away_score_et": 1,
+      "home_score_pen": null,
+      "away_score_pen": null,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "cc6471bf-00a6-40be-94e0-fb4c338369f5",
+      "edition": "UEFA Euro 2016",
+      "stage": null,
+      "home": "Germany",
+      "away": "Italy",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 1,
+      "away_score_et": 1,
+      "home_score_pen": 6,
+      "away_score_pen": 5,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "4430bc9a-2ec9-4c74-8097-e1729b96af0c",
+      "edition": "UEFA Euro 2016",
+      "stage": null,
+      "home": "Poland",
+      "away": "Portugal",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 1,
+      "away_score_et": 1,
+      "home_score_pen": 3,
+      "away_score_pen": 5,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "1eda2066-479b-45e0-a59a-342c245180eb",
+      "edition": "UEFA Euro 2016",
+      "stage": null,
+      "home": "Portugal",
+      "away": "France",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 1,
+      "away_score_et": 0,
+      "home_score_pen": null,
+      "away_score_pen": null,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "bc74f814-06dd-4298-bdb8-4cd7a1435f62",
+      "edition": "UEFA Euro 2016",
+      "stage": null,
+      "home": "Switzerland",
+      "away": "Poland",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 1,
+      "away_score_et": 1,
+      "home_score_pen": 4,
+      "away_score_pen": 5,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "08dbc02f-79b0-40ea-bb63-2718e1947e84",
+      "edition": "UEFA Euro 2024",
+      "stage": null,
+      "home": "England",
+      "away": "Slovakia",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": null,
+      "away_score_et": null,
+      "home_score_pen": null,
+      "away_score_pen": null,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "c9beabca-5a36-4e61-b7d6-93ca4491a2db",
+      "edition": "UEFA Euro 2024",
+      "stage": null,
+      "home": "Portugal",
+      "away": "France",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 0,
+      "away_score_et": 0,
+      "home_score_pen": 3,
+      "away_score_pen": 5,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "1ad655cf-6c75-45a4-8403-4f983bfd5bfd",
+      "edition": "UEFA Euro 2024",
+      "stage": null,
+      "home": "Portugal",
+      "away": "Slovenia",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": 0,
+      "away_score_et": 0,
+      "home_score_pen": 3,
+      "away_score_pen": 0,
+      "kickoff_precision": "exact"
+    },
+    {
+      "id": "9a03d729-9010-4bbd-8544-cd5181b18c10",
+      "edition": "UEFA Euro 2024",
+      "stage": null,
+      "home": "Spain",
+      "away": "Germany",
+      "home_score_ft": null,
+      "away_score_ft": null,
+      "home_score_et": null,
+      "away_score_et": null,
+      "home_score_pen": null,
+      "away_score_pen": null,
+      "kickoff_precision": "exact"
+    }
+  ],
+  "extraTimeAndShootoutRows": 43,
+  "scoreRowNote": "The 43 rows are every score row with extra time or a shootout. That equals the 43 extra-time rows, so the 29 shootout rows are included. The four violations are existing Champions League rows. No international fixture failed the score rules.",
+  "violations": [
+    {
+      "id": "4c8a1fa3-c29f-4572-b61f-1cb4bbec6ab6",
+      "edition": "UEFA Champions League 2023/24",
+      "competition": "uefa-champions-league",
+      "stage": null,
+      "reason": "shootout_after_untied_score",
+      "scores": {
+        "homeFt": 1,
+        "awayFt": 0,
+        "homeEt": 1,
+        "awayEt": 0,
+        "homePen": 4,
+        "awayPen": 2
+      }
+    },
+    {
+      "id": "d919bf28-11a3-46a6-9b3c-651599dda505",
+      "edition": "UEFA Champions League 2023/24",
+      "competition": "uefa-champions-league",
+      "stage": null,
+      "reason": "shootout_after_untied_score",
+      "scores": {
+        "homeFt": 2,
+        "awayFt": 1,
+        "homeEt": 2,
+        "awayEt": 1,
+        "homePen": 3,
+        "awayPen": 2
+      }
+    },
+    {
+      "id": "f60eff22-8ebb-48c4-8605-96de6aab28b7",
+      "edition": "UEFA Champions League 2024/25",
+      "competition": "uefa-champions-league",
+      "stage": null,
+      "reason": "shootout_after_untied_score",
+      "scores": {
+        "homeFt": 0,
+        "awayFt": 1,
+        "homeEt": 0,
+        "awayEt": 1,
+        "homePen": 1,
+        "awayPen": 4
+      }
+    },
+    {
+      "id": "96836c5d-02d0-4d32-80da-2dd4ec4a29ce",
+      "edition": "UEFA Champions League 2024/25",
+      "competition": "uefa-champions-league",
+      "stage": null,
+      "reason": "shootout_after_untied_score",
+      "scores": {
+        "homeFt": 1,
+        "awayFt": 0,
+        "homeEt": 1,
+        "awayEt": 0,
+        "homePen": 2,
+        "awayPen": 4
+      }
+    }
+  ],
+  "footballDataEuro2024": {
+    "rawPayloadStored": false,
+    "summaryChecksumIsNotPayloadEvidence": true,
+    "reconciliation": "No score correction in this phase. A future reconciliation needs the permitted raw payload, not the summary checksum."
+  }
+}

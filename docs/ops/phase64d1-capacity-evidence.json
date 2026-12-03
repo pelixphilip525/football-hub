@@ -1,0 +1,265 @@
+{
+  "phase": "6.4d.1-r",
+  "at": "2026-12-03T02:42:35.201Z",
+  "approvals": {
+    "api": "OWNER_PHASE64D1_API_OK",
+    "import": "OWNER_PHASE64D1_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "kickoffRepair": "not_authorized",
+    "resultReconciliation": "not_authorized",
+    "roundBackfill": "not_authorized",
+    "coachCorrection": "not_authorized",
+    "stadiumConflict": "not_authorized",
+    "saudiSeasonMerge": "not_authorized"
+  },
+  "ownerConsole": {
+    "project": "football-hub",
+    "plan": "Free",
+    "monthlyUsd": 0,
+    "storageLimitBytes": 1073741824,
+    "computeAllowanceHours": 100,
+    "branchLimit": 10,
+    "branchesUsed": 3,
+    "autoscaling": "0.25-2 CU",
+    "capturedFor": "Phase 6.4D.1-R",
+    "production": {
+      "storageDisplayedMb": 75.3,
+      "computeHours": 2.85,
+      "status": "Active",
+      "expiration": "Never"
+    },
+    "test": {
+      "computeHours": 0.19,
+      "status": "Idle",
+      "expiration": "13 days",
+      "storageDisplayed": false
+    },
+    "restore": {
+      "computeHours": 0.61,
+      "status": "Idle",
+      "expiration": "13 days",
+      "storageDisplayed": false
+    }
+  },
+  "previousGateF": {
+    "ok": false,
+    "storagePlanningBytes": 414351360,
+    "projectedPrimaryPlusGrowthPlusRestoreCopy": 133464064,
+    "ownerStorageLimitBytes": 1073741824,
+    "sqlIsNotBillableStorage": true,
+    "computeHoursKnown": false,
+    "blocker": "Current Neon compute-hour consumption is not available from SQL. The December 2 usage figure is not reused. Production import stays stopped until the owner supplies current Console compute and project storage."
+  },
+  "previousStoragePlanningBytes": 414351360,
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "testDirectDatabase": "neondb",
+    "testPooledDatabase": "neondb"
+  },
+  "gateA": {
+    "ok": true
+  },
+  "gateB": {
+    "ok": true,
+    "reusedEvidence": true,
+    "restoreDatabase": "football_hub_phase64c_history_restore"
+  },
+  "baseline": {
+    "footballDiffs": [],
+    "byteDrift": 0,
+    "byteDriftOk": true,
+    "byteDriftNote": "Football counts match. Byte drift within 1 MiB is page-level and is not a football-data change.",
+    "primarySqlBytes": 56246272
+  },
+  "testSqlBytes": 21512192,
+  "restoreInventory": {
+    "hostFingerprint": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "databases": [
+      {
+        "name": "football_hub_phase611_restore",
+        "sqlBytes": 14155776
+      },
+      {
+        "name": "football_hub_phase62_restore",
+        "sqlBytes": 14532608
+      },
+      {
+        "name": "football_hub_phase63b_restore",
+        "sqlBytes": 15286272
+      },
+      {
+        "name": "football_hub_phase63c2_restore",
+        "sqlBytes": 10600448
+      },
+      {
+        "name": "football_hub_phase63c3a_restore",
+        "sqlBytes": 15392768
+      },
+      {
+        "name": "football_hub_phase63c3b_restore",
+        "sqlBytes": 16089088
+      },
+      {
+        "name": "football_hub_phase63c3b_restore_b",
+        "sqlBytes": 16769024
+      },
+      {
+        "name": "football_hub_phase63c4a_restore",
+        "sqlBytes": 16793600
+      },
+      {
+        "name": "football_hub_phase63c4b_restore",
+        "sqlBytes": 16777216
+      },
+      {
+        "name": "football_hub_phase63c4c_restore",
+        "sqlBytes": 14475264
+      },
+      {
+        "name": "football_hub_phase64a_historical_restore",
+        "sqlBytes": 33882112
+      },
+      {
+        "name": "football_hub_phase64a_restore",
+        "sqlBytes": 12279808
+      },
+      {
+        "name": "football_hub_phase64a_restore_b",
+        "sqlBytes": 16949248
+      },
+      {
+        "name": "football_hub_phase64b_secondary_restore",
+        "sqlBytes": 24403968
+      },
+      {
+        "name": "football_hub_phase64c_history_restore",
+        "sqlBytes": 49471488
+      },
+      {
+        "name": "football_hub_phase64c_restore",
+        "sqlBytes": 44900352
+      },
+      {
+        "name": "football_hub_restore_verify",
+        "sqlBytes": 11829248
+      },
+      {
+        "name": "neondb",
+        "sqlBytes": 12328960
+      },
+      {
+        "name": "postgres",
+        "sqlBytes": 8232960
+      }
+    ],
+    "sqlBytesSum": 365150208,
+    "partialDatabasePreserved": "football_hub_phase64b_secondary_restore",
+    "historyRestorePresent": true
+  },
+  "checksums": [
+    {
+      "season": "2023/24",
+      "file": "fd-CL-2023.json",
+      "sha256": "3584b91d4624d6b79cb90d6d717de6357073a1bdeab8023dd1cbb31490cc29e9",
+      "expected": "3584b91d4624d6b79cb90d6d717de6357073a1bdeab8023dd1cbb31490cc29e9",
+      "match": true,
+      "competitionId": 2001,
+      "competitionCode": "CL",
+      "extraTime": 3,
+      "penalties": 3,
+      "rawMatches": 125
+    },
+    {
+      "season": "2024/25",
+      "file": "fd-CL-2024.json",
+      "sha256": "1544614455fc30a1b07060dd3221981f3a8654defdb5697fd69730795890bd2e",
+      "expected": "1544614455fc30a1b07060dd3221981f3a8654defdb5697fd69730795890bd2e",
+      "match": true,
+      "competitionId": 2001,
+      "competitionCode": "CL",
+      "extraTime": 3,
+      "penalties": 2,
+      "rawMatches": 189
+    },
+    {
+      "season": "2025/26",
+      "file": "fd-CL-2025.json",
+      "sha256": "e0492ec52276ca36aaa10f0348638c3f7b0717de6a731cd3bf43b4879cd98a0d",
+      "expected": "e0492ec52276ca36aaa10f0348638c3f7b0717de6a731cd3bf43b4879cd98a0d",
+      "match": true,
+      "competitionId": 2001,
+      "competitionCode": "CL",
+      "extraTime": 3,
+      "penalties": 1,
+      "rawMatches": 189
+    }
+  ],
+  "scoreRevalidation": {
+    "fixtures": 503,
+    "extraTime": 9,
+    "penalties": 6,
+    "durations": {
+      "REGULAR": 494,
+      "PENALTY_SHOOTOUT": 6,
+      "EXTRA_TIME": 3
+    },
+    "competitionIds": [
+      "2001"
+    ],
+    "competitionIdOk": true,
+    "scoreCountsOk": true,
+    "attribution": "Football-Data.org terms require attribution. Cached payloads are not redistributed as an open dataset."
+  },
+  "requestAccountingUnchanged": {
+    "discovery": 0,
+    "retrieval": 7,
+    "failed": 2,
+    "retries": 0,
+    "testRequests": 0,
+    "quotaBlocked": 0
+  },
+  "resumeHttp": 0,
+  "branchExpiration": {
+    "production": "never",
+    "test": "13 days on the owner screenshot supplied for this resume",
+    "restore": "13 days on the owner screenshot supplied for this resume",
+    "threatensThisRun": false
+  },
+  "gateF": {
+    "ok": true,
+    "resume": "6.4d.1-r",
+    "computeHoursKnown": true,
+    "computeSource": "owner Console screenshot supplied for Phase 6.4D.1-R",
+    "displayedComputeHours": {
+      "production": 2.85,
+      "test": 0.19,
+      "restore": 0.61,
+      "total": 3.65
+    },
+    "estimatedRemainingComputeHours": 96.35,
+    "computeAssumption": "3.65 CU-hours is the sum of the three displayed branch readings. Remaining 96.35 assumes those readings are the full current billing period.",
+    "productionDisplayedStorageMb": 75.3,
+    "productionDisplayedStorageIsNotProjectWide": true,
+    "testStorageDisplayed": false,
+    "restoreStorageDisplayed": false,
+    "sqlIsNotBillableStorage": true,
+    "knownSqlBytes": 442908672,
+    "planningBytes": 448151552,
+    "onePointFiveStressBytes": 669605888,
+    "reserveBytes": 625590272,
+    "stressReserveBytes": 404135936,
+    "ownerStorageLimitBytes": 1073741824,
+    "noNewDatabase": true,
+    "growthCeilingBytes": 5242880,
+    "blocker": null,
+    "uncertainty": [
+      "Project-wide Neon billable storage was not displayed. Production shows 75.3 MB for that branch only.",
+      "TEST and restore branch storage were not displayed, so their SQL sizes are the conservative inventory.",
+      "SQL database size is not Neon billable storage. A 1.5× stress of the SQL sum is the operational reserve test.",
+      "Compute remaining assumes the screenshot covers every branch in the current billing period."
+    ]
+  }
+}

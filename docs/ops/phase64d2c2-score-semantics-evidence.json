@@ -1,0 +1,41 @@
+{
+  "phase": "6.4d.2c.2",
+  "productionScoresChanged": false,
+  "championsLeaguePreserved": true,
+  "singleMatchRules": [
+    "A direct shootout follows a tied regulation score.",
+    "A shootout after extra time follows a tied cumulative playing score.",
+    "A cumulative extra-time score cannot be lower than regulation.",
+    "A completed shootout cannot end tied.",
+    "Group matches do not receive invented extra-time or shootout scores."
+  ],
+  "twoLegClubTies": "These single-match rules are not applied to the existing Champions League rows.",
+  "editions": [
+    {
+      "edition": "2021",
+      "regulation": 28,
+      "directShootouts": 3,
+      "extraTime": 0,
+      "ambiguous": 0,
+      "kickoff": {
+        "exact": 28,
+        "date": 0,
+        "unknown": 0,
+        "exactRequiresClockAndVerifiedOffset": true
+      }
+    },
+    {
+      "edition": "2024",
+      "regulation": 32,
+      "directShootouts": 4,
+      "extraTime": 1,
+      "ambiguous": 0,
+      "kickoff": {
+        "exact": 32,
+        "date": 0,
+        "unknown": 0,
+        "exactRequiresClockAndVerifiedOffset": true
+      }
+    }
+  ]
+}

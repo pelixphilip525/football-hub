@@ -15,7 +15,8 @@
 - Phase 6.3C.1: `phase63b-post-import.dump` restore-verified into `football_hub_phase63b_restore` (`backupRecoverable=true`). German Bundesliga still incorrectly `country_id=AT` (correction planned, not applied). Multi-row player path: `bulkPersistPlayers`
 - Phase 6.3C.4C production: 951 players, 68 coaches, 237 clubs, 380 matches; DOB 352; player nationalities 300; positions 944 (7 missing); `bulkPersistMatches` added without a schema migration (`kickoff_precision` already exists)
 - Phase 6.4B: secondary European history imported (matches **14507**, FT **13781**, clubs **355**, competition_seasons **60**). Original 8908 match UUIDs preserved. `phase64a-historical.dump` restore-verified into `football_hub_phase64a_historical_restore`. `phase64b-secondary-history.dump` restore-verified in 6.4C into `football_hub_phase64c_restore`.
-- Phase 6.4C: Brazilian and Saudi history imported (matches **16879**, verified FT **16153**, clubs **387**, competition_seasons **67**, core seasons **11**). Original 14507 match UUIDs preserved. Saudi season label `2024` still has 18 participants. New `phase64c-brazil-saudi-history.dump` uploaded (`backupRecoverable=false` until isolated restore). Partial `football_hub_phase64b_secondary_restore` was not dropped.
+- Phase 6.4C: Brazilian and Saudi history imported (matches **16879**, verified FT **16153**, clubs **387**, competition_seasons **67**, core seasons **11**). `phase64c-brazil-saudi-history.dump` restore-verified in 6.4D.1 into `football_hub_phase64c_history_restore` (`backupRecoverable=true`).
+- Phase 6.4D.1-F: four existing clubs received Football-Data.org mappings (Celtic 732, Royal Antwerp 1864, Girona 298, Club Brugge 851). The 51 deferred Champions League fixtures were inserted. Matches **17382**, verified FT **16656**, clubs **404**, participation **1286**, competition seasons **70**. Extra-time rows stay **9** and shootout rows stay **6**. `phase64d1-uefa-history.dump` is recoverable from `football_hub_phase64d1_uefa_restore`. `phase64d1f-uefa-finalized.dump` is uploaded and not recoverable until its own isolated restore.
 
 ## Connections
 
@@ -90,7 +91,7 @@ Primary post-migrate inventory (Phase 3.4): **78** tables · **197** indexes · 
 
 ## Shared team model
 
-`core.teams.team_kind` ∈ (`club`,`national`) with `club_profiles` / `national_team_profiles`.
+`core.teams.team_kind` ∈ (`club`,`national`) with `club_profiles` / `national_team_profiles`. A national profile stores `fifa_code` and `association_name`. `country_id` stays null when the football association is not an ISO country, including England, Scotland, Wales and Northern Ireland. No successor-link column exists, so historical associations are not collapsed automatically.
 
 ## Temporal membership
 

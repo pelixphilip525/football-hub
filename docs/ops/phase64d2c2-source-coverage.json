@@ -1,0 +1,31 @@
+{
+  "phase": "6.4d.2c.2",
+  "repository": "openfootball/copa-america",
+  "revision": "902e4c51c282244ab924676b3bc471b4040de39a",
+  "licensePermitsUse": true,
+  "included": [
+    {
+      "edition": "2021",
+      "classification": "verified_complete",
+      "fixtures": 28,
+      "checksum": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4"
+    },
+    {
+      "edition": "2024",
+      "classification": "verified_complete",
+      "fixtures": 32,
+      "checksum": "fe63e5ef5b0390cb15654c5020866d0747c751b9b98ffb477debcce0a3575cdc"
+    }
+  ],
+  "excluded": [
+    "2016",
+    "2019",
+    "other editions",
+    "qualification",
+    "friendlies",
+    "nations league",
+    "youth",
+    "women"
+  ],
+  "nationsLeague": "No verified fixture file. Discovery was not repeated."
+}

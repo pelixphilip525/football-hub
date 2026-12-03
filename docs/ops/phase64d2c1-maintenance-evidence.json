@@ -1,0 +1,152 @@
+{
+  "phase": "6.4d.2c.1",
+  "at": "2026-12-03T10:05:16.896Z",
+  "approvals": {
+    "restore": "OWNER_PHASE64D2C1_RESTORE_OK",
+    "audit": "OWNER_PHASE64D2C1_AUDIT_OK",
+    "productionFootballWrites": "not_authorized",
+    "cleanup": "not_authorized",
+    "copaAmericaImport": "not_authorized",
+    "schemaMigration": "not_authorized"
+  },
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "testDirect": "neondb",
+    "testPooled": "neondb"
+  },
+  "baseline": {
+    "footballDiffs": [],
+    "primarySqlBytes": 58490880,
+    "sqlDrift": 0,
+    "pageDriftAllowanceBytes": 1048576
+  },
+  "uuidDigests": {
+    "matches": "ee195a6affdf0453b0d5e0fcaba4d225c1ff87611e03d44b80653e32b6695522",
+    "clubs": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f",
+    "national_teams": "0a21539e6cd445596c9f516795f6390f7547ae868197a896595ff48baa5c4659",
+    "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+    "coaches": "2b0dfb0a63b6ad60c41d336e4d0ded932c380b665499bc0407cc0ab364ac2e2a"
+  },
+  "anchors": {
+    "german_iso2": "DE",
+    "austrian_iso2": "AT",
+    "saudi_status": "resolved",
+    "stadium_status": "open",
+    "al_hilal": 1,
+    "al_ahli": 1,
+    "champions_league": 503
+  },
+  "internationalEditions": [
+    {
+      "edition": "FIFA World Cup 2014",
+      "matches": 64,
+      "group_matches": 0,
+      "knockout_matches": 0,
+      "participants": 32,
+      "exact_kickoffs": 64,
+      "date_kickoffs": 0,
+      "other_precision": 0,
+      "exact_midnight": 0,
+      "regulation": 64,
+      "extra_time": 8,
+      "shootouts": 4,
+      "non_national_sides": 0,
+      "missing_profiles": 0
+    },
+    {
+      "edition": "FIFA World Cup 2018",
+      "matches": 64,
+      "group_matches": 0,
+      "knockout_matches": 0,
+      "participants": 32,
+      "exact_kickoffs": 64,
+      "date_kickoffs": 0,
+      "other_precision": 0,
+      "exact_midnight": 0,
+      "regulation": 64,
+      "extra_time": 5,
+      "shootouts": 4,
+      "non_national_sides": 0,
+      "missing_profiles": 0
+    },
+    {
+      "edition": "FIFA World Cup 2022",
+      "matches": 64,
+      "group_matches": 0,
+      "knockout_matches": 0,
+      "participants": 32,
+      "exact_kickoffs": 0,
+      "date_kickoffs": 64,
+      "other_precision": 0,
+      "exact_midnight": 0,
+      "regulation": 64,
+      "extra_time": 5,
+      "shootouts": 5,
+      "non_national_sides": 0,
+      "missing_profiles": 0
+    },
+    {
+      "edition": "UEFA Euro 2016",
+      "matches": 51,
+      "group_matches": 0,
+      "knockout_matches": 0,
+      "participants": 24,
+      "exact_kickoffs": 45,
+      "date_kickoffs": 6,
+      "other_precision": 0,
+      "exact_midnight": 0,
+      "regulation": 46,
+      "extra_time": 5,
+      "shootouts": 3,
+      "non_national_sides": 0,
+      "missing_profiles": 0
+    },
+    {
+      "edition": "UEFA Euro 2020",
+      "matches": 51,
+      "group_matches": 0,
+      "knockout_matches": 0,
+      "participants": 24,
+      "exact_kickoffs": 51,
+      "date_kickoffs": 0,
+      "other_precision": 0,
+      "exact_midnight": 0,
+      "regulation": 51,
+      "extra_time": 8,
+      "shootouts": 4,
+      "non_national_sides": 0,
+      "missing_profiles": 0
+    },
+    {
+      "edition": "UEFA Euro 2024",
+      "matches": 51,
+      "group_matches": 0,
+      "knockout_matches": 0,
+      "participants": 24,
+      "exact_kickoffs": 45,
+      "date_kickoffs": 6,
+      "other_precision": 0,
+      "exact_midnight": 0,
+      "regulation": 47,
+      "extra_time": 3,
+      "shootouts": 3,
+      "non_national_sides": 0,
+      "missing_profiles": 0
+    }
+  ],
+  "stageLink": "All 345 international matches have a null stage_id. round_name still separates 48 group and 16 knockout matches for each World Cup, and 36 group and 15 knockout matches for each European Championship. No stage backfill was applied.",
+  "duplicateFixtureGroups": [],
+  "backup": {
+    "objectKey": "postgres/2026-12-03/phase64d2b-international-history.dump",
+    "sha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+    "bytes": 8156464,
+    "expectedSha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+    "matches": true,
+    "privateBucket": true,
+    "republished": false
+  },
+  "createRestoreDatabase": false,
+  "providerRequests": 0
+}

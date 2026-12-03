@@ -1,0 +1,89 @@
+{
+  "phase": "6.4d.2c.1",
+  "execute": false,
+  "deletionAuthorized": false,
+  "endpoint": "ep-tiny-waterfall-bin0r4v4",
+  "branch": "phase53-restore-verify",
+  "candidates": [
+    {
+      "name": "football_hub_phase64a_historical_restore",
+      "endpoint": "ep-tiny-waterfall-bin0r4v4",
+      "branch": "phase53-restore-verify",
+      "sqlBytes": 33882112,
+      "backupObject": "postgres/2026-12-02/phase64a-historical.dump",
+      "recordedChecksum": null,
+      "backupExists": true,
+      "backupBytes": 4554442,
+      "latestRecoveryReference": false,
+      "applicationDependency": "No runtime connection uses this database. The app reads primary and TEST.",
+      "activeConnections": 0,
+      "eligibleForProposal": true
+    },
+    {
+      "name": "football_hub_phase64c_restore",
+      "endpoint": "ep-tiny-waterfall-bin0r4v4",
+      "branch": "phase53-restore-verify",
+      "sqlBytes": 44900352,
+      "backupObject": "postgres/2026-12-02/phase64b-secondary-history.dump",
+      "recordedChecksum": null,
+      "backupExists": true,
+      "backupBytes": 6810668,
+      "latestRecoveryReference": false,
+      "applicationDependency": "No runtime connection uses this database. The app reads primary and TEST.",
+      "activeConnections": 0,
+      "eligibleForProposal": true
+    },
+    {
+      "name": "football_hub_phase64c_history_restore",
+      "endpoint": "ep-tiny-waterfall-bin0r4v4",
+      "branch": "phase53-restore-verify",
+      "sqlBytes": 49471488,
+      "backupObject": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+      "recordedChecksum": null,
+      "backupExists": true,
+      "backupBytes": 7762079,
+      "latestRecoveryReference": false,
+      "applicationDependency": "No runtime connection uses this database. The app reads primary and TEST.",
+      "activeConnections": 0,
+      "eligibleForProposal": true
+    },
+    {
+      "name": "football_hub_phase64d1_uefa_restore",
+      "endpoint": "ep-tiny-waterfall-bin0r4v4",
+      "branch": "phase53-restore-verify",
+      "sqlBytes": 50249728,
+      "backupObject": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+      "recordedChecksum": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+      "backupExists": true,
+      "backupBytes": 7955957,
+      "latestRecoveryReference": false,
+      "applicationDependency": "No runtime connection uses this database. The app reads primary and TEST.",
+      "activeConnections": 0,
+      "eligibleForProposal": true
+    }
+  ],
+  "reclaimableSqlBytes": 178503680,
+  "minimumReclamationForRestoreGateBytes": 11400705,
+  "projectedAfterCleanup": {
+    "projectedBytes": 495763456,
+    "stressedBytes": 743645184,
+    "unstressedReserveBytes": 504236544,
+    "stressedReserveBytes": 256354816,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "protected": [
+    "primary neondb",
+    "TEST neondb",
+    "restore-branch neondb",
+    "postgres",
+    "template0",
+    "template1",
+    "football_hub_phase64d1f_finalized_restore",
+    "football_hub_phase64b_secondary_restore",
+    "unassociated and unknown databases",
+    "any database whose backup head failed"
+  ],
+  "recovery": "Keep every private R2 object. A future cleanup approval must name the exact databases. Restore from the matching dump before dropping a copy. Do not drop the latest verified restore."
+}

@@ -1,0 +1,1543 @@
+{
+  "phase": "6.4d.1-f",
+  "count": 51,
+  "bySeason": {
+    "2023/24": 12,
+    "2024/25": 29,
+    "2025/26": 10
+  },
+  "alreadyPersisted": [],
+  "fixtures": [
+    {
+      "providerMatchId": "fd:451616",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Feyenoord Rotterdam",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:675",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2023-09-19T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451647",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "FC Barcelona",
+      "away": "Royal Antwerp FC",
+      "homeProviderId": "fd:81",
+      "awayProviderId": "fd:1864",
+      "kickoffAt": "2023-09-19T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          5,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Royal Antwerp FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451655",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Royal Antwerp FC",
+      "away": "FK Shakhtar Donetsk",
+      "homeProviderId": "fd:1864",
+      "awayProviderId": "fd:1887",
+      "kickoffAt": "2023-10-04T16:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Royal Antwerp FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451617",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Celtic FC",
+      "away": "SS Lazio",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:110",
+      "kickoffAt": "2023-10-04T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          2
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451610",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Celtic FC",
+      "away": "Club Atlético de Madrid",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:78",
+      "kickoffAt": "2023-10-25T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          2
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451652",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Royal Antwerp FC",
+      "away": "FC Porto",
+      "homeProviderId": "fd:1864",
+      "awayProviderId": "fd:503",
+      "kickoffAt": "2023-10-25T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          4
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Royal Antwerp FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451609",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Club Atlético de Madrid",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:78",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2023-11-07T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          6,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451651",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "FC Porto",
+      "away": "Royal Antwerp FC",
+      "homeProviderId": "fd:503",
+      "awayProviderId": "fd:1864",
+      "kickoffAt": "2023-11-07T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Royal Antwerp FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451618",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "SS Lazio",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:110",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2023-11-28T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451656",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "FK Shakhtar Donetsk",
+      "away": "Royal Antwerp FC",
+      "homeProviderId": "fd:1887",
+      "awayProviderId": "fd:1864",
+      "kickoffAt": "2023-11-28T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Royal Antwerp FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451615",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Celtic FC",
+      "away": "Feyenoord Rotterdam",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:675",
+      "kickoffAt": "2023-12-13T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:451648",
+      "season": "2023/24",
+      "stage": "group",
+      "roundName": "GROUP_STAGE",
+      "home": "Royal Antwerp FC",
+      "away": "FC Barcelona",
+      "homeProviderId": "fd:1864",
+      "awayProviderId": "fd:81",
+      "kickoffAt": "2023-12-13T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          2
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Royal Antwerp FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523959",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Paris Saint-Germain FC",
+      "away": "Girona FC",
+      "homeProviderId": "fd:524",
+      "awayProviderId": "fd:298",
+      "kickoffAt": "2024-09-18T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523988",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "Borussia Dortmund",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:4",
+      "kickoffAt": "2024-09-18T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524007",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Celtic FC",
+      "away": "ŠK Slovan Bratislava",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:7509",
+      "kickoffAt": "2024-09-18T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          5,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523938",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Borussia Dortmund",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:4",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2024-10-01T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          7,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524054",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Girona FC",
+      "away": "Feyenoord Rotterdam",
+      "homeProviderId": "fd:298",
+      "awayProviderId": "fd:675",
+      "kickoffAt": "2024-10-02T16:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524069",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "SK Sturm Graz",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:2021",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2024-10-02T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523969",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "AC Milan",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:98",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2024-10-22T16:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524055",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Girona FC",
+      "away": "ŠK Slovan Bratislava",
+      "homeProviderId": "fd:298",
+      "awayProviderId": "fd:7509",
+      "kickoffAt": "2024-10-22T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523974",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Atalanta BC",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:102",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2024-10-23T16:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524023",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "PSV",
+      "away": "Girona FC",
+      "homeProviderId": "fd:674",
+      "awayProviderId": "fd:298",
+      "kickoffAt": "2024-11-05T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          4,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524004",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Celtic FC",
+      "away": "RB Leipzig",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:721",
+      "kickoffAt": "2024-11-05T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523991",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "Aston Villa FC",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:58",
+      "kickoffAt": "2024-11-06T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524071",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "SK Sturm Graz",
+      "away": "Girona FC",
+      "homeProviderId": "fd:2021",
+      "awayProviderId": "fd:298",
+      "kickoffAt": "2024-11-27T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524005",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Celtic FC",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2024-11-27T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC",
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524052",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Girona FC",
+      "away": "Liverpool FC",
+      "homeProviderId": "fd:298",
+      "awayProviderId": "fd:64",
+      "kickoffAt": "2024-12-10T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524010",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "GNK Dinamo Zagreb",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:755",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2024-12-10T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523990",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "Sporting Clube de Portugal",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:498",
+      "kickoffAt": "2024-12-10T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523989",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "Juventus FC",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:109",
+      "kickoffAt": "2025-01-21T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523971",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "AC Milan",
+      "away": "Girona FC",
+      "homeProviderId": "fd:98",
+      "awayProviderId": "fd:298",
+      "kickoffAt": "2025-01-22T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524006",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Celtic FC",
+      "away": "BSC Young Boys",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:1871",
+      "kickoffAt": "2025-01-22T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524046",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Aston Villa FC",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:58",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2025-01-29T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          4,
+          2
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524053",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Girona FC",
+      "away": "Arsenal FC",
+      "homeProviderId": "fd:298",
+      "awayProviderId": "fd:57",
+      "kickoffAt": "2025-01-29T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          2
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Girona FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:523953",
+      "season": "2024/25",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Manchester City FC",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:65",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2025-01-29T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524080",
+      "season": "2024/25",
+      "stage": "playoff",
+      "roundName": "PLAYOFFS",
+      "home": "Club Brugge KV",
+      "away": "Atalanta BC",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:102",
+      "kickoffAt": "2025-02-12T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524079",
+      "season": "2024/25",
+      "stage": "playoff",
+      "roundName": "PLAYOFFS",
+      "home": "Celtic FC",
+      "away": "FC Bayern München",
+      "homeProviderId": "fd:732",
+      "awayProviderId": "fd:5",
+      "kickoffAt": "2025-02-12T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          2
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524087",
+      "season": "2024/25",
+      "stage": "playoff",
+      "roundName": "PLAYOFFS",
+      "home": "FC Bayern München",
+      "away": "Celtic FC",
+      "homeProviderId": "fd:5",
+      "awayProviderId": "fd:732",
+      "kickoffAt": "2025-02-18T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Celtic FC"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524088",
+      "season": "2024/25",
+      "stage": "playoff",
+      "roundName": "PLAYOFFS",
+      "home": "Atalanta BC",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:102",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2025-02-18T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524093",
+      "season": "2024/25",
+      "stage": "round_of_16",
+      "roundName": "LAST_16",
+      "home": "Club Brugge KV",
+      "away": "Aston Villa FC",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:58",
+      "kickoffAt": "2025-03-04T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:524101",
+      "season": "2024/25",
+      "stage": "round_of_16",
+      "roundName": "LAST_16",
+      "home": "Aston Villa FC",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:58",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2025-03-12T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551995",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "AS Monaco FC",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:548",
+      "kickoffAt": "2025-09-18T16:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          4,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551982",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Atalanta BC",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:102",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2025-09-30T16:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          2,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551910",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "FC Bayern München",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:5",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2025-10-22T19:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          4,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551954",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "FC Barcelona",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:81",
+      "kickoffAt": "2025-11-05T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551994",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Sporting Clube de Portugal",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:498",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2025-11-26T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551977",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "Arsenal FC",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:57",
+      "kickoffAt": "2025-12-10T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          0,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551996",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "FK Kairat",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:10601",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2026-01-20T15:30:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          1,
+          4
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:551993",
+      "season": "2025/26",
+      "stage": "league_phase",
+      "roundName": "LEAGUE_STAGE",
+      "home": "Club Brugge KV",
+      "away": "Olympique de Marseille",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:516",
+      "kickoffAt": "2026-01-28T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          0
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:552056",
+      "season": "2025/26",
+      "stage": "playoff",
+      "roundName": "PLAYOFFS",
+      "home": "Club Brugge KV",
+      "away": "Club Atlético de Madrid",
+      "homeProviderId": "fd:851",
+      "awayProviderId": "fd:78",
+      "kickoffAt": "2026-02-18T20:00:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          3,
+          3
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    },
+    {
+      "providerMatchId": "fd:552064",
+      "season": "2025/26",
+      "stage": "playoff",
+      "roundName": "PLAYOFFS",
+      "home": "Club Atlético de Madrid",
+      "away": "Club Brugge KV",
+      "homeProviderId": "fd:78",
+      "awayProviderId": "fd:851",
+      "kickoffAt": "2026-02-24T17:45:00.000Z",
+      "kickoffPrecision": "exact",
+      "scores": {
+        "ft": [
+          4,
+          1
+        ],
+        "et": [
+          null,
+          null
+        ],
+        "pen": [
+          null,
+          null
+        ]
+      },
+      "blockingClubs": [
+        "Club Brugge KV"
+      ],
+      "originalDeferralReason": "existing_name_without_provider_id"
+    }
+  ]
+}

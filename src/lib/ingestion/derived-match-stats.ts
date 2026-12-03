@@ -2,6 +2,8 @@
  * Read-only match-derived statistics. Not official standings.
  * Points use a verified 3/1/0 league rule unless a competition-specific
  * override is supplied. Does not persist.
+ * Match goals use the score after extra time when that score is stored,
+ * otherwise the regulation score. Penalty shootout goals are not included.
  */
 export const DERIVED_MATCH_STATS_SQL = `
 with ft as (
@@ -11,8 +13,8 @@ with ft as (
     m.home_team_id,
     m.away_team_id,
     m.kickoff_at,
-    s.home_score_ft,
-    s.away_score_ft
+    coalesce(s.home_score_et, s.home_score_ft) as home_score_ft,
+    coalesce(s.away_score_et, s.away_score_ft) as away_score_ft
   from matches.matches m
   join matches.match_scores s on s.match_id = m.id
   where m.status in ('finished', 'awarded')
@@ -81,7 +83,8 @@ export type CalculatedTableWarning =
   | "awarded_matches_use_recorded_ft_score"
   | "incomplete_season_coverage"
   | "competition_specific_tiebreakers_not_applied"
-  | "split_stage_rules_not_applied";
+  | "split_stage_rules_not_applied"
+  | "penalty_shootout_not_counted_as_a_win";
 
 export const CALCULATED_TABLE_WARNINGS: CalculatedTableWarning[] = [
   "not_official_standings",
@@ -90,6 +93,7 @@ export const CALCULATED_TABLE_WARNINGS: CalculatedTableWarning[] = [
   "incomplete_season_coverage",
   "competition_specific_tiebreakers_not_applied",
   "split_stage_rules_not_applied",
+  "penalty_shootout_not_counted_as_a_win",
 ];
 
 /** Last N finished full-time results for a team. Read-only; not persisted. */
@@ -100,12 +104,12 @@ with ft as (
     m.kickoff_at,
     m.home_team_id,
     m.away_team_id,
-    s.home_score_ft,
-    s.away_score_ft,
+    coalesce(s.home_score_et, s.home_score_ft) as home_score_ft,
+    coalesce(s.away_score_et, s.away_score_ft) as away_score_ft,
     case
-      when m.home_team_id = $1::uuid and s.home_score_ft > s.away_score_ft then 'W'
-      when m.away_team_id = $1::uuid and s.away_score_ft > s.home_score_ft then 'W'
-      when s.home_score_ft = s.away_score_ft then 'D'
+      when m.home_team_id = $1::uuid and coalesce(s.home_score_et, s.home_score_ft) > coalesce(s.away_score_et, s.away_score_ft) then 'W'
+      when m.away_team_id = $1::uuid and coalesce(s.away_score_et, s.away_score_ft) > coalesce(s.home_score_et, s.home_score_ft) then 'W'
+      when coalesce(s.home_score_et, s.home_score_ft) = coalesce(s.away_score_et, s.away_score_ft) then 'D'
       else 'L'
     end as result
   from matches.matches m
@@ -129,8 +133,8 @@ select
   m.kickoff_at,
   m.home_team_id,
   m.away_team_id,
-  s.home_score_ft,
-  s.away_score_ft
+  coalesce(s.home_score_et, s.home_score_ft) as home_score_ft,
+  coalesce(s.away_score_et, s.away_score_ft) as away_score_ft
 from matches.matches m
 join matches.match_scores s on s.match_id = m.id
 where m.status in ('finished', 'awarded')

@@ -22,6 +22,13 @@
 - Phase 6.3C.4C: `tests/phase63c4c-close.test.ts` (availability contract, match identity, restore allowlist); `npm run db:phase63c4c-restore-verify` / `db:phase63c4c-close` / `db:phase64-match-benchmark`
 - Phase 6.4B: `tests/phase64b.test.ts` + `tests/phase64b-live.test.ts`; `npm run db:phase64b-restore-verify` / `db:phase64b-preflight` / `db:phase64b-retrieve` / `db:phase64b-import`.
 - Phase 6.4C: `tests/phase64c.test.ts` (season mapping, Saudi identity, transliteration ambiguity, missing scores, checkpoint skip, restore isolation). `npm run db:phase64c-restore-verify` / `db:phase64c-preflight` / `db:phase64c-retrieve` / `db:phase64c-import`.
+- Phase 6.4D.2C.2: `tests/phase64d2c2.test.ts` (token rejection, capacity projection, console gate, direct shootout, commentary penalty, extra time, retained 2021 file, Jamaica fixture association). `npm run db:phase64d2c2-retrieve` / `db:phase64d2c2-preflight` / `db:phase64d2c2-import`.
+- Phase 6.4D.2C.1-R: `tests/phase64d2c1r.test.ts` (token rejection, exact cleanup allowlist, protected and wrong-endpoint rejection, minimum reclamation, direct shootout, Copa América 2021 retained file). `npm run db:phase64d2c1r-cleanup` / `db:phase64d2c1r-restore` / `db:phase64d2c1r-integrity`.
+- Phase 6.4D.2C.1: `tests/phase64d2c1.test.ts` (decimal-GB capacity, stress multiplier, duplicate inventory, parser regressions, venue neutrality). `npm run db:phase64d2c1-preflight` / `db:phase64d2c1-restore` / `db:phase64d2c1-provenance` / `db:phase64d2c1-cleanup`.
+- Phase 6.4D.2B: `tests/phase64d2b.test.ts` (token isolation, home nations, OpenFootball parsing, Euro 2020 dates, valid extra time, valid shootout, invalid combined score). `npm run db:phase64d2b-preflight` / `db:phase64d2b-retrieve` / `db:phase64d2b-import`.
+- Phase 6.4D.2A: `tests/phase64d2a.test.ts` (token isolation, association separation, historical deferral, Euro 2020 edition label, group points, bracket non-inference). `npm run db:phase64d2a-preflight` / `db:phase64d2a-restore-verify` / `db:phase64d2a-discover` / `db:phase64d2a-rehearse`.
+- Phase 6.4D.1-F: `tests/phase64d1f.test.ts` (token isolation, name-only and country rejection, Girona and Celtic acceptance, occupied mapping rejection, restore allowlist). `npm run db:phase64d1f-preflight` / `db:phase64d1f-restore-verify` / `db:phase64d1f-import`.
+- Phase 6.4D.1: `tests/phase64d1.test.ts` (continental score semantics, stage labels, two-leg identity, restore isolation). `npm run db:phase64d1-restore-verify` / `db:phase64d1-preflight` / `db:phase64d1-retrieve` / `db:phase64d1-import`. Resume preflight: `npm run db:phase64d1-resume-preflight`.
 
 ## Phase 2 coverage
 

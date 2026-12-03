@@ -1,0 +1,48 @@
+{
+  "phase": "6.4d.2a",
+  "productionImport": false,
+  "verified": [
+    {
+      "provider": "openfootball",
+      "license": "CC0-1.0",
+      "competition": "FIFA World Cup",
+      "note": "cup.txt is the group file. cup_finals.txt is the knockout file. Counts are score-pattern lines, not imported fixtures.",
+      "editions": {
+        "2014": { "groupScoreLines": 48, "knockoutScoreLines": 16 },
+        "2018": { "groupScoreLines": 48, "knockout": "file present, not downloaded" },
+        "2022": { "groupScoreLines": 48, "knockout": "file present, not downloaded", "sha256": "37b3a3027f954f2b9dca76a7a8946cb04ee85d3227058fe79defd7d0d764917b" },
+        "2026": "files present in the tree, not downloaded, results not inferred"
+      }
+    },
+    {
+      "provider": "openfootball",
+      "license": "CC0-1.0",
+      "competition": "UEFA European Championship",
+      "editions": {
+        "2016": { "scoreLines": 51 },
+        "2020": { "openFootballPath": "2021--europe/euro.txt", "downloaded": false, "editionLabel": "2020" },
+        "2024": { "scoreLines": 51 }
+      }
+    },
+    {
+      "provider": "football-data.org",
+      "competition": "UEFA European Championship",
+      "edition": "2024",
+      "fixtures": 51,
+      "verifiedResults": 51,
+      "extraTime": 5,
+      "shootouts": 3,
+      "teams": 24,
+      "summarySha256": "5b050563ede555f282b06b907168ac0f3cadf09228e8ced92a525beace811f2e",
+      "rawPayloadStored": false
+    }
+  ],
+  "notVerified": [
+    "Football-Data.org World Cup 2022 returned HTTP 403. Seasons 2018, 2014 and 2026 were not requested after that response.",
+    "Football-Data.org Euro 2020 returned HTTP 404. Euro 2016 returned HTTP 403.",
+    "UEFA Nations League has no verified fixture file. The openfootball/europe tree contained no path with nations or league. The internationals tree sample matching nation is African Cup of Nations.",
+    "Copa América 2016 and 2019 were not in the openfootball/copa-america tree. 2024 was listed and not downloaded. 2021 cup.txt was counted.",
+    "StatsBomb competitions.json was indexed. Its LICENSE URL returned HTTP 404 and the repository SPDX id is NOASSERTION, so it is not a permitted import source."
+  ],
+  "checksumRegister": "docs/ops/phase64d2a-dataset-inventory.json"
+}

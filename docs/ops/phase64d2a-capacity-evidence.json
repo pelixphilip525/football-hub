@@ -1,0 +1,191 @@
+{
+  "phase": "6.4d.2a",
+  "at": "2026-12-03T05:03:20.987Z",
+  "approvals": {
+    "api": "OWNER_PHASE64D2A_API_OK",
+    "restore": "OWNER_PHASE64D2A_RESTORE_OK",
+    "productionFootballWrites": "not_authorized",
+    "cleanup": "not_authorized",
+    "nationalTeamImport": "not_authorized",
+    "schemaMigration": "not_authorized"
+  },
+  "productionFootballWrites": false,
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "testDirect": "neondb",
+    "testPooled": "neondb",
+    "branchNames": {
+      "test": "phase3-migration-test",
+      "restore": "phase53-restore-verify"
+    }
+  },
+  "baseline": {
+    "footballDiffs": [],
+    "byteDrift": 0,
+    "primarySqlBytes": 57327616
+  },
+  "uuidDigests": {
+    "matches": "5ccf8045c60cccab0768e6c267907be1350126db104504267bf930fd3ab04307",
+    "clubs": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f"
+  },
+  "ownerConsole": {
+    "plan": "Free",
+    "monthlyUsd": 0,
+    "displayedStorageLimit": "1 GB",
+    "decimalGbBytes": 1000000000,
+    "binaryGibBytes": 1073741824,
+    "computeAllowanceHours": 100,
+    "branchesPreviouslyConfirmed": 3,
+    "branchLimit": 10,
+    "autoscaling": "0.25-2 CU",
+    "productionDisplayedStorageMb": 75.3,
+    "displayedComputeHours": {
+      "production": 2.85,
+      "test": 0.19,
+      "restore": 0.61,
+      "total": 3.65
+    },
+    "note": "The owner screenshot is historical. Compute since that screenshot is estimated from recorded phase wall times at up to 2 CU. It is not a new Console reading. SQL size is not Neon billable storage.",
+    "estimatedAdditionalComputeHoursSinceScreenshot": 0.818,
+    "adjustedUsedHours": 4.468,
+    "estimatedRemainingHours": 95.532
+  },
+  "inventory": {
+    "primarySqlBytes": 57327616,
+    "testSqlBytes": 22044672,
+    "restoreDatabases": [
+      {
+        "name": "football_hub_phase611_restore",
+        "sqlBytes": 14155776,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase62_restore",
+        "sqlBytes": 14532608,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63b_restore",
+        "sqlBytes": 15286272,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c2_restore",
+        "sqlBytes": 10600448,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c3a_restore",
+        "sqlBytes": 15392768,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c3b_restore",
+        "sqlBytes": 16089088,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c3b_restore_b",
+        "sqlBytes": 16769024,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c4a_restore",
+        "sqlBytes": 16793600,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c4b_restore",
+        "sqlBytes": 16777216,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase63c4c_restore",
+        "sqlBytes": 14475264,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase64a_historical_restore",
+        "sqlBytes": 33882112,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase64a_restore",
+        "sqlBytes": 12279808,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase64a_restore_b",
+        "sqlBytes": 16949248,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase64b_secondary_restore",
+        "sqlBytes": 24403968,
+        "incomplete": true
+      },
+      {
+        "name": "football_hub_phase64c_history_restore",
+        "sqlBytes": 49471488,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase64c_restore",
+        "sqlBytes": 44900352,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_phase64d1_uefa_restore",
+        "sqlBytes": 50249728,
+        "incomplete": false
+      },
+      {
+        "name": "football_hub_restore_verify",
+        "sqlBytes": 11829248,
+        "incomplete": false
+      },
+      {
+        "name": "neondb",
+        "sqlBytes": 12328960,
+        "incomplete": false
+      },
+      {
+        "name": "postgres",
+        "sqlBytes": 8232960,
+        "incomplete": false
+      },
+      {
+        "name": "template1",
+        "sqlBytes": 7766016,
+        "incomplete": false
+      }
+    ],
+    "restoreSqlBytes": 423165952,
+    "knownSqlBytes": 502538240,
+    "estimatedNewRestoreBytes": 57327616,
+    "projectedTestGrowthBytes": 5242880
+  },
+  "capacity": {
+    "planningBytes": 565108736,
+    "stressBytes": 845041664,
+    "unstressedReserveDecimalGb": 434891264,
+    "unstressedReserveBinaryGib": 508633088,
+    "stressedReserveDecimalGb": 154958336,
+    "stressedReserveBinaryGib": 228700160,
+    "sqlIsNotBillableStorage": true
+  },
+  "branchExpiration": {
+    "production": "never",
+    "test": "13 days on the historical owner screenshot",
+    "restore": "13 days on the historical owner screenshot",
+    "sqlCannotReadExpiration": true,
+    "threatensThisRun": false
+  },
+  "gateF": {
+    "ok": true,
+    "resume": "6.4d.2a",
+    "createRestoreDatabase": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "phase": "6.4d.2a",
+  "productionWrites": false,
+  "schemaReady": true,
+  "migrationRequired": false,
+  "representation": {
+    "team": "core.teams.team_kind = national. A national team has its own entity_registry row and must not reuse a club UUID.",
+    "profile": "core.national_team_profiles.fifa_code and association_name. Unknown values stay null.",
+    "country": "core.teams.country_id is optional. It is not the national-team identity. ISO codes are not invented for England, Scotland, Wales or Northern Ireland.",
+    "confederation": "core.teams.confederation_id already exists and stays null until a verified confederation row is chosen.",
+    "history": "core.team_names can store a historical name with valid_from and valid_to. There is no successor-link column.",
+    "mappings": "ingestion.external_entity_ids already accepts entity kind national_team through the existing team writer.",
+    "competition": "core.competitions.country_id is nullable, so an international competition does not need a host country as its owner."
+  },
+  "associations": [
+    { "name": "England", "fifaCode": "ENG", "not": "GB" },
+    { "name": "Scotland", "fifaCode": "SCO", "not": "GB" },
+    { "name": "Wales", "fifaCode": "WAL", "not": "GB" },
+    { "name": "Northern Ireland", "fifaCode": "NIR", "not": "GB" }
+  ],
+  "historicalCases": [
+    "Germany and West Germany stay unresolved without explicit successor evidence",
+    "Germany and East Germany stay unresolved without explicit successor evidence",
+    "Yugoslavia and its successor associations stay unresolved",
+    "The Soviet Union and its successor associations stay unresolved",
+    "Czechoslovakia and its successor associations stay unresolved"
+  ],
+  "resolutionOrder": [
+    "exact provider external id",
+    "verified cross-provider link",
+    "verified football association and FIFA code",
+    "defer name-only, club-name, United Kingdom substitute, and historical ambiguity"
+  ],
+  "proposedCompetitionSlugs": [
+    "fifa-world-cup",
+    "uefa-european-championship",
+    "uefa-nations-league",
+    "copa-america"
+  ],
+  "editionRule": "The official edition label is stored on the competition season. Euro 2020 remains 2020 when kickoffs are in 2021. OpenFootball stores that tournament under 2021--europe."
+}

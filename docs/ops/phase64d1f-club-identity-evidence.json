@@ -1,0 +1,102 @@
+{
+  "phase": "6.4d.1-f",
+  "httpRequests": 0,
+  "decisions": [
+    {
+      "name": "Celtic FC",
+      "fdId": "732",
+      "expectedIso2": "SCT",
+      "openFootballCountry": "SCO",
+      "canonicalClubId": "78100059-bfe6-472e-a07f-0752cc992c78",
+      "slug": "celtic-fc-gb",
+      "storedIso2": "GB",
+      "city": null,
+      "competitionSlugs": [
+        "premiership"
+      ],
+      "existingMappings": [
+        {
+          "provider": "openfootball",
+          "externalId": "club:gb:celtic fc"
+        }
+      ],
+      "decision": {
+        "decision": "attach",
+        "reason": "scottish_premiership_and_openfootball_sco_tag",
+        "clubId": "78100059-bfe6-472e-a07f-0752cc992c78"
+      }
+    },
+    {
+      "name": "Royal Antwerp FC",
+      "fdId": "1864",
+      "expectedIso2": "BE",
+      "openFootballCountry": null,
+      "canonicalClubId": "6a6392cc-d594-49c9-99fe-51e91ebba6f2",
+      "slug": "royal-antwerp-fc-be",
+      "storedIso2": "BE",
+      "city": null,
+      "competitionSlugs": [
+        "jupiler-pro-league"
+      ],
+      "existingMappings": [
+        {
+          "provider": "openfootball",
+          "externalId": "club:be:royal antwerp fc"
+        }
+      ],
+      "decision": {
+        "decision": "attach",
+        "reason": "country_league_and_second_source",
+        "clubId": "6a6392cc-d594-49c9-99fe-51e91ebba6f2"
+      }
+    },
+    {
+      "name": "Girona FC",
+      "fdId": "298",
+      "expectedIso2": "ES",
+      "openFootballCountry": "ESP",
+      "canonicalClubId": "570c8e50-150a-43a4-a23c-1c60cabe2cb7",
+      "slug": "girona-fc-es",
+      "storedIso2": "ES",
+      "city": null,
+      "competitionSlugs": [
+        "primera-division"
+      ],
+      "existingMappings": [
+        {
+          "provider": "openfootball",
+          "externalId": "club:es:girona fc"
+        }
+      ],
+      "decision": {
+        "decision": "attach",
+        "reason": "country_league_and_second_source",
+        "clubId": "570c8e50-150a-43a4-a23c-1c60cabe2cb7"
+      }
+    },
+    {
+      "name": "Club Brugge KV",
+      "fdId": "851",
+      "expectedIso2": "BE",
+      "openFootballCountry": "BEL",
+      "canonicalClubId": "f2a4239d-da67-45ba-a518-698429c9a756",
+      "slug": "club-brugge-kv",
+      "storedIso2": "BE",
+      "city": "Brugge",
+      "competitionSlugs": [
+        "jupiler-pro-league"
+      ],
+      "existingMappings": [
+        {
+          "provider": "api_football",
+          "externalId": "569"
+        }
+      ],
+      "decision": {
+        "decision": "attach",
+        "reason": "country_league_and_second_source",
+        "clubId": "f2a4239d-da67-45ba-a518-698429c9a756"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "phase": "6.4d.2c-plan",
+  "execute": false,
+  "reuseNationalTeams": true,
+  "copaAmerica": {
+    "2021": "openfootball/copa-america 2021--brazil/copa.txt is already cached, CC0-1.0, 28 score-pattern lines. It is not a normalized import.",
+    "2024": "The file is present in the repository tree and was not downloaded.",
+    "2016": "Not present in the openfootball/copa-america tree inspected in Phase 6.4D.2A.",
+    "2019": "Not present in that tree."
+  },
+  "nationsLeague": "No verified fixture file was found. openfootball/europe did not contain a nations or league path, and the internationals paths matching nation were African Cup of Nations history. This gap does not block the shared UI foundation.",
+  "nextApprovals": [
+    "A new phase token before any Copa América production import",
+    "A restore approval before marking phase64d2b-international-history.dump recoverable",
+    "A separate cleanup approval before dropping any restore database"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "phase": "6.4d.2c.2",
+  "newDumpCreated": false,
+  "reason": "No production football rows were written, so a duplicate production dump was not created.",
+  "previousBackup": {
+    "objectKey": "postgres/2026-12-03/phase64d2b-international-history.dump",
+    "checksumSha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+    "bytes": 8156464,
+    "backupRecoverable": true,
+    "restoreDatabase": "football_hub_phase64d2b_international_restore"
+  },
+  "r2ObjectsDeleted": []
+}

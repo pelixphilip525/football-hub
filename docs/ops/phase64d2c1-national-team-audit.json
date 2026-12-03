@@ -1,0 +1,662 @@
+{
+  "phase": "6.4d.2c.1",
+  "productionChanged": false,
+  "teams": 62,
+  "profiles": 62,
+  "linkedCountries": 10,
+  "nullCountryRelationships": 52,
+  "confederationLinks": 34,
+  "duplicateFifaCodes": [],
+  "mappings": 62,
+  "provenanceRows": 62,
+  "duplicateProvenanceGroups": 20,
+  "duplicateProvenanceExtraRows": 28,
+  "identicalHashExtraRowsByKind": { "country": 17, "stadium": 7, "player": 3, "coach": 1 },
+  "provenanceCleanup": "No provenance row was deleted. The earlier four duplicate rows were not removed.",
+  "homeNations": [
+    {
+      "code": "ENG",
+      "present": true,
+      "countryNull": true
+    },
+    {
+      "code": "SCO",
+      "present": true,
+      "countryNull": true
+    },
+    {
+      "code": "WAL",
+      "present": true,
+      "countryNull": true
+    },
+    {
+      "code": "NIR",
+      "present": true,
+      "countryNull": true
+    }
+  ],
+  "unitedKingdomTeam": false,
+  "countriesCreated": 0,
+  "rows": [
+    {
+      "id": "54e35fe0-af2c-4807-a0f7-d564d47d3615",
+      "name": "Albania",
+      "fifa_code": "ALB",
+      "association_name": "Albania",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "4362431f-8aa5-46d0-862e-ae79186ceac9",
+      "name": "Algeria",
+      "fifa_code": "ALG",
+      "association_name": "Algeria",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "9ad50e5f-6de2-4a2d-8745-b33f34153d53",
+      "name": "Argentina",
+      "fifa_code": "ARG",
+      "association_name": "Argentina",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "bc8a6ba5-b685-4110-96ed-391fa04cd8af",
+      "name": "Australia",
+      "fifa_code": "AUS",
+      "association_name": "Australia",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "0239a26c-9120-4624-b047-50b061cae099",
+      "name": "Austria",
+      "fifa_code": "AUT",
+      "association_name": "Austria",
+      "iso2": "AT",
+      "country": "Austria",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "9f0b318c-91b8-4b26-9462-b8841a47bf77",
+      "name": "Belgium",
+      "fifa_code": "BEL",
+      "association_name": "Belgium",
+      "iso2": "BE",
+      "country": "Belgium",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "a7972101-cd4e-45ea-bf88-a011ddbf48ea",
+      "name": "Bosnia and Herzegovina",
+      "fifa_code": "BIH",
+      "association_name": "Bosnia and Herzegovina",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "02bdda18-c993-4e50-a1c8-3608f204e793",
+      "name": "Brazil",
+      "fifa_code": "BRA",
+      "association_name": "Brazil",
+      "iso2": "BR",
+      "country": "Brazil",
+      "confederation": null,
+      "country_null": false
+    },
+    {
+      "id": "67e90b80-faf2-4c88-b3da-786f4735a65b",
+      "name": "Canada",
+      "fifa_code": "CAN",
+      "association_name": "Canada",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "e54c9e72-17de-4eaf-8362-9e47c4a8ddda",
+      "name": "Chile",
+      "fifa_code": "CHI",
+      "association_name": "Chile",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "21365d03-2a3c-4744-9e38-9885be7dd308",
+      "name": "Côte d'Ivoire",
+      "fifa_code": "CIV",
+      "association_name": "Côte d'Ivoire",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "1cd6f3d1-18b3-4b3d-b77d-a61937223fdb",
+      "name": "Cameroon",
+      "fifa_code": "CMR",
+      "association_name": "Cameroon",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "4058518a-0f63-49d8-b586-19b83a6c1f44",
+      "name": "Colombia",
+      "fifa_code": "COL",
+      "association_name": "Colombia",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "040b8492-b390-442f-9b05-cd4868b6f04b",
+      "name": "Costa Rica",
+      "fifa_code": "CRC",
+      "association_name": "Costa Rica",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "94f95727-5b38-47f9-a801-52c8112c3e9b",
+      "name": "Croatia",
+      "fifa_code": "CRO",
+      "association_name": "Croatia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "160955ed-f090-4ee6-ac03-6988c9f1f6f5",
+      "name": "Czech Republic",
+      "fifa_code": "CZE",
+      "association_name": "Czech Republic",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "a1653864-616b-4bd3-bc16-74947f7c5144",
+      "name": "Denmark",
+      "fifa_code": "DEN",
+      "association_name": "Denmark",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "e28b0464-9d6f-4718-b4f8-cf364b0c1af9",
+      "name": "Ecuador",
+      "fifa_code": "ECU",
+      "association_name": "Ecuador",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "ef35d9f0-abc5-4864-8ec8-cfea19889cb5",
+      "name": "Egypt",
+      "fifa_code": "EGY",
+      "association_name": "Egypt",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "691eccae-4092-404a-ab72-5ae9c419cb29",
+      "name": "England",
+      "fifa_code": "ENG",
+      "association_name": "England",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "8dc5b065-c5e5-40e8-ab3a-6c44b5bb4fce",
+      "name": "Spain",
+      "fifa_code": "ESP",
+      "association_name": "Spain",
+      "iso2": "ES",
+      "country": "Spain",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "bd1e1c21-3725-4f92-9bf0-5cbca550392a",
+      "name": "Finland",
+      "fifa_code": "FIN",
+      "association_name": "Finland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "f9d315da-b5c3-42dc-868b-8f2a0548c62b",
+      "name": "France",
+      "fifa_code": "FRA",
+      "association_name": "France",
+      "iso2": "FR",
+      "country": "France",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "1f510a2b-5ca6-446a-b089-73f4c804870c",
+      "name": "Georgia",
+      "fifa_code": "GEO",
+      "association_name": "Georgia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "ee4255b9-9b16-4750-a99b-914f0894e4c6",
+      "name": "Germany",
+      "fifa_code": "GER",
+      "association_name": "Germany",
+      "iso2": "DE",
+      "country": "Germany",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "d82c76b1-baa3-4b96-9b89-bbb5e3c9c208",
+      "name": "Ghana",
+      "fifa_code": "GHA",
+      "association_name": "Ghana",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "d5eb0efb-2152-43dc-b1c9-e396432e4e9e",
+      "name": "Greece",
+      "fifa_code": "GRE",
+      "association_name": "Greece",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "9cbfde5c-8d6b-4d38-8471-8a67cfa4506f",
+      "name": "Honduras",
+      "fifa_code": "HON",
+      "association_name": "Honduras",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "479ada6a-4597-4da8-a0df-0d032c670d97",
+      "name": "Hungary",
+      "fifa_code": "HUN",
+      "association_name": "Hungary",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "c11e4dbb-6713-4f2d-8030-ac615fc3e32f",
+      "name": "Republic of Ireland",
+      "fifa_code": "IRL",
+      "association_name": "Republic of Ireland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "7753f6bd-2155-4004-829d-956eea946188",
+      "name": "Iran",
+      "fifa_code": "IRN",
+      "association_name": "Iran",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "81f861bb-256e-43cb-8f4c-ee80c3cd808f",
+      "name": "Iceland",
+      "fifa_code": "ISL",
+      "association_name": "Iceland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "287ed0f1-9938-49a9-b319-5d81469cb2b8",
+      "name": "Italy",
+      "fifa_code": "ITA",
+      "association_name": "Italy",
+      "iso2": "IT",
+      "country": "Italy",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "e9ecbc9d-b1b6-4698-8d82-66e8fbd9da04",
+      "name": "Japan",
+      "fifa_code": "JPN",
+      "association_name": "Japan",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "8d06a40b-53a2-4fca-8617-60038d92b63c",
+      "name": "South Korea",
+      "fifa_code": "KOR",
+      "association_name": "South Korea",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "33ba9a2e-b1a0-4337-946c-5939a6067cb5",
+      "name": "Saudi Arabia",
+      "fifa_code": "KSA",
+      "association_name": "Saudi Arabia",
+      "iso2": "SA",
+      "country": "Saudi Arabia",
+      "confederation": null,
+      "country_null": false
+    },
+    {
+      "id": "66142c24-298b-4f7e-a593-1b69a6cd0725",
+      "name": "Morocco",
+      "fifa_code": "MAR",
+      "association_name": "Morocco",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "fcda511b-02c2-4572-9b6b-3fe6ac63ad4e",
+      "name": "Mexico",
+      "fifa_code": "MEX",
+      "association_name": "Mexico",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "3c6b2fe8-c71c-49f9-b205-257d0ee41e2d",
+      "name": "North Macedonia",
+      "fifa_code": "MKD",
+      "association_name": "North Macedonia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "c0e74ff8-2b16-4180-aee8-76200c84e54c",
+      "name": "Netherlands",
+      "fifa_code": "NED",
+      "association_name": "Netherlands",
+      "iso2": "NL",
+      "country": "Netherlands",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "294e8dfa-1831-48d6-a280-649060096c0e",
+      "name": "Nigeria",
+      "fifa_code": "NGA",
+      "association_name": "Nigeria",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "10395acd-a1f9-4833-87aa-26d37ef31928",
+      "name": "Northern Ireland",
+      "fifa_code": "NIR",
+      "association_name": "Northern Ireland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "e4e62368-615e-49c4-8e73-2ef850c60a93",
+      "name": "Panama",
+      "fifa_code": "PAN",
+      "association_name": "Panama",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "e76c3192-9b90-426f-b864-303a22bd654a",
+      "name": "Peru",
+      "fifa_code": "PER",
+      "association_name": "Peru",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "3b2bf478-7b45-47f7-a3b3-ff1f986e8efb",
+      "name": "Poland",
+      "fifa_code": "POL",
+      "association_name": "Poland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "43cadc5e-264f-4bee-8827-0c94aac7dbfd",
+      "name": "Portugal",
+      "fifa_code": "POR",
+      "association_name": "Portugal",
+      "iso2": "PT",
+      "country": "Portugal",
+      "confederation": "UEFA",
+      "country_null": false
+    },
+    {
+      "id": "5b85f6a6-48d1-41ba-8c68-ef9aea486a72",
+      "name": "Qatar",
+      "fifa_code": "QAT",
+      "association_name": "Qatar",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "b235d165-f5ff-49a8-8a24-8fb1eea35edd",
+      "name": "Romania",
+      "fifa_code": "ROU",
+      "association_name": "Romania",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "c6aeb0c1-44ba-423b-9db5-ee041378e5cd",
+      "name": "Russia",
+      "fifa_code": "RUS",
+      "association_name": "Russia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "2b2b1784-f694-40de-bc0b-b1b140d5017c",
+      "name": "Scotland",
+      "fifa_code": "SCO",
+      "association_name": "Scotland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "c4c73486-05a8-4332-9632-b34833c1f739",
+      "name": "Senegal",
+      "fifa_code": "SEN",
+      "association_name": "Senegal",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "af3c5f22-1e31-4822-965b-e5a8720f3726",
+      "name": "Serbia",
+      "fifa_code": "SRB",
+      "association_name": "Serbia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "2341a96e-5687-48a3-99e4-d056394c610b",
+      "name": "Switzerland",
+      "fifa_code": "SUI",
+      "association_name": "Switzerland",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "7ea57ee0-57f5-4d03-a6d8-aa48bdbf02da",
+      "name": "Slovakia",
+      "fifa_code": "SVK",
+      "association_name": "Slovakia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "102ba382-3f24-4871-b5d5-c914df962188",
+      "name": "Slovenia",
+      "fifa_code": "SVN",
+      "association_name": "Slovenia",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "2f95393a-c51d-4be0-8f0a-936e23baef3e",
+      "name": "Sweden",
+      "fifa_code": "SWE",
+      "association_name": "Sweden",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "3f30b5a9-6e40-45f1-8ab4-4dd6d974e1ab",
+      "name": "Tunisia",
+      "fifa_code": "TUN",
+      "association_name": "Tunisia",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "77bda3e3-ab85-45e1-8287-d327ae2c49c4",
+      "name": "Turkey",
+      "fifa_code": "TUR",
+      "association_name": "Turkey",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "010ba1a2-f2fc-4ce2-a58f-16469bde62e2",
+      "name": "Ukraine",
+      "fifa_code": "UKR",
+      "association_name": "Ukraine",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    },
+    {
+      "id": "d279ae41-81f4-410d-9ba7-e63332ffa320",
+      "name": "Uruguay",
+      "fifa_code": "URU",
+      "association_name": "Uruguay",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "be552dee-5e61-4235-98aa-7bd6eb46ae57",
+      "name": "United States",
+      "fifa_code": "USA",
+      "association_name": "United States",
+      "iso2": null,
+      "country": null,
+      "confederation": null,
+      "country_null": true
+    },
+    {
+      "id": "9a0a4c05-4e90-4edd-ad9a-d7305c325f72",
+      "name": "Wales",
+      "fifa_code": "WAL",
+      "association_name": "Wales",
+      "iso2": null,
+      "country": null,
+      "confederation": "UEFA",
+      "country_null": true
+    }
+  ]
+}

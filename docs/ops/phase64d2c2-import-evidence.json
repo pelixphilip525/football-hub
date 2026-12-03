@@ -1,0 +1,43 @@
+{
+  "phase": "6.4d.2c.2",
+  "at": "2026-12-03T12:09:20.937Z",
+  "productionFootballWrites": 0,
+  "stopped": true,
+  "missingGates": [
+    "consoleFresh",
+    "qualityPassed"
+  ],
+  "reason": "Production football writes stay closed until every mandatory gate passes. Fresh Neon Console evidence is still required.",
+  "missingConsoleValues": [
+    "current plan",
+    "current storage limit",
+    "current displayed storage usage",
+    "whether storage is project-wide or branch-specific",
+    "current compute consumption",
+    "current compute limit",
+    "current branch count",
+    "TEST branch expiration",
+    "restore branch expiration"
+  ],
+  "approvals": {
+    "api": "OWNER_PHASE64D2C2_API_OK",
+    "import": "OWNER_PHASE64D2C2_IMPORT_OK",
+    "dump": "YES",
+    "upload": "YES",
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "newRestoreDatabase": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "datasets": [
+    {
+      "edition": "2021",
+      "classification": "verified_complete"
+    },
+    {
+      "edition": "2024",
+      "classification": "verified_complete"
+    }
+  ]
+}

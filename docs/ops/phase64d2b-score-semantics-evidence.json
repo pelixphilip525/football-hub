@@ -1,0 +1,23 @@
+{
+  "phase": "6.4d.2b",
+  "rules": [
+    "Regulation, extra time and shootout scores stay in separate columns.",
+    "A shootout is stored only after a tied extra-time score.",
+    "An extra-time total cannot be lower than a known regulation score.",
+    "A tied shootout is rejected.",
+    "Group matches do not receive extra time or shootout scores.",
+    "A single parenthetical score beside a.e.t. is not stored as regulation time.",
+    "A scorer minute above 90 on a line that omits a.e.t. leaves the score null.",
+    "Squad and substitution lines are not scorer evidence."
+  ],
+  "invalidCombinationRemovedFromAcceptance": "Regulation 1-1, extra time 2-1 and a shootout fails shootout_after_untied_score.",
+  "validExtraTime": "Regulation 1-1 and extra time 2-1, with no shootout.",
+  "validShootout": "Regulation 1-1, extra time 1-1 and a shootout 4-3.",
+  "euro2016RegulationUnverified": 5,
+  "euro2024ScoreGaps": [
+    "England 2-1 Slovakia is stored without a score because a 91st-minute scorer is present and the line does not say a.e.t.",
+    "Spain 2-1 Germany is stored without a score because a 119th-minute scorer is present and the line does not say a.e.t.",
+    "Portugal 0-0 Slovenia after extra time, 3-0 on penalties, has no separate verified regulation score.",
+    "Portugal 0-0 France after extra time, 3-5 on penalties, has no separate verified regulation score."
+  ]
+}

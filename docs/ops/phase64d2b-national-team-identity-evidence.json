@@ -1,0 +1,15 @@
+{
+  "phase": "6.4d.2b",
+  "productionTeams": 62,
+  "productionProfiles": 62,
+  "countryLinks": 10,
+  "countryRowsCreated": 0,
+  "homeNations": ["ENG", "SCO", "WAL", "NIR"],
+  "unitedKingdomTeamCreated": false,
+  "clubUuidsReused": false,
+  "historicalAssociationsImported": false,
+  "identityKey": "national_team:national-{fifaCode}",
+  "externalId": "openfootball association:{fifaCode}",
+  "existingMappingsRemapped": false,
+  "identicalReplayProvenanceInserted": 0
+}

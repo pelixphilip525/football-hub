@@ -1,0 +1,74 @@
+{
+  "phase": "6.4d.2a",
+  "status": "complete_preparation_and_isolated_verification",
+  "productionFootballWrites": false,
+  "productionNationalTeamImport": false,
+  "productionInternationalMatchImport": false,
+  "schemaMigration": false,
+  "cleanupExecuted": false,
+  "approvals": {
+    "api": "OWNER_PHASE64D2A_API_OK",
+    "restore": "OWNER_PHASE64D2A_RESTORE_OK",
+    "earlierPhaseTokensAccepted": false
+  },
+  "targets": {
+    "primary": "ep-blue-frog-bi1rmaxd / neondb",
+    "test": "ep-holy-rice-bimtgatl / neondb",
+    "testBranch": "phase3-migration-test",
+    "restore": "ep-tiny-waterfall-bin0r4v4",
+    "restoreBranch": "phase53-restore-verify",
+    "obsoleteEndpointUsed": false
+  },
+  "baseline": {
+    "matches": 17382,
+    "verifiedRegulationResults": 16656,
+    "clubs": 404,
+    "primarySqlBytesAtPreflight": 57327616,
+    "primaryByteDriftAfterPhase": 8192,
+    "matchUuidDigest": "5ccf8045c60cccab0768e6c267907be1350126db104504267bf930fd3ab04307",
+    "clubUuidDigest": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f",
+    "digestsUnchanged": true,
+    "footballDiffs": []
+  },
+  "capacity": {
+    "knownSqlBytesBeforeNewRestore": 502538240,
+    "newRestoreSqlBytes": 50618368,
+    "knownSqlBytesAfterRestore": 553156608,
+    "stressedReserveAgainstDecimalGb": 154958336,
+    "unstressedReserveAgainstBinaryGib": 508633088,
+    "stressBytes": 845041664,
+    "ownerComputeReading": "historical 3.65 CU-hours; not a fresh Console reading",
+    "sqlIsNotBillableStorage": true
+  },
+  "restore": {
+    "database": "football_hub_phase64d1f_finalized_restore",
+    "object": "postgres/2026-12-03/phase64d1f-uefa-finalized.dump",
+    "sha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+    "bytes": 7979007,
+    "backupRecoverable": true
+  },
+  "requests": {
+    "discovery": 11,
+    "retrieval": 18,
+    "failed": 4,
+    "quotaBlocked": 0,
+    "remainingDiscovery": 1,
+    "remainingRetrieval": 0,
+    "remainingExternal": 1
+  },
+  "testSql": {
+    "beforeBytes": 22044672,
+    "afterBytes": 22077440,
+    "growthBytes": 32768,
+    "ceilingBytes": 5242880,
+    "rehearsalReportedGrowthAfterCleanup": 0
+  },
+  "quality": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "test": "241 passed",
+    "build": "pass",
+    "dbVerify": "78 tables, both migration hashes applied",
+    "dbCheckGenerate": "no change"
+  }
+}

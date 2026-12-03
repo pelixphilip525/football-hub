@@ -1,0 +1,137 @@
+{
+  "phase": "6.4d.2c.2",
+  "productionTeamsCreated": false,
+  "participants": [
+    {
+      "name": "Argentina",
+      "fifaCode": "ARG",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Bolivia",
+      "fifaCode": "BOL",
+      "confederation": "CONMEBOL",
+      "storedProfile": false,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Brazil",
+      "fifaCode": "BRA",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": true,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Canada",
+      "fifaCode": "CAN",
+      "confederation": "CONCACAF",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Chile",
+      "fifaCode": "CHI",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Colombia",
+      "fifaCode": "COL",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Costa Rica",
+      "fifaCode": "CRC",
+      "confederation": "CONCACAF",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Ecuador",
+      "fifaCode": "ECU",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Jamaica",
+      "fifaCode": "JAM",
+      "confederation": "CONCACAF",
+      "storedProfile": false,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Mexico",
+      "fifaCode": "MEX",
+      "confederation": "CONCACAF",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Panama",
+      "fifaCode": "PAN",
+      "confederation": "CONCACAF",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Paraguay",
+      "fifaCode": "PAR",
+      "confederation": "CONMEBOL",
+      "storedProfile": false,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Peru",
+      "fifaCode": "PER",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "United States",
+      "fifaCode": "USA",
+      "confederation": "CONCACAF",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Uruguay",
+      "fifaCode": "URU",
+      "confederation": "CONMEBOL",
+      "storedProfile": true,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    },
+    {
+      "name": "Venezuela",
+      "fifaCode": "VEN",
+      "confederation": "CONMEBOL",
+      "storedProfile": false,
+      "countryNamePresent": false,
+      "resolution": "fifa_code_and_association"
+    }
+  ],
+  "jamaicaFixtureParticipant": true,
+  "unitedKingdomCreated": false,
+  "existingProfilesRemapped": false
+}

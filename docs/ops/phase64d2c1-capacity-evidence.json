@@ -1,0 +1,72 @@
+{
+  "phase": "6.4d.2c.1",
+  "at": "2026-12-03T10:05:16.892Z",
+  "approvals": {
+    "restore": "OWNER_PHASE64D2C1_RESTORE_OK",
+    "audit": "OWNER_PHASE64D2C1_AUDIT_OK",
+    "productionFootballWrites": "not_authorized",
+    "cleanup": "not_authorized",
+    "copaAmericaImport": "not_authorized",
+    "schemaMigration": "not_authorized"
+  },
+  "productionFootballWrites": 0,
+  "providerRequests": 0,
+  "formula": "projectedBytes = inventory + authorizedGrowth + projectedRestore; stressedBytes = ceil(projectedBytes * 1.5); reserves subtract from 1000000000",
+  "phase64d2bDiscrepancy": {
+    "evidencePlanningBytes": 563789824,
+    "evidenceStressBytes": 569032704,
+    "evidenceStressedReserveBytes": 430967296,
+    "implementation": "knownSql + round(1.5 * (primaryCeiling + testCeiling)). The inventory itself was not multiplied.",
+    "correctedProjectionBytes": 563789824,
+    "correctedStressedBytes": 845684736,
+    "correctedStressedReserveBytes": 154315264,
+    "note": "The completion report repeated the implementation reserve of 430967296. Applying 1.5 to the same 563789824 projection produces 845684736 and reserve 154315264. This phase uses the corrected formula."
+  },
+  "ownerConsole": {
+    "plan": "Free",
+    "monthlyUsd": 0,
+    "storageLimit": "1 decimal GB",
+    "decimalGbBytes": 1000000000,
+    "computeAllowanceHours": 100,
+    "branchLimit": 10,
+    "autoscaling": "0.25-2 CU",
+    "freshReading": false,
+    "currentDisplayedComputeUsage": null,
+    "currentDisplayedStorage": null,
+    "displayedStorageScope": "not available in this phase",
+    "historicalDisplayedComputeHours": 3.65,
+    "historicalReadingIsNotCurrent": true,
+    "estimatedAdditionalHoursSinceHistoricalReading": 1.981,
+    "estimatedRemainingHours": 94.369,
+    "estimateIsNotAConsoleReading": true,
+    "branchCountPreviouslyConfirmed": 3,
+    "branchCountReadThisPhase": false,
+    "branchesCreated": 0
+  },
+  "projection": {
+    "projectedBytes": 674267136,
+    "stressedBytes": 1011400704,
+    "unstressedReserveBytes": 325732864,
+    "stressedReserveBytes": -11400704,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": false,
+    "projectedRestoreBytes": 58490880,
+    "authorizedTestGrowthBytes": 5242880,
+    "projectedDecimalMb": 674.267,
+    "projectedBinaryMib": 643.031,
+    "stressedDecimalMb": 1011.401,
+    "stressedBinaryMib": 964.547,
+    "unstressedReserveDecimalMb": 325.733,
+    "stressedReserveDecimalMb": -11.401
+  },
+  "sqlIsNotBillableStorage": true,
+  "createRestoreDatabase": false,
+  "gates": {
+    "targets": true,
+    "baseline": true,
+    "backupChecksum": true,
+    "storage": false,
+    "computeEstimate": true
+  }
+}

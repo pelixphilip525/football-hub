@@ -2,6 +2,62 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-051 — Phase 6.4D.2C.2 prepares Copa América and stops without fresh Console evidence
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require the 6.4D.2C.2 API and import tokens plus backup dump and upload approval. Reject earlier tokens. Pin `openfootball/copa-america` and read that revision's own license. Reuse the retained 2021 file. Retrieve only `2024--usa/copa.txt`. Treat a tied `pen.` line as a direct shootout. Treat `1-0 a.e.t. (0-0)` as regulation 0–0 and cumulative extra time 1–0. Do not write production football rows while current Neon Console plan, storage, compute, branch count, and expiration readings are missing.
+- **Consequences:** Both editions classify as verified complete. TEST received 60 matches and four national teams. Production stays at 17,727 matches. No new backup was created. The previous international dump remains recoverable.
+
+## ADR-050 — Phase 6.4D.2C.1-R drops four named restore copies and then verifies the international dump
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require three new tokens: cleanup, restore, and parser. Reject every earlier token. Drop only the four named restore databases after each private dump has been downloaded and hashed, and only when that database has no active connection. Then restore `phase64d2b-international-history.dump` into one new empty database if the full-inventory 1.5× projection fits under 1 decimal GB. Keep the previous verified restore. Correct minimum reclamation to the unstressed gap `max(0, projected − floor(limit / 1.5))`. Parse a tied `pen.` parenthetical as regulation plus a separate shootout, with extra time left null.
+- **Consequences:** 178,503,680 SQL bytes were reclaimed from the four databases. That figure is not Neon billable storage. `backupRecoverable` is true for the international dump. Copa América 2021 can be normalized from the retained file and is not imported. Fresh Neon Console compute and branch readings are still absent.
+
+## ADR-049 — Phase 6.4D.2C.1 stops the international restore when the full inventory fails the 1.5× gate
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require `OWNER_PHASE64D2C1_RESTORE_OK` and `OWNER_PHASE64D2C1_AUDIT_OK`. Do not accept earlier tokens. Project capacity as inventory plus authorized TEST growth plus the projected restore, then apply a 1.5 stress multiplier against 1,000,000,000 bytes. Do not stress only the growth ceilings. Do not create `football_hub_phase64d2b_international_restore` while the stressed reserve is negative. Do not drop databases under the restore or audit tokens.
+- **Consequences:** The dump checksum matches and `backupRecoverable` stays false. Measured reclaimable SQL on the four older verified copies is 178,503,680 bytes. A future cleanup approval must name those databases exactly. Copa América is not imported. A stored `is_neutral_venue=false` remains unknown when the source did not declare neutrality.
+
+## ADR-048 — Phase 6.4D.2B imports six OpenFootball tournament editions
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require the 6.4D.2B API and import tokens plus backup dump and upload approval. Do not accept 6.4D.2A tokens. Import FIFA World Cup 2014, 2018 and 2022 and UEFA Euro 2016, 2020 and 2024 from the CC0 OpenFootball files only. Keep Euro 2020 as edition 2020. Leave a regulation score null when the file does not state it. Do not create a restore database for the previous recoverable dump or for the new dump.
+- **Consequences:** 345 matches and 62 national teams are stored. Primary SQL grew by 1,064,960 bytes. `phase64d2b-international-history.dump` is uploaded and not recoverable until its own isolated restore. Copa América and the Nations League remain unimported.
+
+## ADR-047 — Phase 6.4D.2A verifies national-team identity and international datasets without production import
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require `OWNER_PHASE64D2A_API_OK` and `OWNER_PHASE64D2A_RESTORE_OK`. Do not accept earlier tokens. Restore only `phase64d1f-uefa-finalized.dump` into empty `football_hub_phase64d1f_finalized_restore`. Represent a national team as `team_kind = national` with `national_team_profiles.fifa_code` and `association_name`. England, Scotland, Wales and Northern Ireland are separate associations and are not ISO country codes or a United Kingdom team. Historical associations are not collapsed into successors. An identical identity-mapping replay skips redundant provenance. No schema migration and no production international import.
+- **Consequences:** The finalized dump is recoverable. Potential reclaimable SQL on older verified restore copies is 178,503,680 bytes and was not dropped. OpenFootball CC0 files and the Football-Data.org Euro 2024 count are the verified inputs for a later 6.4D.2B plan. UEFA Nations League remains unverified.
+
+## ADR-046 — Phase 6.4D.1-F attaches four Football-Data.org club mappings and finalizes deferred Champions League fixtures
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Require the 6.4D.1-F approval tokens. Do not accept 6.4D.1 tokens. Identity approval may attach FD 732, 1864, 298, and 851 to the existing Celtic, Royal Antwerp, Girona, and Club Brugge rows when retained evidence agrees. It does not authorize a merge, a remap, a new club, or a country-row change. Celtic stays on the stored GB country row because Scottish Premiership participation plus the OpenFootball SCO tag identify it. Restore `phase64d1-uefa-history.dump` into empty `football_hub_phase64d1_uefa_restore` before production writes. A completed season checkpoint is not proof that every source fixture was stored. Finalize the 51 deferred fixtures through the existing bulk match writer and a separate finalization checkpoint.
+- **Consequences:** 51 matches were inserted. Champions League coverage is 125 / 189 / 189. Production is 17,382 matches and 16,656 verified regulation scores. Clubs stay 404. The prior 6.4D.1 dump is recoverable. `phase64d1f-uefa-finalized.dump` is uploaded and not recoverable until its own isolated restore. National-team import remains unexecuted.
+
+## ADR-045 — Phase 6.4D.1-R imports cached Champions League main draws
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Pass Gate F for this resume from the owner Console readings (3.65 CU-hours displayed, 96.35 estimated remaining) plus a refreshed SQL inventory of 442,908,672 bytes. A 1.5× stress of that inventory still leaves reserve under the 1 GB planning limit. Do not treat the production 75.3 MB reading as project-wide storage. Import only the three cached Champions League main draws, with no new provider requests. Reuse a club only by its existing Football-Data.org id. If the same normalized name already exists without that id, defer the club and its matches instead of merging or creating a duplicate. Store regulation, extra-time, and penalty scores separately. Leave the new dump `backupRecoverable=false` until its own isolated restore.
+- **Consequences:** 452 matches, 17 clubs, and one continental competition were written. 51 matches stay deferred. Europa League and Conference League remain uncollected. The Phase 6.4C dump stays the last restore-verified backup.
+
+## ADR-044 — Phase 6.4D.1 stops before UEFA import without current compute evidence
+
+- **Date:** 2026-12-03
+- **Status:** Accepted
+- **Decision:** Restore-verify `phase64c-brazil-saudi-history.dump` before any continental import. Represent UEFA competitions with a null country and the existing confederation, stage, round, neutral-venue, and extra-time/penalty columns. Do not store a penalty shootout's `fullTime` value as the match score. Do not pass Gate F from the December 2 compute snapshot. Do not import Europa League or Conference League when they are absent from the Football-Data.org competition list.
+- **Consequences:** The 6.4C dump is recoverable from `football_hub_phase64c_history_restore`. No UEFA matches were written. Production import waits on current Console compute and project storage.
+
 ## ADR-043 — Phase 6.4C Brazil and Saudi history; prior tokens do not carry forward
 
 - **Date:** 2026-12-03

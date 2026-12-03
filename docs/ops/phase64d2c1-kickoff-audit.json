@@ -1,0 +1,114 @@
+{
+  "phase": "6.4d.2c.1",
+  "productionChanged": false,
+  "reportClaim": {
+    "exact": 281,
+    "dateOnly": 64
+  },
+  "perEditionSentencesImplied": {
+    "exact": 269,
+    "dateOnly": 76
+  },
+  "production": {
+    "exact": 269,
+    "date": 76,
+    "other": 0,
+    "midnight": 0
+  },
+  "byEdition": [
+    {
+      "edition": "FIFA World Cup 2014",
+      "exact": 64,
+      "date": 0,
+      "other": 0,
+      "exactMidnight": 0
+    },
+    {
+      "edition": "FIFA World Cup 2018",
+      "exact": 64,
+      "date": 0,
+      "other": 0,
+      "exactMidnight": 0
+    },
+    {
+      "edition": "FIFA World Cup 2022",
+      "exact": 0,
+      "date": 64,
+      "other": 0,
+      "exactMidnight": 0
+    },
+    {
+      "edition": "UEFA Euro 2016",
+      "exact": 45,
+      "date": 6,
+      "other": 0,
+      "exactMidnight": 0
+    },
+    {
+      "edition": "UEFA Euro 2020",
+      "exact": 51,
+      "date": 0,
+      "other": 0,
+      "exactMidnight": 0
+    },
+    {
+      "edition": "UEFA Euro 2024",
+      "exact": 45,
+      "date": 6,
+      "other": 0,
+      "exactMidnight": 0
+    }
+  ],
+  "retainedSource": [
+    {
+      "edition": "worldcup-2014",
+      "fixtures": 64,
+      "exact": 64,
+      "date": 0,
+      "unknown": 0,
+      "timezoneNote": "An explicit UTC offset or the file header offset makes a clock exact. A second match on a date line without its own clock stays date precision."
+    },
+    {
+      "edition": "worldcup-2018",
+      "fixtures": 64,
+      "exact": 64,
+      "date": 0,
+      "unknown": 0,
+      "timezoneNote": "An explicit UTC offset or the file header offset makes a clock exact. A second match on a date line without its own clock stays date precision."
+    },
+    {
+      "edition": "worldcup-2022",
+      "fixtures": 64,
+      "exact": 0,
+      "date": 64,
+      "unknown": 0,
+      "timezoneNote": "Retained files contain clock times and no UTC offset, so the parser stores date precision."
+    },
+    {
+      "edition": "euro-2016",
+      "fixtures": 51,
+      "exact": 45,
+      "date": 6,
+      "unknown": 0,
+      "timezoneNote": "An explicit UTC offset or the file header offset makes a clock exact. A second match on a date line without its own clock stays date precision."
+    },
+    {
+      "edition": "euro-2020",
+      "fixtures": 51,
+      "exact": 51,
+      "date": 0,
+      "unknown": 0,
+      "timezoneNote": "An explicit UTC offset or the file header offset makes a clock exact. A second match on a date line without its own clock stays date precision."
+    },
+    {
+      "edition": "euro-2024",
+      "fixtures": 51,
+      "exact": 45,
+      "date": 6,
+      "unknown": 0,
+      "timezoneNote": "An explicit UTC offset or the file header offset makes a clock exact. A second match on a date line without its own clock stays date precision."
+    }
+  ],
+  "rootCause": "The completion total subtracted only the 64 World Cup 2022 date-only fixtures from 345 and reported 281 exact. The same report's Euro 2016 and Euro 2024 sentences add 12 further date-only fixtures. 345 - 76 = 269. The production query is the count to keep.",
+  "premierLeagueLabelsRepaired": false
+}

@@ -1,0 +1,13 @@
+{
+  "phase": "6.4d.2a",
+  "productionRowsModified": false,
+  "rootCause": "ingestion.source_provenance has no uniqueness constraint. attachMapping inserted a provenance row after an external-id conflict do-nothing, so an identical mapping replay appended another club_identity row. The four extra production rows are the 6.4D.1-F completing replay of Celtic 732, Royal Antwerp 1864, Girona 298 and Club Brugge 851.",
+  "table": "ingestion.source_provenance",
+  "columns": ["canonical_entity_id", "record_kind", "record_id", "provider_code", "content_hash", "payload"],
+  "existingRule": "Indexes exist on record kind/id and provider/fetched time. Identical evidence is not rejected by the database.",
+  "classification": "The four rows repeat the same identity evidence. They are not a second observation with different content.",
+  "implementation": "src/lib/ingestion/identity-provenance.ts skips an insert when the same entity, record kind, record id, provider and content hash already exist. A different hash or provider is inserted. pg_advisory_xact_lock serializes concurrent identical writes inside their transactions.",
+  "migration": "Not applied. A unique index on (canonical_entity_id, record_kind, record_id, provider_code, content_hash) would make the guarantee independent of callers that forget the lock. That remains a proposal because this phase cannot migrate.",
+  "matchIngestion": "bulkPersistMatches provenance behavior was not changed.",
+  "productionCleanup": "The four existing rows were not deleted or edited."
+}

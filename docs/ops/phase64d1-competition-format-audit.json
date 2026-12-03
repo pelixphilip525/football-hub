@@ -1,0 +1,8 @@
+{
+  "phase": "6.4d.1",
+  "migrationRequired": false,
+  "countryNullable": true,
+  "note": "A UEFA competition can be stored with country_id null and an optional confederation. No domestic country is assigned. round_name, stage_id, is_neutral_venue, competition_stages, competition_groups, and ET/penalty score columns already exist. There is no match-leg or aggregate-score column; legs stay separate matches.",
+  "futureKnockoutBracket": "A later repository can group matches by competition season, round_name, and the two club ids without merging legs. It should not infer a tie winner when either leg is missing. No frontend in this phase."
+  "confederations": []
+}

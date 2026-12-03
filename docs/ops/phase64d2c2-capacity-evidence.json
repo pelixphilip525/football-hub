@@ -1,0 +1,90 @@
+{
+  "phase": "6.4d.2c.2",
+  "at": "2026-12-03T11:56:44.299Z",
+  "approvals": {
+    "api": "OWNER_PHASE64D2C2_API_OK",
+    "import": "OWNER_PHASE64D2C2_IMPORT_OK",
+    "dump": "YES",
+    "upload": "YES",
+    "cleanup": "not_authorized",
+    "databaseDeletion": "not_authorized",
+    "newRestoreDatabase": "not_authorized",
+    "schemaMigration": "not_authorized",
+    "unrelatedCorrection": "not_authorized"
+  },
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "testDirect": "neondb",
+    "testPooled": "neondb"
+  },
+  "baseline": {
+    "countsMatch": true,
+    "diffs": [],
+    "primarySqlBytes": 58490880,
+    "uuidDigests": {
+      "matches": "ee195a6affdf0453b0d5e0fcaba4d225c1ff87611e03d44b80653e32b6695522",
+      "clubs": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f",
+      "national_teams": "0a21539e6cd445596c9f516795f6390f7547ae868197a896595ff48baa5c4659",
+      "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+      "coaches": "2b0dfb0a63b6ad60c41d336e4d0ded932c380b665499bc0407cc0ab364ac2e2a"
+    }
+  },
+  "inventoryBytes": 483631104,
+  "projection": {
+    "projectedBytes": 489922560,
+    "stressedBytes": 734883840,
+    "unstressedReserveBytes": 510077440,
+    "stressedReserveBytes": 265116160,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "formula": "projected = inventory + primary growth + TEST growth; stressed = ceil(projected * 1.5); limit = 1000000000; no new restore",
+  "sqlIsNotBillableStorage": true,
+  "console": {
+    "freshReading": false,
+    "historicalPlanNotCurrent": {
+      "name": "Free",
+      "monthlyUsd": 0,
+      "storage": "1 decimal GB",
+      "computeHours": 100,
+      "branches": 10,
+      "autoscaling": "0.25-2 CU"
+    },
+    "requiredValues": [
+      "current plan",
+      "current storage limit",
+      "current displayed storage usage",
+      "whether storage is project-wide or branch-specific",
+      "current compute consumption",
+      "current compute limit",
+      "current branch count",
+      "TEST branch expiration",
+      "restore branch expiration"
+    ]
+  },
+  "existingBackup": {
+    "bucket": "football-hub-backups",
+    "objectKey": "postgres/2026-12-03/phase64d2b-international-history.dump",
+    "sha256": "ca3649a7978f445f2f488e1850f1073b29bb2ecca1782a95f34815f3e54903dc",
+    "bytes": 8156464,
+    "database": "football_hub_phase64d2b_international_restore",
+    "sqlBytes": 51265536,
+    "previousReference": "football_hub_phase64d1f_finalized_restore",
+    "evidenceRecoverable": true,
+    "headBytes": 8156464,
+    "private": true,
+    "restoredAgain": false,
+    "previousReferencePresent": true
+  },
+  "gates": {
+    "A": true,
+    "B": true,
+    "F_sql": true,
+    "F_console": false,
+    "F": false
+  },
+  "productionFootballWrites": "stopped_until_fresh_console_evidence"
+}

@@ -1,0 +1,21 @@
+{
+  "phase": "6.4d.2b",
+  "primarySource": "openfootball",
+  "license": "CC0-1.0 on openfootball/worldcup and openfootball/euro",
+  "footballJsonLicenseNotApplied": true,
+  "revisions": {
+    "worldcup": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+    "euro": "88d150a6c8db43925ea327b87e990f653c999b11"
+  },
+  "oneProviderPerEdition": "openfootball",
+  "footballDataNotUsed": "Euro 2024 was not imported from Football-Data.org. The earlier summary checksum was not used as a raw payload checksum.",
+  "statsbombNotUsed": true,
+  "editions": {
+    "worldcup-2014": "verified_complete, 64 fixtures, 64 regulation scores, 8 extra-time, 4 shootouts, 64 exact kickoffs",
+    "worldcup-2018": "verified_complete, 64 fixtures, 64 regulation scores, 5 extra-time, 4 shootouts, 64 exact kickoffs",
+    "worldcup-2022": "verified_complete, 64 fixtures, 64 regulation scores, 5 extra-time, 5 shootouts, 64 date-only kickoffs because the files do not state a timezone",
+    "euro-2016": "verified_partial, 51 fixtures, 46 regulation scores, 5 extra-time totals without a separate regulation score, 3 shootouts",
+    "euro-2020": "verified_complete, edition label 2020, dates in 2021, 51 fixtures, 51 regulation scores, 8 extra-time, 4 shootouts, 51 exact kickoffs",
+    "euro-2024": "verified_partial, 51 fixtures, 47 regulation scores, 2 score-deferred matches, 2 extra-time totals without a separate regulation score"
+  }
+}

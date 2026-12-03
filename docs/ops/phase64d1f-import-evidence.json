@@ -1,0 +1,160 @@
+{
+  "phase": "6.4d.1-f",
+  "at": "2026-12-03T04:16:59.470Z",
+  "approvals": {
+    "api": "OWNER_PHASE64D1F_API_OK",
+    "import": "OWNER_PHASE64D1F_IMPORT_OK",
+    "identity": "OWNER_PHASE64D1F_IDENTITY_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "identityScope": "four_clubs_mapping_attachment_only",
+    "canonicalMerge": "not_authorized",
+    "mappingReassignment": "not_authorized",
+    "kickoffRepair": "not_authorized",
+    "resultReconciliation": "not_authorized",
+    "roundBackfill": "not_authorized",
+    "coachCorrection": "not_authorized",
+    "stadiumConflict": "not_authorized",
+    "saudiSeasonMerge": "not_authorized"
+  },
+  "gates": [
+    {
+      "id": "A",
+      "ok": true
+    },
+    {
+      "id": "B",
+      "ok": true
+    },
+    {
+      "id": "C",
+      "ok": true
+    },
+    {
+      "id": "D",
+      "ok": true
+    },
+    {
+      "id": "E",
+      "ok": true
+    },
+    {
+      "id": "F",
+      "ok": true
+    },
+    {
+      "id": "G",
+      "ok": true
+    }
+  ],
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech"
+  },
+  "httpRequests": 0,
+  "alreadyCommitted": true,
+  "attached": [
+    "Celtic FC",
+    "Royal Antwerp FC",
+    "Girona FC",
+    "Club Brugge KV"
+  ],
+  "deferredClubs": [],
+  "mappingsInserted": 0,
+  "examined": 51,
+  "inserted": 51,
+  "unchanged": 51,
+  "updated": 0,
+  "deferred": 0,
+  "rejected": 0,
+  "participation": 0,
+  "participantIds": 30,
+  "unresolved": [],
+  "preservedOriginalMatches": 17331,
+  "counts": {
+    "matches": 17382,
+    "scored": 16656,
+    "clubs": 404,
+    "profiles": 404,
+    "competitions": 15,
+    "active_competitions": 14,
+    "competition_seasons": 70,
+    "participants": 1286,
+    "players": 951,
+    "coaches": 68,
+    "memberships": 951,
+    "appointments": 41,
+    "external_ids": 19336,
+    "provenance": 19532,
+    "countries": 27
+  },
+  "ucl": [
+    {
+      "label": "2023/24",
+      "matches": 125,
+      "extra_time": 3,
+      "penalties": 3
+    },
+    {
+      "label": "2024/25",
+      "matches": 189,
+      "extra_time": 3,
+      "penalties": 2
+    },
+    {
+      "label": "2025/26",
+      "matches": 189,
+      "extra_time": 3,
+      "penalties": 1
+    }
+  ],
+  "integrity": {
+    "duplicate_mappings": 0,
+    "duplicate_fixtures": 0,
+    "orphan_match_teams": 0,
+    "missing_profiles": 0
+  },
+  "storageBytesBefore": 57196544,
+  "storageBytesAtRunStart": 57327616,
+  "storageBytesAfter": 57327616,
+  "storageGrowthBytes": 131072,
+  "sqlRoundTrips": 6,
+  "persistMatchesPerSec": 0,
+  "durationMs": 162065,
+  "stopped": null,
+  "notes": [
+    "The first production transaction inserted 51 matches, 4 Football-Data.org club mappings, and 6 competition-participation rows, then stopped before annotating the original checkpoints. jsonb_build_object received an untyped text parameter.",
+    "The completing run replayed those 51 fixtures as unchanged, annotated the original completed checkpoints, and uploaded the backup. It also appended 4 extra club_identity provenance rows. External mappings remained unique at 19336.",
+    "The committing insert was not separately timed. The completing run recorded 6 SQL round trips on the unchanged replay and a 162065 ms wall time that includes the dump upload."
+  ],
+  "backup": {
+    "newDumpCreated": true,
+    "objectKey": "postgres/2026-12-03/phase64d1f-uefa-finalized.dump",
+    "checksumSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+    "localSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0",
+    "byteSize": 7979007,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "a0de1346fd9a866880121b864349fb60913f860e52fb2ed4de036ca14f258ee0"
+    },
+    "migrationHashesMatch": true,
+    "backupRecoverable": false,
+    "counts": {
+      "matches": 17382,
+      "scored": 16656,
+      "clubs": 404,
+      "profiles": 404,
+      "competitions": 15,
+      "active_competitions": 14,
+      "competition_seasons": 70,
+      "participants": 1286,
+      "players": 951,
+      "coaches": 68,
+      "memberships": 951,
+      "appointments": 41,
+      "external_ids": 19336,
+      "provenance": 19532,
+      "countries": 27
+    }
+  }
+}

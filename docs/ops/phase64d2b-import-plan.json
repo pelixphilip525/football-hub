@@ -1,0 +1,53 @@
+{
+  "phase": "6.4d.2b-plan",
+  "execute": false,
+  "executedBy": "docs/ops/phase64d2b-import-evidence.json",
+  "priority": ["FIFA World Cup", "UEFA European Championship"],
+  "permittedDatasetForFirstBatch": {
+    "provider": "openfootball",
+    "license": "CC0-1.0 on openfootball/worldcup and openfootball/euro",
+    "attribution": "openfootball/worldcup and openfootball/euro",
+    "notInFirstBatch": [
+      "qualification files such as 2026 quali_playoffs.txt",
+      "StatsBomb open data until its license file is verified; the LICENSE URL returned HTTP 404 and the repository SPDX id is NOASSERTION",
+      "Football-Data.org World Cup 2022 returned HTTP 403 and was not repeated",
+      "UEFA Nations League, because no verified fixture file was retrieved",
+      "Copa América until a later batch; 2021 cup.txt is CC0 and was counted, 2016 and 2019 were absent from the repository tree"
+    ]
+  },
+  "confirmedInputs": {
+    "worldCup2014GroupScoreLines": 48,
+    "worldCup2014KnockoutScoreLines": 16,
+    "worldCup2018GroupScoreLines": 48,
+    "worldCup2018KnockoutFile": "present in the tree, not downloaded",
+    "worldCup2022GroupScoreLines": 48,
+    "worldCup2022KnockoutFile": "present in the tree, not downloaded",
+    "worldCup2026File": "present in the tree, not downloaded; do not infer results",
+    "euro2016ScoreLines": 51,
+    "euro2020OpenFootballPath": "2021--europe/euro.txt",
+    "euro2020Downloaded": false,
+    "euro2024OpenFootballScoreLines": 51,
+    "euro2024FootballDataFixtures": 51,
+    "euro2024FootballDataExtraTime": 5,
+    "euro2024FootballDataShootouts": 3,
+    "euro2024FootballDataTeams": 24
+  },
+  "estimatesNotConfirmed": {
+    "newCountries": "0 to 10 if participant associations need country rows; England, Scotland, Wales and Northern Ireland must not become ISO country codes",
+    "newAssociationsAsNationalTeams": "about 32 for one 32-team World Cup, shared across editions rather than duplicated",
+    "newNationalTeamProfiles": "same as new national teams",
+    "newCompetitions": 2,
+    "newCompetitionSeasons": "3 World Cup editions plus 3 European Championship editions if 2020 and the missing knockout files are retrieved first",
+    "newMatches": "2014 group plus knockout score lines are 64. 2018 and 2022 group files are 48 each and their knockout files were not retrieved, so a 64-match edition is only an estimate until those files are counted. Euro 2016 and the Football-Data.org Euro 2024 payload are 51 each.",
+    "primarySqlGrowth": "well under 2 MiB if the batch stays near 300 matches, based on the 51-match Champions League finalization growing 131072 bytes. This is an analogy, not a measurement.",
+    "externalRequests": "0 if the remaining OpenFootball knockout and Euro 2020 files are retrieved in a preparation step before the import approval",
+    "restoreStorage": "one new restore database about the size of primary SQL after the import"
+  },
+  "recommendedBatches": [
+    "Batch 1: World Cup 2014 final tournament from the two CC0 files already cached",
+    "Batch 2: World Cup 2018 and 2022 after their knockout files are retrieved and counted",
+    "Batch 3: Euro 2016 and Euro 2024 from the cached CC0 files, with Football-Data.org 2024 used only as a cross-check",
+    "Batch 4: Euro 2020 only after 2021--europe/euro.txt is retrieved and the edition label remains 2020"
+  ],
+  "productionImport": false
+}

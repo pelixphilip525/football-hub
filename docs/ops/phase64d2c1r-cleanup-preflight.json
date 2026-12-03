@@ -1,0 +1,148 @@
+{
+  "phase": "6.4d.2c.1-r",
+  "at": "2026-12-03T10:30:05.133Z",
+  "execute": true,
+  "approvals": {
+    "cleanup": "OWNER_PHASE64D2C1R_CLEANUP_OK",
+    "restore": "OWNER_PHASE64D2C1R_RESTORE_OK",
+    "productionFootballWrites": "not_authorized",
+    "r2Deletion": "not_authorized",
+    "branchChanges": "not_authorized",
+    "parser": "OWNER_PHASE64D2C1R_PARSER_OK"
+  },
+  "console": {
+    "freshReading": false,
+    "requiredValues": [
+      "current Neon plan",
+      "current compute usage",
+      "current compute limit",
+      "displayed storage and whether it is branch-specific or project-wide",
+      "branch count",
+      "TEST branch expiration",
+      "restore branch expiration"
+    ],
+    "historicalPlan": {
+      "name": "Free",
+      "monthlyUsd": 0,
+      "storage": "1 decimal GB",
+      "computeHours": 100,
+      "branches": 10,
+      "autoscaling": "0.25-2 CU"
+    },
+    "historicalComputeHoursNotCurrent": 3.65
+  },
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech",
+    "maintenanceDatabase": "neondb",
+    "testDirect": "neondb",
+    "testPooled": "neondb"
+  },
+  "baseline": {
+    "footballOk": true,
+    "matches": 17727,
+    "primarySqlBytes": 58490880,
+    "uuidDigests": {
+      "matches": "ee195a6affdf0453b0d5e0fcaba4d225c1ff87611e03d44b80653e32b6695522",
+      "clubs": "802790ca001404e77bc9f71025a29eb88dd7d48569ac247e30fa0043a1c5dc3f",
+      "national_teams": "0a21539e6cd445596c9f516795f6390f7547ae868197a896595ff48baa5c4659",
+      "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+      "coaches": "2b0dfb0a63b6ad60c41d336e4d0ded932c380b665499bc0407cc0ab364ac2e2a"
+    }
+  },
+  "inventoryBytes": 610607104,
+  "allowlist": [
+    "football_hub_phase64a_historical_restore",
+    "football_hub_phase64c_restore",
+    "football_hub_phase64c_history_restore",
+    "football_hub_phase64d1_uefa_restore"
+  ],
+  "protected": [
+    "neondb",
+    "postgres",
+    "template0",
+    "template1",
+    "football_hub_phase64d1f_finalized_restore",
+    "football_hub_phase64b_secondary_restore"
+  ],
+  "verifications": [
+    {
+      "name": "football_hub_phase64a_historical_restore",
+      "objectKey": "postgres/2026-12-02/phase64a-historical.dump",
+      "evidenceFile": "docs/ops/phase64a-backup-evidence.json",
+      "evidenceChecksum": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+      "evidenceObjectKey": "postgres/2026-12-02/phase64a-historical.dump",
+      "downloadedSha256": "e5e98d70a0827cc3a32bb91acd6d9e92266cb035e301a432df1619cddfc74641",
+      "downloadedBytes": 4554442,
+      "checksumMatchesEvidence": true,
+      "exists": true,
+      "sqlBytes": 33882112,
+      "connections": 0,
+      "endpointOk": true,
+      "latestRecoveryReference": false,
+      "protected": false,
+      "applicationDependency": "Historical restore scripts name this database. The running app does not connect to it."
+    },
+    {
+      "name": "football_hub_phase64c_restore",
+      "objectKey": "postgres/2026-12-02/phase64b-secondary-history.dump",
+      "evidenceFile": "docs/ops/phase64b-backup-evidence.json",
+      "evidenceChecksum": "38144d7a082be6c67361282b219b45c23a52f217e042ccbd97e6058871c5b845",
+      "evidenceObjectKey": "postgres/2026-12-02/phase64b-secondary-history.dump",
+      "downloadedSha256": "38144d7a082be6c67361282b219b45c23a52f217e042ccbd97e6058871c5b845",
+      "downloadedBytes": 6810668,
+      "checksumMatchesEvidence": true,
+      "exists": true,
+      "sqlBytes": 44900352,
+      "connections": 0,
+      "endpointOk": true,
+      "latestRecoveryReference": false,
+      "protected": false,
+      "applicationDependency": "Historical restore scripts name this database. The running app does not connect to it."
+    },
+    {
+      "name": "football_hub_phase64c_history_restore",
+      "objectKey": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+      "evidenceFile": "docs/ops/phase64c-backup-evidence.json",
+      "evidenceChecksum": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a",
+      "evidenceObjectKey": "postgres/2026-12-03/phase64c-brazil-saudi-history.dump",
+      "downloadedSha256": "0d66f0ba85318aa21b0c3dfb391fa078551a90cf01bd6479ba8f89f37812622a",
+      "downloadedBytes": 7762079,
+      "checksumMatchesEvidence": true,
+      "exists": true,
+      "sqlBytes": 49471488,
+      "connections": 0,
+      "endpointOk": true,
+      "latestRecoveryReference": false,
+      "protected": false,
+      "applicationDependency": "Historical restore scripts name this database. The running app does not connect to it."
+    },
+    {
+      "name": "football_hub_phase64d1_uefa_restore",
+      "objectKey": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+      "evidenceFile": "docs/ops/phase64d1-backup-evidence.json",
+      "evidenceChecksum": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+      "evidenceObjectKey": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+      "downloadedSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+      "downloadedBytes": 7955957,
+      "checksumMatchesEvidence": true,
+      "exists": true,
+      "sqlBytes": 50249728,
+      "connections": 0,
+      "endpointOk": true,
+      "latestRecoveryReference": false,
+      "protected": false,
+      "applicationDependency": "Historical restore scripts name this database. The running app does not connect to it."
+    }
+  ],
+  "deletionPlan": [
+    "football_hub_phase64a_historical_restore",
+    "football_hub_phase64c_restore",
+    "football_hub_phase64c_history_restore",
+    "football_hub_phase64d1_uefa_restore"
+  ],
+  "foreignNamesInPlan": [],
+  "blocked": [],
+  "alreadyAbsent": []
+}

@@ -1,0 +1,293 @@
+{
+  "phase": "6.4d.1-r",
+  "at": "2026-12-03T02:48:18.607Z",
+  "productionHistoricalWrites": true,
+  "approvals": {
+    "api": "OWNER_PHASE64D1_API_OK",
+    "import": "OWNER_PHASE64D1_IMPORT_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "kickoffRepair": "not_authorized",
+    "resultReconciliation": "not_authorized",
+    "roundBackfill": "not_authorized",
+    "coachCorrection": "not_authorized",
+    "stadiumConflict": "not_authorized",
+    "saudiSeasonMerge": "not_authorized"
+  },
+  "gates": [
+    {
+      "id": "A",
+      "name": "TEST isolation",
+      "ok": true,
+      "blocker": "TEST connectivity was not verified"
+    },
+    {
+      "id": "B",
+      "name": "6.4C backup",
+      "ok": true,
+      "blocker": "restore evidence missing"
+    },
+    {
+      "id": "C",
+      "name": "Continental persistence",
+      "ok": true,
+      "blocker": null
+    },
+    {
+      "id": "D",
+      "name": "Benchmark",
+      "ok": true,
+      "blocker": "benchmark missing"
+    },
+    {
+      "id": "E",
+      "name": "Cached datasets",
+      "ok": true,
+      "blocker": "cached payload checksum or score count failed"
+    },
+    {
+      "id": "F",
+      "name": "Capacity",
+      "ok": true,
+      "blocker": "capacity gate not passed"
+    },
+    {
+      "id": "G",
+      "name": "Full suite",
+      "ok": true,
+      "blocker": "resume pre-import suite evidence missing"
+    }
+  ],
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech"
+  },
+  "checksums": [
+    {
+      "year": 2023,
+      "sha256": "3584b91d4624d6b79cb90d6d717de6357073a1bdeab8023dd1cbb31490cc29e9",
+      "ok": true
+    },
+    {
+      "year": 2024,
+      "sha256": "1544614455fc30a1b07060dd3221981f3a8654defdb5697fd69730795890bd2e",
+      "ok": true
+    },
+    {
+      "year": 2025,
+      "sha256": "e0492ec52276ca36aaa10f0348638c3f7b0717de6a731cd3bf43b4879cd98a0d",
+      "ok": true
+    }
+  ],
+  "requestAccounting": {
+    "discovery": 0,
+    "retrieval": 7,
+    "failed": 2,
+    "retries": 0,
+    "testRequests": 0,
+    "quotaBlocked": 0
+  },
+  "resumeHttp": 0,
+  "totals": {
+    "examined": 503,
+    "inserted": 452,
+    "unchanged": 0,
+    "updated": 0,
+    "deferred": 51,
+    "rejected": 0,
+    "scores": 452,
+    "newSeasons": 0,
+    "newClubs": 17,
+    "newProfiles": 17,
+    "newParticipation": 98,
+    "newCompetitions": 1,
+    "sqlRoundTrips": 50,
+    "persistElapsedMs": 22609.7074,
+    "normalized": 503,
+    "extraTime": 9,
+    "penalties": 6
+  },
+  "perSeason": [
+    {
+      "competition": "UEFA Champions League",
+      "season": "2023/24",
+      "sha256": "3584b91d4624d6b79cb90d6d717de6357073a1bdeab8023dd1cbb31490cc29e9",
+      "examined": 125,
+      "inserted": 113,
+      "unchanged": 0,
+      "deferred": 12,
+      "unresolved": [
+        "Celtic FC:existing_name_without_provider_id",
+        "Royal Antwerp FC:existing_name_without_provider_id"
+      ],
+      "extraTime": 3,
+      "penalties": 3,
+      "rounds": [
+        "GROUP_STAGE",
+        "LAST_16",
+        "QUARTER_FINALS",
+        "SEMI_FINALS",
+        "FINAL"
+      ],
+      "elapsedMs": 8247.818700000003,
+      "sqlRoundTrips": 18,
+      "createdClubs": 6
+    },
+    {
+      "competition": "UEFA Champions League",
+      "season": "2024/25",
+      "sha256": "1544614455fc30a1b07060dd3221981f3a8654defdb5697fd69730795890bd2e",
+      "examined": 189,
+      "inserted": 160,
+      "unchanged": 0,
+      "deferred": 29,
+      "unresolved": [
+        "Girona FC:existing_name_without_provider_id",
+        "Club Brugge KV:existing_name_without_provider_id",
+        "Celtic FC:existing_name_without_provider_id"
+      ],
+      "extraTime": 3,
+      "penalties": 2,
+      "rounds": [
+        "LEAGUE_STAGE",
+        "PLAYOFFS",
+        "LAST_16",
+        "QUARTER_FINALS",
+        "SEMI_FINALS",
+        "FINAL"
+      ],
+      "elapsedMs": 8390.340899999996,
+      "sqlRoundTrips": 16,
+      "createdClubs": 4
+    },
+    {
+      "competition": "UEFA Champions League",
+      "season": "2025/26",
+      "sha256": "e0492ec52276ca36aaa10f0348638c3f7b0717de6a731cd3bf43b4879cd98a0d",
+      "examined": 189,
+      "inserted": 179,
+      "unchanged": 0,
+      "deferred": 10,
+      "unresolved": [
+        "Club Brugge KV:existing_name_without_provider_id"
+      ],
+      "extraTime": 3,
+      "penalties": 1,
+      "rounds": [
+        "LEAGUE_STAGE",
+        "PLAYOFFS",
+        "LAST_16",
+        "QUARTER_FINALS",
+        "SEMI_FINALS",
+        "FINAL"
+      ],
+      "elapsedMs": 5971.5478,
+      "sqlRoundTrips": 16,
+      "createdClubs": 7
+    }
+  ],
+  "stopped": false,
+  "stopReason": null,
+  "preservedOriginalMatches": 16879,
+  "counts": {
+    "competitions": 15,
+    "active_competitions": 14,
+    "seasons": 11,
+    "competition_seasons": 70,
+    "clubs": 404,
+    "profiles": 404,
+    "missing_profiles": 0,
+    "participants": 1280,
+    "matches": 17331,
+    "scored": 16605,
+    "fixtures_without_ft": 726,
+    "players": 951,
+    "coaches": 68,
+    "memberships": 951,
+    "appointments": 41,
+    "external_ids": 19281,
+    "provenance": 19473,
+    "countries": 27
+  },
+  "integrity": {
+    "duplicate_mappings": 0,
+    "duplicate_fixtures": 0,
+    "orphan_match_teams": 0,
+    "ucl_country_null": true,
+    "ucl_type": "continental_club",
+    "ucl_gender": "male",
+    "open_conflicts": 1,
+    "resolved_conflicts": 1
+  },
+  "storageBytesBefore": 56246272,
+  "storageBytesAfter": 57196544,
+  "storageGrowthBytes": 950272,
+  "storageTrail": [
+    {
+      "label": "before",
+      "bytes": 56246272
+    },
+    {
+      "label": "2023/24:batch",
+      "bytes": 56328192
+    },
+    {
+      "label": "2023/24:rest",
+      "bytes": 56475648
+    },
+    {
+      "label": "2024/25:season",
+      "bytes": 56754176
+    },
+    {
+      "label": "2025/26:season",
+      "bytes": 57196544
+    },
+    {
+      "label": "after",
+      "bytes": 57196544
+    }
+  ],
+  "durationMs": 225093,
+  "persistMatchesPerSec": 19.99141306888386,
+  "attribution": "Football-Data.org. Attribution required. Raw payloads are not published as an open dataset.",
+  "openFootballExcluded": "2024-25/uefa.cl.json was not imported.",
+  "backup": {
+    "newDumpCreated": true,
+    "uploaded": true,
+    "objectKey": "postgres/2026-12-03/phase64d1-uefa-history.dump",
+    "checksumSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+    "localSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b",
+    "byteSize": 7955957,
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "b5dfaacfee2c2be752f63ed8bae075cbab5350befdc69effee8595f51e6d917b"
+    },
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "migrationHashesMatch": true,
+    "backupRecoverable": false,
+    "counts": {
+      "competitions": 15,
+      "active_competitions": 14,
+      "seasons": 11,
+      "competition_seasons": 70,
+      "clubs": 404,
+      "profiles": 404,
+      "missing_profiles": 0,
+      "participants": 1280,
+      "matches": 17331,
+      "scored": 16605,
+      "fixtures_without_ft": 726,
+      "players": 951,
+      "coaches": 68,
+      "memberships": 951,
+      "appointments": 41,
+      "external_ids": 19281,
+      "provenance": 19473,
+      "countries": 27
+    }
+  }
+}

@@ -24,6 +24,8 @@ export type BulkMatchInput = {
   awayScoreEt?: number | null;
   homeScorePen?: number | null;
   awayScorePen?: number | null;
+  /** True only when the source explicitly marks a neutral venue. */
+  isNeutralVenue?: boolean | null;
   providerCode?: string | null;
   externalId?: string | null;
 };
@@ -329,7 +331,7 @@ export async function bulkPersistMatches(input: {
         const insertedRows = await tx<{ id: string; content_hash: string }[]>`
           insert into matches.matches (
             competition_season_id, home_team_id, away_team_id, status, kickoff_at,
-            kickoff_precision, round_name, matchday, content_hash
+            kickoff_precision, round_name, matchday, content_hash, is_neutral_venue
           )
           select
             x.competition_season_id::uuid,
@@ -340,7 +342,8 @@ export async function bulkPersistMatches(input: {
             x.kickoff_precision,
             nullif(x.round_name, ''),
             nullif(x.matchday, 0)::smallint,
-            x.content_hash
+            x.content_hash,
+            x.is_neutral_venue
           from unnest(
             ${season}::text[],
             ${home}::text[],
@@ -350,10 +353,11 @@ export async function bulkPersistMatches(input: {
             ${precision}::text[],
             ${rounds}::text[],
             ${matchdays}::int[],
-            ${chashes}::text[]
+            ${chashes}::text[],
+            ${chunk.map((c) => c.row.isNeutralVenue === true)}::boolean[]
           ) as x(
             competition_season_id, home_team_id, away_team_id, status, kickoff_at,
-            kickoff_precision, round_name, matchday, content_hash
+            kickoff_precision, round_name, matchday, content_hash, is_neutral_venue
           )
           returning id::text, content_hash
         `;
@@ -392,15 +396,40 @@ export async function bulkPersistMatches(input: {
 
         const hft = chunk.map((c) => c.row.homeScoreFt ?? -1);
         const aft = chunk.map((c) => c.row.awayScoreFt ?? -1);
+        const het = chunk.map((c) => c.row.homeScoreEt ?? -1);
+        const aet = chunk.map((c) => c.row.awayScoreEt ?? -1);
+        const hpen = chunk.map((c) => c.row.homeScorePen ?? -1);
+        const apen = chunk.map((c) => c.row.awayScorePen ?? -1);
         sqlRoundTrips += 1;
         await tx`
-          insert into matches.match_scores (match_id, home_score_ft, away_score_ft)
-          select x.match_id::uuid, nullif(x.hft, -1)::smallint, nullif(x.aft, -1)::smallint
-          from unnest(${matchIdChunk}::text[], ${hft}::int[], ${aft}::int[])
-            as x(match_id, hft, aft)
+          insert into matches.match_scores (
+            match_id, home_score_ft, away_score_ft,
+            home_score_et, away_score_et, home_score_pen, away_score_pen
+          )
+          select
+            x.match_id::uuid,
+            nullif(x.hft, -1)::smallint,
+            nullif(x.aft, -1)::smallint,
+            nullif(x.het, -1)::smallint,
+            nullif(x.aet, -1)::smallint,
+            nullif(x.hpen, -1)::smallint,
+            nullif(x.apen, -1)::smallint
+          from unnest(
+            ${matchIdChunk}::text[],
+            ${hft}::int[],
+            ${aft}::int[],
+            ${het}::int[],
+            ${aet}::int[],
+            ${hpen}::int[],
+            ${apen}::int[]
+          ) as x(match_id, hft, aft, het, aet, hpen, apen)
           on conflict (match_id) do update set
-            home_score_ft = excluded.home_score_ft,
-            away_score_ft = excluded.away_score_ft,
+            home_score_ft = coalesce(excluded.home_score_ft, match_scores.home_score_ft),
+            away_score_ft = coalesce(excluded.away_score_ft, match_scores.away_score_ft),
+            home_score_et = coalesce(excluded.home_score_et, match_scores.home_score_et),
+            away_score_et = coalesce(excluded.away_score_et, match_scores.away_score_et),
+            home_score_pen = coalesce(excluded.home_score_pen, match_scores.home_score_pen),
+            away_score_pen = coalesce(excluded.away_score_pen, match_scores.away_score_pen),
             updated_at = now()
         `;
         scoresUpserted += matchIdChunk.length;

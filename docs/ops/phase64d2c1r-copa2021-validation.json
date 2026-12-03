@@ -1,0 +1,94 @@
+{
+  "phase": "6.4d.2c.1-r",
+  "productionPersisted": false,
+  "source": ".tmp/phase64d2a/copa-america-2021--brazil_copa.txt",
+  "sha256": "bb76760d901ae009ff0f77b30324dc8f9d00bcf5f47fec5c4bfc5f7752b3c6a4",
+  "licenseEvidence": "Phase 6.4D.2A recorded the openfootball/copa-america GitHub repository SPDX id CC0-1.0. That is not the football.json license and is not a LICENSE file read at a pinned revision.",
+  "summary": {
+    "matches": 28,
+    "participants": 10,
+    "participantNames": [
+      "Argentina",
+      "Bolivia",
+      "Brazil",
+      "Chile",
+      "Colombia",
+      "Ecuador",
+      "Paraguay",
+      "Peru",
+      "Uruguay",
+      "Venezuela"
+    ],
+    "groupMatches": 20,
+    "knockoutMatches": 8,
+    "thirdPlace": 1,
+    "final": 1,
+    "regulationScores": 28,
+    "extraTimeScores": 0,
+    "directShootouts": 3,
+    "shootoutScores": 3,
+    "ambiguousOrDeferred": 0,
+    "exactKickoffs": 28,
+    "dateKickoffs": 0,
+    "unknownKickoffs": 0,
+    "duplicateKeys": []
+  },
+  "identity": [
+    {
+      "name": "Argentina",
+      "fifaCode": "ARG",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Bolivia",
+      "fifaCode": "BOL",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Brazil",
+      "fifaCode": "BRA",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Chile",
+      "fifaCode": "CHI",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Colombia",
+      "fifaCode": "COL",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Ecuador",
+      "fifaCode": "ECU",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Paraguay",
+      "fifaCode": "PAR",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Peru",
+      "fifaCode": "PER",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Uruguay",
+      "fifaCode": "URU",
+      "storedThisPhase": false
+    },
+    {
+      "name": "Venezuela",
+      "fifaCode": "VEN",
+      "storedThisPhase": false
+    }
+  ],
+  "squadListOnlyCandidate": {
+    "name": "Jamaica",
+    "fifaCode": "JAM",
+    "fixtureParticipantIn2021File": false,
+    "associationMap": false
+  }
+}
