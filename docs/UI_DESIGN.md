@@ -48,6 +48,6 @@ Implemented in `src/app/globals.css` and `src/config/design-tokens.ts`.
 - Cards for interactive containers; avoid dashboard clutter in heroes
 - Label mock data clearly until integration
 
-## Dashboard (future)
+## Dashboard
 
-Compose from reusable sections; data only via server services / caches — never direct provider calls from the client.
+The homepage is composed from server-loaded sections. Data comes from the primary database through server services. The client does not call football providers.

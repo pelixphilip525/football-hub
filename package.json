@@ -134,6 +134,7 @@
     "media:coverage": "npx tsx scripts/media.ts coverage",
     "media:assets": "npx tsx scripts/media.ts assets",
     "media:identify": "npx tsx scripts/media-identity.ts",
+    "football:sync": "npx tsx scripts/football-sync.ts",
     "phase6:verify": "npx vitest run tests/media-collect.test.ts tests/phase6-media.test.ts",
     "db:phase65b1-preflight": "npx tsx scripts/phase65b1-preflight.ts",
     "db:phase65b1-rehearsal": "npx tsx scripts/phase65b1-rehearsal.ts",

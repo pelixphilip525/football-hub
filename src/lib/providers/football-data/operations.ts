@@ -30,7 +30,7 @@ export function createFootballDataClient(engine: ApiEngine) {
       get(op("competition_teams", "teams", `/competitions/${code}/teams`)),
     competitionMatches: (
       code: string,
-      query?: { season?: number; status?: string; matchday?: number },
+      query?: { season?: number; status?: string; matchday?: number; dateFrom?: string; dateTo?: string },
     ) =>
       get(
         op("competition_matches", "historical_fixtures", `/competitions/${code}/matches`, query),

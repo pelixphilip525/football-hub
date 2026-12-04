@@ -183,6 +183,12 @@ async function matchQuery(where: ReturnType<typeof eq> | ReturnType<typeof and>,
   );
 }
 
+function credit(value: string | null) {
+  if (!value) return null;
+  const author = value.split(". License")[0]?.trim();
+  return author || null;
+}
+
 function uniqueById<T extends { id: string }>(rows: T[], limit: number) {
   const seen = new Set<string>();
   return rows.filter((row) => (seen.has(row.id) ? false : (seen.add(row.id), true))).slice(0, limit);
@@ -210,7 +216,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     matchQuery(eq(matches.status, "live"), "asc", 6),
     matchQuery(and(eq(matches.status, "scheduled"), gte(matches.kickoffAt, now)), "asc", 6),
     matchQuery(eq(matches.status, "finished"), "desc", 8),
-    db.select({ id: competitions.id, name: competitions.name, type: competitions.competitionType })
+    db.select({ id: competitions.id, name: competitions.name })
       .from(competitions)
       .where(and(eq(competitions.isArchived, false), eq(competitions.isFeatured, true)))
       .orderBy(asc(competitions.name))
@@ -268,7 +274,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       .innerJoin(competitions, eq(competitions.id, competitionSeasons.competitionId))
       .where(and(eq(matches.status, "finished"), eq(competitions.competitionType, "league")))
       .groupBy(competitionSeasons.id, competitions.name, competitionSeasons.name)
-      .orderBy(desc(sql`max(${matches.kickoffAt})`))
+      .orderBy(sql`max(${matches.kickoffAt}) desc, count(*) desc`)
       .limit(1),
     db.select({ name: competitions.name, total: sql<number>`count(*)::int` })
       .from(matches)
@@ -366,8 +372,6 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
   const totals = span[0];
   const earliest = totals?.earliest ? new Date(totals.earliest).toISOString().slice(0, 10) : null;
   const latest = totals?.latest ? new Date(totals.latest).toISOString().slice(0, 10) : null;
-  const typeLabel: Record<string, string> = { league: "League", international: "International", continental_club: "Continental" };
-
   return {
     archive: {
       matches: Number(totals?.matches ?? 0),
@@ -393,7 +397,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     competitions: competitionRows.map((row) => ({
       id: row.id,
       name: row.name,
-      detail: typeLabel[row.type] ?? row.type,
+      detail: null,
       asset: null,
       kind: "competition" as const,
     })),
@@ -404,14 +408,14 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     players: uniqueById(playerRows, 8).map((row) => ({
       id: row.id,
       name: row.name,
-      detail: row.attribution,
+      detail: credit(row.attribution),
       asset: assetOf(row, "player_photo"),
       kind: "player" as const,
     })),
     nationalTeams: uniqueById(nationalRows, 8).map((row) => ({
       id: row.id,
       name: row.name,
-      detail: row.attribution,
+      detail: credit(row.attribution),
       asset: assetOf(row, "national_emblem"),
       kind: "national_team" as const,
     })),
@@ -429,7 +433,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
   };
 }
 
-const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard"], { revalidate: 300 });
+const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-3"], { revalidate: 300 });
 
 export async function loadHomepage(now: Date, requestedDay?: string | null) {
   const minute = new Date(Math.floor(now.getTime() / 60_000) * 60_000).toISOString();

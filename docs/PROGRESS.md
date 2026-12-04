@@ -4,7 +4,7 @@ Last updated: 2026-12-04
 
 ## Current phase
 
-**Phase 8 — Homepage dashboard** — the home page reads stored matches, competitions, clubs, players, and one derived table. Live status is shown only when the stored status is live. News, transfers, top scorers, and legends are not collected. Quality: unit tests passed, including homepage presentation; lint, production build, migration check, and primary migration verify passed. Nine integration files failed on `select 1 as ready` with `ETIMEDOUT` to the TEST database. Phase 9 has not started.
+**Phase 8 — Homepage** — the public homepage reads the primary Neon database. It shows the stored archive, match days, a derived league table, competitions, clubs, national teams, players, and stadiums. Verified portraits and emblems are served from this app. Missing crests, logos, and stadium photographs use placeholders. Live, today, and future sections stay hidden because those records are not stored. News and transfers are omitted because no verified rows exist. No current-season synchronization command exists. Quality suite: 331 tests passed, lint passed, production build passed, migration check reported no change, and primary migration verify passed. Phase 9 has not started.
 
 **Phase 7 — Frontend foundation** — application shell, dark and light tokens, navigation, media placeholder, and authentication page styling are in place.
 

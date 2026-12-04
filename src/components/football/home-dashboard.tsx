@@ -77,8 +77,7 @@ export function HomeDashboard({
             <p className="text-xs font-medium tracking-[0.18em] text-primary uppercase">Football Hub</p>
             <h1 className="mt-2 max-w-xl font-display text-4xl leading-none tracking-tight sm:text-6xl">The football record</h1>
             <p className="mt-4 max-w-xl text-sm text-muted sm:text-base">
-              {number(data.archive.finished)} finished matches, {span}. Dates use UTC.
-              {data.archive.live === 0 ? " No live match is stored." : ""}
+              {`${number(data.archive.finished)} finished matches, ${span}. Dates use UTC.${data.archive.live === 0 ? " No live match is stored." : ""}`}
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[

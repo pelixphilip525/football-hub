@@ -34,10 +34,10 @@ export function EntityImage({
           height={size}
           loading="lazy"
           onError={() => setFailed(true)}
+          title={verified ? media.attribution ?? name : undefined}
           className={fit === "contain" ? "h-full w-full object-contain p-1" : "h-full w-full object-cover"}
         />
       ) : null}
-      {verified && media.attribution ? <span className="sr-only">{media.attribution}</span> : null}
     </span>
   );
 }
