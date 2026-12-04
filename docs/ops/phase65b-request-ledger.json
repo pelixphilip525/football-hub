@@ -1,0 +1,24 @@
+{
+  "phase": "6.5b",
+  "separateFromPhase65a": true,
+  "remainingRequests": 198,
+  "requests": 2,
+  "failed": 0,
+  "retries": 0,
+  "uploads": 0,
+  "uploadBytes": 0,
+  "entries": [
+    {
+      "at": "2026-12-04T00:51:29.336Z",
+      "source": "wikidata-player-property-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:51:30.879Z",
+      "source": "wikidata-player-class-labels",
+      "ok": true,
+      "note": "ok"
+    }
+  ]
+}

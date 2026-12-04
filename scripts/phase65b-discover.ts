@@ -166,20 +166,28 @@ async function main() {
       }];
     });
 
-    const propertyCall = await countedPlayerRequest(ledger, "wikidata-player-property-labels", () => sparql(`
-      SELECT ?property ?propertyLabel ?propertyDescription WHERE {
-        VALUES ?property { ${Object.keys(EXPECTED_PROPERTIES).map((id) => `wd:${id}`).join(" ")} }
-        SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-      }
-    `));
-    ledger = propertyCall.ledger;
-    const propertyRows = propertyCall.value?.results?.bindings ?? [];
-    const verifiedProperties = propertyRows.flatMap((row) => {
-      const id = row.property?.value?.match(/P\d+$/)?.[0] ?? null;
-      const label = row.propertyLabel?.value ?? "";
-      if (!id || EXPECTED_PROPERTIES[id] !== label) return [];
-      return [{ id, label, description: row.propertyDescription?.value ?? null, verified: true }];
-    });
+    const retainedProperties = JSON.parse(await (await import("node:fs/promises")).readFile(join(OPS, "phase65b-wikidata-property-evidence.json"), "utf8").catch(() => "null")) as {
+      verified?: Array<{ id: string; label: string; description?: string | null }>;
+    } | null;
+    const retainedVerified = (retainedProperties?.verified ?? []).filter((item) => EXPECTED_PROPERTIES[item.id] === item.label);
+    let propertyRows: Binding[] = [];
+    let verifiedProperties = retainedVerified.map((item) => ({ ...item, verified: true }));
+    if (verifiedProperties.length !== Object.keys(EXPECTED_PROPERTIES).length) {
+      const propertyCall = await countedPlayerRequest(ledger, "wikidata-player-property-labels", () => sparql(`
+        SELECT ?property ?propertyLabel ?propertyDescription WHERE {
+          VALUES ?property { ${Object.keys(EXPECTED_PROPERTIES).map((id) => `wd:${id}`).join(" ")} }
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+        }
+      `));
+      ledger = propertyCall.ledger;
+      propertyRows = propertyCall.value?.results?.bindings ?? [];
+      verifiedProperties = propertyRows.flatMap((row) => {
+        const id = row.property?.value?.match(/P\d+$/)?.[0] ?? null;
+        const label = row.propertyLabel?.value ?? "";
+        if (!id || EXPECTED_PROPERTIES[id] !== label) return [];
+        return [{ id, label, description: row.propertyDescription?.value ?? null, verified: true }];
+      });
+    }
     const verifiedIds = new Set(verifiedProperties.map((item) => item.id));
     await writeFile(join(OPS, "phase65b-wikidata-property-evidence.json"), JSON.stringify({
       phase: "6.5b",
@@ -202,12 +210,53 @@ async function main() {
       } GROUP BY ?label
     `));
     ledger = classCall.ledger;
-    const uniqueLabels = new Set((classCall.value?.results?.bindings ?? []).flatMap((row) => row.count?.value === "1" && row.label?.value ? [row.label.value] : []));
+    const classBindings = classCall.value?.results?.bindings ?? [];
+    const uniqueLabels = new Set(classBindings.flatMap((row) => row.count?.value === "1" && row.label?.value ? [row.label.value] : []));
+    const classItems: Array<{ label: string; qid: string; description: string | null }> = [];
+    if (uniqueLabels.size < CLASS_LABELS.length) {
+      const itemCall = await countedPlayerRequest(ledger, "wikidata-player-class-items", () => sparql(`
+        SELECT ?item ?label ?itemDescription WHERE {
+          VALUES ?label { ${CLASS_LABELS.map((label) => `${JSON.stringify(label)}@en`).join(" ")} }
+          ?item rdfs:label ?label .
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+        } LIMIT 30
+      `));
+      ledger = itemCall.ledger;
+      for (const row of itemCall.value?.results?.bindings ?? []) {
+        const qid = qidOf(row.item?.value);
+        if (!qid || !row.label?.value) continue;
+        classItems.push({ label: row.label.value, qid, description: row.itemDescription?.value ?? null });
+      }
+    }
+    const singleClass = (label: string) => {
+      const matches = classItems.filter((item) => item.label === label);
+      return matches.length === 1 ? matches[0]! : null;
+    };
+    const humanClass = uniqueLabels.has("human") ? { label: "human", qid: null } : singleClass("human");
+    const playerClass = uniqueLabels.has("association football player") ? { label: "association football player", qid: null } : singleClass("association football player");
     const policy: PlayerTypePolicy = {
-      humanClasses: uniqueLabels.has("human") ? ["human"] : [],
-      footballOccupations: uniqueLabels.has("association football player") ? ["association football player"] : [],
+      humanClasses: humanClass ? [humanClass.label] : [],
+      footballOccupations: playerClass ? [playerClass.label] : [],
     };
     const identityReady = required.length === 0 && policy.humanClasses.length === 1 && policy.footballOccupations.length === 1;
+    const humanRef = humanClass?.qid ? `wd:${humanClass.qid}` : null;
+    const playerRef = playerClass?.qid ? `wd:${playerClass.qid}` : null;
+    await writeFile(join(OPS, "phase65b-wikidata-property-evidence.json"), JSON.stringify({
+      phase: "6.5b",
+      at: new Date().toISOString(),
+      excluded: ["P3205"],
+      footballDataPropertySearchRepeated: false,
+      expected: EXPECTED_PROPERTIES,
+      returned: propertyRows.map((row) => ({ id: row.property?.value?.match(/P\d+$/)?.[0] ?? null, label: row.propertyLabel?.value ?? null })),
+      verified: verifiedProperties,
+      classCounts: classBindings.map((row) => ({ label: row.label?.value ?? null, count: row.count?.value ?? null })),
+      classItems,
+      humanClass,
+      playerClass,
+      unverifiedAreUnused: true,
+      providerIdentifierProperties: [],
+      note: "No football-data.org or API-Football player property was queried. An unverified identifier property cannot authorize an exact mapping.",
+    }, null, 2));
 
     const byQid = new Map<string, PlayerCandidate>();
     const truncatedDays = new Set<string>();
@@ -225,10 +274,8 @@ async function main() {
             ?dobValue wikibase:timePrecision ?precision .
             FILTER(?precision = 11)
             FILTER(STRSTARTS(STR(?dob), ?day))
-            ?item wdt:P31 ?class .
-            ?class rdfs:label "human"@en .
-            ?item wdt:P106 ?occupation .
-            ?occupation rdfs:label "association football player"@en .
+            ${humanRef ? `?item wdt:P31 ${humanRef} .` : `?item wdt:P31 ?class . ?class rdfs:label "human"@en .`}
+            ${playerRef ? `?item wdt:P106 ${playerRef} .` : `?item wdt:P106 ?occupation . ?occupation rdfs:label "association football player"@en .`}
             OPTIONAL { ?item wdt:P27 ?country . ?country wdt:P297 ?countryCode }
             OPTIONAL { ?item wdt:P19 ?birth . ?birth rdfs:label ?birthLabel . FILTER(LANG(?birthLabel) = "en") }
             OPTIONAL { ?item wdt:P18 ?image }

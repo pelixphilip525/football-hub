@@ -1,0 +1,127 @@
+{
+  "phase": "6.5b",
+  "at": "2026-12-04T00:51:30.448Z",
+  "excluded": [
+    "P3205"
+  ],
+  "footballDataPropertySearchRepeated": false,
+  "expected": {
+    "P31": "instance of",
+    "P106": "occupation",
+    "P641": "sport",
+    "P569": "date of birth",
+    "P27": "country of citizenship",
+    "P19": "place of birth",
+    "P54": "member of sports team",
+    "P18": "image",
+    "P1448": "official name",
+    "P297": "ISO 3166-1 alpha-2 code"
+  },
+  "returned": [
+    {
+      "id": "P31",
+      "label": "instance of"
+    },
+    {
+      "id": "P106",
+      "label": "occupation"
+    },
+    {
+      "id": "P641",
+      "label": "sport"
+    },
+    {
+      "id": "P569",
+      "label": "date of birth"
+    },
+    {
+      "id": "P27",
+      "label": "country of citizenship"
+    },
+    {
+      "id": "P19",
+      "label": "place of birth"
+    },
+    {
+      "id": "P54",
+      "label": "member of sports team"
+    },
+    {
+      "id": "P18",
+      "label": "image"
+    },
+    {
+      "id": "P1448",
+      "label": "official name"
+    },
+    {
+      "id": "P297",
+      "label": "ISO 3166-1 alpha-2 code"
+    }
+  ],
+  "verified": [
+    {
+      "id": "P31",
+      "label": "instance of",
+      "description": "type to which this subject corresponds/belongs. Different from P279 (subclass of); for example: K2 is an instance of mountain; volcano is a subclass of mountain",
+      "verified": true
+    },
+    {
+      "id": "P106",
+      "label": "occupation",
+      "description": "occupation of a person. See also \"field of work\" (Property:P101), \"position held\" (Property:P39). Not for groups of people. There, use \"field of work\" (Property:P101), \"industry\" (Property:P452), \"members have occupation\" (Property:P3989).",
+      "verified": true
+    },
+    {
+      "id": "P641",
+      "label": "sport",
+      "description": "sport that the subject participates or participated in or is associated with",
+      "verified": true
+    },
+    {
+      "id": "P569",
+      "label": "date of birth",
+      "description": "date on which the subject was born",
+      "verified": true
+    },
+    {
+      "id": "P27",
+      "label": "country of citizenship",
+      "description": "the object is a country that recognizes the subject as its citizen",
+      "verified": true
+    },
+    {
+      "id": "P19",
+      "label": "place of birth",
+      "description": "most specific known birth location of a person, animal or fictional character",
+      "verified": true
+    },
+    {
+      "id": "P54",
+      "label": "member of sports team",
+      "description": "sports teams or clubs that the subject represents or represented",
+      "verified": true
+    },
+    {
+      "id": "P18",
+      "label": "image",
+      "description": "image of relevant illustration of the subject; if available, also use more specific properties (sample: coat of arms image, locator map, flag image, signature image, logo image, collage image)",
+      "verified": true
+    },
+    {
+      "id": "P1448",
+      "label": "official name",
+      "description": "official name of the subject in its official language(s)",
+      "verified": true
+    },
+    {
+      "id": "P297",
+      "label": "ISO 3166-1 alpha-2 code",
+      "description": "identifier for a country in two-letter format per ISO 3166-1",
+      "verified": true
+    }
+  ],
+  "unverifiedAreUnused": true,
+  "providerIdentifierProperties": [],
+  "note": "No football-data.org or API-Football player property was queried. An unverified identifier property cannot authorize an exact mapping."
+}

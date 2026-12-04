@@ -1,0 +1,237 @@
+{
+  "phase": "6.5b",
+  "policy": {
+    "humanClasses": [],
+    "footballOccupations": [
+      "association football player"
+    ]
+  },
+  "queried": 32,
+  "truncatedDays": [],
+  "candidates": [
+    {
+      "entityId": "8e08c781-3728-40d9-aff0-e03b6a64c264",
+      "name": "A. Christensen",
+      "dateOfBirth": "1996-04-10",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "d017a2a8-1310-47c2-8ed7-815019945238",
+      "name": "A. Davies",
+      "dateOfBirth": "2000-11-02",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "c9cbb4fa-4aec-42e1-b8f7-63118f936057",
+      "name": "A. Hakimi",
+      "dateOfBirth": "1998-11-04",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
+      "name": "A. Mac Allister",
+      "dateOfBirth": "1998-12-24",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "4463b7cf-9e48-4b2f-93f0-3dc3c8646890",
+      "name": "A. Meret",
+      "dateOfBirth": "1997-03-22",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "6a10083f-5bbd-4272-b174-b54e0c44af91",
+      "name": "A. Milik",
+      "dateOfBirth": "1994-02-28",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "633cf890-75e2-4632-b63e-c70b8d9aaf1d",
+      "name": "A. Rüdiger",
+      "dateOfBirth": "1993-03-03",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "b890a0cf-9cf5-4afa-a1d5-cf3c04b7de6f",
+      "name": "A. Saelemaekers",
+      "dateOfBirth": "1999-06-27",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "46dfe3b8-b97c-4f8e-b5ca-3336fb722fab",
+      "name": "A. Tchouaméni",
+      "dateOfBirth": "2000-01-27",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "fde98013-c590-4a41-b0f4-445eb29bc1e4",
+      "name": "Alisson Becker",
+      "dateOfBirth": "1992-10-02",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "7485a5ef-4a68-4be3-849d-87e5f8004211",
+      "name": "B. Cristante",
+      "dateOfBirth": "1995-03-03",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "b70bd00c-b8e1-4c4e-8191-9b30bc501849",
+      "name": "B. Davies",
+      "dateOfBirth": "1993-04-24",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "85ac8967-9779-4b75-9a8b-cd31d84988ee",
+      "name": "B. Pavard",
+      "dateOfBirth": "1996-03-28",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "9d5a3543-f382-4304-9693-3db097697976",
+      "name": "B. Saka",
+      "dateOfBirth": "2001-09-05",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "846f0387-0ca9-4e92-b443-cd6dd9098c5f",
+      "name": "Bento",
+      "dateOfBirth": "1999-06-10",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "1fb20f6c-a336-4937-a225-cf27220e891a",
+      "name": "Bernardo Silva",
+      "dateOfBirth": "1994-08-10",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "c33f2e0a-1a7b-41e0-bc4a-ac27288d2209",
+      "name": "Brahim Díaz",
+      "dateOfBirth": "1999-08-03",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "3e74f126-8734-4648-b542-a1ed38236d27",
+      "name": "Bruno Fernandes",
+      "dateOfBirth": "1994-09-08",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "8f8c7105-aef2-4d09-8388-22bd38c6c384",
+      "name": "C. Gakpo",
+      "dateOfBirth": "1999-05-07",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "e2e34101-21fa-4fc6-81cd-351f27451aeb",
+      "name": "C. Pinsoglio",
+      "dateOfBirth": "1990-03-16",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "7878f4f8-43fc-4de1-bf55-58a1750c01b5",
+      "name": "Carlos Augusto",
+      "dateOfBirth": "1999-01-07",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "f877d8df-c222-4dca-8d14-5d2a32e20d42",
+      "name": "Cristiano Ronaldo",
+      "dateOfBirth": "1985-02-05",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "09bc201b-ca1f-4570-9d8b-679ac3601de9",
+      "name": "D. Rice",
+      "dateOfBirth": "1999-01-14",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "06807d64-e923-4ede-bf02-903bdcb7d3d0",
+      "name": "D. Rugani",
+      "dateOfBirth": "1994-07-29",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "d2ee84a3-0918-45d3-a2db-10f080754fe7",
+      "name": "D. Solanke",
+      "dateOfBirth": "1997-09-14",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "4d7acdf4-b8f3-4e2e-8308-854b68362f81",
+      "name": "D. Szoboszlai",
+      "dateOfBirth": "2000-10-25",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "2023505f-ba8d-4d14-a616-c597b820a474",
+      "name": "D. Upamecano",
+      "dateOfBirth": "1998-10-27",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "a4eea025-caf8-4a8c-9be4-e048a3785de7",
+      "name": "Dani Olmo",
+      "dateOfBirth": "1998-05-07",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "44a11f82-7b6c-41d9-b630-9129f689733b",
+      "name": "Danilo Pereira",
+      "dateOfBirth": "1991-09-09",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "5ea20be8-30b7-43af-9061-4950be67c1b3",
+      "name": "David Neres",
+      "dateOfBirth": "1997-03-03",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "9d745e29-aaab-41dd-9150-aa6dde87b48e",
+      "name": "David Raya",
+      "dateOfBirth": "1995-09-15",
+      "candidateCount": 0,
+      "chosen": null
+    },
+    {
+      "entityId": "369fa8ff-d612-4f14-94bd-44cef9961f38",
+      "name": "Diogo Dalot",
+      "dateOfBirth": "1999-03-18",
+      "candidateCount": 0,
+      "chosen": null
+    }
+  ]
+}
