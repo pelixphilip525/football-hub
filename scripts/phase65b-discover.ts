@@ -170,6 +170,7 @@ async function main() {
       verified?: Array<{ id: string; label: string; description?: string | null }>;
       classCounts?: Array<{ label: string | null; count: string | null }>;
       classItems?: Array<{ label: string; qid: string; description: string | null }>;
+      humanTypeRows?: Array<{ qid: string; classQid: string | null; classLabel: string | null }>;
     } | null;
     const retainedVerified = (retainedProperties?.verified ?? []).filter((item) => EXPECTED_PROPERTIES[item.id] === item.label);
     let propertyRows: Binding[] = [];
@@ -239,22 +240,28 @@ async function main() {
     };
     let humanClass: { label: string; qid: string | null } | null = uniqueLabels.has("human") ? { label: "human", qid: null } : singleClass("human");
     const playerClass = uniqueLabels.has("association football player") ? { label: "association football player", qid: classItems.find((item) => item.label === "association football player")?.qid ?? null } : singleClass("association football player");
-    const occupationQid = playerClass?.qid ?? classItems.find((item) => item.label === "association football player")?.qid ?? null;
-    if (!humanClass && occupationQid && verifiedIds.has("P31") && verifiedIds.has("P106")) {
-      const classUse = await countedPlayerRequest(ledger, "wikidata-football-player-class", () => sparql(`
-        SELECT ?class ?classLabel (COUNT(DISTINCT ?item) AS ?count) WHERE {
-          ?item wdt:P106 wd:${occupationQid} .
+    const humanLabelItems = classItems.filter((item) => item.label === "human");
+    let humanTypeRows = retainedProperties?.humanTypeRows ?? [];
+    if (!humanClass && humanTypeRows.length === 0 && humanLabelItems.length > 1 && verifiedIds.has("P31")) {
+      const classUse = await countedPlayerRequest(ledger, "wikidata-human-label-types", () => sparql(`
+        SELECT ?item ?class ?classLabel WHERE {
+          VALUES ?item { ${humanLabelItems.map((item) => `wd:${item.qid}`).join(" ")} }
           ?item wdt:P31 ?class .
           SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-        } GROUP BY ?class ?classLabel
-        LIMIT 20
+        } LIMIT 100
       `));
       ledger = classUse.ledger;
-      const humanUses = (classUse.value?.results?.bindings ?? []).flatMap((row) => {
-        const qid = qidOf(row.class?.value);
-        return row.classLabel?.value === "human" && qid ? [{ label: "human", qid, count: row.count?.value ?? null }] : [];
+      humanTypeRows = (classUse.value?.results?.bindings ?? []).flatMap((row) => {
+        const qid = qidOf(row.item?.value);
+        return qid ? [{ qid, classQid: qidOf(row.class?.value), classLabel: row.classLabel?.value ?? null }] : [];
       });
-      if (humanUses.length === 1) humanClass = { label: "human", qid: humanUses[0]!.qid };
+    }
+    if (!humanClass && humanTypeRows.length > 0 && humanTypeRows.length < 100) {
+      const humanQids = new Set(humanLabelItems.map((item) => item.qid));
+      const usedAsClass = [...new Set(humanTypeRows.flatMap((row) => row.classQid && humanQids.has(row.classQid) && row.qid !== row.classQid ? [row.classQid] : []))];
+      const chosen = usedAsClass.length === 1 ? humanLabelItems.find((item) => item.qid === usedAsClass[0]) ?? null : null;
+      const fictional = chosen?.description ? /depicted|race in|universe/i.test(chosen.description) : false;
+      if (chosen && !fictional) humanClass = { label: "human", qid: chosen.qid };
     }
     const policy: PlayerTypePolicy = {
       humanClasses: humanClass ? [humanClass.label] : [],
@@ -273,6 +280,7 @@ async function main() {
       verified: verifiedProperties,
       classCounts: classBindings.map((row) => ({ label: row.label?.value ?? null, count: row.count?.value ?? null })),
       classItems,
+      humanTypeRows,
       humanClass,
       playerClass,
       unverifiedAreUnused: true,

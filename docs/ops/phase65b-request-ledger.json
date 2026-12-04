@@ -1,10 +1,10 @@
 {
   "phase": "6.5b",
   "separateFromPhase65a": true,
-  "remainingRequests": 196,
-  "requests": 4,
-  "failed": 0,
-  "retries": 0,
+  "remainingRequests": 192,
+  "requests": 8,
+  "failed": 2,
+  "retries": 1,
   "uploads": 0,
   "uploadBytes": 0,
   "entries": [
@@ -29,6 +29,30 @@
     {
       "at": "2026-12-04T00:52:40.942Z",
       "source": "wikidata-player-class-items",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:54:18.739Z",
+      "source": "wikidata-football-player-class",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T00:55:04.857Z",
+      "source": "wikidata-football-player-class",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T00:55:34.841Z",
+      "source": "wikidata-human-label-types",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:55:57.154Z",
+      "source": "wikidata-human-label-types",
       "ok": true,
       "note": "ok"
     }

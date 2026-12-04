@@ -1,6 +1,6 @@
 {
   "phase": "6.5b",
-  "at": "2026-12-04T00:52:42.052Z",
+  "at": "2026-12-04T00:56:23.642Z",
   "excluded": [
     "P3205"
   ],
@@ -172,10 +172,120 @@
       "description": "person who plays association football (soccer)"
     }
   ],
-  "humanClass": null,
+  "humanTypeRows": [
+    {
+      "qid": "Q5",
+      "classQid": "Q55983715",
+      "classLabel": "organisms known by a particular common name"
+    },
+    {
+      "qid": "Q5",
+      "classQid": "Q142364219",
+      "classLabel": "kind of concrete object"
+    },
+    {
+      "qid": "Q823310",
+      "classQid": "Q15839082",
+      "classLabel": "Warcraft race"
+    },
+    {
+      "qid": "Q830360",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q4003311",
+      "classQid": "Q4390702",
+      "classLabel": "character race in Dungeons & Dragons"
+    },
+    {
+      "qid": "Q73755406",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q73755406",
+      "classQid": "Q73755302",
+      "classLabel": "Teenage Mutant Ninja Turtles species"
+    },
+    {
+      "qid": "Q107362974",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q122964788",
+      "classQid": "Q5",
+      "classLabel": "human"
+    },
+    {
+      "qid": "Q128808685",
+      "classQid": "Q5",
+      "classLabel": "human"
+    },
+    {
+      "qid": "Q138750090",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q138750090",
+      "classQid": "Q138750098",
+      "classLabel": "Sonic the Hedgehog species"
+    },
+    {
+      "qid": "Q138751605",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q138751605",
+      "classQid": "Q138751612",
+      "classLabel": "Looney Tunes species"
+    },
+    {
+      "qid": "Q138751725",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q138751725",
+      "classQid": "Q138751740",
+      "classLabel": "Space Jam species"
+    },
+    {
+      "qid": "Q138796529",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q138796529",
+      "classQid": "Q138796530",
+      "classLabel": "Shrek species"
+    },
+    {
+      "qid": "Q139586252",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q139714885",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    },
+    {
+      "qid": "Q141906719",
+      "classQid": "Q24286894",
+      "classLabel": "fictional humanoid species"
+    }
+  ],
+  "humanClass": {
+    "label": "human",
+    "qid": "Q5"
+  },
   "playerClass": {
     "label": "association football player",
-    "qid": null
+    "qid": "Q937857"
   },
   "unverifiedAreUnused": true,
   "providerIdentifierProperties": [],
