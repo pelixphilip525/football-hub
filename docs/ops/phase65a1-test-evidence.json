@@ -1,0 +1,11 @@
+{
+  "rehearsal": {
+    "phase": "6.5a.1",
+    "target": "TEST",
+    "rolledBack": true,
+    "leftoverRows": 0,
+    "primaryMappingsBefore": 19807,
+    "primaryMappingsAfter": 19807,
+    "liveObjectCreated": false
+  }
+}

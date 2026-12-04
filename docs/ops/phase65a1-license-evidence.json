@@ -2,5 +2,5 @@
   "phase": "6.5a.1",
   "filesInspected": 0,
   "items": [],
-  "note": "Identity verification is not image-license permission. Commons files are checked individually before any upload."
+  "note": "No file reached license review. Exact official-website values and scheme or slash variants matched no Wikidata item. A host-prefix probe for arsenal.com returned cups, a stadium page, a women's team, a player page, and a museum, so a shared host was not accepted as identity. Identity verification is not image-license permission."
 }

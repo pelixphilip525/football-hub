@@ -1,0 +1,88 @@
+{
+  "phase": "6.5a.1",
+  "newObjects": 0,
+  "newBytes": 0,
+  "cumulativeObjects": 11,
+  "cumulativeBytes": 188764,
+  "unassociated": [],
+  "existingVerified": true,
+  "objects": [
+    {
+      "key": "national-teams/94762cdd-5234-47ec-bbea-81799f982f07/emblem/8555abd58b3dca3037968fb2c58acb78e10bf603ba7d2b592282f6fdb353d26a.webp",
+      "slug": "national-bra",
+      "bytes": 7830,
+      "hash": "8555abd58b3dca3037968fb2c58acb78e10bf603ba7d2b592282f6fdb353d26a",
+      "matches": true
+    },
+    {
+      "key": "national-teams/d03216f0-476a-45fe-94f8-37de5bc9be69/emblem/8faee038c513b4672029401c47bb2bea7c1a82d0615f15111e3313ebe62d64f5.webp",
+      "slug": "national-alb",
+      "bytes": 9016,
+      "hash": "8faee038c513b4672029401c47bb2bea7c1a82d0615f15111e3313ebe62d64f5",
+      "matches": true
+    },
+    {
+      "key": "national-teams/e04ebb97-0cef-4c4c-a3ad-d6b444635fb5/emblem/dfcab428d2ff634692d54035028f1244c62aa7f06ee4c66768b360411641a0d2.webp",
+      "slug": "national-eng",
+      "bytes": 28574,
+      "hash": "dfcab428d2ff634692d54035028f1244c62aa7f06ee4c66768b360411641a0d2",
+      "matches": true
+    },
+    {
+      "key": "national-teams/89ec8569-faa2-443e-9803-587db4fc512a/emblem/051c4db269cf3d0e5c60a8d4d305d28c7cd7866864e43ab90fbf7537e9a62bde.webp",
+      "slug": "national-fin",
+      "bytes": 13442,
+      "hash": "051c4db269cf3d0e5c60a8d4d305d28c7cd7866864e43ab90fbf7537e9a62bde",
+      "matches": true
+    },
+    {
+      "key": "national-teams/08f84c75-425b-4ea3-8c6e-f4dd753ca415/emblem/38f548abce70cb3820863da2f28bd99a67343d7335bd83b986f0385393b4d4bf.webp",
+      "slug": "national-gre",
+      "bytes": 4072,
+      "hash": "38f548abce70cb3820863da2f28bd99a67343d7335bd83b986f0385393b4d4bf",
+      "matches": true
+    },
+    {
+      "key": "national-teams/6bd70d9e-5a23-49e9-b323-731326838b75/emblem/ce02905efc325babd8ebf375c1f696be3ce7c6599e44192c5b0a6cc847327cda.webp",
+      "slug": "national-pol",
+      "bytes": 29044,
+      "hash": "ce02905efc325babd8ebf375c1f696be3ce7c6599e44192c5b0a6cc847327cda",
+      "matches": true
+    },
+    {
+      "key": "national-teams/a2375bcf-8f80-4dd2-801d-f2a562b4dfad/emblem/d7040e96b71afaf9d8ba12a1e6a9dae67c2907255d6fd3f653a9cffd62e0a3a7.webp",
+      "slug": "national-tur",
+      "bytes": 12552,
+      "hash": "d7040e96b71afaf9d8ba12a1e6a9dae67c2907255d6fd3f653a9cffd62e0a3a7",
+      "matches": true
+    },
+    {
+      "key": "national-teams/445b8a9f-a4a7-438f-aff0-0c6d9227230e/emblem/91d295b8dc5e9767b4233e7169381c371431460b371587800065af08bf536a1a.webp",
+      "slug": "national-ukr",
+      "bytes": 20558,
+      "hash": "91d295b8dc5e9767b4233e7169381c371431460b371587800065af08bf536a1a",
+      "matches": true
+    },
+    {
+      "key": "national-teams/595b31f7-9530-4477-98fa-f296980f9548/emblem/afdefa41319edd68b06cf91402b996be6d3d645279c7de584a58d173ee066fcf.webp",
+      "slug": "national-aus",
+      "bytes": 32690,
+      "hash": "afdefa41319edd68b06cf91402b996be6d3d645279c7de584a58d173ee066fcf",
+      "matches": true
+    },
+    {
+      "key": "national-teams/0957bc98-1145-4b66-9e46-e549af641f94/emblem/257b6c83c79cd420ff31a04159737a46612fdcee0db3e81bfe687f115c46b447.webp",
+      "slug": "national-chi",
+      "bytes": 28634,
+      "hash": "257b6c83c79cd420ff31a04159737a46612fdcee0db3e81bfe687f115c46b447",
+      "matches": true
+    },
+    {
+      "key": "national-teams/2096c8f1-5ea6-4359-8925-3337b803d78f/emblem/0c3ce7b69e9348ca9d1dd4412b2ec10d12b8f63905748e5931d7ebed5c8f972d.webp",
+      "slug": "national-ecu",
+      "bytes": 2352,
+      "hash": "0c3ce7b69e9348ca9d1dd4412b2ec10d12b8f63905748e5931d7ebed5c8f972d",
+      "matches": true
+    }
+  ]
+}

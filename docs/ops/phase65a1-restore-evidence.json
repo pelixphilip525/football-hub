@@ -1,0 +1,13 @@
+{
+  "phase": "6.5a.1",
+  "objectKey": "postgres/2026-12-04/phase65a-football-branding.dump",
+  "byteSize": 8193352,
+  "sha256": "c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df",
+  "checksumOk": true,
+  "database": "football_hub_phase65a_branding_restore",
+  "created": false,
+  "databaseBytes": 0,
+  "backupRecoverable": false,
+  "containsImageBinaries": false,
+  "reason": "The dump checksum was verified. No restore database was created because fresh Neon console evidence was unavailable. The December 3 console reading was not reused, and no existing restore database was deleted."
+}
