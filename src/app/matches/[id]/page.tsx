@@ -20,7 +20,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
   return (
     <article className="space-y-5">
       <header className="rounded-3xl border border-border bg-card p-5">
-        <p className="text-xs tracking-[0.14em] text-primary uppercase">{match.competition}{match.season ? ` · ${match.season}` : ""}</p>
+        <p className="text-xs tracking-[0.14em] text-primary uppercase"><Link href={`/competitions/${match.competitionSlug}?season=${encodeURIComponent(match.seasonLabel)}`}>{match.competition}</Link>{match.season ? ` · ${match.season}` : ""}</p>
         <p className="mt-1 text-sm text-muted">{match.round ?? "Round not stored"} · {match.relation === "historical" ? "Historical fixture" : match.relation === "today" ? "Stored for today" : "Future stored fixture"}</p>
         <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           <div className="flex min-w-0 items-center gap-2"><EntityImage asset={null} kind="club" name={match.home} size={40} fit="contain" /><h1 className="truncate font-display text-2xl sm:text-3xl">{match.home}</h1></div>
@@ -57,7 +57,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
           <ul className="space-y-2 text-sm">{match.h2h.map((item) => <li key={item.id}><Link className="underline" href={`/matches/${item.id}`}>{item.date ?? "Date unavailable"} · {item.label}</Link></li>)}</ul>
         )
       ) : null}
-      {tab === "standings" ? <p className="text-sm text-muted">Official standings rows are not stored for this match. The homepage shows a calculated table where stored league results exist.</p> : null}
+      {tab === "standings" ? <p className="text-sm text-muted">Official standings rows are not stored for this match. <Link className="text-primary" href={`/competitions/${match.competitionSlug}?tab=standings&season=${encodeURIComponent(match.seasonLabel)}`}>Open the competition table</Link>.</p> : null}
       {tab === "related" ? (
         match.related.length === 0 ? <p className="text-sm text-muted">No other match is stored in this season.</p> : (
           <ul className="space-y-2 text-sm">{match.related.map((item) => <li key={item.id}><Link className="underline" href={`/matches/${item.id}`}>{item.date ?? "Date unavailable"} · {item.label}</Link></li>)}</ul>

@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { and, asc, desc, eq, gte, lt, ne, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { getDb } from "@/lib/db/client";
-import { competitions, competitionSeasons, countries, stadiums, teams } from "@/lib/db/schema/core";
+import { competitions, competitionSeasons, countries, seasons, stadiums, teams } from "@/lib/db/schema/core";
 import { matchEvents, matchLineups, matchScores, matches } from "@/lib/db/schema/matches";
 import { playerMatchStatistics } from "@/lib/db/schema/statistics";
 import { formatMatchKickoff } from "@/lib/football/kickoff-display";
@@ -208,7 +208,9 @@ export async function loadMatchDetail(id: string, now: Date) {
       homeKind: home.teamKind,
       awayKind: away.teamKind,
       competition: competitions.name,
+      competitionSlug: competitions.slug,
       season: competitionSeasons.name,
+      seasonLabel: seasons.label,
       stadium: stadiums.name,
       city: stadiums.city,
       homeFt: matchScores.homeScoreFt,
@@ -223,6 +225,7 @@ export async function loadMatchDetail(id: string, now: Date) {
     .innerJoin(away, eq(away.id, matches.awayTeamId))
     .innerJoin(competitionSeasons, eq(competitionSeasons.id, matches.competitionSeasonId))
     .innerJoin(competitions, eq(competitions.id, competitionSeasons.competitionId))
+    .innerJoin(seasons, eq(seasons.id, competitionSeasons.seasonId))
     .leftJoin(stadiums, eq(stadiums.id, matches.stadiumId))
     .leftJoin(matchScores, eq(matchScores.matchId, matches.id))
     .where(eq(matches.id, id))
@@ -277,7 +280,9 @@ export async function loadMatchDetail(id: string, now: Date) {
   return {
     id: row.id,
     competition: row.competition,
+    competitionSlug: row.competitionSlug,
     season: row.season,
+    seasonLabel: row.seasonLabel,
     round: row.roundName ?? (row.matchday ? `Matchday ${row.matchday}` : null),
     home: row.home,
     away: row.away,

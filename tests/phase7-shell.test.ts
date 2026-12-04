@@ -8,7 +8,9 @@ describe("phase 7 shell", () => {
     expect(items.some(isAdminNav)).toBe(false);
     expect(mobileNavigation.map((item) => item.label)).toEqual(["Home", "Matches", "Explore", "Favorites", "Profile"]);
     expect(items.find((item) => item.label === "Matches")?.href).toBe("/matches");
+    expect(items.find((item) => item.label === "Competitions")?.href).toBe("/competitions");
     expect(mobileNavigation.find((item) => item.label === "Matches")?.href).toBe("/matches");
+    expect(mobileNavigation.find((item) => item.label === "Explore")?.href).toBe("/competitions");
   });
 
   it("uses a category placeholder when no verified image exists", () => {

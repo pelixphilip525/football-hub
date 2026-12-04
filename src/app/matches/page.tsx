@@ -1,9 +1,9 @@
 import { connection } from "next/server";
 import Link from "next/link";
-import { EntityImage } from "@/components/football/entity-image";
+import { MatchCardView } from "@/components/football/match-card";
 import { ErrorState } from "@/components/ui/states";
 import { formatUtcDay } from "@/lib/football/homepage";
-import { loadMatchDirectory, type MatchCard } from "@/lib/football/match-centre";
+import { loadMatchDirectory } from "@/lib/football/match-centre";
 
 export const instant = false;
 
@@ -14,23 +14,6 @@ function query(input: Record<string, string | null>) {
   }
   const text = params.toString();
   return text ? `/matches?${text}` : "/matches";
-}
-
-function Card({ match }: { match: MatchCard }) {
-  return (
-    <Link href={`/matches/${match.id}`} className="block rounded-2xl border border-border bg-elevated px-3 py-3">
-      <div className="flex items-center justify-between gap-2 text-xs text-faint">
-        <span className="truncate">{match.competition}</span>
-        {match.live ? <span className="rounded bg-danger px-1.5 py-0.5 text-white">Live</span> : <span className="capitalize">{match.upcoming ? "Upcoming" : match.status}</span>}
-      </div>
-      <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm">
-        <span className="flex min-w-0 items-center gap-2"><EntityImage asset={match.homeAsset} kind="club" name={match.home} size={28} fit="contain" /><span className="truncate">{match.home}</span></span>
-        <span className="font-display text-lg tabular-nums">{match.score ?? "–"}</span>
-        <span className="flex min-w-0 items-center justify-end gap-2"><span className="truncate text-right">{match.away}</span><EntityImage asset={match.awayAsset} kind="club" name={match.away} size={28} fit="contain" /></span>
-      </div>
-      <p className="mt-2 text-xs text-muted">{match.date ? formatUtcDay(match.date, "long") : "Date unavailable"}{match.time ? ` · ${match.time} UTC` : ""}</p>
-    </Link>
-  );
 }
 
 export default async function MatchesPage({ searchParams }: { searchParams: Promise<{ d?: string; status?: string; competition?: string; country?: string; page?: string }> }) {
@@ -95,7 +78,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
       {data.matches.length === 0 ? <p className="text-sm text-muted">No stored fixture matches this date and filter.</p> : [...groups.entries()].map(([name, rows]) => (
         <section key={name}>
           <h2 className="mb-2 font-display text-xl">{name}</h2>
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((match) => <Card key={match.id} match={match} />)}</div>
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((match) => <MatchCardView key={match.id} match={match} />)}</div>
         </section>
       ))}
       <div className="flex gap-2">

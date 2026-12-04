@@ -18,7 +18,7 @@ export const desktopNavigation: NavGroup[] = [
     items: [
       { label: "Overview", href: "/", availableIn: 7 },
       { label: "Matches", href: "/matches", availableIn: 9 },
-      { label: "Competitions", availableIn: 10 },
+      { label: "Competitions", href: "/competitions", availableIn: 10 },
       { label: "Clubs", availableIn: 11 },
       { label: "National Teams", availableIn: 11 },
       { label: "Players", availableIn: 12 },
@@ -63,7 +63,7 @@ export const desktopNavigation: NavGroup[] = [
 export const mobileNavigation: NavItem[] = [
   { label: "Home", href: "/", availableIn: 7 },
   { label: "Matches", href: "/matches", availableIn: 9 },
-  { label: "Explore", availableIn: 10 },
+  { label: "Explore", href: "/competitions", availableIn: 10 },
   { label: "Favorites", availableIn: 14 },
   { label: "Profile", href: "/profile", availableIn: 7 },
 ];

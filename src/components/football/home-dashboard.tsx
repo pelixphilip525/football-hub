@@ -35,15 +35,17 @@ function MatchCard({ match }: { match: DashboardMatch }) {
 
 function EntityCard({ item }: { item: HomeEntity }) {
   const kind = item.kind === "national_team" ? "national_team" : item.kind;
-  return (
-    <li className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-elevated px-3 py-2">
+  const body = (
+    <>
       <EntityImage asset={item.asset} kind={kind} name={item.name} initials={item.name} size={36} fit={item.kind === "player" ? "cover" : "contain"} />
       <span className="min-w-0">
         <span className="block truncate text-sm">{item.name}</span>
         {item.detail ? <span className="block truncate text-xs text-faint">{item.detail}</span> : null}
       </span>
-    </li>
+    </>
   );
+  if (item.href) return <li><Link href={item.href} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-elevated px-3 py-2 hover:border-primary">{body}</Link></li>;
+  return <li className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-elevated px-3 py-2">{body}</li>;
 }
 
 function PitchArt() {
@@ -159,7 +161,7 @@ export function HomeDashboard({
       <div className="grid gap-6 xl:grid-cols-12">
         {data.standings.length > 0 ? (
           <section className="rounded-3xl border border-border bg-card p-5 xl:col-span-7">
-            <h2 className="font-display text-2xl tracking-tight">{data.standingsTitle}</h2>
+            <h2 className="font-display text-2xl tracking-tight">{data.standingsHref ? <Link href={data.standingsHref}>{data.standingsTitle}</Link> : data.standingsTitle}</h2>
             <p className="mt-1 text-xs text-faint">{data.standingsNote}</p>
             <table className="mt-4 w-full text-left text-sm">
               <thead className="text-xs tracking-wide text-faint uppercase">

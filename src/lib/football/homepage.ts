@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db/client";
 import {
   competitions,
   competitionSeasons,
+  seasons,
   entityMedia,
   mediaAssets,
   players,
@@ -37,6 +38,7 @@ export type HomeEntity = {
   detail: string | null;
   asset: MediaAssetDto | null;
   kind: "competition" | "club" | "national_team" | "player" | "stadium";
+  href?: string;
 };
 
 export function parseMatchday(value: string | null | undefined) {
@@ -216,7 +218,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     matchQuery(eq(matches.status, "live"), "asc", 6),
     matchQuery(and(eq(matches.status, "scheduled"), gte(matches.kickoffAt, now)), "asc", 6),
     matchQuery(eq(matches.status, "finished"), "desc", 8),
-    db.select({ id: competitions.id, name: competitions.name })
+    db.select({ id: competitions.id, name: competitions.name, slug: competitions.slug })
       .from(competitions)
       .where(and(eq(competitions.isArchived, false), eq(competitions.isFeatured, true)))
       .orderBy(asc(competitions.name))
@@ -268,12 +270,15 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       id: competitionSeasons.id,
       competition: competitions.name,
       season: competitionSeasons.name,
+      slug: competitions.slug,
+      label: seasons.label,
     })
       .from(matches)
       .innerJoin(competitionSeasons, eq(competitionSeasons.id, matches.competitionSeasonId))
       .innerJoin(competitions, eq(competitions.id, competitionSeasons.competitionId))
+      .innerJoin(seasons, eq(seasons.id, competitionSeasons.seasonId))
       .where(and(eq(matches.status, "finished"), eq(competitions.competitionType, "league")))
-      .groupBy(competitionSeasons.id, competitions.name, competitionSeasons.name)
+      .groupBy(competitionSeasons.id, competitions.name, competitionSeasons.name, competitions.slug, seasons.label)
       .orderBy(sql`max(${matches.kickoffAt}) desc, count(*) desc`)
       .limit(1),
     db.select({ name: competitions.name, total: sql<number>`count(*)::int` })
@@ -304,6 +309,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
   const current = seasonRows[0] ?? null;
   let standings: Array<{ team: string; played: number; goalDifference: number; points: number }> = [];
   let standingsTitle = "Standings";
+  let standingsHref: string | null = null;
   let standingsNote = "";
   if (current) {
     const home = alias(teams, "table_home");
@@ -364,6 +370,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       points: row.points,
     }));
     standingsTitle = current.season || current.competition;
+    standingsHref = `/competitions/${current.slug}?tab=standings&season=${encodeURIComponent(current.label)}`;
     standingsNote = fixtures.length >= 420
       ? "Preview from the first 420 stored results. Calculated from regulation scores. Not an official table."
       : "Calculated from stored regulation scores. Tie-breakers and point deductions are not included.";
@@ -400,6 +407,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       detail: null,
       asset: null,
       kind: "competition" as const,
+      href: `/competitions/${row.slug}`,
     })),
     clubs: uniqueById(recent.flatMap((match) => [
       { id: `${match.id}-h`, name: match.home, detail: match.competition, asset: match.homeAsset, kind: "club" as const },
@@ -428,12 +436,13 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     })),
     standings,
     standingsTitle,
+    standingsHref,
     standingsNote,
     archiveCompetitions: archiveRows.map((row) => ({ name: row.name, total: Number(row.total) })),
   };
 }
 
-const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-3"], { revalidate: 300 });
+const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-4"], { revalidate: 300 });
 
 export async function loadHomepage(now: Date, requestedDay?: string | null) {
   const minute = new Date(Math.floor(now.getTime() / 60_000) * 60_000).toISOString();

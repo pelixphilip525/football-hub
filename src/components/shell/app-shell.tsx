@@ -208,8 +208,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             onMouseDown={(event) => event.stopPropagation()}
           >
             <h2 id="search-title" className="font-display text-xl">Search</h2>
-            <input aria-label="Search Football Hub" placeholder="Search is not available yet" disabled className="mt-3 w-full rounded-lg border border-border bg-background px-3 py-2" />
-            <p className="mt-3 text-sm text-muted">Search is not available yet.</p>
+            <form action="/competitions" method="get" className="mt-3 flex gap-2">
+              <input name="q" aria-label="Search competitions" placeholder="Search competitions" className="w-full rounded-lg border border-border bg-background px-3 py-2" />
+              <button className="rounded-lg bg-primary px-3 text-sm font-medium text-background" type="submit">Search</button>
+            </form>
+            <p className="mt-3 text-sm text-muted">Searches stored competition names.</p>
           </div>
         </div>
       ) : null}
