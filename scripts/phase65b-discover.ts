@@ -168,6 +168,8 @@ async function main() {
 
     const retainedProperties = JSON.parse(await (await import("node:fs/promises")).readFile(join(OPS, "phase65b-wikidata-property-evidence.json"), "utf8").catch(() => "null")) as {
       verified?: Array<{ id: string; label: string; description?: string | null }>;
+      classCounts?: Array<{ label: string | null; count: string | null }>;
+      classItems?: Array<{ label: string; qid: string; description: string | null }>;
     } | null;
     const retainedVerified = (retainedProperties?.verified ?? []).filter((item) => EXPECTED_PROPERTIES[item.id] === item.label);
     let propertyRows: Binding[] = [];
@@ -203,6 +205,9 @@ async function main() {
     }, null, 2));
 
     const required = ["P31", "P106", "P569", "P27", "P297", "P54", "P18"].filter((id) => !verifiedIds.has(id));
+    let classBindings: Binding[] = (retainedProperties?.classCounts ?? []).map((row) => ({ label: { value: row.label ?? undefined }, count: { value: row.count ?? undefined } }));
+    let classItems: Array<{ label: string; qid: string; description: string | null }> = retainedProperties?.classItems ?? [];
+    if (classBindings.length === 0) {
     const classCall = await countedPlayerRequest(ledger, "wikidata-player-class-labels", () => sparql(`
       SELECT ?label (COUNT(DISTINCT ?item) AS ?count) WHERE {
         VALUES ?label { ${CLASS_LABELS.map((label) => `${JSON.stringify(label)}@en`).join(" ")} }
@@ -210,10 +215,10 @@ async function main() {
       } GROUP BY ?label
     `));
     ledger = classCall.ledger;
-    const classBindings = classCall.value?.results?.bindings ?? [];
+    classBindings = classCall.value?.results?.bindings ?? [];
+    }
     const uniqueLabels = new Set(classBindings.flatMap((row) => row.count?.value === "1" && row.label?.value ? [row.label.value] : []));
-    const classItems: Array<{ label: string; qid: string; description: string | null }> = [];
-    if (uniqueLabels.size < CLASS_LABELS.length) {
+    if (classItems.length === 0 && uniqueLabels.size < CLASS_LABELS.length) {
       const itemCall = await countedPlayerRequest(ledger, "wikidata-player-class-items", () => sparql(`
         SELECT ?item ?label ?itemDescription WHERE {
           VALUES ?label { ${CLASS_LABELS.map((label) => `${JSON.stringify(label)}@en`).join(" ")} }
@@ -232,8 +237,25 @@ async function main() {
       const matches = classItems.filter((item) => item.label === label);
       return matches.length === 1 ? matches[0]! : null;
     };
-    const humanClass = uniqueLabels.has("human") ? { label: "human", qid: null } : singleClass("human");
-    const playerClass = uniqueLabels.has("association football player") ? { label: "association football player", qid: null } : singleClass("association football player");
+    let humanClass: { label: string; qid: string | null } | null = uniqueLabels.has("human") ? { label: "human", qid: null } : singleClass("human");
+    const playerClass = uniqueLabels.has("association football player") ? { label: "association football player", qid: classItems.find((item) => item.label === "association football player")?.qid ?? null } : singleClass("association football player");
+    const occupationQid = playerClass?.qid ?? classItems.find((item) => item.label === "association football player")?.qid ?? null;
+    if (!humanClass && occupationQid && verifiedIds.has("P31") && verifiedIds.has("P106")) {
+      const classUse = await countedPlayerRequest(ledger, "wikidata-football-player-class", () => sparql(`
+        SELECT ?class ?classLabel (COUNT(DISTINCT ?item) AS ?count) WHERE {
+          ?item wdt:P106 wd:${occupationQid} .
+          ?item wdt:P31 ?class .
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+        } GROUP BY ?class ?classLabel
+        LIMIT 20
+      `));
+      ledger = classUse.ledger;
+      const humanUses = (classUse.value?.results?.bindings ?? []).flatMap((row) => {
+        const qid = qidOf(row.class?.value);
+        return row.classLabel?.value === "human" && qid ? [{ label: "human", qid, count: row.count?.value ?? null }] : [];
+      });
+      if (humanUses.length === 1) humanClass = { label: "human", qid: humanUses[0]!.qid };
+    }
     const policy: PlayerTypePolicy = {
       humanClasses: humanClass ? [humanClass.label] : [],
       footballOccupations: playerClass ? [playerClass.label] : [],

@@ -1,8 +1,8 @@
 {
   "phase": "6.5b",
   "separateFromPhase65a": true,
-  "remainingRequests": 198,
-  "requests": 2,
+  "remainingRequests": 196,
+  "requests": 4,
   "failed": 0,
   "retries": 0,
   "uploads": 0,
@@ -17,6 +17,18 @@
     {
       "at": "2026-12-04T00:51:30.879Z",
       "source": "wikidata-player-class-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:52:39.082Z",
+      "source": "wikidata-player-class-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:52:40.942Z",
+      "source": "wikidata-player-class-items",
       "ok": true,
       "note": "ok"
     }

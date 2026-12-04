@@ -1,6 +1,6 @@
 {
   "phase": "6.5b",
-  "at": "2026-12-04T00:51:30.448Z",
+  "at": "2026-12-04T00:52:42.052Z",
   "excluded": [
     "P3205"
   ],
@@ -17,48 +17,7 @@
     "P1448": "official name",
     "P297": "ISO 3166-1 alpha-2 code"
   },
-  "returned": [
-    {
-      "id": "P31",
-      "label": "instance of"
-    },
-    {
-      "id": "P106",
-      "label": "occupation"
-    },
-    {
-      "id": "P641",
-      "label": "sport"
-    },
-    {
-      "id": "P569",
-      "label": "date of birth"
-    },
-    {
-      "id": "P27",
-      "label": "country of citizenship"
-    },
-    {
-      "id": "P19",
-      "label": "place of birth"
-    },
-    {
-      "id": "P54",
-      "label": "member of sports team"
-    },
-    {
-      "id": "P18",
-      "label": "image"
-    },
-    {
-      "id": "P1448",
-      "label": "official name"
-    },
-    {
-      "id": "P297",
-      "label": "ISO 3166-1 alpha-2 code"
-    }
-  ],
+  "returned": [],
   "verified": [
     {
       "id": "P31",
@@ -121,6 +80,103 @@
       "verified": true
     }
   ],
+  "classCounts": [
+    {
+      "label": "human",
+      "count": "15"
+    },
+    {
+      "label": "association football player",
+      "count": "1"
+    }
+  ],
+  "classItems": [
+    {
+      "label": "human",
+      "qid": "Q5",
+      "description": "any single member of Homo sapiens, unique extant species of the genus Homo"
+    },
+    {
+      "label": "human",
+      "qid": "Q823310",
+      "description": "race in Warcraft"
+    },
+    {
+      "label": "human",
+      "qid": "Q830360",
+      "description": "race in Star Wars"
+    },
+    {
+      "label": "human",
+      "qid": "Q4003311",
+      "description": "race in the Dungeons & Dragons fantasy roleplaying franchise"
+    },
+    {
+      "label": "human",
+      "qid": "Q73755406",
+      "description": "human species as depicted in the Teenage Mutant Ninja Turtles universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q107362974",
+      "description": "human species as depicted in the Uma Musume franchise"
+    },
+    {
+      "label": "human",
+      "qid": "Q122964788",
+      "description": null
+    },
+    {
+      "label": "human",
+      "qid": "Q128808685",
+      "description": null
+    },
+    {
+      "label": "human",
+      "qid": "Q138750090",
+      "description": "human species as depicted in the Sonic the Hedgehog universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q138751605",
+      "description": "human species as depicted in the Looney Tunes universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q138751725",
+      "description": "human species as depicted in the Space Jam universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q138796529",
+      "description": "human species as depicted in the Shrek universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q139586252",
+      "description": "human species as depicted in the Yu-Gi-Oh! universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q139714885",
+      "description": "human species as depicted in Back to the Future universe"
+    },
+    {
+      "label": "human",
+      "qid": "Q141906719",
+      "description": "human species as depicted in the How to Train Your Dragon universe"
+    },
+    {
+      "label": "association football player",
+      "qid": "Q937857",
+      "description": "person who plays association football (soccer)"
+    }
+  ],
+  "humanClass": null,
+  "playerClass": {
+    "label": "association football player",
+    "qid": null
+  },
   "unverifiedAreUnused": true,
   "providerIdentifierProperties": [],
   "note": "No football-data.org or API-Football player property was queried. An unverified identifier property cannot authorize an exact mapping."
