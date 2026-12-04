@@ -8,6 +8,8 @@ Eleven national-team emblems. Each row has the license identifier, attribution, 
 
 Competition logos and club crests were not imported. Wikidata did not expose an exact football-data id property, and display names were not used as a match.
 
+Phase 6.5A.1 adds `src/lib/media/resolution.ts`. It can accept an existing QID, a verified provider identifier, or one candidate that agrees on an official website, country and founding year, or country, city, and stadium together with a compatible name. Several candidates that pass the same checks stay unresolved. Official-website strings stored for the candidate clubs did not match a Wikidata item, and a shared host such as `arsenal.com` also points at cups, a stadium, a women's team, and other pages, so those hosts were not used.
+
 A country flag is not an emblem. The Iran and Mexico files were optimized and then excluded.
 
 ## Rules
