@@ -1,0 +1,33 @@
+{
+  "objectKey": "postgres/2026-12-04/phase65a-football-branding.dump",
+  "byteSize": 8193352,
+  "sha256": "c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df",
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df"
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ],
+  "counts": {
+    "matches": 17787,
+    "scored": 17052,
+    "clubs": 404,
+    "national_teams": 66,
+    "players": 951,
+    "coaches": 68,
+    "stadiums": 224,
+    "competition_seasons": 78,
+    "participants": 1480,
+    "application_tables": 78,
+    "media_assets": 11,
+    "entity_media": 11,
+    "provenance": 20026,
+    "database_bytes": "58769408"
+  },
+  "mediaObjectsVerified": 11,
+  "backupRecoverable": false,
+  "reason": "Checksum verification is not an isolated restore. The dump does not contain the R2 image bytes. The previous Copa América restore remains the latest verified recovery.",
+  "previousVerifiedRestore": "football_hub_phase64d2c2_copa_america_restore"
+}

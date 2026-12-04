@@ -2,8 +2,8 @@
   "requests": 35,
   "failed": 5,
   "retries": 5,
-  "uploads": 0,
-  "uploadBytes": 0,
+  "uploads": 11,
+  "uploadBytes": 188764,
   "entries": [
     {
       "at": "2026-12-03T14:56:02.701Z",
@@ -214,6 +214,72 @@
       "source": "commons-file",
       "ok": false,
       "note": "http_429"
+    },
+    {
+      "at": "2026-12-04T00:01:51.224Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-bra"
+    },
+    {
+      "at": "2026-12-04T00:01:56.473Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-alb"
+    },
+    {
+      "at": "2026-12-04T00:02:00.813Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-eng"
+    },
+    {
+      "at": "2026-12-04T00:02:05.353Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-fin"
+    },
+    {
+      "at": "2026-12-04T00:02:09.493Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-gre"
+    },
+    {
+      "at": "2026-12-04T00:02:13.733Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-pol"
+    },
+    {
+      "at": "2026-12-04T00:02:17.775Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-tur"
+    },
+    {
+      "at": "2026-12-04T00:02:22.086Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-ukr"
+    },
+    {
+      "at": "2026-12-04T00:02:27.488Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-aus"
+    },
+    {
+      "at": "2026-12-04T00:02:31.769Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-chi"
+    },
+    {
+      "at": "2026-12-04T00:02:35.891Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-ecu"
     }
   ]
 }

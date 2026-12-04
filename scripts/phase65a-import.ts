@@ -161,18 +161,29 @@ async function main() {
     `;
     const growth = Number(after[0]?.bytes) - beforeBytes;
     if (growth > MAX_PRIMARY_SQL) throw new Error("primary SQL growth exceeded the phase ceiling");
+    const previous = JSON.parse(await readFile(join(OPS, "phase65a-import-evidence.json"), "utf8").catch(() => "null")) as {
+      uploaded?: Array<Record<string, unknown>>;
+      primaryBytesBefore?: number;
+      primarySqlGrowth?: number;
+    } | null;
+    const replay = uploaded.length === 0 && (previous?.uploaded?.length ?? 0) > 0;
     const manifest = {
-      uploaded,
+      uploaded: replay ? previous?.uploaded : uploaded,
       linked: linked.length,
       unassociated,
       excludedFlags: flags.map((item) => ({ slug: item.slug, file: item.sourceFileId, reason: "country_flag_not_an_emblem" })),
-      primaryBytesBefore: beforeBytes,
+      primaryBytesBefore: replay ? previous?.primaryBytesBefore : beforeBytes,
       primaryBytesAfter: Number(after[0]?.bytes),
-      primarySqlGrowth: growth,
+      primarySqlGrowth: replay ? previous?.primarySqlGrowth : growth,
       mediaRows: after[0]?.media_rows,
       links: after[0]?.links,
       matches: after[0]?.matches,
       provenance: after[0]?.provenance,
+      replay: {
+        newUploads: uploaded.length,
+        associationsTouched: linked.length,
+        provenance: after[0]?.provenance,
+      },
     };
     await writeFile(join(OPS, "phase65a-import-evidence.json"), JSON.stringify(manifest, null, 2));
     await writeFile(join(OPS, "phase65a-r2-object-manifest.json"), JSON.stringify({ objects: uploaded, unassociated }, null, 2));
