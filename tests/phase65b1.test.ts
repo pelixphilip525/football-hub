@@ -1,4 +1,3 @@
-import { ReadableStream } from "node:stream/web";
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
 import { optimizeBrandingImage } from "../src/lib/media/optimize";
@@ -13,12 +12,25 @@ import {
 import { assertPhase65b1Approvals } from "../scripts/phase65b1/approvals";
 
 function streamOf(chunks: Uint8Array[]) {
-  return new ReadableStream<Uint8Array>({
-    start(controller) {
-      for (const chunk of chunks) controller.enqueue(chunk);
-      controller.close();
+  let index = 0;
+  return {
+    getReader() {
+      return {
+        async read() {
+          if (index >= chunks.length) return { done: true as const, value: undefined };
+          const value = chunks[index];
+          index += 1;
+          return { done: false as const, value };
+        },
+        async cancel() {
+          index = chunks.length;
+        },
+        releaseLock() {
+          return undefined;
+        },
+      };
     },
-  });
+  };
 }
 
 describe("phase 6.5b.1 thumbnails", () => {

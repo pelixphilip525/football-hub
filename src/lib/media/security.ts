@@ -52,7 +52,10 @@ export function detectImageKind(bytes: Buffer): ImageKind | null {
   return null;
 }
 
-export async function readBoundedBody(body: ReadableStream<Uint8Array> | null, maxBytes: number) {
+export async function readBoundedBody(
+  body: { getReader(): { read(): Promise<{ done: boolean; value?: Uint8Array }>; cancel(): Promise<void>; releaseLock(): void } } | null,
+  maxBytes: number,
+) {
   if (!body) throw new MediaRetrievalError("oversized_or_empty");
   const reader = body.getReader();
   const chunks: Buffer[] = [];

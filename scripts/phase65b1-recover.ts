@@ -66,7 +66,7 @@ async function downloadThumb(ledger: PhaseLedger, rawUrl: string) {
     });
     ledger = call.ledger;
     if (!call.value) return { ledger, bytes: null as Buffer | null };
-    if ("redirect" in call.value) {
+    if ("redirect" in call.value && typeof call.value.redirect === "string") {
       current = new URL(call.value.redirect);
       continue;
     }
