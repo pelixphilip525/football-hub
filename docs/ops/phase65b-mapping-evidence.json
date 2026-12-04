@@ -1,0 +1,84 @@
+{
+  "phase": "6.5b",
+  "mappingWrites": 0,
+  "results": [
+    {
+      "entityId": "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
+      "qid": "Q33297140",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "fde98013-c590-4a41-b0f4-445eb29bc1e4",
+      "qid": "Q18237361",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "846f0387-0ca9-4e92-b443-cd6dd9098c5f",
+      "qid": "Q98265925",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "1fb20f6c-a336-4937-a225-cf27220e891a",
+      "qid": "Q15521306",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "c33f2e0a-1a7b-41e0-bc4a-ac27288d2209",
+      "qid": "Q26973015",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "3e74f126-8734-4648-b542-a1ed38236d27",
+      "qid": "Q4979316",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "7878f4f8-43fc-4de1-bf55-58a1750c01b5",
+      "qid": "Q56223006",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "f877d8df-c222-4dca-8d14-5d2a32e20d42",
+      "qid": "Q11571",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "a4eea025-caf8-4a8c-9be4-e048a3785de7",
+      "qid": "Q19560313",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "44a11f82-7b6c-41d9-b630-9129f689733b",
+      "qid": "Q766289",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "5ea20be8-30b7-43af-9061-4950be67c1b3",
+      "qid": "Q27801691",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "9d745e29-aaab-41dd-9150-aa6dde87b48e",
+      "qid": "Q19665907",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "369fa8ff-d612-4f14-94bd-44cef9961f38",
+      "qid": "Q26255506",
+      "action": "replay",
+      "reason": "mapping_exists"
+    }
+  ]
+}

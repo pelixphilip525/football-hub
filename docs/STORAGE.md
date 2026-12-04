@@ -100,7 +100,7 @@ Phase 2 live test uses a 1×1 PNG under `phase2-infra-check/` or `phase2-tests/`
 
 ## Phase 6.5A branding
 
-Eleven national-team emblems are in `football-hub-media` under `national-teams/{uuid}/emblem/{sha256}.webp`. History and backup buckets stayed private. The private dump `postgres/2026-12-04/phase65a-football-branding.dump` does not contain those image bytes. It was restored into `football_hub_phase65a_branding_restore` (51,396,608 bytes, 78 tables, 114 foreign keys). `backupRecoverable` is true for the database metadata. The 11 object hashes were verified separately. No R2 object was deleted.
+Eleven national-team emblems are in `football-hub-media` under `national-teams/{uuid}/emblem/{sha256}.webp`. Three player portraits are under `players/{uuid}/portrait/{sha256}.webp`. History and backup buckets stayed private. The private dump `postgres/2026-12-04/phase65a-football-branding.dump` does not contain those image bytes. It was restored into `football_hub_phase65a_branding_restore`. `backupRecoverable` is true for that database metadata. The later dump `postgres/2026-12-04/phase65b-player-photographs.dump` is checksum-verified and remains `backupRecoverable=false` because no new restore database was authorized. No R2 object was deleted.
 
 ## Phase 3 media metadata
 

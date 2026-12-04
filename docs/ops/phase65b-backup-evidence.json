@@ -1,0 +1,15 @@
+{
+  "objectKey": "postgres/2026-12-04/phase65b-player-photographs.dump",
+  "byteSize": 8197643,
+  "sha256": "d2cb20517c777d0de13a7bd06ac9b1cfa8f029a4f4a49b5f66687d6793df9922",
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "d2cb20517c777d0de13a7bd06ac9b1cfa8f029a4f4a49b5f66687d6793df9922"
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ],
+  "backupRecoverable": false,
+  "reason": "Checksum verification is not an isolated restore. The dump does not contain R2 image bytes."
+}

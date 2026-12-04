@@ -4,72 +4,97 @@
     "queried": 32,
     "notQueried": 919,
     "verifiedExact": 0,
-    "verifiedComposite": 0,
+    "verifiedComposite": 13,
     "ambiguous": 0,
     "conflicting": 0,
-    "insufficient": 32,
+    "insufficient": 19,
     "notFound": 0,
-    "photographs": 0,
-    "subjectRejections": 0,
+    "photographs": 3,
+    "subjectRejections": 3,
     "licenseRejections": 0,
-    "downloadFailures": 0,
-    "originalBytes": 0,
-    "optimizedBytes": 0
+    "downloadFailures": 7,
+    "originalBytes": 3038803,
+    "optimizedBytes": 64976
   },
   "decisions": [
     {
       "entityId": "8e08c781-3728-40d9-aff0-e03b6a64c264",
-      "proposedQid": null,
+      "proposedQid": "Q16239677",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q16239677"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "A. Christensen",
       "dateOfBirth": "1996-04-10"
     },
     {
       "entityId": "d017a2a8-1310-47c2-8ed7-815019945238",
-      "proposedQid": null,
+      "proposedQid": "Q23540953",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality",
+        "birthplace"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q23540953"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "A. Davies",
       "dateOfBirth": "2000-11-02"
     },
     {
       "entityId": "c9cbb4fa-4aec-42e1-b8f7-63118f936057",
-      "proposedQid": null,
+      "proposedQid": "Q36518699",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q36518699"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "A. Hakimi",
       "dateOfBirth": "1998-11-04"
     },
     {
       "entityId": "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q33297140",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q33297140"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "A. Mac Allister",
       "dateOfBirth": "1998-12-24"
     },
@@ -80,10 +105,12 @@
       "method": null,
       "matching": [],
       "contradictory": [],
-      "missing": [],
+      "missing": [
+        "complete_candidate_page"
+      ],
       "evidenceUrls": [],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "The birth-date query reached its result limit, so the candidate set is incomplete.",
       "name": "A. Meret",
       "dateOfBirth": "1997-03-22"
     },
@@ -94,10 +121,12 @@
       "method": null,
       "matching": [],
       "contradictory": [],
-      "missing": [],
+      "missing": [
+        "complete_candidate_page"
+      ],
       "evidenceUrls": [],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "The birth-date query reached its result limit, so the candidate set is incomplete.",
       "name": "A. Milik",
       "dateOfBirth": "1994-02-28"
     },
@@ -108,10 +137,12 @@
       "method": null,
       "matching": [],
       "contradictory": [],
-      "missing": [],
+      "missing": [
+        "complete_candidate_page"
+      ],
       "evidenceUrls": [],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "The birth-date query reached its result limit, so the candidate set is incomplete.",
       "name": "A. Rüdiger",
       "dateOfBirth": "1993-03-03"
     },
@@ -122,346 +153,511 @@
       "method": null,
       "matching": [],
       "contradictory": [],
-      "missing": [],
+      "missing": [
+        "complete_candidate_page"
+      ],
       "evidenceUrls": [],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "The birth-date query reached its result limit, so the candidate set is incomplete.",
       "name": "A. Saelemaekers",
       "dateOfBirth": "1999-06-27"
     },
     {
       "entityId": "46dfe3b8-b97c-4f8e-b5ca-3336fb722fab",
-      "proposedQid": null,
+      "proposedQid": "Q24572628",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q24572628"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "A. Tchouaméni",
       "dateOfBirth": "2000-01-27"
     },
     {
       "entityId": "fde98013-c590-4a41-b0f4-445eb29bc1e4",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q18237361",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18237361"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Alisson Becker",
       "dateOfBirth": "1992-10-02"
     },
     {
       "entityId": "7485a5ef-4a68-4be3-849d-87e5f8004211",
-      "proposedQid": null,
+      "proposedQid": "Q15683140",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q15683140"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "B. Cristante",
       "dateOfBirth": "1995-03-03"
     },
     {
       "entityId": "b70bd00c-b8e1-4c4e-8191-9b30bc501849",
-      "proposedQid": null,
+      "proposedQid": "Q93555",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q93555"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "B. Davies",
       "dateOfBirth": "1993-04-24"
     },
     {
       "entityId": "85ac8967-9779-4b75-9a8b-cd31d84988ee",
-      "proposedQid": null,
+      "proposedQid": "Q20933578",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20933578"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "B. Pavard",
       "dateOfBirth": "1996-03-28"
     },
     {
       "entityId": "9d5a3543-f382-4304-9693-3db097697976",
-      "proposedQid": null,
+      "proposedQid": "Q59914648",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q59914648"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "B. Saka",
       "dateOfBirth": "2001-09-05"
     },
     {
       "entityId": "846f0387-0ca9-4e92-b443-cd6dd9098c5f",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q98265925",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98265925"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Bento",
       "dateOfBirth": "1999-06-10"
     },
     {
       "entityId": "1fb20f6c-a336-4937-a225-cf27220e891a",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q15521306",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q15521306"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Bernardo Silva",
       "dateOfBirth": "1994-08-10"
     },
     {
       "entityId": "c33f2e0a-1a7b-41e0-bc4a-ac27288d2209",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q26973015",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q26973015"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Brahim Díaz",
       "dateOfBirth": "1999-08-03"
     },
     {
       "entityId": "3e74f126-8734-4648-b542-a1ed38236d27",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q4979316",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q4979316"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Bruno Fernandes",
       "dateOfBirth": "1994-09-08"
     },
     {
       "entityId": "8f8c7105-aef2-4d09-8388-22bd38c6c384",
-      "proposedQid": null,
+      "proposedQid": "Q28801927",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality",
+        "birthplace"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q28801927"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "C. Gakpo",
       "dateOfBirth": "1999-05-07"
     },
     {
       "entityId": "e2e34101-21fa-4fc6-81cd-351f27451aeb",
-      "proposedQid": null,
+      "proposedQid": "Q5129448",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q5129448"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "C. Pinsoglio",
       "dateOfBirth": "1990-03-16"
     },
     {
       "entityId": "7878f4f8-43fc-4de1-bf55-58a1750c01b5",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q56223006",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q56223006"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Carlos Augusto",
       "dateOfBirth": "1999-01-07"
     },
     {
       "entityId": "f877d8df-c222-4dca-8d14-5d2a32e20d42",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q11571",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q11571"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Cristiano Ronaldo",
       "dateOfBirth": "1985-02-05"
     },
     {
       "entityId": "09bc201b-ca1f-4570-9d8b-679ac3601de9",
-      "proposedQid": null,
+      "proposedQid": "Q30007142",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q30007142"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "D. Rice",
       "dateOfBirth": "1999-01-14"
     },
     {
       "entityId": "06807d64-e923-4ede-bf02-903bdcb7d3d0",
-      "proposedQid": null,
+      "proposedQid": "Q10530639",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q10530639"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "D. Rugani",
       "dateOfBirth": "1994-07-29"
     },
     {
       "entityId": "d2ee84a3-0918-45d3-a2db-10f080754fe7",
-      "proposedQid": null,
+      "proposedQid": "Q60842498",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q60842498"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "D. Solanke",
       "dateOfBirth": "1997-09-14"
     },
     {
       "entityId": "4d7acdf4-b8f3-4e2e-8308-854b68362f81",
-      "proposedQid": null,
+      "proposedQid": "Q63143381",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q63143381"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "D. Szoboszlai",
       "dateOfBirth": "2000-10-25"
     },
     {
       "entityId": "2023505f-ba8d-4d14-a616-c597b820a474",
-      "proposedQid": null,
+      "proposedQid": "Q39301940",
       "status": "insufficient_evidence",
       "method": null,
-      "matching": [],
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q39301940"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
       "name": "D. Upamecano",
       "dateOfBirth": "1998-10-27"
     },
     {
       "entityId": "a4eea025-caf8-4a8c-9be4-e048a3785de7",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q19560313",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q19560313"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Dani Olmo",
       "dateOfBirth": "1998-05-07"
     },
     {
       "entityId": "44a11f82-7b6c-41d9-b630-9129f689733b",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q766289",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q766289"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Danilo Pereira",
       "dateOfBirth": "1991-09-09"
     },
     {
       "entityId": "5ea20be8-30b7-43af-9061-4950be67c1b3",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q27801691",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q27801691"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "David Neres",
       "dateOfBirth": "1997-03-03"
     },
     {
       "entityId": "9d745e29-aaab-41dd-9150-aa6dde87b48e",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q19665907",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q19665907"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "David Raya",
       "dateOfBirth": "1995-09-15"
     },
     {
       "entityId": "369fa8ff-d612-4f14-94bd-44cef9961f38",
-      "proposedQid": null,
-      "status": "insufficient_evidence",
-      "method": null,
-      "matching": [],
+      "proposedQid": "Q26255506",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
       "contradictory": [],
       "missing": [],
-      "evidenceUrls": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q26255506"
+      ],
       "revision": null,
-      "explanation": "A required property or class label was not verified, so no identity was accepted.",
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Diogo Dalot",
       "dateOfBirth": "1999-03-18"
     }

@@ -1,0 +1,45 @@
+{
+  "phase": "6.5b",
+  "replay": {
+    "ready": true,
+    "newMappingWrites": 0,
+    "newUploads": 0,
+    "existingObjectsVerified": 3
+  },
+  "mappingWrites": 13,
+  "uploaded": [
+    {
+      "entityId": "fde98013-c590-4a41-b0f4-445eb29bc1e4",
+      "key": "players/fde98013-c590-4a41-b0f4-445eb29bc1e4/portrait/1aa46b755bab1b72e217441285cf92b362d16ab74cd8242eadbd0782454a8301.webp",
+      "hash": "1aa46b755bab1b72e217441285cf92b362d16ab74cd8242eadbd0782454a8301",
+      "bytes": 27610
+    },
+    {
+      "entityId": "44a11f82-7b6c-41d9-b630-9129f689733b",
+      "key": "players/44a11f82-7b6c-41d9-b630-9129f689733b/portrait/152f3bedf16c1cabf5a2a08d4a4fc3e5c6c53282567af2bccf733f95027211a6.webp",
+      "hash": "152f3bedf16c1cabf5a2a08d4a4fc3e5c6c53282567af2bccf733f95027211a6",
+      "bytes": 15336
+    },
+    {
+      "entityId": "9d745e29-aaab-41dd-9150-aa6dde87b48e",
+      "key": "players/9d745e29-aaab-41dd-9150-aa6dde87b48e/portrait/02cf0175a3d6f192d03e1c1e6a44fb45fe00f68a91cc41e2774cbafe32982214.webp",
+      "hash": "02cf0175a3d6f192d03e1c1e6a44fb45fe00f68a91cc41e2774cbafe32982214",
+      "bytes": 22030
+    }
+  ],
+  "unassociated": [],
+  "primaryBytesBefore": 58769408,
+  "primaryBytesAfter": 58777600,
+  "primarySqlGrowth": 8192,
+  "replayGrowth": 0,
+  "testSqlBytes": 24592384,
+  "mappings": 19820,
+  "provenance": 20042,
+  "media": 14,
+  "links": 14,
+  "playerPhotos": 3,
+  "players": 951,
+  "matches": 17787,
+  "footballDigestsPreserved": true,
+  "existingMediaDigestPreservedBeforeWrite": true
+}

@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-057 — Phase 6.5B accepts a player only with a day-precision birth date and one independent attribute
+
+- **Date:** 2026-12-04
+- **Status:** Accepted
+- **Decision:** Require the three Phase 6.5B tokens and reject earlier phase tokens. Add a Wikidata player mapping only for one human association-football player whose name is compatible, whose birth date matches to the day, and who has one more match among nationality, birthplace, or dated club history. Do not accept a name, a club, a nationality, a birth year, or a surname alone. Do not crop a group photograph. Keep originals above 2,000,000 bytes out of storage. Leave the new dump `backupRecoverable=false`.
+- **Consequences:** Thirteen mappings and three portraits were stored. Seven permitted files were too large. 919 eligible players were not queried. Football scores, clubs, and player profile fields are unchanged. No restore database was created.
+
 ## ADR-056 — Phase 6.5A.1 resolves branding identity from corroborating evidence
 
 - **Date:** 2026-12-04

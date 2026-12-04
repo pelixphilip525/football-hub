@@ -18,7 +18,9 @@ A country flag is not an emblem. The Iran and Mexico files were optimized and th
 - Public-domain copyright does not remove trademark rights. Stored assets keep that notice.
 - Do not serve raw SVG. Permitted files are WebP, kept inside 512 pixels, without cropping or upscaling.
 - Missing artwork is `not_collected`. The placeholder is initials or a generic mark, not another team's crest and not a country flag labeled as an emblem.
-- Player, coach, stadium, and trophy images are outside this phase.
+- Player photographs require a verified player identity and a separate Commons license. Coach, stadium, and trophy images remain uncollected.
+
+Phase 6.5B stores three player portraits in `players/{uuid}/portrait/{sha256}.webp`. The public URL is returned only for a verified asset. A missing portrait is `not_collected`, with initials or a generic silhouette. Another player's photograph is not a fallback. Thirteen additive Wikidata player mappings were stored. Existing football-data and API-Football mappings were not replaced.
 
 ## Recovery
 

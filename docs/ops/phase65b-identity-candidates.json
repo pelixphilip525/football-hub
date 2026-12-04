@@ -1,41 +1,97 @@
 {
   "phase": "6.5b",
   "policy": {
-    "humanClasses": [],
+    "humanClasses": [
+      "human"
+    ],
     "footballOccupations": [
       "association football player"
     ]
   },
   "queried": 32,
-  "truncatedDays": [],
+  "truncatedDays": [
+    "1997-03-22",
+    "1994-02-28",
+    "1993-03-03",
+    "1999-06-27"
+  ],
   "candidates": [
     {
       "entityId": "8e08c781-3728-40d9-aff0-e03b6a64c264",
       "name": "A. Christensen",
       "dateOfBirth": "1996-04-10",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 31,
+      "chosen": {
+        "qid": "Q16239677",
+        "names": [
+          "Dmitri Mikhalyonok"
+        ],
+        "dateOfBirth": "1996-04-10",
+        "nationalities": [
+          "RU"
+        ],
+        "birthplace": null,
+        "teams": [],
+        "imageTitle": null
+      }
     },
     {
       "entityId": "d017a2a8-1310-47c2-8ed7-815019945238",
       "name": "A. Davies",
       "dateOfBirth": "2000-11-02",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 19,
+      "chosen": {
+        "qid": "Q23540953",
+        "names": [
+          "Alphonso Davies"
+        ],
+        "dateOfBirth": "2000-11-02",
+        "nationalities": [
+          "LR",
+          "CA"
+        ],
+        "birthplace": "Buduburam",
+        "teams": [],
+        "imageTitle": "Alphonso Davies Canada v Qatar 18 June 2026-007 (cropped).jpg"
+      }
     },
     {
       "entityId": "c9cbb4fa-4aec-42e1-b8f7-63118f936057",
       "name": "A. Hakimi",
       "dateOfBirth": "1998-11-04",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 23,
+      "chosen": {
+        "qid": "Q36518699",
+        "names": [
+          "Ilya Mikheyev"
+        ],
+        "dateOfBirth": "1998-11-04",
+        "nationalities": [],
+        "birthplace": null,
+        "teams": [],
+        "imageTitle": null
+      }
     },
     {
       "entityId": "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
       "name": "A. Mac Allister",
       "dateOfBirth": "1998-12-24",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 18,
+      "chosen": {
+        "qid": "Q33297140",
+        "names": [
+          "Alexis Mac Allister"
+        ],
+        "dateOfBirth": "1998-12-24",
+        "nationalities": [
+          "AR"
+        ],
+        "birthplace": "Santa Rosa",
+        "teams": [
+          "Liverpool F.C."
+        ],
+        "imageTitle": "Alexis Mac Allister Argentina v Spain 19 July 2026-162 (cropped).jpg"
+      }
     },
     {
       "entityId": "4463b7cf-9e48-4b2f-93f0-3dc3c8646890",
@@ -69,169 +125,489 @@
       "entityId": "46dfe3b8-b97c-4f8e-b5ca-3336fb722fab",
       "name": "A. Tchouaméni",
       "dateOfBirth": "2000-01-27",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 39,
+      "chosen": {
+        "qid": "Q24572628",
+        "names": [
+          "Danila Yanov"
+        ],
+        "dateOfBirth": "2000-01-27",
+        "nationalities": [
+          "RU"
+        ],
+        "birthplace": "Penza",
+        "teams": [],
+        "imageTitle": null
+      }
     },
     {
       "entityId": "fde98013-c590-4a41-b0f4-445eb29bc1e4",
       "name": "Alisson Becker",
       "dateOfBirth": "1992-10-02",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 28,
+      "chosen": {
+        "qid": "Q18237361",
+        "names": [
+          "Alisson Becker"
+        ],
+        "dateOfBirth": "1992-10-02",
+        "nationalities": [
+          "BR"
+        ],
+        "birthplace": "Novo Hamburgo",
+        "teams": [
+          "Liverpool F.C."
+        ],
+        "imageTitle": "Alisson Becker Brazil V Morocco 13 June 2026-117 (cropped).jpg"
+      }
     },
     {
       "entityId": "7485a5ef-4a68-4be3-849d-87e5f8004211",
       "name": "B. Cristante",
       "dateOfBirth": "1995-03-03",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 35,
+      "chosen": {
+        "qid": "Q15683140",
+        "names": [
+          "İbrahim Coşkun"
+        ],
+        "dateOfBirth": "1995-03-03",
+        "nationalities": [
+          "TR"
+        ],
+        "birthplace": "Amilly",
+        "teams": [],
+        "imageTitle": "Ibrahim Coşkun'14.JPG"
+      }
     },
     {
       "entityId": "b70bd00c-b8e1-4c4e-8191-9b30bc501849",
       "name": "B. Davies",
       "dateOfBirth": "1993-04-24",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 25,
+      "chosen": {
+        "qid": "Q93555",
+        "names": [
+          "Ben Davies"
+        ],
+        "dateOfBirth": "1993-04-24",
+        "nationalities": [
+          "GB"
+        ],
+        "birthplace": "Neath",
+        "teams": [],
+        "imageTitle": "Ben Davies in Austria vs. Wales 2016-10-06 (118) 02.jpg"
+      }
     },
     {
       "entityId": "85ac8967-9779-4b75-9a8b-cd31d84988ee",
       "name": "B. Pavard",
       "dateOfBirth": "1996-03-28",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 23,
+      "chosen": {
+        "qid": "Q20933578",
+        "names": [
+          "German Šlein"
+        ],
+        "dateOfBirth": "1996-03-28",
+        "nationalities": [
+          "EE"
+        ],
+        "birthplace": "Tallinn",
+        "teams": [],
+        "imageTitle": "Šlein, German.IMG 2688.JPG"
+      }
     },
     {
       "entityId": "9d5a3543-f382-4304-9693-3db097697976",
       "name": "B. Saka",
       "dateOfBirth": "2001-09-05",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 24,
+      "chosen": {
+        "qid": "Q59914648",
+        "names": [
+          "Stefano Turati"
+        ],
+        "dateOfBirth": "2001-09-05",
+        "nationalities": [
+          "IT"
+        ],
+        "birthplace": "Milan",
+        "teams": [],
+        "imageTitle": "Stefano Turati 22 - Frosinone Calcio - MGP 4533 AF.jpg"
+      }
     },
     {
       "entityId": "846f0387-0ca9-4e92-b443-cd6dd9098c5f",
       "name": "Bento",
       "dateOfBirth": "1999-06-10",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 23,
+      "chosen": {
+        "qid": "Q98265925",
+        "names": [
+          "Bento"
+        ],
+        "dateOfBirth": "1999-06-10",
+        "nationalities": [
+          "BR"
+        ],
+        "birthplace": "Curitiba",
+        "teams": [
+          "Brazil men's national football team",
+          "Al-Nassr",
+          "Club Athletico Paranaense"
+        ],
+        "imageTitle": "Bento-Athletico-Palmeiras-jul2022 (cropped).jpg"
+      }
     },
     {
       "entityId": "1fb20f6c-a336-4937-a225-cf27220e891a",
       "name": "Bernardo Silva",
       "dateOfBirth": "1994-08-10",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 24,
+      "chosen": {
+        "qid": "Q15521306",
+        "names": [
+          "Bernardo Silva"
+        ],
+        "dateOfBirth": "1994-08-10",
+        "nationalities": [
+          "PT"
+        ],
+        "birthplace": "Lisbon",
+        "teams": [
+          "Real Madrid Club de Fútbol"
+        ],
+        "imageTitle": "Bernardo Silva Croatia v Portugal 2 July 2026-238.jpg"
+      }
     },
     {
       "entityId": "c33f2e0a-1a7b-41e0-bc4a-ac27288d2209",
       "name": "Brahim Díaz",
       "dateOfBirth": "1999-08-03",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 26,
+      "chosen": {
+        "qid": "Q26973015",
+        "names": [
+          "Brahim Díaz"
+        ],
+        "dateOfBirth": "1999-08-03",
+        "nationalities": [
+          "ES",
+          "MA"
+        ],
+        "birthplace": "Málaga",
+        "teams": [
+          "Real Madrid Club de Fútbol"
+        ],
+        "imageTitle": "Brahim Diaz Morocco v Norway 7 June 2026-36.jpg"
+      }
     },
     {
       "entityId": "3e74f126-8734-4648-b542-a1ed38236d27",
       "name": "Bruno Fernandes",
       "dateOfBirth": "1994-09-08",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 29,
+      "chosen": {
+        "qid": "Q4979316",
+        "names": [
+          "Bruno Fernandes"
+        ],
+        "dateOfBirth": "1994-09-08",
+        "nationalities": [
+          "PT"
+        ],
+        "birthplace": "Maia",
+        "teams": [
+          "Manchester United F.C."
+        ],
+        "imageTitle": "Bruno Fernandes USMNT v Portugal Mar 31 2026-27 (cropped).jpg"
+      }
     },
     {
       "entityId": "8f8c7105-aef2-4d09-8388-22bd38c6c384",
       "name": "C. Gakpo",
       "dateOfBirth": "1999-05-07",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 29,
+      "chosen": {
+        "qid": "Q28801927",
+        "names": [
+          "Cody Gakpo"
+        ],
+        "dateOfBirth": "1999-05-07",
+        "nationalities": [
+          "NL"
+        ],
+        "birthplace": "Eindhoven",
+        "teams": [],
+        "imageTitle": "Cody Gakpo Liverpool FC 20261103 (1) (cropped).JPG"
+      }
     },
     {
       "entityId": "e2e34101-21fa-4fc6-81cd-351f27451aeb",
       "name": "C. Pinsoglio",
       "dateOfBirth": "1990-03-16",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 31,
+      "chosen": {
+        "qid": "Q5129448",
+        "names": [
+          "Claudiu Herea"
+        ],
+        "dateOfBirth": "1990-03-16",
+        "nationalities": [
+          "RO"
+        ],
+        "birthplace": "Bucharest",
+        "teams": [],
+        "imageTitle": null
+      }
     },
     {
       "entityId": "7878f4f8-43fc-4de1-bf55-58a1750c01b5",
       "name": "Carlos Augusto",
       "dateOfBirth": "1999-01-07",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 40,
+      "chosen": {
+        "qid": "Q56223006",
+        "names": [
+          "Carlos Augusto"
+        ],
+        "dateOfBirth": "1999-01-07",
+        "nationalities": [
+          "BR"
+        ],
+        "birthplace": "Campinas",
+        "teams": [
+          "Inter Milan",
+          "S.C. Corinthians Paulista",
+          "Brazil men's national football team",
+          "AC Monza",
+          "Brazil national under-20 football team"
+        ],
+        "imageTitle": "FC Salzburg gegen Inter Mailand (UEFA Championsleague 2023-11-08) 15.jpg"
+      }
     },
     {
       "entityId": "f877d8df-c222-4dca-8d14-5d2a32e20d42",
       "name": "Cristiano Ronaldo",
       "dateOfBirth": "1985-02-05",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 15,
+      "chosen": {
+        "qid": "Q11571",
+        "names": [
+          "Cristiano Ronaldo"
+        ],
+        "dateOfBirth": "1985-02-05",
+        "nationalities": [
+          "PT"
+        ],
+        "birthplace": "Hospital Dr. Nélio Mendonça",
+        "teams": [
+          "Al-Nassr"
+        ],
+        "imageTitle": "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg"
+      }
     },
     {
       "entityId": "09bc201b-ca1f-4570-9d8b-679ac3601de9",
       "name": "D. Rice",
       "dateOfBirth": "1999-01-14",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 36,
+      "chosen": {
+        "qid": "Q30007142",
+        "names": [
+          "Declan Rice"
+        ],
+        "dateOfBirth": "1999-01-14",
+        "nationalities": [
+          "GB"
+        ],
+        "birthplace": "Kingston upon Thames",
+        "teams": [],
+        "imageTitle": "Declan Rice England v Ghana 23 June 2026-150 (cropped).jpg"
+      }
     },
     {
       "entityId": "06807d64-e923-4ede-bf02-903bdcb7d3d0",
       "name": "D. Rugani",
       "dateOfBirth": "1994-07-29",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 17,
+      "chosen": {
+        "qid": "Q10530639",
+        "names": [
+          "Diacko Fofana"
+        ],
+        "dateOfBirth": "1994-07-29",
+        "nationalities": [
+          "ML",
+          "FR"
+        ],
+        "birthplace": "Vernon",
+        "teams": [],
+        "imageTitle": "U-19 EC-Qualifikation Austria vs. France 2013-06-10 (136).jpg"
+      }
     },
     {
       "entityId": "d2ee84a3-0918-45d3-a2db-10f080754fe7",
       "name": "D. Solanke",
       "dateOfBirth": "1997-09-14",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 26,
+      "chosen": {
+        "qid": "Q60842498",
+        "names": [
+          "Nicolás Capaldo"
+        ],
+        "dateOfBirth": "1997-09-14",
+        "nationalities": [
+          "AR"
+        ],
+        "birthplace": "Santa Rosa",
+        "teams": [],
+        "imageTitle": "RB Salzburg gegen DAC Dunajská Streda (Testspiel 25. Juni 2021) 10.jpg"
+      }
     },
     {
       "entityId": "4d7acdf4-b8f3-4e2e-8308-854b68362f81",
       "name": "D. Szoboszlai",
       "dateOfBirth": "2000-10-25",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 24,
+      "chosen": {
+        "qid": "Q63143381",
+        "names": [
+          "Mehmet Kaan Türkmen"
+        ],
+        "dateOfBirth": "2000-10-25",
+        "nationalities": [
+          "TR"
+        ],
+        "birthplace": "Afşin district",
+        "teams": [],
+        "imageTitle": null
+      }
     },
     {
       "entityId": "2023505f-ba8d-4d14-a616-c597b820a474",
       "name": "D. Upamecano",
       "dateOfBirth": "1998-10-27",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 20,
+      "chosen": {
+        "qid": "Q39301940",
+        "names": [
+          "Youssouf Ndayishimiye"
+        ],
+        "dateOfBirth": "1998-10-27",
+        "nationalities": [
+          "BI"
+        ],
+        "birthplace": "Burundi",
+        "teams": [],
+        "imageTitle": "Ndayishimiye asse ogcn 2425.png"
+      }
     },
     {
       "entityId": "a4eea025-caf8-4a8c-9be4-e048a3785de7",
       "name": "Dani Olmo",
       "dateOfBirth": "1998-05-07",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 31,
+      "chosen": {
+        "qid": "Q19560313",
+        "names": [
+          "Dani Olmo"
+        ],
+        "dateOfBirth": "1998-05-07",
+        "nationalities": [
+          "ES"
+        ],
+        "birthplace": "Terrassa",
+        "teams": [
+          "FC Barcelona"
+        ],
+        "imageTitle": "Dani Olmo France v Spain 7.24.26-176 (cropped).jpg"
+      }
     },
     {
       "entityId": "44a11f82-7b6c-41d9-b630-9129f689733b",
       "name": "Danilo Pereira",
       "dateOfBirth": "1991-09-09",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 23,
+      "chosen": {
+        "qid": "Q766289",
+        "names": [
+          "Danilo Pereira"
+        ],
+        "dateOfBirth": "1991-09-09",
+        "nationalities": [
+          "PT"
+        ],
+        "birthplace": "Bissau",
+        "teams": [
+          "Al Ittihad FC"
+        ],
+        "imageTitle": "Danilo Pereira PSG.jpg"
+      }
     },
     {
       "entityId": "5ea20be8-30b7-43af-9061-4950be67c1b3",
       "name": "David Neres",
       "dateOfBirth": "1997-03-03",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 35,
+      "chosen": {
+        "qid": "Q27801691",
+        "names": [
+          "David Neres"
+        ],
+        "dateOfBirth": "1997-03-03",
+        "nationalities": [
+          "BR"
+        ],
+        "birthplace": "São Paulo",
+        "teams": [
+          "SSC Napoli"
+        ],
+        "imageTitle": "Club Brugge x SL Benfica 07.png"
+      }
     },
     {
       "entityId": "9d745e29-aaab-41dd-9150-aa6dde87b48e",
       "name": "David Raya",
       "dateOfBirth": "1995-09-15",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 38,
+      "chosen": {
+        "qid": "Q19665907",
+        "names": [
+          "David Raya"
+        ],
+        "dateOfBirth": "1995-09-15",
+        "nationalities": [
+          "ES"
+        ],
+        "birthplace": "Barcelona",
+        "teams": [
+          "Arsenal F.C."
+        ],
+        "imageTitle": "David Raya Argentina v Spain 19 July 2026-003 (cropped).jpg"
+      }
     },
     {
       "entityId": "369fa8ff-d612-4f14-94bd-44cef9961f38",
       "name": "Diogo Dalot",
       "dateOfBirth": "1999-03-18",
-      "candidateCount": 0,
-      "chosen": null
+      "candidateCount": 33,
+      "chosen": {
+        "qid": "Q26255506",
+        "names": [
+          "Diogo Dalot"
+        ],
+        "dateOfBirth": "1999-03-18",
+        "nationalities": [
+          "PT"
+        ],
+        "birthplace": "Braga",
+        "teams": [
+          "Manchester United F.C."
+        ],
+        "imageTitle": "Diogo Dalot USMNT v Portugal Mar 31 2026-12.jpg"
+      }
     }
   ]
 }

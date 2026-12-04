@@ -1,12 +1,12 @@
 {
   "phase": "6.5b",
   "separateFromPhase65a": true,
-  "remainingRequests": 192,
-  "requests": 8,
-  "failed": 2,
-  "retries": 1,
-  "uploads": 0,
-  "uploadBytes": 0,
+  "remainingRequests": 163,
+  "requests": 37,
+  "failed": 19,
+  "retries": 10,
+  "uploads": 3,
+  "uploadBytes": 64976,
   "entries": [
     {
       "at": "2026-12-04T00:51:29.336Z",
@@ -55,6 +55,180 @@
       "source": "wikidata-human-label-types",
       "ok": true,
       "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:57:02.912Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:57:49.041Z",
+      "source": "wikidata-player-birth-date",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T00:58:35.165Z",
+      "source": "wikidata-player-birth-date",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T00:59:10.093Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:59:34.408Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:00:20.529Z",
+      "source": "wikidata-player-birth-date",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T01:00:56.706Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "retry_ok"
+    },
+    {
+      "at": "2026-12-04T01:01:24.612Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:01.703Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:27.351Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:28.911Z",
+      "source": "wikidata-player-teams",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:31.406Z",
+      "source": "commons-player-imageinfo",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:33.415Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:35.244Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:38.210Z",
+      "source": "commons-player-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:39.716Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:41.037Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:41.487Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:44.162Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:44.877Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:46.208Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:46.423Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:47.810Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:48.031Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:49.374Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:49.628Z",
+      "source": "commons-player-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:54.379Z",
+      "source": "commons-player-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:02:55.788Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
+    },
+    {
+      "at": "2026-12-04T01:02:57.089Z",
+      "source": "commons-player-file",
+      "ok": false,
+      "note": "oversized_or_empty"
     }
   ]
 }

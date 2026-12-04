@@ -41,7 +41,7 @@
 | 6.4E | Historical statistics and frontend data readiness | **Complete as a read-only audit**. No production football writes and no statistics materialization. |
 | 6.5A | Branding media | **Complete with a partial batch**. 11 national-team emblems. No verified competition logo or club crest. |
 | 6.5A.1 | Branding identity resolution | **Complete with partial coverage**. 11 national emblems. No additional logo qualified. Branding dump restore-verified. |
-| 6.5B | Player photographs | Not started. Plan only. |
+| 6.5B | Player photographs | **Complete with partial coverage**. 13 verified Wikidata mappings and 3 licensed portraits. 919 eligible players were not queried. The new dump is not restore-verified. |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

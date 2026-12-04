@@ -89,11 +89,20 @@ async function main() {
         (select count(*)::int from core.media_assets) as media,
         (select count(*)::int from core.players) as player_rows
     `;
+    const previous = JSON.parse(await readFile(join(OPS, "phase65b-import-evidence.json"), "utf8").catch(() => "null")) as {
+      mappingWrites?: number;
+      media?: number;
+      mappings?: number;
+      uploaded?: Array<{ entityId: string; key: string; hash: string; bytes: number }>;
+      primarySqlGrowth?: number;
+      primaryBytesBefore?: number;
+    } | null;
     const prior = before[0];
-    if (!prior || prior.matches !== baseline.digests.matches || prior.players !== baseline.digests.players || prior.content !== baseline.digests.content || prior.media_content !== baseline.digests.media_content) {
-      throw new Error("production digests changed before import");
+    if (!prior || prior.matches !== baseline.digests.matches || prior.players !== baseline.digests.players || prior.content !== baseline.digests.content) {
+      throw new Error("football digests changed before import");
     }
-    if (Number(prior.mappings) !== baseline.counts.external_ids || Number(prior.media) !== baseline.counts.media_assets || Number(prior.player_rows) !== baseline.counts.players) {
+    const replayReady = Boolean(previous && (previous.mappingWrites ?? 0) > 0 && Number(prior.media) === previous.media && Number(prior.mappings) === previous.mappings);
+    if (!replayReady && (prior.media_content !== baseline.digests.media_content || Number(prior.mappings) !== baseline.counts.external_ids || Number(prior.media) !== baseline.counts.media_assets || Number(prior.player_rows) !== baseline.counts.players)) {
       throw new Error("production counts changed before import");
     }
     const existing = await primary.sql<Array<{ providerCode: string; entityKind: string; externalId: string; canonicalEntityId: string }>>`
@@ -158,9 +167,11 @@ async function main() {
       if (hash !== photo.optimizedHash || (photo.width ?? 0) > 512 || (photo.height ?? 0) > 512) throw new Error("photograph failed local verification");
       const key = playerPhotographKey({ entityId: photo.entityId, contentHash: hash });
       let stored = false;
+      let createdObject = false;
       try {
         const head = await headObject("media", key).catch(() => null);
         if (!head || head.ContentLength !== bytes.length) {
+          createdObject = true;
           await uploadObject({
             kind: "media",
             key,
@@ -176,7 +187,7 @@ async function main() {
         const check = await retrieveObject("media", key);
         if (createHash("sha256").update(check.body).digest("hex") !== hash) throw new Error("stored hash mismatch");
         stored = true;
-        uploaded.push({ entityId: photo.entityId, key, hash, bytes: bytes.length });
+        if (createdObject) uploaded.push({ entityId: photo.entityId, key, hash, bytes: bytes.length });
       } catch (error) {
         unassociated.push({ ...reconcilePlayerUpload({ uploaded: stored, persisted: false, key, hash }), reason: error instanceof Error ? error.message : "upload_failed" });
         continue;
@@ -281,14 +292,17 @@ async function main() {
     }
     const testSize = await test.sql`select pg_database_size(current_database())::bigint as bytes`;
     await writeFile(join(OPS, "phase65b-mapping-evidence.json"), JSON.stringify({ phase: "6.5b", mappingWrites, results: mappingResults }, null, 2));
+    const storedUploads = uploaded.length > 0 ? uploaded : (previous?.uploaded ?? []);
     await writeFile(join(OPS, "phase65b-import-evidence.json"), JSON.stringify({
       phase: "6.5b",
-      mappingWrites,
-      uploaded,
+      replay: { ready: replayReady, newMappingWrites: mappingWrites, newUploads: uploaded.length },
+      mappingWrites: replayReady ? previous?.mappingWrites ?? mappingWrites : mappingWrites,
+      uploaded: storedUploads,
       unassociated,
-      primaryBytesBefore: Number(prior.bytes),
+      primaryBytesBefore: replayReady ? previous?.primaryBytesBefore ?? Number(prior.bytes) : Number(prior.bytes),
       primaryBytesAfter: Number(after[0]?.bytes),
-      primarySqlGrowth: growth,
+      primarySqlGrowth: replayReady ? previous?.primarySqlGrowth ?? growth : growth,
+      replayGrowth: growth,
       testSqlBytes: Number(testSize[0]?.bytes),
       mappings: after[0]?.mappings,
       provenance: after[0]?.provenance,
@@ -301,19 +315,18 @@ async function main() {
       existingMediaDigestPreservedBeforeWrite: true,
     }, null, 2));
     await writeFile(join(OPS, "phase65b-r2-object-manifest.json"), JSON.stringify({
-      newObjects: uploaded,
+      newObjects: storedUploads,
       unassociated,
-      newBytes: uploaded.reduce((sum, item) => sum + item.bytes, 0),
+      newBytes: storedUploads.reduce((sum, item) => sum + item.bytes, 0),
+      replayNewUploads: uploaded.length,
       existingEmblemsPreserved: true,
     }, null, 2));
-    await writeFile(join(OPS, "phase65b-backup-evidence.json"), JSON.stringify(backup ?? {
-      created: false,
-      reason: changed ? "backup missing" : "Production mappings and media were unchanged, so no new dump was created.",
-      previousBackup: "postgres/2026-12-04/phase65a-football-branding.dump",
-      backupRecoverable: false,
-    }, null, 2));
+    if (backup) {
+      await writeFile(join(OPS, "phase65b-backup-evidence.json"), JSON.stringify(backup, null, 2));
+    }
     console.log(JSON.stringify({
       ok: true,
+      replay: replayReady,
       mappingWrites,
       photographs: uploaded.length,
       unassociated: unassociated.length,
