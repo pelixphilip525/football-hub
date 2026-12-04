@@ -4,37 +4,132 @@
     {
       "entityId": "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
       "file": "File:Alexis Mac Allister Argentina v Spain 19 July 2026-162 (cropped).jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "e0c5aa59120b0caf022bcfc1edbe5889f145125a0584dea59f1c801cede0ed22",
+      "providerSha1": "6d24663f90a14b48a6dc9a4fbb5555a6e05c4f1a",
+      "originalSha256": null
     },
     {
       "entityId": "1fb20f6c-a336-4937-a225-cf27220e891a",
       "file": "File:Bernardo Silva Croatia v Portugal 2 July 2026-238.jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "34d5c1bbac9165217e33d2414e13463a9a69d30ed8220ca9494eedae688cd01b",
+      "providerSha1": "baf4d9a9d45191f541e503f543e1914148e46545",
+      "originalSha256": null
     },
     {
       "entityId": "c33f2e0a-1a7b-41e0-bc4a-ac27288d2209",
       "file": "File:Brahim Diaz Morocco v Norway 7 June 2026-36.jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "f1db65623320d2d5168ed39ee4ab0aa170def82347f96de085fb9937dfff77e9",
+      "providerSha1": "fcab2b67f4f96678de9f1f1fae735cc6c0dc2bea",
+      "originalSha256": null
     },
     {
       "entityId": "3e74f126-8734-4648-b542-a1ed38236d27",
       "file": "File:Bruno Fernandes USMNT v Portugal Mar 31 2026-27 (cropped).jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "1b42b8e1d4728762215d7f0c98ec4679d89f8f8c0d77de2448c06b4b7a2cfa40",
+      "providerSha1": "c248fc70c1ef8f044b44a5f8959b287bce79c287",
+      "originalSha256": null
     },
     {
       "entityId": "f877d8df-c222-4dca-8d14-5d2a32e20d42",
       "file": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "5a6ef35d931cdc354820e6a4def193f922f04325837e9ef4fd6faa65af8780db",
+      "providerSha1": "940412b8b83242167e56c6c445f701e3212d235f",
+      "originalSha256": null
     },
     {
       "entityId": "a4eea025-caf8-4a8c-9be4-e048a3785de7",
       "file": "File:Dani Olmo France v Spain 7.24.26-176 (cropped).jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "b96c4c7cc9d5e645c2a3efe8c8a68ae264d6119551d5e11c0908a9481461eba9",
+      "providerSha1": "88c5184383eb723e76911c7b8060a67e70f7b964",
+      "originalSha256": null
     },
     {
       "entityId": "369fa8ff-d612-4f14-94bd-44cef9961f38",
       "file": "File:Diogo Dalot USMNT v Portugal Mar 31 2026-12.jpg",
-      "reason": "unapproved_host"
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "b982e7cfcb1004b9d9e63ac2ca9c775da7df8b11edd075af856f8b68d9e11b86",
+      "providerSha1": "998ffed790e24215e91c91271dda1bd51781d2d8",
+      "originalSha256": null
+    },
+    {
+      "entityId": "794bd185-b676-4d1b-9586-1c613c7d2180",
+      "file": "File:André Luiz 2026.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "e199929658c5c25b0ee75de2dc49ba61ba1b08e01abd6d4e334b26e8faab61ad",
+      "providerSha1": "5e5143299309d9e499ca7ac90709c53d6cc8607d",
+      "originalSha256": null
+    },
+    {
+      "entityId": "a82de9c5-097b-4f2b-af60-5a9cd656ac6d",
+      "file": "File:FC Admira Wacker Mödling vs. FC Red Bull Salzburg 2018-04-15 (058).jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "870a2aec29057823d61e437dafeba2a8e6a63ba45daddeb86c704a8d3283c33d",
+      "providerSha1": "1471280c17ece3353be8889dbf3ba1ef041e4baa",
+      "originalSha256": null
+    },
+    {
+      "entityId": "f88bf823-9bf1-410f-9192-7f980fe6f06c",
+      "file": "File:RC Lens - Lille OSC (17-09-2021) 40 (cropped).jpg",
+      "reason": "license_url_missing"
+    },
+    {
+      "entityId": "3b829881-0eab-46dc-900d-c19d47d32720",
+      "file": "File:Матч_«Динамо»_-_«Барселона»_0-1._2_листопада_2021_року_—_1289339_(cropped).jpg",
+      "thumbHost": "upload.wikimedia.org",
+      "reason": "thumbnail_file_mismatch"
+    },
+    {
+      "entityId": "bbfe6edf-a2f5-4743-beb1-122a0af4ca4a",
+      "qid": "Q121423143",
+      "reason": "missing_image"
+    },
+    {
+      "entityId": "6a04b18f-efd3-44e0-959e-df6ec71012b0",
+      "qid": "Q20736318",
+      "reason": "missing_image"
+    },
+    {
+      "entityId": "e8a4724f-be4b-4d43-a95f-a6c7d002f1d1",
+      "qid": "Q20872721",
+      "reason": "missing_image"
+    },
+    {
+      "entityId": "75fd25f7-6b75-4293-84b8-9d17dcedeb03",
+      "file": "File:Foire de chalons Foot Reims 1585898 (cropped).jpg",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "b07a252c-ff6d-473b-9bfe-1e44e65c584b",
+      "file": "File:Entrenamiento Argentina Sub20 previo al mundial - BugWarp (36).jpg",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "d4089f1b-ece2-4ebc-be2b-938416c2f5d0",
+      "file": "File:Aleix Garcia Serrano SBS Cup 2015 (cropped).jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "49e6a10efcbd08efdd25db8099e44aa64ac0f28b34034323a07e19e0a34f8956",
+      "providerSha1": "3b892fdc7d2fa44fc413d393bd95f636d6f99510",
+      "originalSha256": null
+    },
+    {
+      "entityId": "c213b660-5981-4d4a-b74d-6f1393e10310",
+      "file": "File:Alex Sandro Brazil V Morocco 13 June 2026-68.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "11a87878617ec0d139d9fe59e82a90d7aab3aab43f39af8d078849116d2db5f2",
+      "providerSha1": "99d0d3b95aa00e282bf2067fc18b0b2ad8f7dca2",
+      "originalSha256": null
+    },
+    {
+      "entityId": "d4139d24-c329-4f30-896f-40e6662659dc",
+      "file": "File:Allan_Rodrigues_de_Souza_1.jpg",
+      "thumbHost": "upload.wikimedia.org",
+      "reason": "thumbnail_file_mismatch"
     }
   ],
   "originalSha256UnavailableWhenThumbnailOnly": true

@@ -1,10 +1,10 @@
 {
   "phase": "6.5b.1",
   "reusedVerifiedIdentities": 7,
-  "additionalQueried": 8,
+  "additionalQueried": 16,
   "verifiedExact": 0,
-  "verifiedComposite": 8,
-  "deferred": 0,
+  "verifiedComposite": 12,
+  "deferred": 4,
   "decisions": [
     {
       "entityId": "75fd25f7-6b75-4293-84b8-9d17dcedeb03",
@@ -190,6 +190,164 @@
       "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Allan",
       "dateOfBirth": "1997-03-03"
+    },
+    {
+      "entityId": "f8cc51cb-4987-4bd1-8527-696a367d9506",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Amine Harit",
+      "dateOfBirth": "1997-06-18"
+    },
+    {
+      "entityId": "b76ae2ee-f4ef-4324-98dd-dc59760ea2ab",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Andreas Pereira",
+      "dateOfBirth": "1996-01-01"
+    },
+    {
+      "entityId": "1863e61b-95fe-4902-96f1-b0842b55a181",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Andrew",
+      "dateOfBirth": "2001-07-01"
+    },
+    {
+      "entityId": "d104f4d7-c6f8-4ed4-8187-45ba082d9cfe",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "André Lucas",
+      "dateOfBirth": "2006-01-22"
+    },
+    {
+      "entityId": "794bd185-b676-4d1b-9586-1c613c7d2180",
+      "proposedQid": "Q136393833",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q136393833"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "André Luiz",
+      "dateOfBirth": "2006-06-20"
+    },
+    {
+      "entityId": "a82de9c5-097b-4f2b-af60-5a9cd656ac6d",
+      "proposedQid": "Q522418",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q522418"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "André Ramalho",
+      "dateOfBirth": "1992-02-16"
+    },
+    {
+      "entityId": "f88bf823-9bf1-410f-9192-7f980fe6f06c",
+      "proposedQid": "Q29988852",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q29988852"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Angel Gomes",
+      "dateOfBirth": "2000-08-31"
+    },
+    {
+      "entityId": "3b829881-0eab-46dc-900d-c19d47d32720",
+      "proposedQid": "Q66743376",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q66743376"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ansu Fati",
+      "dateOfBirth": "2002-10-31"
     }
   ]
 }

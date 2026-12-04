@@ -2,9 +2,9 @@
   "phase": "6.5b.1",
   "separateFromEarlierPhases": true,
   "limit": 100,
-  "remainingRequests": 86,
-  "requests": 14,
-  "failed": 1,
+  "remainingRequests": 76,
+  "requests": 24,
+  "failed": 2,
   "retries": 1,
   "uploads": 0,
   "uploadBytes": 0,
@@ -92,6 +92,66 @@
       "source": "wikidata-player-birth-date",
       "ok": false,
       "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T01:33:17.530Z",
+      "source": "wikidata-player-birth-date",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-04T01:33:52.319Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:33:55.731Z",
+      "source": "wikidata-player-teams",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:33:59.306Z",
+      "source": "commons-thumbnail-metadata",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:34:03.267Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:34:04.913Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:34:07.362Z",
+      "source": "wikidata-player-image",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:34:08.974Z",
+      "source": "commons-thumbnail-metadata",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:34:10.697Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:34:13.141Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
     }
   ]
 }
