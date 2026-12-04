@@ -20,5 +20,6 @@
   "remainingExternalRequests": 146,
   "r2ObjectsVerified": 11,
   "postgresContainsImageBinaries": false,
-  "phase65bStarted": false
+  "phase65bStarted": false,
+  "qualitySuite": { "files": 45, "tests": 305, "failed": 0, "build": true, "dbVerify": true, "applicationTables": 78, "dbCheckGenerate": true }
 }
