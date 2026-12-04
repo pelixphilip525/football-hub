@@ -43,7 +43,7 @@
 | 6.5A.1 | Branding identity resolution | **Complete with partial coverage**. 11 national emblems. No additional logo qualified. Branding dump restore-verified. |
 | 6.5B | Player photographs | **Complete with partial coverage**. 13 verified Wikidata mappings and 3 licensed portraits. The Phase 6.5B dump was not restore-verified in that phase. |
 | 6.5B.1 | Photograph recovery | **Complete with partial coverage**. 7 oversized portraits recovered. 21 new portraits and 29 mappings stored. Isolated restore passed. 879 eligible players remain unqueried. |
-| 7 | Shared UI foundation | Not started |
+| 7 | Shared UI foundation | **Complete as the application shell**. Dark and light tokens, sidebar, mobile navigation, header, placeholders, and auth page styling. Match, club, and player pages are not started. |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |
 | 10 | Competitions | Not started |

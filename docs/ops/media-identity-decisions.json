@@ -1,0 +1,3491 @@
+{
+  "version": 1,
+  "queried": [
+    "192152bf-14ae-46bc-bbdc-01b881736360",
+    "92e8dfd3-03ca-4eb9-9648-36e5b7b87743",
+    "e54d1fc7-ce07-47b5-ace6-b47bc84c309d",
+    "d4f2df12-61e1-4580-bb23-4163b80440e5",
+    "7d663f41-f36a-4619-ae84-076a9f962c3e",
+    "44bd1d04-9e33-4871-802b-481831f9fb44",
+    "da66abf6-6fb1-4ef5-a3a9-71cb08aff4d4",
+    "9d00c030-95dd-45ba-8354-1c881c5fb3a1",
+    "d0a73cbc-9ed7-471b-a8d6-d939689d35a8",
+    "2614780e-01cc-44df-b590-ac39b3845284",
+    "12eaa31f-1173-4618-8b0d-aa0b52abef6b",
+    "5b5761ee-e7c0-4552-ac63-10d4e118730b",
+    "c77b29a4-3db0-4444-b9ff-d517a6702b25",
+    "d720460c-b2b7-4bfe-91e3-ce19237cdecf",
+    "0db8bcb4-04b5-4769-a127-0d9a073a5a77",
+    "709e7265-cd6c-4782-bf00-6de1aa09da2a",
+    "fdb930bd-bf40-4bcc-9630-ed82b0424310",
+    "0a577097-170d-4812-91cf-55adb0b583de",
+    "c4cd4492-70a0-4db4-90a1-2f798f6e4384",
+    "4466157e-4c3d-41f2-a73a-48724ca0691e",
+    "eac56116-4227-4a2d-b4f8-f646f3905427",
+    "a44ab127-e629-46e6-a542-5b995061e96e",
+    "87c3149b-3f74-4882-9ca0-326a7a361cb2",
+    "61373a44-a319-43ea-8256-65a99be6c4cb",
+    "668fbc74-3a81-4a3c-9e6b-63f315c60752",
+    "0212e8f8-37ba-4c6c-835b-0e7c0170627b",
+    "130687da-ddaf-4363-95ba-504a45135130",
+    "d7e30026-58e4-4523-8a34-1e598f77ad30",
+    "e184dfab-afda-4018-a2ba-1f435d0e24cc",
+    "29bcf7f8-7f76-4b24-a39c-42ac946b1bc7",
+    "a9473130-847f-47e4-a99e-e83741576b60",
+    "9bfb2043-ce8b-4a6c-9dd5-aa3baefea3d0",
+    "06ee2dd5-e0b3-4b46-982a-fa74f786c9c4",
+    "6463c6a5-3053-491c-b3eb-6c06fb5a42ae",
+    "13f5846c-2920-4700-8faf-73737aff0d41",
+    "c08889a2-ccef-4634-b5db-f230067619a8",
+    "c533f8bf-36eb-4c84-b9e5-3d3576017fbe",
+    "5269525a-1a11-4c89-9f39-1d165c7e632f",
+    "0f4fc3eb-4179-4c77-9e6e-b1bd98889977",
+    "f79a409d-8827-4325-a75b-6116ee187182",
+    "0da90685-e3ed-4c3c-9686-43735d64c1de",
+    "8175cc0c-90cc-4747-86ed-7ef143ac1a08",
+    "5ff0b7df-f8b8-4d46-a48e-868dd13c9cd7",
+    "92a69344-15f2-4221-9b46-2f80cfb641a0",
+    "54c86c22-428b-4678-9568-08943fd33ea9",
+    "69426865-4aad-4fdd-8d83-6e8383b8f808",
+    "21bfd411-d094-4396-ab55-967a03594126",
+    "0513fff8-0aa0-4eec-86dd-c6e60ce0fad4",
+    "026234c0-7eb2-4663-8e03-4bbcb6a3aa3a",
+    "f5604915-ad36-4cf5-a72e-598d9bc15b99",
+    "ac69a596-4c3e-4942-9f15-42cbbc4e9acd",
+    "a68115d4-b4cb-4cde-aa7b-e4079f6f3381",
+    "5322353c-24db-4f6f-b834-ffaeafaccbf1",
+    "54086b65-b1d1-4946-bad8-a15854e2f0e8",
+    "50597489-5eba-4e28-8bde-cc2ac2d9c159",
+    "99fca0bc-69c5-42da-bfd7-84a2290a1405",
+    "118c26cd-859c-4999-bc67-6d62c19fba9e",
+    "b4f348ed-eedc-4d52-83e9-0650828f0d13",
+    "e822f472-90ff-4814-885f-fdce71cf283c",
+    "367c3d9a-34a6-402a-8431-d5147054f69a",
+    "eaba7ccd-e954-4496-b635-4fe259639da0",
+    "0348708f-f226-480c-b8c0-531a42e9e4fd",
+    "3c300e08-f324-4530-a047-12f91d0b8588",
+    "083489d0-c98c-4937-ace2-253c2d933533",
+    "2548c17e-827c-4b54-bcbc-47b9d54c039c",
+    "0a72675e-98a3-4ace-89c4-5c43215e9723",
+    "3e84d0d1-f4d4-466b-9e4e-1f02e75e234e",
+    "891f5e58-43f2-49e4-94bf-cf7246ee6b69",
+    "806574b3-4268-4c79-b1ad-e0f63c18bb17",
+    "92c9a65a-6683-46e7-b1cb-a88e31545675",
+    "70161580-d405-4f4d-9342-6753fd4dcb16",
+    "c94ca7ad-6eac-4bd3-826f-1a9d23c2407b",
+    "133ff655-f659-4acb-bf38-2ee7eebff9a2",
+    "fc6e4e9b-fdfb-4507-ab68-8963f5b89f5d",
+    "ef7229d9-c64e-4c65-8d8e-dfa79fe96c76",
+    "2cd5cb34-49f1-44e6-b072-641f9ada1ffc",
+    "30730de0-08e0-4cf3-9fbe-d7bd1cf7404d",
+    "b436044e-cf44-45bd-8bf1-161a771d5b38",
+    "5a0a16be-c311-4ab2-9ec9-1a293d441fc9",
+    "e7634efb-73f0-470b-9f0b-8b1ce9fab047",
+    "67d8a084-d02e-4149-b7af-eeae661af25c",
+    "c58531b8-1496-4d76-9569-56fe555c62b3",
+    "cb5a1216-6d86-4eec-8d0a-d06bd9f6e237",
+    "ec28deaa-fc48-4623-a651-5e153af6a8ff",
+    "fbf80546-c408-4b9c-98f9-5569204953f0",
+    "36904e79-7a0a-44cf-8789-226d82609251",
+    "2eea207c-5ad7-4f5e-81ac-d4ed9239ad4d",
+    "f50b204a-051f-4fca-b635-e66e47431a30",
+    "0b5f3c2b-3355-45a4-bf99-216cb4a3e6c0",
+    "4f6c7baa-f2c6-4b55-9925-5253acbc14c2",
+    "953616b8-62bc-483e-9b97-6a8b3b44360f",
+    "9ad7b269-76a1-4a68-8cc2-1980f340030a",
+    "5dc0e460-8f03-4db1-a928-548c0572bda1",
+    "7ee77434-b803-4171-9c25-bb79db579c0c",
+    "28a7a6a9-3a51-460c-b245-cf87f3e84503",
+    "31cd5b1d-7966-47be-9255-55d6b27632d7",
+    "06af8db7-1abf-4e33-b226-2b4f19ba96ad",
+    "a85ff562-9093-4bd1-8b92-c09297b16a00",
+    "5dce8162-6167-4980-86db-f5d4a4e9407d",
+    "ca62dd28-759e-480d-a595-81f0a70bd160",
+    "3bb8b762-6ea4-4975-945f-13a732e6ee1d",
+    "e91e6a9b-d4a5-4262-9545-ccf950f7b6cd",
+    "7f37e722-dabd-497c-8169-3071f5edbfed",
+    "5910ae71-752c-4690-9890-1a7d2e7e7103",
+    "0c084977-efbf-4ca4-9924-b277a362ccf5",
+    "e917c875-1216-4ae1-bd61-e807dbcad21a",
+    "af68abfd-bf9a-4785-a9dd-6beac87cfbe9",
+    "ad6d7956-f5a1-48ae-b74a-d1a728b33340",
+    "85c6dae2-2044-40fa-adcb-5b00e26f41c6",
+    "44b79bed-9b92-4547-9d7a-9c24a3fd5d28",
+    "5911ca53-6c35-4d6b-83e6-54de3e77a250",
+    "3167e7ff-b212-4ebf-a781-60bb9010a7b4",
+    "efc1c601-1a55-4cb0-93f1-ca447b82e96d",
+    "fc81c83d-4c26-49b1-b8b5-017878eb3ff8",
+    "67b867d8-29a8-44ad-9a2c-5e596d40f86a",
+    "42a82c96-7622-4b17-aeea-675f6bc9a41d",
+    "09ed8712-dcf7-4d54-9aa1-d61a9a48d30f",
+    "16325856-4529-488f-ae96-563384f03057",
+    "a922fe4b-fa37-4c94-9efd-d4de65649758",
+    "a339d336-c212-45ae-918f-83a31bc27a4f",
+    "379e43ee-fe46-465e-9140-6575dd45c3c3",
+    "bfa6cb7c-665a-4993-8b2e-053c3040db94",
+    "8ae5b907-9e9e-4367-ad2a-324c05ff9a44",
+    "638f3c30-5cd5-4d72-b255-2ca19218d388",
+    "a9e29666-2c05-4834-ab88-3014cbee7401",
+    "c3f82e82-7a75-492f-9613-a4e58f1d2167",
+    "1f1f9ae8-e256-4fa8-8bcd-ba6251d449c0",
+    "b9e5d384-12ad-47d5-8f76-98fdc100a7e2",
+    "f10c4a07-c2cb-4b16-8b45-290a2228b9ff",
+    "c5a06e74-68e3-443a-9776-39c0396b0fdd",
+    "b918644b-7cec-4743-8b2b-91388a243d71",
+    "76a0f5f6-c9af-4ef3-b40d-5aac5f40305d",
+    "9fb3b5ee-f063-4a35-a1cd-06236549252b",
+    "fb44d117-6a2e-4403-bcc1-1ecf625ecc42",
+    "5e0b4c29-ca9d-4aa5-9020-cb65973ec268",
+    "247ed8c0-2874-4ed4-9374-6c16cfc2a7a7",
+    "4a651656-c2c1-424c-9985-b5c3c9dd1fe9",
+    "aef30609-315f-426f-8eb5-f157cd54ecc2",
+    "88054ea9-d026-4a65-bd0a-efabb234fd86",
+    "b5a8f406-15f3-49ff-8685-c3b50987f8e4",
+    "b634b3d3-8d19-42ea-8d69-c4f55392ecbd",
+    "42b3d967-3b8d-4065-b0cb-d7c992aae159",
+    "cf013d9b-a480-4ae9-9e13-daa6acb21215",
+    "f9091feb-6c1c-4524-9aa5-dfdb954551bf",
+    "f4934dc9-a23d-4d89-b343-37ff73a2f729",
+    "8d240d20-45c0-444b-960a-ab5bc30717d6",
+    "ff1467dd-cb46-482a-8bb0-16de7a9fc652"
+  ],
+  "decisions": [
+    {
+      "entityId": "192152bf-14ae-46bc-bbdc-01b881736360",
+      "proposedQid": "Q141959989",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q141959989"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Dustin Buck",
+      "dateOfBirth": "2008-04-23",
+      "imageTitle": null
+    },
+    {
+      "entityId": "92e8dfd3-03ca-4eb9-9648-36e5b7b87743",
+      "proposedQid": "Q115677993",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q115677993"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "E. Camavinga",
+      "dateOfBirth": "2002-11-10",
+      "imageTitle": null
+    },
+    {
+      "entityId": "e54d1fc7-ce07-47b5-ace6-b47bc84c309d",
+      "proposedQid": "Q98091978",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98091978"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "E. Haaland",
+      "dateOfBirth": "2000-07-21",
+      "imageTitle": null
+    },
+    {
+      "entityId": "d4f2df12-61e1-4580-bb23-4163b80440e5",
+      "proposedQid": "Q113506899",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q113506899"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Edan Diop",
+      "dateOfBirth": "2004-08-28",
+      "imageTitle": null
+    },
+    {
+      "entityId": "7d663f41-f36a-4619-ae84-076a9f962c3e",
+      "proposedQid": "Q126942947",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q126942947"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Emerson",
+      "dateOfBirth": "1994-08-03",
+      "imageTitle": null
+    },
+    {
+      "entityId": "44bd1d04-9e33-4871-802b-481831f9fb44",
+      "proposedQid": "Q30123152",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q30123152"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Emerson Royal",
+      "dateOfBirth": "1999-01-14",
+      "imageTitle": "Emerson Royal in 2018 for Atletico Mineiro (cropped).jpg"
+    },
+    {
+      "entityId": "da66abf6-6fb1-4ef5-a3a9-71cb08aff4d4",
+      "proposedQid": "Q97608024",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q97608024"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Emiliano Martínez",
+      "dateOfBirth": "1999-08-17",
+      "imageTitle": "Emiliano Martinez (dinamarca).jpg"
+    },
+    {
+      "entityId": "9d00c030-95dd-45ba-8354-1c881c5fb3a1",
+      "proposedQid": "Q113506942",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q113506942"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Eliesse Ben Seghir",
+      "dateOfBirth": "2005-02-16",
+      "imageTitle": "Eliesse Ben Seghir vs Niger (cropped) (cropped).jpg"
+    },
+    {
+      "entityId": "d0a73cbc-9ed7-471b-a8d6-d939689d35a8",
+      "proposedQid": "Q1439915",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q1439915"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Eric Dier",
+      "dateOfBirth": "1994-01-15",
+      "imageTitle": "2020-03-10 Fußball, Männer, UEFA Champions League Achtelfinale, RB Leipzig - Tottenham Hotspur 1DX 3691 by Stepro.jpg"
+    },
+    {
+      "entityId": "2614780e-01cc-44df-b590-ac39b3845284",
+      "proposedQid": "Q59938996",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q59938996"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Eric García",
+      "dateOfBirth": "2001-01-09",
+      "imageTitle": "Eric Garcia Argentina v Spain 19 July 2026-313 (cropped).jpg"
+    },
+    {
+      "entityId": "12eaa31f-1173-4618-8b0d-aa0b52abef6b",
+      "proposedQid": "Q119396949",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q119396949"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Evertton",
+      "dateOfBirth": "2003-02-28",
+      "imageTitle": null
+    },
+    {
+      "entityId": "5b5761ee-e7c0-4552-ac63-10d4e118730b",
+      "proposedQid": "Q110831293",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q110831293"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ezechiel Banzuzi",
+      "dateOfBirth": "2005-02-16",
+      "imageTitle": null
+    },
+    {
+      "entityId": "c77b29a4-3db0-4444-b9ff-d517a6702b25",
+      "proposedQid": "Q18719709",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18719709"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "F. Mendy",
+      "dateOfBirth": "1995-06-08",
+      "imageTitle": null
+    },
+    {
+      "entityId": "d720460c-b2b7-4bfe-91e3-ce19237cdecf",
+      "proposedQid": "Q60889488",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q60889488"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "F. Nmecha",
+      "dateOfBirth": "2000-10-10",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0db8bcb4-04b5-4769-a127-0d9a073a5a77",
+      "proposedQid": "Q125626801",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q125626801"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "F. Valverde",
+      "dateOfBirth": "1998-07-22",
+      "imageTitle": null
+    },
+    {
+      "entityId": "709e7265-cd6c-4782-bf00-6de1aa09da2a",
+      "proposedQid": "Q81580639",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q81580639"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "F. de Jong",
+      "dateOfBirth": "1997-05-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "fdb930bd-bf40-4bcc-9630-ed82b0424310",
+      "proposedQid": "Q18637930",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18637930"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Fabián Ruiz",
+      "dateOfBirth": "1996-04-03",
+      "imageTitle": "Fabian Ruiz Argentina v Spain 19 July 2026-315 (cropped).jpg"
+    },
+    {
+      "entityId": "0a577097-170d-4812-91cf-55adb0b583de",
+      "proposedQid": "Q28059275",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q28059275"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Fabrizio Angileri",
+      "dateOfBirth": "1994-03-15",
+      "imageTitle": "Palestino - River Plate 20190424 06.jpg"
+    },
+    {
+      "entityId": "c4cd4492-70a0-4db4-90a1-2f798f6e4384",
+      "proposedQid": "Q28056787",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q28056787"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Facundo Medina",
+      "dateOfBirth": "1999-05-28",
+      "imageTitle": "Facundo Medina Argentina v Spain 19 July 2026-212 (cropped).jpg"
+    },
+    {
+      "entityId": "4466157e-4c3d-41f2-a73a-48724ca0691e",
+      "proposedQid": "Q794628",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q794628"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Felipe Anderson",
+      "dateOfBirth": "1993-04-15",
+      "imageTitle": "Felipe Anderson 2021.jpg"
+    },
+    {
+      "entityId": "eac56116-4227-4a2d-b4f8-f646f3905427",
+      "proposedQid": "Q134613057",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q134613057"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Felipexxx",
+      "dateOfBirth": "2005-03-05",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a44ab127-e629-46e6-a542-5b995061e96e",
+      "proposedQid": "Q51844693",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q51844693"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Feras Al Brikan",
+      "dateOfBirth": "2000-05-14",
+      "imageTitle": null
+    },
+    {
+      "entityId": "87c3149b-3f74-4882-9ca0-326a7a361cb2",
+      "proposedQid": "Q44297797",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q44297797"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ferran Torres",
+      "dateOfBirth": "2000-02-29",
+      "imageTitle": "Ferran Torres France v Spain 7.24.26-237 (cropped).jpg"
+    },
+    {
+      "entityId": "61373a44-a319-43ea-8256-65a99be6c4cb",
+      "proposedQid": "Q109719273",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q109719273"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Flávio Nazinho",
+      "dateOfBirth": "2003-07-20",
+      "imageTitle": null
+    },
+    {
+      "entityId": "668fbc74-3a81-4a3c-9e6b-63f315c60752",
+      "proposedQid": "Q84600878",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q84600878"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "G. Donnarumma",
+      "dateOfBirth": "1999-02-25",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0212e8f8-37ba-4c6c-835b-0e7c0170627b",
+      "proposedQid": "Q19708656",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q19708656"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Gabriel Jesus",
+      "dateOfBirth": "1997-04-03",
+      "imageTitle": "20180610 FIFA Friendly Match Austria vs. Brazil Gabriel Jesus 850 1688.jpg"
+    },
+    {
+      "entityId": "130687da-ddaf-4363-95ba-504a45135130",
+      "proposedQid": "Q14602686",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q14602686"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Gabriel Paulista",
+      "dateOfBirth": "1990-11-26",
+      "imageTitle": "Gabriel Paulista 20240803.jpg"
+    },
+    {
+      "entityId": "d7e30026-58e4-4523-8a34-1e598f77ad30",
+      "proposedQid": "Q30122100",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q30122100"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Galeno",
+      "dateOfBirth": "1997-10-22",
+      "imageTitle": null
+    },
+    {
+      "entityId": "e184dfab-afda-4018-a2ba-1f435d0e24cc",
+      "proposedQid": "Q139718720",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q139718720"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Geovanne de Souza",
+      "dateOfBirth": "2008-04-28",
+      "imageTitle": null
+    },
+    {
+      "entityId": "29bcf7f8-7f76-4b24-a39c-42ac946b1bc7",
+      "proposedQid": "Q13578003",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q13578003"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Giorgian De Arrascaeta",
+      "dateOfBirth": "1994-06-01",
+      "imageTitle": "Giorgian De Arrascaeta 20171114 AUT URU 4546 (cropped).jpg"
+    },
+    {
+      "entityId": "a9473130-847f-47e4-a99e-e83741576b60",
+      "proposedQid": "Q60842120",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q60842120"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Gonzalo Plata",
+      "dateOfBirth": "2000-11-01",
+      "imageTitle": "Gonzalo Plata Cote D'Ivoire v Ecuador 14 June 2026-12.jpg"
+    },
+    {
+      "entityId": "9bfb2043-ce8b-4a6c-9dd5-aa3baefea3d0",
+      "proposedQid": "Q138758697",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q138758697"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Guilherme",
+      "dateOfBirth": "2007-02-06",
+      "imageTitle": null
+    },
+    {
+      "entityId": "06ee2dd5-e0b3-4b46-982a-fa74f786c9c4",
+      "proposedQid": "Q140855782",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q140855782"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Guilherme Amorim",
+      "dateOfBirth": "2008-01-15",
+      "imageTitle": null
+    },
+    {
+      "entityId": "6463c6a5-3053-491c-b3eb-6c06fb5a42ae",
+      "proposedQid": "Q108422572",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q108422572"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Guilherme Pellegrin",
+      "dateOfBirth": "2006-07-26",
+      "imageTitle": null
+    },
+    {
+      "entityId": "13f5846c-2920-4700-8faf-73737aff0d41",
+      "proposedQid": "Q13422031",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q13422031"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Guillermo Varela",
+      "dateOfBirth": "1993-03-24",
+      "imageTitle": "Guillermo Varela 2022.jpg"
+    },
+    {
+      "entityId": "c08889a2-ccef-4634-b5db-f230067619a8",
+      "proposedQid": "Q5621422",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q5621422"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Gustavo Henrique",
+      "dateOfBirth": "1993-03-24",
+      "imageTitle": "Gustavo Henrique (Press Conference, August 2022).png"
+    },
+    {
+      "entityId": "c533f8bf-36eb-4c84-b9e5-3d3576017fbe",
+      "proposedQid": "Q60609",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q60609"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "H. Kane",
+      "dateOfBirth": "1993-07-28",
+      "imageTitle": null
+    },
+    {
+      "entityId": "5269525a-1a11-4c89-9f39-1d165c7e632f",
+      "proposedQid": "Q23712679",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q23712679"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Hassan Kadesh",
+      "dateOfBirth": "1992-09-26",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0f4fc3eb-4179-4c77-9e6e-b1bd98889977",
+      "proposedQid": "Q16236758",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q16236758"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Hermoso",
+      "dateOfBirth": "1995-06-18",
+      "imageTitle": null
+    },
+    {
+      "entityId": "f79a409d-8827-4325-a75b-6116ee187182",
+      "proposedQid": "Q110761622",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q110761622"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Hugo",
+      "dateOfBirth": "1997-08-29",
+      "imageTitle": "Hugo Goiás 2021.png"
+    },
+    {
+      "entityId": "0da90685-e3ed-4c3c-9686-43735d64c1de",
+      "proposedQid": "Q64577950",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q64577950"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Hugo Souza",
+      "dateOfBirth": "1999-01-31",
+      "imageTitle": "Hugo Souza2017.jpg"
+    },
+    {
+      "entityId": "8175cc0c-90cc-4747-86ed-7ef143ac1a08",
+      "proposedQid": "Q108796990",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q108796990"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "I. Konaté",
+      "dateOfBirth": "1999-05-25",
+      "imageTitle": null
+    },
+    {
+      "entityId": "5ff0b7df-f8b8-4d46-a48e-868dd13c9cd7",
+      "proposedQid": "Q107647358",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q107647358"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "I. Toney",
+      "dateOfBirth": "1996-03-16",
+      "imageTitle": null
+    },
+    {
+      "entityId": "92a69344-15f2-4221-9b46-2f80cfb641a0",
+      "proposedQid": "Q141448192",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q141448192"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Iago da Silva",
+      "dateOfBirth": "2009-02-17",
+      "imageTitle": null
+    },
+    {
+      "entityId": "54c86c22-428b-4678-9568-08943fd33ea9",
+      "proposedQid": "Q66462218",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q66462218"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Ibañez",
+      "dateOfBirth": "1998-11-23",
+      "imageTitle": null
+    },
+    {
+      "entityId": "69426865-4aad-4fdd-8d83-6e8383b8f808",
+      "proposedQid": "Q136417047",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q136417047"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ibrahim Gomis",
+      "dateOfBirth": "2005-03-20",
+      "imageTitle": null
+    },
+    {
+      "entityId": "21bfd411-d094-4396-ab55-967a03594126",
+      "proposedQid": "Q98066733",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98066733"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Ignacio Fernández",
+      "dateOfBirth": "2002-07-25",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0513fff8-0aa0-4eec-86dd-c6e60ce0fad4",
+      "proposedQid": "Q65548497",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q65548497"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Igor Paixão",
+      "dateOfBirth": "2000-06-28",
+      "imageTitle": "Feyenoord - GAE - 53333388957 (Igor Paixão).jpg"
+    },
+    {
+      "entityId": "026234c0-7eb2-4663-8e03-4bbcb6a3aa3a",
+      "proposedQid": "Q133881538",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q133881538"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ilies Belmokhtar",
+      "dateOfBirth": "2008-05-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "f5604915-ad36-4cf5-a72e-598d9bc15b99",
+      "proposedQid": "Q99485150",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q99485150"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Doku",
+      "dateOfBirth": "2002-05-27",
+      "imageTitle": null
+    },
+    {
+      "entityId": "ac69a596-4c3e-4942-9f15-42cbbc4e9acd",
+      "proposedQid": "Q24006099",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q24006099"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Gomez",
+      "dateOfBirth": "1997-05-23",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a68115d4-b4cb-4cde-aa7b-e4079f6f3381",
+      "proposedQid": "Q24084213",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q24084213"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Koundé",
+      "dateOfBirth": "1998-11-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "5322353c-24db-4f6f-b834-ffaeafaccbf1",
+      "proposedQid": "Q98830868",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98830868"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Maddison",
+      "dateOfBirth": "1996-11-23",
+      "imageTitle": null
+    },
+    {
+      "entityId": "54086b65-b1d1-4946-bad8-a15854e2f0e8",
+      "proposedQid": "Q18221089",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18221089"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Musso",
+      "dateOfBirth": "1994-05-06",
+      "imageTitle": null
+    },
+    {
+      "entityId": "50597489-5eba-4e28-8bde-cc2ac2d9c159",
+      "proposedQid": "Q20472108",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20472108"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Kimmich",
+      "dateOfBirth": "1995-02-08",
+      "imageTitle": null
+    },
+    {
+      "entityId": "99fca0bc-69c5-42da-bfd7-84a2290a1405",
+      "proposedQid": "Q105717440",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q105717440"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Ryerson",
+      "dateOfBirth": "1997-11-17",
+      "imageTitle": null
+    },
+    {
+      "entityId": "118c26cd-859c-4999-bc67-6d62c19fba9e",
+      "proposedQid": "Q29032452",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q29032452"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "J. Tah",
+      "dateOfBirth": "1996-02-11",
+      "imageTitle": null
+    },
+    {
+      "entityId": "b4f348ed-eedc-4d52-83e9-0650828f0d13",
+      "proposedQid": "Q20435757",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20435757"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Janis Blaswich",
+      "dateOfBirth": "1991-05-02",
+      "imageTitle": "2022-07-21 Fußball, Männer,Freundschaftsspiel, RB Leipzig - FC Liverpool 1DX 2201 by Stepro.jpg"
+    },
+    {
+      "entityId": "e822f472-90ff-4814-885f-fdce71cf283c",
+      "proposedQid": "Q112813857",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q112813857"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jarell Quansah",
+      "dateOfBirth": "2003-01-29",
+      "imageTitle": "Jarell Quansah England v Panama 27 June 26-046.jpg"
+    },
+    {
+      "entityId": "367c3d9a-34a6-402a-8431-d5147054f69a",
+      "proposedQid": "Q100951617",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q100951617"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Jeffrey De Lange",
+      "dateOfBirth": "1998-04-01",
+      "imageTitle": null
+    },
+    {
+      "entityId": "eaba7ccd-e954-4496-b635-4fe259639da0",
+      "proposedQid": "Q123463461",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q123463461"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jefte",
+      "dateOfBirth": "2003-12-21",
+      "imageTitle": "Jefte-palmeiras-juventude-out2025 (cropped).jpg"
+    },
+    {
+      "entityId": "0348708f-f226-480c-b8c0-531a42e9e4fd",
+      "proposedQid": "Q111476586",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q111476586"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jelle Van Neck",
+      "dateOfBirth": "2004-03-07",
+      "imageTitle": "Vannecke asse om 2425.png"
+    },
+    {
+      "entityId": "3c300e08-f324-4530-a047-12f91d0b8588",
+      "proposedQid": "Q6186603",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q6186603"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jesse Lingard",
+      "dateOfBirth": "1992-12-15",
+      "imageTitle": "240609 FC 서울 팬사인회 (Jesse Lingard).jpg"
+    },
+    {
+      "entityId": "083489d0-c98c-4937-ace2-253c2d933533",
+      "proposedQid": "Q65378670",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q65378670"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jhon Arias",
+      "dateOfBirth": "1997-09-21",
+      "imageTitle": "Jhon Arias en Palmeiras - Copa Libertadores 2026.jpg"
+    },
+    {
+      "entityId": "2548c17e-827c-4b54-bcbc-47b9d54c039c",
+      "proposedQid": "Q138975313",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q138975313"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Joaquín Freitas",
+      "dateOfBirth": "2006-12-02",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0a72675e-98a3-4ace-89c4-5c43215e9723",
+      "proposedQid": "Q35066458",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q35066458"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Joaquín Piquerez",
+      "dateOfBirth": "1998-08-24",
+      "imageTitle": "Joaquin-Piquerez-Palmeiras-Athletico-jul-2022-2.jpg"
+    },
+    {
+      "entityId": "3e84d0d1-f4d4-466b-9e4e-1f02e75e234e",
+      "proposedQid": "Q102179077",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q102179077"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Johan Bakayoko",
+      "dateOfBirth": "2003-04-20",
+      "imageTitle": "Johan Bakayoko (2024).jpg"
+    },
+    {
+      "entityId": "891f5e58-43f2-49e4-94bf-cf7246ee6b69",
+      "proposedQid": "Q822781",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q822781"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jonas Hofmann",
+      "dateOfBirth": "1992-07-14",
+      "imageTitle": "2022128153308 2022-05-08 Fussball Eintracht Frankfurt vs Borussia Mönchengladbach - Sven - 1D X MK II - 0729 - B70I6840 (cropped) (cropped).jpg"
+    },
+    {
+      "entityId": "806574b3-4268-4c79-b1ad-e0f63c18bb17",
+      "proposedQid": "Q42299353",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q42299353"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jordan Teze",
+      "dateOfBirth": "1999-09-30",
+      "imageTitle": "Teze asse asm 2425.png"
+    },
+    {
+      "entityId": "92c9a65a-6683-46e7-b1cb-a88e31545675",
+      "proposedQid": "Q62075488",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q62075488"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Jorge Carrascal",
+      "dateOfBirth": "1998-05-25",
+      "imageTitle": null
+    },
+    {
+      "entityId": "70161580-d405-4f4d-9342-6753fd4dcb16",
+      "proposedQid": "Q3810078",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q3810078"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Jorginho",
+      "dateOfBirth": "1991-12-20",
+      "imageTitle": "2021 FIFA Club World Cup Final - 01 (Jorginho com a medalha do Mundial de Clubes).jpg"
+    },
+    {
+      "entityId": "c94ca7ad-6eac-4bd3-826f-1a9d23c2407b",
+      "proposedQid": "Q6298063",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q6298063"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "João Cancelo",
+      "dateOfBirth": "1994-05-27",
+      "imageTitle": "João Cancelo USMNT v Portugal Mar 31 2026-30 (cropped).jpg"
+    },
+    {
+      "entityId": "133ff655-f659-4acb-bf38-2ee7eebff9a2",
+      "proposedQid": "Q27049064",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q27049064"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "João Félix",
+      "dateOfBirth": "1999-11-10",
+      "imageTitle": "Joao Felix Croatia v Portugal 2 July 2026-007.jpg"
+    },
+    {
+      "entityId": "fc6e4e9b-fdfb-4507-ab68-8963f5b89f5d",
+      "proposedQid": "Q126710363",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q126710363"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "João Pedro",
+      "dateOfBirth": "2003-12-31",
+      "imageTitle": "Joao-pedro-tchoca-entrevista-2026.png"
+    },
+    {
+      "entityId": "ef7229d9-c64e-4c65-8d8e-dfa79fe96c76",
+      "proposedQid": "Q64005114",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q64005114"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "João Pedro",
+      "dateOfBirth": "2001-09-26",
+      "imageTitle": "João Pedro, 2025 FIFA Club World Cup final (54654843615).jpg"
+    },
+    {
+      "entityId": "2cd5cb34-49f1-44e6-b072-641f9ada1ffc",
+      "proposedQid": "Q137765580",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q137765580"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "João Vitor",
+      "dateOfBirth": "2007-01-03",
+      "imageTitle": null
+    },
+    {
+      "entityId": "30730de0-08e0-4cf3-9fbe-d7bd1cf7404d",
+      "proposedQid": "Q105712850",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q105712850"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "João Vitor",
+      "dateOfBirth": "2005-03-01",
+      "imageTitle": null
+    },
+    {
+      "entityId": "b436044e-cf44-45bd-8bf1-161a771d5b38",
+      "proposedQid": "Q104903216",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q104903216"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "José Manuel López",
+      "dateOfBirth": "2000-12-06",
+      "imageTitle": "Jose Manuel Lopez Argentina v Spain 19 July 2026-272.jpg"
+    },
+    {
+      "entityId": "5a0a16be-c311-4ab2-9ec9-1a293d441fc9",
+      "proposedQid": "Q98082503",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98082503"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "K. Havertz",
+      "dateOfBirth": "1999-06-11",
+      "imageTitle": null
+    },
+    {
+      "entityId": "e7634efb-73f0-470b-9f0b-8b1ce9fab047",
+      "proposedQid": "Q114060640",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q114060640"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "K. Kvaratskhelia",
+      "dateOfBirth": "2001-02-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "67d8a084-d02e-4149-b7af-eeae661af25c",
+      "proposedQid": "Q98083201",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98083201"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "K. Laimer",
+      "dateOfBirth": "1997-05-27",
+      "imageTitle": null
+    },
+    {
+      "entityId": "c58531b8-1496-4d76-9569-56fe555c62b3",
+      "proposedQid": "Q58465451",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q58465451"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "K. Thuram",
+      "dateOfBirth": "2001-03-26",
+      "imageTitle": null
+    },
+    {
+      "entityId": "cb5a1216-6d86-4eec-8d0a-d06bd9f6e237",
+      "proposedQid": "Q24087828",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q24087828"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "K. Tsimikas",
+      "dateOfBirth": "1996-05-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "ec28deaa-fc48-4623-a651-5e153af6a8ff",
+      "proposedQid": "Q116783462",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q116783462"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Kaio César",
+      "dateOfBirth": "2004-02-15",
+      "imageTitle": null
+    },
+    {
+      "entityId": "fbf80546-c408-4b9c-98f9-5569204953f0",
+      "proposedQid": "Q137557084",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q137557084"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Kauê",
+      "dateOfBirth": "2004-02-08",
+      "imageTitle": null
+    },
+    {
+      "entityId": "36904e79-7a0a-44cf-8789-226d82609251",
+      "proposedQid": "Q106963088",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q106963088"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Kayke",
+      "dateOfBirth": "2004-04-28",
+      "imageTitle": null
+    },
+    {
+      "entityId": "2eea207c-5ad7-4f5e-81ac-d4ed9239ad4d",
+      "proposedQid": "Q135686049",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q135686049"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Kennet Eichhorn",
+      "dateOfBirth": "2009-07-27",
+      "imageTitle": null
+    },
+    {
+      "entityId": "f50b204a-051f-4fca-b635-e66e47431a30",
+      "proposedQid": "Q98086804",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q98086804"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Kepa",
+      "dateOfBirth": "1994-10-03",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0b5f3c2b-3355-45a4-bf99-216cb4a3e6c0",
+      "proposedQid": "Q125520705",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q125520705"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Keyliane Abdallah",
+      "dateOfBirth": "2006-04-05",
+      "imageTitle": "Abdallah asse om 2425.png"
+    },
+    {
+      "entityId": "4f6c7baa-f2c6-4b55-9925-5253acbc14c2",
+      "proposedQid": "Q65718617",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q65718617"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Khellven",
+      "dateOfBirth": "2001-02-25",
+      "imageTitle": "16 02 2020 Jogo Flamengo x Atlético PR (49542617928) - Khellven.jpg"
+    },
+    {
+      "entityId": "953616b8-62bc-483e-9b97-6a8b3b44360f",
+      "proposedQid": "Q276091",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q276091"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Koke",
+      "dateOfBirth": "1992-01-08",
+      "imageTitle": "Koke 2019.jpg"
+    },
+    {
+      "entityId": "9ad7b269-76a1-4a68-8cc2-1980f340030a",
+      "proposedQid": "Q21621995",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21621995"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Kylian Mbappé",
+      "dateOfBirth": "1998-12-20",
+      "imageTitle": "Kylian Mbappe France v Senegal 16 June 2026-391 (cropped).jpg"
+    },
+    {
+      "entityId": "5dc0e460-8f03-4db1-a928-548c0572bda1",
+      "proposedQid": "Q22078148",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q22078148"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "L. Díaz",
+      "dateOfBirth": "1997-01-13",
+      "imageTitle": null
+    },
+    {
+      "entityId": "7ee77434-b803-4171-9c25-bb79db579c0c",
+      "proposedQid": "Q18924954",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality",
+        "birthplace"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18924954"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "L. Hernández",
+      "dateOfBirth": "1996-02-14",
+      "imageTitle": null
+    },
+    {
+      "entityId": "28a7a6a9-3a51-460c-b245-cf87f3e84503",
+      "proposedQid": "Q97714064",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q97714064"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "L. Kelly",
+      "dateOfBirth": "1998-10-06",
+      "imageTitle": null
+    },
+    {
+      "entityId": "31cd5b1d-7966-47be-9255-55d6b27632d7",
+      "proposedQid": "Q24082817",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q24082817"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "L. Pellegrini",
+      "dateOfBirth": "1996-06-19",
+      "imageTitle": null
+    },
+    {
+      "entityId": "06af8db7-1abf-4e33-b226-2b4f19ba96ad",
+      "proposedQid": "Q97694626",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q97694626"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "L. Shaw",
+      "dateOfBirth": "1995-07-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a85ff562-9093-4bd1-8b92-c09297b16a00",
+      "proposedQid": "Q18637328",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18637328"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "L. Spinazzola",
+      "dateOfBirth": "1993-03-25",
+      "imageTitle": null
+    },
+    {
+      "entityId": "5dce8162-6167-4980-86db-f5d4a4e9407d",
+      "proposedQid": "Q137216942",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q137216942"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Larson",
+      "dateOfBirth": "2005-07-10",
+      "imageTitle": null
+    },
+    {
+      "entityId": "ca62dd28-759e-480d-a595-81f0a70bd160",
+      "proposedQid": "Q21484126",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21484126"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Lautaro Martínez",
+      "dateOfBirth": "1997-08-22",
+      "imageTitle": "Lautaro Martinez Argentina v Spain 19 July 2026-049 (cropped).jpg"
+    },
+    {
+      "entityId": "3bb8b762-6ea4-4975-945f-13a732e6ee1d",
+      "proposedQid": "Q55816003",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q55816003"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Leo Ortiz",
+      "dateOfBirth": "1996-01-03",
+      "imageTitle": null
+    },
+    {
+      "entityId": "e91e6a9b-d4a5-4262-9545-ccf950f7b6cd",
+      "proposedQid": "Q18223974",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18223974"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Leopold Zingerle",
+      "dateOfBirth": "1994-04-10",
+      "imageTitle": null
+    },
+    {
+      "entityId": "7f37e722-dabd-497c-8169-3071f5edbfed",
+      "proposedQid": "Q30881092",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q30881092"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Lisandro Martínez",
+      "dateOfBirth": "1998-01-18",
+      "imageTitle": "Lisandro Martinez Argentina v Egypt 7 July 2026-343 (cropped).jpg"
+    },
+    {
+      "entityId": "5910ae71-752c-4690-9890-1a7d2e7e7103",
+      "proposedQid": "Q81741599",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q81741599"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Loïc Bade",
+      "dateOfBirth": "2000-04-11",
+      "imageTitle": "Entraînement RC Lens - 3 juillet 2020 39.jpg"
+    },
+    {
+      "entityId": "0c084977-efbf-4ca4-9924-b277a362ccf5",
+      "proposedQid": "Q14755607",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q14755607"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Lucas Evangelista",
+      "dateOfBirth": "1995-05-06",
+      "imageTitle": "Lucas Evangelista 2018.jpg"
+    },
+    {
+      "entityId": "e917c875-1216-4ae1-bd61-e807dbcad21a",
+      "proposedQid": "Q30089624",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q30089624"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Lucas Paquetá",
+      "dateOfBirth": "1997-08-27",
+      "imageTitle": "Brazil World Cup Roster Brazil V Morocco 13 June 2026-72 (Lucas Paquetá).jpg"
+    },
+    {
+      "entityId": "af68abfd-bf9a-4785-a9dd-6beac87cfbe9",
+      "proposedQid": "Q5981954",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q5981954"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Lucas Vázquez",
+      "dateOfBirth": "1991-07-01",
+      "imageTitle": "Lucas-Vázquez-2025-2.jpg"
+    },
+    {
+      "entityId": "ad6d7956-f5a1-48ae-b74a-d1a728b33340",
+      "proposedQid": "Q134396480",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q134396480"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Luis Pacheco",
+      "dateOfBirth": "2008-02-02",
+      "imageTitle": null
+    },
+    {
+      "entityId": "85c6dae2-2044-40fa-adcb-5b00e26f41c6",
+      "proposedQid": "Q25175962",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q25175962"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Luiz Araújo",
+      "dateOfBirth": "1996-06-02",
+      "imageTitle": "Luiz Araújo (LOSC) (cropped).jpg"
+    },
+    {
+      "entityId": "44b79bed-9b92-4547-9d7a-9c24a3fd5d28",
+      "proposedQid": "Q132040917",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q132040917"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Luiz Eduardo",
+      "dateOfBirth": "2007-06-26",
+      "imageTitle": null
+    },
+    {
+      "entityId": "5911ca53-6c35-4d6b-83e6-54de3e77a250",
+      "proposedQid": "Q122641625",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q122641625"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Luiz Gustavo",
+      "dateOfBirth": "2006-01-02",
+      "imageTitle": "Luiz-gustavo-bahia-entrevista-2023 (cropped).png"
+    },
+    {
+      "entityId": "3167e7ff-b212-4ebf-a781-60bb9010a7b4",
+      "proposedQid": "Q136485155",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q136485155"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Luiz de Nardi",
+      "dateOfBirth": "2007-07-13",
+      "imageTitle": null
+    },
+    {
+      "entityId": "efc1c601-1a55-4cb0-93f1-ca447b82e96d",
+      "proposedQid": "Q16239602",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q16239602"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Lukas Klostermann",
+      "dateOfBirth": "1996-06-03",
+      "imageTitle": "2019-06-11 Fußball, Männer, Länderspiel, Deutschland-Estland StP 2110 LR10 by Stepro.jpg"
+    },
+    {
+      "entityId": "fc81c83d-4c26-49b1-b8b5-017878eb3ff8",
+      "proposedQid": "Q18199184",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18199184"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Léo Pereira",
+      "dateOfBirth": "1996-01-31",
+      "imageTitle": "Leo Pereira Brazil V Morocco 13 June 2026-136 (cropped).jpg"
+    },
+    {
+      "entityId": "67b867d8-29a8-44ad-9a2c-5e596d40f86a",
+      "proposedQid": "Q18221089",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q18221089"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Kovačić",
+      "dateOfBirth": "1994-05-06",
+      "imageTitle": null
+    },
+    {
+      "entityId": "42a82c96-7622-4b17-aeea-675f6bc9a41d",
+      "proposedQid": "Q4665317",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q4665317"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Neuer",
+      "dateOfBirth": "1986-03-27",
+      "imageTitle": null
+    },
+    {
+      "entityId": "09ed8712-dcf7-4d54-9aa1-d61a9a48d30f",
+      "proposedQid": "Q7502459",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q7502459"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Politano",
+      "dateOfBirth": "1993-08-03",
+      "imageTitle": null
+    },
+    {
+      "entityId": "16325856-4529-488f-ae96-563384f03057",
+      "proposedQid": "Q23679804",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q23679804"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Rashford",
+      "dateOfBirth": "1997-10-31",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a922fe4b-fa37-4c94-9efd-d4de65649758",
+      "proposedQid": "Q16300721",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q16300721"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Sabitzer",
+      "dateOfBirth": "1994-03-17",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a339d336-c212-45ae-918f-83a31bc27a4f",
+      "proposedQid": "Q66818458",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q66818458"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Simakan",
+      "dateOfBirth": "2000-05-03",
+      "imageTitle": null
+    },
+    {
+      "entityId": "379e43ee-fe46-465e-9140-6575dd45c3c3",
+      "proposedQid": "Q104247505",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q104247505"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. Thuram",
+      "dateOfBirth": "1997-08-06",
+      "imageTitle": null
+    },
+    {
+      "entityId": "bfa6cb7c-665a-4993-8b2e-053c3040db94",
+      "proposedQid": "Q114063603",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q114063603"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "M. de Ligt",
+      "dateOfBirth": "1999-08-12",
+      "imageTitle": null
+    },
+    {
+      "entityId": "8ae5b907-9e9e-4367-ad2a-324c05ff9a44",
+      "proposedQid": "Q60791064",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q60791064"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Maarten Vandevoordt",
+      "dateOfBirth": "2002-02-26",
+      "imageTitle": "Maarten Vandevoordt USMNT v Belgium Mar 28 2026-26 (cropped).jpg"
+    },
+    {
+      "entityId": "638f3c30-5cd5-4d72-b255-2ca19218d388",
+      "proposedQid": "Q125510438",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q125510438"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Mamadou Coulibaly",
+      "dateOfBirth": "2004-04-21",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a9e29666-2c05-4834-ab88-3014cbee7401",
+      "proposedQid": "Q118472572",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q118472572"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Marc Guiu",
+      "dateOfBirth": "2006-01-04",
+      "imageTitle": "Marc Guiu FIFA Club World Cup final extraction.jpg"
+    },
+    {
+      "entityId": "c3f82e82-7a75-492f-9613-a4e58f1d2167",
+      "proposedQid": "Q6756582",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q6756582"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Marcelo Lomba",
+      "dateOfBirth": "1986-12-18",
+      "imageTitle": "Marcelo Lomba do Nascimento (2011).jpg"
+    },
+    {
+      "entityId": "1f1f9ae8-e256-4fa8-8bcd-ba6251d449c0",
+      "proposedQid": "Q21130285",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21130285"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Marcos Llorente",
+      "dateOfBirth": "1995-01-30",
+      "imageTitle": "Marcos Llorente France v Spain 7.24.26-020.jpg"
+    },
+    {
+      "entityId": "b9e5d384-12ad-47d5-8f76-98fdc100a7e2",
+      "proposedQid": "Q5811691",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q5811691"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Mark Flekken",
+      "dateOfBirth": "1993-06-13",
+      "imageTitle": "Flekken, Mark Greuther Fürth 15-16 WP (cropped).jpg"
+    },
+    {
+      "entityId": "f10c4a07-c2cb-4b16-8b45-290a2228b9ff",
+      "proposedQid": "Q19866008",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q19866008"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Marlon Freitas",
+      "dateOfBirth": "1995-03-27",
+      "imageTitle": "MarlonFreitasPeñarolxBotafogo2024.jpg"
+    },
+    {
+      "entityId": "c5a06e74-68e3-443a-9776-39c0396b0fdd",
+      "proposedQid": "Q39230",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q39230"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Marquinhos",
+      "dateOfBirth": "1994-05-14",
+      "imageTitle": "Marquinhos Brazil V Morocco 13 June 2026-153 (cropped).jpg"
+    },
+    {
+      "entityId": "b918644b-7cec-4743-8b2b-91388a243d71",
+      "proposedQid": "Q27978968",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q27978968"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Martin Terrier",
+      "dateOfBirth": "1997-03-04",
+      "imageTitle": "20191002 Fußball, Männer, UEFA Champions League, RB Leipzig - Olympique Lyonnais by Stepro StP 0291.jpg"
+    },
+    {
+      "entityId": "76a0f5f6-c9af-4ef3-b40d-5aac5f40305d",
+      "proposedQid": "Q35831063",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q35831063"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Matheus Cunha",
+      "dateOfBirth": "1999-05-27",
+      "imageTitle": "Matheus Cunha Brazil V Morocco 13 June 2026-178 (cropped).jpg"
+    },
+    {
+      "entityId": "9fb3b5ee-f063-4a35-a1cd-06236549252b",
+      "proposedQid": "Q75604672",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q75604672"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Matheus Donelli",
+      "dateOfBirth": "2002-05-17",
+      "imageTitle": "Série A1 Bragantino 1x0 Corinthians (52633088383) - Matheus Donelli.jpg"
+    },
+    {
+      "entityId": "fb44d117-6a2e-4403-bcc1-1ecf625ecc42",
+      "proposedQid": "Q21064573",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21064573"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Matheus Pereira",
+      "dateOfBirth": "1998-02-25",
+      "imageTitle": "Matheus-pereira-entrevista-2026 (cropped).png"
+    },
+    {
+      "entityId": "5e0b4c29-ca9d-4aa5-9020-cb65973ec268",
+      "proposedQid": "Q59656516",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q59656516"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Matheuzinho",
+      "dateOfBirth": "2000-09-08",
+      "imageTitle": "Matheuzinho 2026 (cropped).jpg"
+    },
+    {
+      "entityId": "247ed8c0-2874-4ed4-9374-6c16cfc2a7a7",
+      "proposedQid": "Q134543047",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q134543047"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Mathys Detourbet",
+      "dateOfBirth": "2007-04-29",
+      "imageTitle": "Mathys Detourbet sous les couleurs de l'ESTAC Troyes en 2025 (cropped).jpg"
+    },
+    {
+      "entityId": "4a651656-c2c1-424c-9985-b5c3c9dd1fe9",
+      "proposedQid": "Q106621865",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q106621865"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Matthis Abline",
+      "dateOfBirth": "2003-03-28",
+      "imageTitle": "RC Lens - FC Nantes (28-10-2023) 19 (cropped).jpg"
+    },
+    {
+      "entityId": "aef30609-315f-426f-8eb5-f157cd54ecc2",
+      "proposedQid": "Q121630775",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q121630775"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Max Finkgräfe",
+      "dateOfBirth": "2004-03-27",
+      "imageTitle": null
+    },
+    {
+      "entityId": "88054ea9-d026-4a65-bd0a-efabb234fd86",
+      "proposedQid": "Q108000822",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q108000822"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Maxime Estève",
+      "dateOfBirth": "2002-05-26",
+      "imageTitle": "Maxime Esteve 2021.jpg"
+    },
+    {
+      "entityId": "b5a8f406-15f3-49ff-8685-c3b50987f8e4",
+      "proposedQid": "Q1894",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q1894"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Memphis Depay",
+      "dateOfBirth": "1994-02-13",
+      "imageTitle": "Memphis Depay 2019.jpg"
+    },
+    {
+      "entityId": "b634b3d3-8d19-42ea-8d69-c4f55392ecbd",
+      "proposedQid": "Q85713553",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q85713553"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Miguel Gutiérrez",
+      "dateOfBirth": "2001-07-27",
+      "imageTitle": null
+    },
+    {
+      "entityId": "42b3d967-3b8d-4065-b0cb-d7c992aae159",
+      "proposedQid": "Q113382994",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q113382994"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Mika Biereth",
+      "dateOfBirth": "2003-02-08",
+      "imageTitle": null
+    },
+    {
+      "entityId": "cf013d9b-a480-4ae9-9e13-daa6acb21215",
+      "proposedQid": "Q22278509",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q22278509"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Mohamed Kanno",
+      "dateOfBirth": "1994-09-22",
+      "imageTitle": "Mohamed Kanno Fifa World Cup 2026.jpg"
+    },
+    {
+      "entityId": "f9091feb-6c1c-4524-9aa5-dfdb954551bf",
+      "proposedQid": "Q137507166",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q137507166"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Montrell Culbreath",
+      "dateOfBirth": "2007-08-29",
+      "imageTitle": null
+    },
+    {
+      "entityId": "f4934dc9-a23d-4d89-b343-37ff73a2f729",
+      "proposedQid": "Q51855361",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q51855361"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Moussa Diaby",
+      "dateOfBirth": "1999-07-07",
+      "imageTitle": "Moussa Diaby, 2022-07-31, Saisoneröffnung Bayer 04, Leverkusen (1).jpg"
+    },
+    {
+      "entityId": "8d240d20-45c0-444b-960a-ab5bc30717d6",
+      "proposedQid": "Q32984822",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q32984822"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Murilo Cerqueira",
+      "dateOfBirth": "1997-03-27",
+      "imageTitle": "Murilo-Palmeiras-Athletico-jul-2022.jpg"
+    },
+    {
+      "entityId": "ff1467dd-cb46-482a-8bb0-16de7a9fc652",
+      "proposedQid": "Q108148074",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q108148074"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "N. Barella",
+      "dateOfBirth": "1997-02-07",
+      "imageTitle": null
+    }
+  ]
+}

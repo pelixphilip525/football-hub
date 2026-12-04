@@ -69,7 +69,14 @@ export function decideReuseLicense(input: {
   if (attributionRequired && !author) {
     return { accepted: false, reason: "required_attribution_missing" };
   }
-  const licenseUrl = input.licenseUrl?.trim() || (license === "CC0" ? CC0_URL : license === "public_domain" ? PD_URL : "");
+  const supplied = input.licenseUrl?.trim().replace(/^http:\/\/creativecommons\.org\//i, "https://creativecommons.org/") ?? "";
+  const licenseUrl = supplied.startsWith("https://")
+    ? supplied
+    : license === "CC0"
+      ? CC0_URL
+      : license === "public_domain"
+        ? PD_URL
+        : "";
   if (!licenseUrl.startsWith("https://")) {
     return { accepted: false, reason: "license_url_missing" };
   }

@@ -43,7 +43,7 @@ Implemented in `src/app/globals.css` and `src/config/design-tokens.ts`.
 
 ## Component policy
 
-- shadcn/ui for primitives (Phase 7)
+- Shared shell in `src/components/shell`. shadcn primitives were not added in Phase 7.
 - Football-specific components under `src/components/football`
 - Cards for interactive containers; avoid dashboard clutter in heroes
 - Label mock data clearly until integration

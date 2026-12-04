@@ -4,7 +4,9 @@ Last updated: 2026-12-04
 
 ## Current phase
 
-**Media collector** — terminal commands are in place for inventory, dry-run planning, and gated production import. Independent collection of the remaining eligible images has not been run. Phase 6.5C has not started.
+**Phase 7 — Frontend foundation** — application shell, dark and light tokens, navigation, media placeholder, and authentication page styling are in place. Homepage match data, competitions, clubs, and player pages are not started. Phases 8–16 have not started.
+
+**Media collector** — eight previously unchecked players were tested with the existing identity rules. Three verified Wikidata links were stored. Four licensed Commons portraits were stored. One verified player has no Commons image. API-Football and Football-Data.org remain disabled for image storage. Phase 6.5C has not started.
 
 **Phase 6.5B.1 — Player photograph recovery** — **Complete with partial coverage**. Seven oversized portraits were recovered from official Wikimedia thumbnails. Twenty-one new licensed portraits and 29 additive Wikidata mappings were stored. The new dump was restored and is recoverable. Phase 6.5C has not started.
 

@@ -39,6 +39,10 @@ describe("phase 6.5A media policy", () => {
     expect(decideReuseLicense({ shortName: "", licenseUrl: null, author: null }).accepted).toBe(false);
     expect(decideReuseLicense({ shortName: "CC BY-NC 4.0", licenseUrl: "https://creativecommons.org/licenses/by-nc/4.0/", author: "A" }).accepted).toBe(false);
     expect(decideReuseLicense({ shortName: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/", author: "  " }).accepted).toBe(false);
+    const cc0 = decideReuseLicense({ shortName: "CC0", licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", author: null });
+    expect(cc0.accepted).toBe(true);
+    if (cc0.accepted) expect(cc0.licenseUrl.startsWith("https://creativecommons.org/")).toBe(true);
+    expect(decideReuseLicense({ shortName: "CC BY 4.0", licenseUrl: "http://example.com/license", author: "A" }).accepted).toBe(false);
   });
 
   it("keeps no-derivatives files unmodified and records the trademark notice", () => {

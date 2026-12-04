@@ -24,6 +24,7 @@ const PERMANENT_FAILURES = new Set([
   "missing_thumbnail",
   "provider_not_enabled",
   "required_attribution_missing",
+  "license_url_missing",
   "optimized_edge_exceeded",
 ]);
 

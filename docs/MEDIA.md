@@ -22,7 +22,7 @@ A country flag is not an emblem. The Iran and Mexico files were optimized and th
 
 The terminal collector is `scripts/media.ts`. Dry-run is the default. Production import requires `OWNER_MEDIA_COLLECT_APPROVAL=OWNER_MEDIA_COLLECT_OK` and does not accept earlier phase tokens. Wikimedia Commons is the only enabled image source, and each file still needs its own license decision. API-Football, Football-Data.org, TheSportsDB, OpenFootball, and official websites are disabled for image redistribution.
 
-Player portraits are stored in `players/{uuid}/portrait/{sha256}.webp`. Phase 6.5B stored three. Phase 6.5B.1 added 21 from official Wikimedia thumbnail URLs, including seven files whose originals exceeded 2,000,000 bytes. The public URL is returned only for a verified asset. A missing portrait is `not_collected`, with initials or a generic silhouette. Another player's photograph is not a fallback. Forty-two additive Wikidata player mappings are stored. Existing football-data and API-Football mappings were not replaced.
+Player portraits are stored in `players/{uuid}/portrait/{sha256}.webp`. Phase 6.5B stored three. Phase 6.5B.1 added 21 from official Wikimedia thumbnail URLs, including seven files whose originals exceeded 2,000,000 bytes. A later identity batch stored three more verified player links and four more portraits. An HTTP Creative Commons license URL is normalized to HTTPS; any other non-HTTPS license URL is still rejected. The public URL is returned only for a verified asset. A missing portrait is `not_collected`, with initials or a generic silhouette. Another player's photograph is not a fallback. Forty-five additive Wikidata player mappings are stored. Existing football-data and API-Football mappings were not replaced.
 
 ## Recovery
 

@@ -1,15 +1,12 @@
 import Link from "next/link";
+import { AuthFrame } from "@/components/shell/auth-frame";
 import { SignUpForm } from "./sign-up-form";
 
 export const instant = false;
 
 export default function SignUpPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-16">
-      <h1 className="font-display text-3xl tracking-tight">Create account</h1>
-      <p className="mt-2 text-sm text-muted">
-        Dedicated test registration for Phase 2 authentication validation.
-      </p>
+    <AuthFrame title="Create account" detail="Registration uses the existing Football Hub account service.">
       <SignUpForm />
       <p className="mt-6 text-sm text-muted">
         Already registered?{" "}
@@ -17,6 +14,6 @@ export default function SignUpPage() {
           Sign in
         </Link>
       </p>
-    </main>
+    </AuthFrame>
   );
 }
