@@ -1,6 +1,26 @@
 {
+  "phase": "6.5a.1",
+  "postPhase65aSuite": {
+    "lint": true,
+    "typecheck": true,
+    "tests": 297,
+    "files": 44,
+    "build": false,
+    "buildFailure": "The build typecheck ran while src/lib/media/resolution.ts still called a removed helper. That run is not a green suite. db:verify and db:check-generate did not run in that attempt."
+  },
+  "finalSuite": {
+    "lint": true,
+    "typecheck": true,
+    "files": 45,
+    "tests": 305,
+    "failed": 0,
+    "build": true,
+    "dbVerify": true,
+    "applicationTables": 78,
+    "migrationHashesUnchanged": true,
+    "dbCheckGenerate": true
+  },
   "rehearsal": {
-    "phase": "6.5a.1",
     "target": "TEST",
     "rolledBack": true,
     "leftoverRows": 0,
