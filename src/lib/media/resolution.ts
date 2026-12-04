@@ -145,8 +145,8 @@ function typeAccepted(canonical: CanonicalIdentity, candidate: WikidataCandidate
   const has = (labels: string[]) => labels.some((label) => classes.has(normalizeIdentityText(label)));
   if (canonical.entityKind === "club") {
     if (!has(policy.clubClasses) || has(policy.rejectedClubClasses)) return false;
-    if (canonical.gender === "men" && candidate.gender === "women") return false;
-    if (canonical.level === "senior" && (candidate.level === "reserve" || candidate.level === "youth")) return false;
+    if (candidate.gender === "women" && canonical.gender !== "women") return false;
+    if ((candidate.level === "reserve" || candidate.level === "youth") && canonical.level !== candidate.level) return false;
     return true;
   }
   if (canonical.entityKind === "national_team") {
@@ -257,12 +257,11 @@ export function decideIdentity(input: {
     if (existing) return record(input.canonical, "verified_exact", "existing_qid", existing, "The stored Wikidata QID matches one compatible candidate.");
     return record(input.canonical, "conflicting", null, typed[0] ?? available[0] ?? null, "The stored Wikidata QID does not match a compatible candidate.", ["existing_qid"]);
   }
-  const providerHit = unique(clean, (candidate) => input.canonical.providerIds.some((provider) => provider.propertyId
+  const providerMatches = clean.filter((candidate) => input.canonical.providerIds.some((provider) => provider.propertyId
     && candidate.providerValues.some((value) => value.propertyId === provider.propertyId && value.value === provider.externalId)));
+  const providerHit = providerMatches.length === 1 ? providerMatches[0] : null;
   if (providerHit) return record(input.canonical, "verified_exact", "provider_identifier", providerHit, "One candidate carries the verified provider identifier.");
-  const providerCount = clean.filter((candidate) => input.canonical.providerIds.some((provider) => provider.propertyId
-    && candidate.providerValues.some((value) => value.propertyId === provider.propertyId && value.value === provider.externalId))).length;
-  if (providerCount > 1) {
+  if (providerMatches.length > 1) {
     return record(input.canonical, "ambiguous", null, null, "More than one candidate carries the same provider identifier.");
   }
   if (clean.length > 1) {
