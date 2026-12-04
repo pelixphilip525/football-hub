@@ -1,0 +1,24 @@
+{
+  "phase": "6.5b",
+  "inspectedPlayers": 951,
+  "allPlayers": {
+    "players": 951,
+    "date_of_birth": 352,
+    "birthplace": 146,
+    "nationality": 300,
+    "position": 944,
+    "height": 146,
+    "aliases": 0,
+    "provider_id": 951,
+    "wikidata": 0
+  },
+  "eligible": {
+    "players": 951,
+    "with_dob": 352,
+    "with_nationality": 300,
+    "with_birthplace": 146,
+    "clubs": 30
+  },
+  "featuredClubs": 30,
+  "note": "Membership rows are observations. They are not a verified current squad."
+}

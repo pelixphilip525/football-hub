@@ -150,15 +150,16 @@ export function decidePlayerIdentity(input: {
   if (contradictory.length > 0 && clean.length === 0) {
     return record(input.canonical, "conflicting", null, contradictory[0] ?? null, "The candidate birth date contradicts the canonical date.", ["date_of_birth"]);
   }
-  if (clean.length > 1) return record(input.canonical, "ambiguous", null, null, "More than one football player passes the mandatory checks.");
-  const only = clean[0];
-  if (!only) return record(input.canonical, "insufficient_evidence", null, null, "No candidate is a human association-football player.");
-  const exactDob = Boolean(dob && only.birthPrecision === "day" && only.dateOfBirth === dob);
-  const extra = nationalityOverlap(input.canonical, only) || sameText(input.canonical.birthplace, only.birthplace) || clubOverlap(input.canonical, only);
-  if (nameOk(input.canonical, only) && exactDob && extra) {
-    return record(input.canonical, "verified_composite", "name_dob_corroboration", only, "Name, exact birth date, and one independent attribute identify one player.");
-  }
-  return record(input.canonical, "insufficient_evidence", null, only, "Name, club, nationality, or birth year alone does not identify the player.");
+  const named = clean.filter((candidate) => nameOk(input.canonical, candidate)
+    && dob
+    && candidate.birthPrecision === "day"
+    && candidate.dateOfBirth === dob);
+  const corroborated = named.filter((candidate) => nationalityOverlap(input.canonical, candidate)
+    || sameText(input.canonical.birthplace, candidate.birthplace)
+    || clubOverlap(input.canonical, candidate));
+  if (corroborated.length > 1) return record(input.canonical, "ambiguous", null, null, "More than one football player satisfies the name, birth date, and corroboration checks.");
+  if (corroborated.length === 1) return record(input.canonical, "verified_composite", "name_dob_corroboration", corroborated[0]!, "Name, exact birth date, and one independent attribute identify one player.");
+  return record(input.canonical, "insufficient_evidence", null, named[0] ?? clean[0] ?? null, "Name, club, nationality, or birth year alone does not identify the player.");
 }
 
 export function subjectIdentifiesPlayer(playerName: string, text: string | null) {

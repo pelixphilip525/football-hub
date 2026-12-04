@@ -132,6 +132,13 @@ describe("phase 6.5B player photographs", () => {
       policy: POLICY,
     });
     expect(ambiguous.status).toBe("ambiguous");
+    const differentPerson = decidePlayerIdentity({
+      canonical: player(),
+      candidates: [candidate(), candidate({ qid: "Q9", names: ["Alex Iwobi"], nationalityCodes: ["NG"], birthplace: "Lagos", teams: [] })],
+      policy: POLICY,
+    });
+    expect(differentPerson.status).toBe("verified_composite");
+    expect(differentPerson.proposedQid).toBe("Q187965");
     expect(classifyPlayerPhotograph({ title: "Mohamed Salah 2018.jpg", description: "Mohamed Salah", playerName: "Mohamed Salah" })).toBe("individual_portrait");
     expect(classifyPlayerPhotograph({ title: "Liverpool squad 2019.jpg", description: "team photo", playerName: "Mohamed Salah" })).toBe("not_an_individual_portrait");
     expect(decideReuseLicense({ shortName: "CC BY-NC 4.0", licenseUrl: "https://creativecommons.org/licenses/by-nc/4.0/", author: "Holder" }).accepted).toBe(false);

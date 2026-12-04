@@ -1,0 +1,12 @@
+{
+  "phase": "6.5b",
+  "featuredClubs": 30,
+  "eligible": {
+    "players": 951,
+    "with_dob": 352,
+    "with_nationality": 300,
+    "with_birthplace": 146,
+    "clubs": 30
+  },
+  "restriction": "Featured-club observation plus a football_data or api_football identifier. No new players are created."
+}

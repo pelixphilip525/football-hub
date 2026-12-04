@@ -1,0 +1,108 @@
+{
+  "phase": "6.5b",
+  "deletionExecuted": false,
+  "r2DeletionExecuted": false,
+  "databases": [
+    {
+      "name": "postgres",
+      "bytes": 8232960,
+      "classification": "system_or_branch_default"
+    },
+    {
+      "name": "neondb",
+      "bytes": 12328960,
+      "classification": "system_or_branch_default"
+    },
+    {
+      "name": "football_hub_restore_verify",
+      "bytes": 11829248,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase611_restore",
+      "bytes": 14155776,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase62_restore",
+      "bytes": 14532608,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63b_restore",
+      "bytes": 15286272,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c2_restore",
+      "bytes": 10600448,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c3a_restore",
+      "bytes": 15392768,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c3b_restore",
+      "bytes": 16089088,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c3b_restore_b",
+      "bytes": 16769024,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c4a_restore",
+      "bytes": 16801792,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c4b_restore",
+      "bytes": 16777216,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase63c4c_restore",
+      "bytes": 14475264,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase64a_restore",
+      "bytes": 12279808,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase64a_restore_b",
+      "bytes": 16949248,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase64b_secondary_restore",
+      "bytes": 24403968,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase64d1f_finalized_restore",
+      "bytes": 50651136,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase64d2b_international_restore",
+      "bytes": 51281920,
+      "classification": "older_or_unclassified_restore"
+    },
+    {
+      "name": "football_hub_phase64d2c2_copa_america_restore",
+      "bytes": 51331072,
+      "classification": "verified_copa_america_restore"
+    },
+    {
+      "name": "football_hub_phase65a_branding_restore",
+      "bytes": 51412992,
+      "classification": "latest_verified_branding_restore"
+    }
+  ],
+  "proposal": "Keep the branding restore and the Copa América restore. Any later cleanup of older restore databases needs a separate owner token. This phase deletes nothing."
+}
