@@ -4,16 +4,71 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
+import {
+  ArrowLeftRight,
+  Award,
+  BarChart3,
+  CalendarDays,
+  CircleUser,
+  Flag,
+  GitCompare,
+  House,
+  Landmark,
+  LogIn,
+  Newspaper,
+  ScrollText,
+  Shield,
+  Sparkles,
+  Star,
+  Swords,
+  Trophy,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { BrandMark } from "./brand-mark";
 import { desktopNavigation, mobileNavigation, type NavItem } from "./navigation";
 
-function NavLink({ item, pathname, onNavigate }: { item: NavItem; pathname: string; onNavigate?: () => void }) {
-  const current = item.href === pathname;
+const ICONS: Record<string, LucideIcon> = {
+  Overview: House,
+  Home: House,
+  Matches: CalendarDays,
+  Competitions: Trophy,
+  Clubs: Shield,
+  "National Teams": Flag,
+  Players: UserRound,
+  Coaches: Users,
+  Stadiums: Landmark,
+  Transfers: ArrowLeftRight,
+  Statistics: BarChart3,
+  Comparisons: GitCompare,
+  Rankings: BarChart3,
+  News: Newspaper,
+  Legends: Sparkles,
+  History: ScrollText,
+  Awards: Award,
+  Rivalries: Swords,
+  "Dream XI": Sparkles,
+  Calendar: CalendarDays,
+  Favorites: Star,
+  Profile: CircleUser,
+  "Sign in": LogIn,
+  Explore: Trophy,
+};
+
+function NavIcon({ label }: { label: string }) {
+  const Icon = ICONS[label] ?? House;
+  return <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />;
+}
+
+function NavLink({ item, pathname, onNavigate, iconOnly = false }: { item: NavItem; pathname: string; onNavigate?: () => void; iconOnly?: boolean }) {
+  const current = item.href === pathname || (item.href === "/" && pathname === "/");
+  const className = `flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${iconOnly ? "justify-center px-2" : ""}`;
   if (!item.href) {
     return (
-      <span className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-faint" title={`Opens in phase ${item.availableIn}`}>
-        {item.label}
-        <span className="text-[10px] tracking-wide uppercase">Later</span>
+      <span className={`${className} text-faint`} aria-disabled="true">
+        <NavIcon label={item.label} />
+        {iconOnly ? <span className="sr-only">{item.label}</span> : item.label}
       </span>
     );
   }
@@ -21,10 +76,12 @@ function NavLink({ item, pathname, onNavigate }: { item: NavItem; pathname: stri
     <Link
       href={item.href}
       aria-current={current ? "page" : undefined}
+      aria-label={iconOnly ? item.label : undefined}
       onClick={onNavigate}
-      className={`block rounded-lg px-3 py-2 text-sm ${current ? "bg-primary font-medium text-background" : "text-foreground hover:bg-elevated"}`}
+      className={`${className} ${current ? "bg-primary font-medium text-background" : "text-foreground hover:bg-elevated"}`}
     >
-      {item.label}
+      <NavIcon label={item.label} />
+      {iconOnly ? <span className="sr-only">{item.label}</span> : item.label}
     </Link>
   );
 }
@@ -68,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {collapsed ? null : <p className="px-3 pb-1 text-[11px] tracking-[0.14em] text-faint uppercase">{group.label}</p>}
               <div className="space-y-1">
                 {group.items.map((item) => (
-                  <NavLink key={item.label} item={item} pathname={pathname} />
+                  <NavLink key={item.label} item={item} pathname={pathname} iconOnly={collapsed} />
                 ))}
               </div>
             </div>
@@ -104,7 +161,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             Account
           </Link>
         </header>
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 pb-24 lg:px-8 lg:pb-10">{children}</main>
+        <main className="mx-auto w-full max-w-[1600px] px-4 py-6 pb-24 lg:px-8 lg:pb-10">{children}</main>
       </div>
 
       {open ? (
@@ -126,11 +183,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card lg:hidden">
         {mobileNavigation.map((item) =>
           item.href ? (
-            <Link key={item.label} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="px-1 py-3 text-center text-xs">
+            <Link key={item.label} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="flex flex-col items-center gap-1 px-1 py-2 text-[11px]">
+              <NavIcon label={item.label} />
               {item.label}
             </Link>
           ) : (
-            <span key={item.label} className="px-1 py-3 text-center text-xs text-faint">
+            <span key={item.label} className="flex flex-col items-center gap-1 px-1 py-2 text-[11px] text-faint">
+              <NavIcon label={item.label} />
               {item.label}
             </span>
           ),
@@ -147,8 +206,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             onMouseDown={(event) => event.stopPropagation()}
           >
             <h2 id="search-title" className="font-display text-xl">Search</h2>
-            <input autoFocus aria-label="Search Football Hub" placeholder="Players, clubs, competitions" className="mt-3 w-full rounded-lg border border-border bg-background px-3 py-2" />
-            <p className="mt-3 text-sm text-muted">Database search is not connected in this phase. This box does not call an external football API.</p>
+            <input aria-label="Search Football Hub" placeholder="Search is not available yet" disabled className="mt-3 w-full rounded-lg border border-border bg-background px-3 py-2" />
+            <p className="mt-3 text-sm text-muted">Search is not available yet.</p>
           </div>
         </div>
       ) : null}

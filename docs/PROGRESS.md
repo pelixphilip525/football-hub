@@ -4,7 +4,9 @@ Last updated: 2026-12-04
 
 ## Current phase
 
-**Phase 7 — Frontend foundation** — application shell, dark and light tokens, navigation, media placeholder, and authentication page styling are in place. Homepage match data, competitions, clubs, and player pages are not started. Phases 8–16 have not started.
+**Phase 8 — Homepage dashboard** — the home page reads stored matches, competitions, clubs, players, and one derived table. Live status is shown only when the stored status is live. News, transfers, top scorers, and legends are not collected. Quality: unit tests passed, including homepage presentation; lint, production build, migration check, and primary migration verify passed. Nine integration files failed on `select 1 as ready` with `ETIMEDOUT` to the TEST database. Phase 9 has not started.
+
+**Phase 7 — Frontend foundation** — application shell, dark and light tokens, navigation, media placeholder, and authentication page styling are in place.
 
 **Media collector** — eight previously unchecked players were tested with the existing identity rules. Three verified Wikidata links were stored. Four licensed Commons portraits were stored. One verified player has no Commons image. API-Football and Football-Data.org remain disabled for image storage. Phase 6.5C has not started.
 

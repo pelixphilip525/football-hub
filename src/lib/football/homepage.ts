@@ -1,0 +1,437 @@
+import { unstable_cache } from "next/cache";
+import { and, asc, desc, eq, gte, lt, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
+import { getDb } from "@/lib/db/client";
+import {
+  competitions,
+  competitionSeasons,
+  entityMedia,
+  mediaAssets,
+  players,
+  stadiums,
+  teams,
+} from "@/lib/db/schema/core";
+import { matchScores, matches } from "@/lib/db/schema/matches";
+import { formatMatchKickoff } from "@/lib/football/kickoff-display";
+import { storedMediaAsset } from "@/lib/media/delivery";
+import type { MediaAssetDto } from "@/lib/media/read-models";
+import { deriveLeagueTable, type HistoricalFixture, type KickoffPrecision } from "@/lib/statistics/historical";
+
+export type DashboardMatch = {
+  id: string;
+  competition: string;
+  home: string;
+  away: string;
+  status: string;
+  live: boolean;
+  score: string | null;
+  date: string | null;
+  time: string | null;
+  homeAsset: MediaAssetDto | null;
+  awayAsset: MediaAssetDto | null;
+};
+
+export type HomeEntity = {
+  id: string;
+  name: string;
+  detail: string | null;
+  asset: MediaAssetDto | null;
+  kind: "competition" | "club" | "national_team" | "player" | "stadium";
+};
+
+export function parseMatchday(value: string | null | undefined) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) return null;
+  return value;
+}
+
+export function presentDashboardMatch(input: {
+  id: string;
+  competition: string;
+  home: string;
+  away: string;
+  status: string;
+  kickoffAt: Date | string | null;
+  kickoffPrecision: string | null;
+  homeFt: number | null;
+  awayFt: number | null;
+  homeAsset?: MediaAssetDto | null;
+  awayAsset?: MediaAssetDto | null;
+}): DashboardMatch {
+  const kickoff = formatMatchKickoff({ kickoffAt: input.kickoffAt, kickoffPrecision: input.kickoffPrecision });
+  const time = kickoff.showTime && input.kickoffAt ? new Date(input.kickoffAt).toISOString().slice(11, 16) : null;
+  return {
+    id: input.id,
+    competition: input.competition,
+    home: input.home,
+    away: input.away,
+    status: input.status,
+    live: input.status === "live",
+    score: input.homeFt == null || input.awayFt == null ? null : `${input.homeFt}–${input.awayFt}`,
+    date: kickoff.isoDate,
+    time,
+    homeAsset: input.homeAsset ?? null,
+    awayAsset: input.awayAsset ?? null,
+  };
+}
+
+const dateLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const fullDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export function formatUtcDay(isoDate: string, style: "short" | "long" = "short") {
+  const parsed = new Date(`${isoDate}T00:00:00.000Z`);
+  return style === "long" ? fullDate.format(parsed) : dateLabel.format(parsed);
+}
+
+type AssetFields = {
+  entityId: string;
+  assetId: string | null;
+  license: string | null;
+  attribution: string | null;
+  contentHash: string | null;
+  mimeType: string | null;
+  width: number | null;
+  height: number | null;
+  verifiedAt: Date | null;
+};
+
+function assetOf(row: AssetFields, assetType: MediaAssetDto["assetType"]) {
+  return storedMediaAsset({ ...row, assetType });
+}
+
+async function matchQuery(where: ReturnType<typeof eq> | ReturnType<typeof and>, order: "asc" | "desc", limit: number) {
+  const db = getDb();
+  const home = alias(teams, "home_team");
+  const away = alias(teams, "away_team");
+  const homeMedia = alias(entityMedia, "home_media");
+  const awayMedia = alias(entityMedia, "away_media");
+  const homeAsset = alias(mediaAssets, "home_asset");
+  const awayAsset = alias(mediaAssets, "away_asset");
+  const rows = await db
+    .select({
+      id: matches.id,
+      competition: competitions.name,
+      home: home.name,
+      away: away.name,
+      homeKind: home.teamKind,
+      awayKind: away.teamKind,
+      homeEntityId: home.entityId,
+      awayEntityId: away.entityId,
+      status: matches.status,
+      kickoffAt: matches.kickoffAt,
+      kickoffPrecision: matches.kickoffPrecision,
+      homeFt: matchScores.homeScoreFt,
+      awayFt: matchScores.awayScoreFt,
+      homeAssetId: homeAsset.id,
+      homeLicense: homeAsset.license,
+      homeAttribution: homeAsset.attribution,
+      homeHash: homeAsset.contentHash,
+      homeMime: homeAsset.mimeType,
+      homeWidth: homeAsset.width,
+      homeHeight: homeAsset.height,
+      homeVerified: homeAsset.verifiedAt,
+      awayAssetId: awayAsset.id,
+      awayLicense: awayAsset.license,
+      awayAttribution: awayAsset.attribution,
+      awayHash: awayAsset.contentHash,
+      awayMime: awayAsset.mimeType,
+      awayWidth: awayAsset.width,
+      awayHeight: awayAsset.height,
+      awayVerified: awayAsset.verifiedAt,
+    })
+    .from(matches)
+    .innerJoin(home, eq(home.id, matches.homeTeamId))
+    .innerJoin(away, eq(away.id, matches.awayTeamId))
+    .innerJoin(competitionSeasons, eq(competitionSeasons.id, matches.competitionSeasonId))
+    .innerJoin(competitions, eq(competitions.id, competitionSeasons.competitionId))
+    .leftJoin(matchScores, eq(matchScores.matchId, matches.id))
+    .leftJoin(homeMedia, and(eq(homeMedia.entityId, home.entityId), sql`${homeMedia.role} = case when ${home.teamKind} = 'national' then 'emblem' else 'crest' end`))
+    .leftJoin(homeAsset, eq(homeAsset.id, homeMedia.mediaAssetId))
+    .leftJoin(awayMedia, and(eq(awayMedia.entityId, away.entityId), sql`${awayMedia.role} = case when ${away.teamKind} = 'national' then 'emblem' else 'crest' end`))
+    .leftJoin(awayAsset, eq(awayAsset.id, awayMedia.mediaAssetId))
+    .where(where)
+    .orderBy(order === "asc" ? asc(matches.kickoffAt) : desc(matches.kickoffAt), asc(matches.id))
+    .limit(limit);
+  const seen = new Set<string>();
+  return rows.filter((row) => (seen.has(row.id) ? false : (seen.add(row.id), true))).map((row) =>
+    presentDashboardMatch({
+      ...row,
+      homeAsset: assetOf({
+        entityId: row.homeEntityId,
+        assetId: row.homeAssetId,
+        license: row.homeLicense,
+        attribution: row.homeAttribution,
+        contentHash: row.homeHash,
+        mimeType: row.homeMime,
+        width: row.homeWidth,
+        height: row.homeHeight,
+        verifiedAt: row.homeVerified,
+      }, row.homeKind === "national" ? "national_emblem" : "club_crest"),
+      awayAsset: assetOf({
+        entityId: row.awayEntityId,
+        assetId: row.awayAssetId,
+        license: row.awayLicense,
+        attribution: row.awayAttribution,
+        contentHash: row.awayHash,
+        mimeType: row.awayMime,
+        width: row.awayWidth,
+        height: row.awayHeight,
+        verifiedAt: row.awayVerified,
+      }, row.awayKind === "national" ? "national_emblem" : "club_crest"),
+    }),
+  );
+}
+
+function uniqueById<T extends { id: string }>(rows: T[], limit: number) {
+  const seen = new Set<string>();
+  return rows.filter((row) => (seen.has(row.id) ? false : (seen.add(row.id), true))).slice(0, limit);
+}
+
+async function loadHomepageData(nowIso: string, requestedDay: string | null) {
+  const now = new Date(nowIso);
+  const db = getDb();
+  const [span, dayRows, live, upcoming, recent, competitionRows, playerRows, nationalRows, venueRows, seasonRows, archiveRows] = await Promise.all([
+    db.select({
+      matches: sql<number>`count(*)::int`,
+      finished: sql<number>`count(*) filter (where ${matches.status} = 'finished')::int`,
+      live: sql<number>`count(*) filter (where ${matches.status} = 'live')::int`,
+      future: sql<number>`count(*) filter (where ${matches.status} = 'scheduled' and ${matches.kickoffAt} >= ${now})::int`,
+      pastScheduled: sql<number>`count(*) filter (where ${matches.status} = 'scheduled' and ${matches.kickoffAt} < ${now})::int`,
+      earliest: sql<Date | null>`min(${matches.kickoffAt})`,
+      latest: sql<Date | null>`max(${matches.kickoffAt})`,
+    }).from(matches),
+    db.select({ day: sql<string>`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')` })
+      .from(matches)
+      .where(sql`${matches.kickoffAt} is not null`)
+      .groupBy(sql`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')`)
+      .orderBy(desc(sql`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')`))
+      .limit(10),
+    matchQuery(eq(matches.status, "live"), "asc", 6),
+    matchQuery(and(eq(matches.status, "scheduled"), gte(matches.kickoffAt, now)), "asc", 6),
+    matchQuery(eq(matches.status, "finished"), "desc", 8),
+    db.select({ id: competitions.id, name: competitions.name, type: competitions.competitionType })
+      .from(competitions)
+      .where(and(eq(competitions.isArchived, false), eq(competitions.isFeatured, true)))
+      .orderBy(asc(competitions.name))
+      .limit(12),
+    db.select({
+      id: players.id,
+      name: players.displayName,
+      entityId: players.entityId,
+      assetId: mediaAssets.id,
+      license: mediaAssets.license,
+      attribution: mediaAssets.attribution,
+      contentHash: mediaAssets.contentHash,
+      mimeType: mediaAssets.mimeType,
+      width: mediaAssets.width,
+      height: mediaAssets.height,
+      verifiedAt: mediaAssets.verifiedAt,
+    })
+      .from(players)
+      .leftJoin(entityMedia, and(eq(entityMedia.entityId, players.entityId), eq(entityMedia.role, "portrait")))
+      .leftJoin(mediaAssets, eq(mediaAssets.id, entityMedia.mediaAssetId))
+      .where(eq(players.isArchived, false))
+      .orderBy(sql`${mediaAssets.id} is null`, asc(players.displayName))
+      .limit(16),
+    db.select({
+      id: teams.id,
+      name: teams.name,
+      entityId: teams.entityId,
+      assetId: mediaAssets.id,
+      license: mediaAssets.license,
+      attribution: mediaAssets.attribution,
+      contentHash: mediaAssets.contentHash,
+      mimeType: mediaAssets.mimeType,
+      width: mediaAssets.width,
+      height: mediaAssets.height,
+      verifiedAt: mediaAssets.verifiedAt,
+    })
+      .from(teams)
+      .leftJoin(entityMedia, and(eq(entityMedia.entityId, teams.entityId), eq(entityMedia.role, "emblem")))
+      .leftJoin(mediaAssets, eq(mediaAssets.id, entityMedia.mediaAssetId))
+      .where(and(eq(teams.teamKind, "national"), eq(teams.isArchived, false)))
+      .orderBy(sql`${mediaAssets.id} is null`, asc(teams.name))
+      .limit(16),
+    db.select({ id: stadiums.id, name: stadiums.name, city: stadiums.city, capacity: stadiums.capacity, entityId: stadiums.entityId })
+      .from(stadiums)
+      .where(and(eq(stadiums.isArchived, false), sql`${stadiums.capacity} is not null`))
+      .orderBy(desc(stadiums.capacity))
+      .limit(6),
+    db.select({
+      id: competitionSeasons.id,
+      competition: competitions.name,
+      season: competitionSeasons.name,
+    })
+      .from(matches)
+      .innerJoin(competitionSeasons, eq(competitionSeasons.id, matches.competitionSeasonId))
+      .innerJoin(competitions, eq(competitions.id, competitionSeasons.competitionId))
+      .where(and(eq(matches.status, "finished"), eq(competitions.competitionType, "league")))
+      .groupBy(competitionSeasons.id, competitions.name, competitionSeasons.name)
+      .orderBy(desc(sql`max(${matches.kickoffAt})`))
+      .limit(1),
+    db.select({ name: competitions.name, total: sql<number>`count(*)::int` })
+      .from(matches)
+      .innerJoin(competitionSeasons, eq(competitionSeasons.id, matches.competitionSeasonId))
+      .innerJoin(competitions, eq(competitions.id, competitionSeasons.competitionId))
+      .groupBy(competitions.id, competitions.name)
+      .orderBy(desc(sql`count(*)`))
+      .limit(6),
+  ]);
+
+  const dates = dayRows.map((row) => String(row.day).slice(0, 10));
+  const matchday = requestedDay ?? dates[0] ?? null;
+  const dayStart = matchday ? new Date(`${matchday}T00:00:00.000Z`) : null;
+  const dayEnd = dayStart ? new Date(dayStart.getTime() + 86_400_000) : null;
+  const matchdayMatches = dayStart && dayEnd
+    ? await matchQuery(and(gte(matches.kickoffAt, dayStart), lt(matches.kickoffAt, dayEnd)), "asc", 18)
+    : [];
+
+  const [competitionCount, clubCount, nationalCount, playerCount, stadiumCount] = await Promise.all([
+    db.select({ n: sql<number>`count(*)::int` }).from(competitions).where(eq(competitions.isArchived, false)),
+    db.select({ n: sql<number>`count(*)::int` }).from(teams).where(and(eq(teams.teamKind, "club"), eq(teams.isArchived, false))),
+    db.select({ n: sql<number>`count(*)::int` }).from(teams).where(and(eq(teams.teamKind, "national"), eq(teams.isArchived, false))),
+    db.select({ n: sql<number>`count(*)::int` }).from(players).where(eq(players.isArchived, false)),
+    db.select({ n: sql<number>`count(*)::int` }).from(stadiums).where(eq(stadiums.isArchived, false)),
+  ]);
+
+  const current = seasonRows[0] ?? null;
+  let standings: Array<{ team: string; played: number; goalDifference: number; points: number }> = [];
+  let standingsTitle = "Standings";
+  let standingsNote = "";
+  if (current) {
+    const home = alias(teams, "table_home");
+    const away = alias(teams, "table_away");
+    const fixtures = await db
+      .select({
+        id: matches.id,
+        homeTeamId: matches.homeTeamId,
+        awayTeamId: matches.awayTeamId,
+        homeName: home.name,
+        awayName: away.name,
+        kickoffAt: matches.kickoffAt,
+        kickoffPrecision: matches.kickoffPrecision,
+        competitionSeasonId: matches.competitionSeasonId,
+        roundName: matches.roundName,
+        stageId: matches.stageId,
+        homeFt: matchScores.homeScoreFt,
+        awayFt: matchScores.awayScoreFt,
+        homeEt: matchScores.homeScoreEt,
+        awayEt: matchScores.awayScoreEt,
+        homePen: matchScores.homeScorePen,
+        awayPen: matchScores.awayScorePen,
+      })
+      .from(matches)
+      .innerJoin(home, eq(home.id, matches.homeTeamId))
+      .innerJoin(away, eq(away.id, matches.awayTeamId))
+      .leftJoin(matchScores, eq(matchScores.matchId, matches.id))
+      .where(and(eq(matches.competitionSeasonId, current.id), eq(matches.status, "finished")))
+      .limit(420);
+    const names = new Map<string, string>();
+    const historical: HistoricalFixture[] = fixtures.map((row) => {
+      names.set(row.homeTeamId, row.homeName);
+      names.set(row.awayTeamId, row.awayName);
+      const precision: KickoffPrecision = row.kickoffPrecision === "date" || row.kickoffPrecision === "unknown" ? row.kickoffPrecision : "exact";
+      return {
+        id: row.id,
+        status: "finished",
+        homeTeamId: row.homeTeamId,
+        awayTeamId: row.awayTeamId,
+        kickoffAt: row.kickoffAt?.toISOString() ?? null,
+        kickoffPrecision: precision,
+        competitionSeasonId: row.competitionSeasonId,
+        roundName: row.roundName,
+        stageId: row.stageId,
+        homeFt: row.homeFt,
+        awayFt: row.awayFt,
+        homeEt: row.homeEt,
+        awayEt: row.awayEt,
+        homePen: row.homePen,
+        awayPen: row.awayPen,
+      };
+    });
+    const table = deriveLeagueTable({ fixtures: historical, calculatedAt: now.toISOString(), scope: current.competition });
+    standings = table.rows.slice(0, 8).map((row) => ({
+      team: names.get(row.teamId) ?? "Unknown team",
+      played: row.played,
+      goalDifference: row.goalDifference,
+      points: row.points,
+    }));
+    standingsTitle = current.season || current.competition;
+    standingsNote = fixtures.length >= 420
+      ? "Preview from the first 420 stored results. Calculated from regulation scores. Not an official table."
+      : "Calculated from stored regulation scores. Tie-breakers and point deductions are not included.";
+  }
+
+  const totals = span[0];
+  const earliest = totals?.earliest ? new Date(totals.earliest).toISOString().slice(0, 10) : null;
+  const latest = totals?.latest ? new Date(totals.latest).toISOString().slice(0, 10) : null;
+  const typeLabel: Record<string, string> = { league: "League", international: "International", continental_club: "Continental" };
+
+  return {
+    archive: {
+      matches: Number(totals?.matches ?? 0),
+      finished: Number(totals?.finished ?? 0),
+      live: Number(totals?.live ?? 0),
+      future: Number(totals?.future ?? 0),
+      pastScheduled: Number(totals?.pastScheduled ?? 0),
+      earliest,
+      latest,
+      competitions: Number(competitionCount[0]?.n ?? 0),
+      clubs: Number(clubCount[0]?.n ?? 0),
+      nationalTeams: Number(nationalCount[0]?.n ?? 0),
+      players: Number(playerCount[0]?.n ?? 0),
+      stadiums: Number(stadiumCount[0]?.n ?? 0),
+    },
+    live,
+    upcoming,
+    recent,
+    matchday,
+    latestDay: dates[0] ?? null,
+    dates: matchday && !dates.includes(matchday) ? [matchday, ...dates] : dates,
+    matchdayMatches,
+    competitions: competitionRows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      detail: typeLabel[row.type] ?? row.type,
+      asset: null,
+      kind: "competition" as const,
+    })),
+    clubs: uniqueById(recent.flatMap((match) => [
+      { id: `${match.id}-h`, name: match.home, detail: match.competition, asset: match.homeAsset, kind: "club" as const },
+      { id: `${match.id}-a`, name: match.away, detail: match.competition, asset: match.awayAsset, kind: "club" as const },
+    ]).filter((row, index, list) => list.findIndex((item) => item.name === row.name) === index), 8),
+    players: uniqueById(playerRows, 8).map((row) => ({
+      id: row.id,
+      name: row.name,
+      detail: row.attribution,
+      asset: assetOf(row, "player_photo"),
+      kind: "player" as const,
+    })),
+    nationalTeams: uniqueById(nationalRows, 8).map((row) => ({
+      id: row.id,
+      name: row.name,
+      detail: row.attribution,
+      asset: assetOf(row, "national_emblem"),
+      kind: "national_team" as const,
+    })),
+    stadiums: venueRows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      detail: [row.city, row.capacity ? row.capacity.toLocaleString("en-GB") : null].filter(Boolean).join(" · ") || null,
+      asset: null,
+      kind: "stadium" as const,
+    })),
+    standings,
+    standingsTitle,
+    standingsNote,
+    archiveCompetitions: archiveRows.map((row) => ({ name: row.name, total: Number(row.total) })),
+  };
+}
+
+const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard"], { revalidate: 300 });
+
+export async function loadHomepage(now: Date, requestedDay?: string | null) {
+  const minute = new Date(Math.floor(now.getTime() / 60_000) * 60_000).toISOString();
+  return cachedHomepage(minute, parseMatchday(requestedDay));
+}

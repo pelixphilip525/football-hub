@@ -44,7 +44,7 @@
 | 6.5B | Player photographs | **Complete with partial coverage**. 13 verified Wikidata mappings and 3 licensed portraits. The Phase 6.5B dump was not restore-verified in that phase. |
 | 6.5B.1 | Photograph recovery | **Complete with partial coverage**. 7 oversized portraits recovered. 21 new portraits and 29 mappings stored. Isolated restore passed. 879 eligible players remain unqueried. |
 | 7 | Shared UI foundation | **Complete as the application shell**. Dark and light tokens, sidebar, mobile navigation, header, placeholders, and auth page styling. Match, club, and player pages are not started. |
-| 8 | Dashboard | Not started |
+| 8 | Dashboard | **Complete as the homepage**. Stored matches, competitions, clubs, players, and a derived table. News, transfers, scorers, and legends are not collected. |
 | 9 | Matches | Not started |
 | 10 | Competitions | Not started |
 | 11 | Clubs and national teams | Not started |
