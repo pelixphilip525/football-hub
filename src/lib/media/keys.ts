@@ -26,3 +26,11 @@ export function brandingObjectKey(input: {
   assertSafeObjectKey(key);
   return key;
 }
+
+export function playerPhotographKey(input: { entityId: string; contentHash: string }) {
+  if (!/^[0-9a-f-]{36}$/i.test(input.entityId)) throw new Error("invalid_entity_id");
+  if (!/^[0-9a-f]{64}$/i.test(input.contentHash)) throw new Error("invalid_content_hash");
+  const key = `players/${input.entityId}/portrait/${input.contentHash}.webp`;
+  assertSafeObjectKey(key);
+  return key;
+}
