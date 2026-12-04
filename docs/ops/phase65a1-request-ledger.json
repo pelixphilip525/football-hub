@@ -2,13 +2,13 @@
   "phase": "6.5a.1",
   "continues": "docs/ops/phase65a-request-ledger.json",
   "reset": false,
-  "requests": 53,
+  "requests": 54,
   "failed": 5,
   "retries": 5,
   "uploads": 11,
   "uploadBytes": 188764,
-  "remainingRequests": 147,
-  "additionalRequests": 18,
+  "remainingRequests": 146,
+  "additionalRequests": 19,
   "entries": [
     {
       "at": "2026-12-03T14:56:02.701Z",
@@ -390,6 +390,12 @@
     },
     {
       "at": "2026-12-04T00:21:23.195Z",
+      "source": "wikidata-website-diagnostic",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:21:59.279Z",
       "source": "wikidata-website-diagnostic",
       "ok": true,
       "note": "ok"
