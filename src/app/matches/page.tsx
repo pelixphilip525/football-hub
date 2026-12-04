@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MatchCardView } from "@/components/football/match-card";
 import { ErrorState } from "@/components/ui/states";
 import { formatUtcDay } from "@/lib/football/homepage";
-import { loadMatchDirectory } from "@/lib/football/match-centre";
+import { loadMatchDirectory, type MatchCard } from "@/lib/football/match-centre";
 
 export const instant = false;
 

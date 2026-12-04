@@ -35,7 +35,7 @@ export default async function CompetitionPage({ params, searchParams }: { params
   if (!header) notFound();
   const choice = chooseSeason(header.seasons, query.season ?? null);
   const season = choice.selected;
-  const tabs = competitionTabs(header);
+  const tabs = competitionTabs({ type: header.competition.type, hasStageTable: header.hasStageTable, hasKnockout: header.hasKnockout });
   const tab = tabs.includes(query.tab ?? "") ? query.tab! : "overview";
   const page = Math.max(1, Number(query.page) || 1);
   const now = new Date();
