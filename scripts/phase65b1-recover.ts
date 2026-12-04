@@ -239,8 +239,15 @@ async function main() {
   const recoverable = licenseFile.items.filter((item) => item.accepted && item.classification === "individual_portrait" && !stored.has(item.entityId));
   const rejectedSubjects = licenseFile.items.filter((item) => item.reason === "subject_unresolved").map((item) => item.file);
   let ledger = await loadPhaseLedger();
-  const thumbEvidence: Array<Record<string, unknown>> = [];
-  const accepted: Array<Record<string, unknown>> = [];
+  const priorLicense = JSON.parse(await readFile(join(OPS, "phase65b1-license-evidence.json"), "utf8").catch(() => "null")) as { accepted?: Array<Record<string, unknown>> } | null;
+  const priorThumbs = JSON.parse(await readFile(join(OPS, "phase65b1-thumbnail-evidence.json"), "utf8").catch(() => "null")) as { items?: Array<Record<string, unknown>> } | null;
+  const accepted: Array<Record<string, unknown>> = Array.isArray(priorLicense?.accepted) ? [...priorLicense.accepted] : [];
+  const permanentReasons = new Set(["subject_unresolved", "not_an_individual_portrait", "license_url_missing", "restricted_or_unlicensed", "unknown_license", "missing_image"]);
+  const skippedEntities = new Set<string>([
+    ...accepted.map((item) => String(item.entityId ?? "")),
+    ...(priorThumbs?.items ?? []).flatMap((item) => permanentReasons.has(String(item.reason ?? "")) ? [String(item.entityId ?? "")] : []),
+  ]);
+  const thumbEvidence: Array<Record<string, unknown>> = (priorThumbs?.items ?? []).filter((item) => skippedEntities.has(String(item.entityId ?? "")) || item.thumbnailSha256);
   const stats: PortraitStats = { subjectRejections: 0, licenseRejections: 0, downloadFailures: 0, thumbnailBytes: 0, optimizedBytes: 0 };
   const priorIdentity = JSON.parse(await readFile(join(OPS, "phase65b1-identity-decisions.json"), "utf8").catch(() => "null")) as {
     decisions?: Array<Record<string, unknown>>;
@@ -249,25 +256,25 @@ async function main() {
 
   ledger = await ingestPortraits({
     ledger,
-    targets: recoverable.map((item) => ({
+    targets: recoverable.flatMap((item) => skippedEntities.has(item.entityId) ? [] : [{
       entityId: item.entityId,
       qid: item.qid,
       name: decisions.decisions.find((decision) => decision.entityId === item.entityId)?.name ?? "",
       file: item.file,
-    })),
+    }]),
     thumbEvidence,
     accepted,
     stats,
     recoveredFromOversizedOriginal: true,
   });
-  const oversizedRecovered = accepted.length;
+  const oversizedRecovered = accepted.filter((item) => item.recoveredFromOversizedOriginal === true).length;
 
   const extraDecisions: Array<Record<string, unknown> & { entityId: string; status: string; proposedQid: string | null; name?: string }> = [];
   const queriedBefore = new Set([
     ...decisions.decisions.map((decision) => decision.entityId),
     ...priorDecisions.map((decision) => String(decision.entityId ?? "")),
   ]);
-  if (ledger.requests <= 70 && accepted.length < 30) {
+  while (ledger.requests <= 70 && accepted.length < 30) {
     const properties = JSON.parse(await readFile(join(OPS, "phase65b-wikidata-property-evidence.json"), "utf8")) as {
       humanClass?: { qid?: string | null };
       playerClass?: { qid?: string | null };
@@ -290,6 +297,10 @@ async function main() {
         order by (exists (select 1 from core.player_nationalities n where n.player_id = p.id)) desc, p.full_name
         limit 8
       ` : [];
+      if (rows.length === 0) break;
+      const knownBefore = queriedBefore.size;
+      for (const row of rows) queriedBefore.add(String(row.entity_id));
+      if (queriedBefore.size === knownBefore) break;
       const players = rows.flatMap((row) => {
         const dob = String(row.dob ?? "").slice(0, 10);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) return [];
@@ -376,7 +387,7 @@ async function main() {
       }
       const photoTargets = extraDecisions.flatMap((decision) => {
         if (decision.status !== "verified_exact" && decision.status !== "verified_composite") return [];
-        if (!decision.proposedQid || accepted.some((item) => item.entityId === decision.entityId)) return [];
+        if (!decision.proposedQid || skippedEntities.has(decision.entityId) || accepted.some((item) => item.entityId === decision.entityId)) return [];
         const imageTitle = byQid.get(decision.proposedQid)?.imageTitle;
         if (!imageTitle) return [];
         const file = imageTitle.startsWith("File:") ? imageTitle : `File:${imageTitle.replace(/ /g, "_")}`;
@@ -401,7 +412,7 @@ async function main() {
     const status = String(decision.status ?? "");
     const qid = typeof decision.proposedQid === "string" ? decision.proposedQid : null;
     if ((status !== "verified_exact" && status !== "verified_composite") || !qid) return [];
-    if (accepted.some((item) => item.entityId === decision.entityId)) return [];
+    if (skippedEntities.has(String(decision.entityId ?? "")) || accepted.some((item) => item.entityId === decision.entityId)) return [];
     return [{ entityId: String(decision.entityId), qid, name: String(decision.name ?? "") }];
   });
   if (priorVerified.length > 0 && ledger.requests < 95 && accepted.length < 30) {

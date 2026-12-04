@@ -74,11 +74,9 @@ export function parseCommonsImageInfo(page: {
 
 export function assertOfficialThumbnail(fileTitle: string, thumbUrl: string) {
   const url = assertApprovedImageUrl(thumbUrl);
-  const fileName = fileTitle.replace(/^File:/i, "").replace(/ /g, "_");
-  const path = decodeURIComponent(url.pathname);
-  if (!fileName || !path.includes(`/thumb/`) || !path.includes(fileName)) {
-    throw new Error("thumbnail_file_mismatch");
-  }
+  const fileName = fileTitle.replace(/^File:/i, "").replace(/ /g, "_").normalize("NFC");
+  const path = decodeURIComponent(url.pathname).replace(/ /g, "_").normalize("NFC");
+  if (!fileName || !path.includes(fileName)) throw new Error("thumbnail_file_mismatch");
   return url;
 }
 

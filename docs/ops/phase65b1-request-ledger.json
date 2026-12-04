@@ -2,10 +2,10 @@
   "phase": "6.5b.1",
   "separateFromEarlierPhases": true,
   "limit": 100,
-  "remainingRequests": 76,
-  "requests": 24,
-  "failed": 2,
-  "retries": 1,
+  "remainingRequests": 74,
+  "requests": 26,
+  "failed": 3,
+  "retries": 2,
   "uploads": 0,
   "uploadBytes": 0,
   "entries": [
@@ -152,6 +152,18 @@
       "source": "commons-thumbnail",
       "ok": true,
       "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:36:27.376Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:37:13.502Z",
+      "source": "wikidata-player-birth-date",
+      "ok": false,
+      "note": "Request timed out"
     }
   ]
 }

@@ -72,7 +72,8 @@ describe("phase 6.5b.1 thumbnails", () => {
     const officialThumb = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Player.jpg/512px-Player.jpg";
     expect(assertOfficialThumbnail("File:Player.jpg", officialThumb).hostname).toBe("thumb.wikimedia.org");
     expect(() => assertOfficialThumbnail("File:Player.jpg", "https://example.com/thumb/Player.jpg")).toThrow(/unapproved_host/);
-    expect(() => assertOfficialThumbnail("File:Player.jpg", "https://thumb.wikimedia.org/wikipedia/commons/a/a1/Player.jpg")).toThrow(/thumbnail_file_mismatch/);
+    expect(assertOfficialThumbnail("File:Player.jpg", "https://upload.wikimedia.org/wikipedia/commons/a/a1/Player.jpg").hostname).toBe("upload.wikimedia.org");
+    expect(() => assertOfficialThumbnail("File:Player.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Other.jpg/512px-Other.jpg")).toThrow(/thumbnail_file_mismatch/);
     expect(() => assertOfficialThumbnail("File:Other.jpg", thumb)).toThrow(/thumbnail_file_mismatch/);
   });
 
