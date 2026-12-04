@@ -1,0 +1,195 @@
+{
+  "phase": "6.5b.1",
+  "reusedVerifiedIdentities": 7,
+  "additionalQueried": 8,
+  "verifiedExact": 0,
+  "verifiedComposite": 8,
+  "deferred": 0,
+  "decisions": [
+    {
+      "entityId": "75fd25f7-6b75-4293-84b8-9d17dcedeb03",
+      "proposedQid": "Q126811692",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q126811692"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Abdoul Koné",
+      "dateOfBirth": "2005-04-22"
+    },
+    {
+      "entityId": "bbfe6edf-a2f5-4743-beb1-122a0af4ca4a",
+      "proposedQid": "Q121423143",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q121423143"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Afonso Moreira",
+      "dateOfBirth": "2005-03-19"
+    },
+    {
+      "entityId": "b07a252c-ff6d-473b-9bfe-1e44e65c584b",
+      "proposedQid": "Q112854266",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q112854266"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Agustin Giay",
+      "dateOfBirth": "2004-01-16"
+    },
+    {
+      "entityId": "6a04b18f-efd3-44e0-959e-df6ec71012b0",
+      "proposedQid": "Q20736318",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20736318"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Agustín Rossi",
+      "dateOfBirth": "1995-08-21"
+    },
+    {
+      "entityId": "d4089f1b-ece2-4ebc-be2b-938416c2f5d0",
+      "proposedQid": "Q19968626",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q19968626"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Aleix García",
+      "dateOfBirth": "1997-06-28"
+    },
+    {
+      "entityId": "c213b660-5981-4d4a-b74d-6f1393e10310",
+      "proposedQid": "Q551192",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q551192"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Alex Sandro",
+      "dateOfBirth": "1991-01-26"
+    },
+    {
+      "entityId": "e8a4724f-be4b-4d43-a95f-a6c7d002f1d1",
+      "proposedQid": "Q20872721",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20872721"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Alexander Barboza",
+      "dateOfBirth": "1995-03-16"
+    },
+    {
+      "entityId": "d4139d24-c329-4f30-896f-40e6662659dc",
+      "proposedQid": "Q20916833",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20916833"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Allan",
+      "dateOfBirth": "1997-03-03"
+    }
+  ]
+}

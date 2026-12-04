@@ -1,0 +1,41 @@
+{
+  "phase": "6.5b.1",
+  "items": [
+    {
+      "entityId": "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
+      "file": "File:Alexis Mac Allister Argentina v Spain 19 July 2026-162 (cropped).jpg",
+      "reason": "unapproved_host"
+    },
+    {
+      "entityId": "1fb20f6c-a336-4937-a225-cf27220e891a",
+      "file": "File:Bernardo Silva Croatia v Portugal 2 July 2026-238.jpg",
+      "reason": "unapproved_host"
+    },
+    {
+      "entityId": "c33f2e0a-1a7b-41e0-bc4a-ac27288d2209",
+      "file": "File:Brahim Diaz Morocco v Norway 7 June 2026-36.jpg",
+      "reason": "unapproved_host"
+    },
+    {
+      "entityId": "3e74f126-8734-4648-b542-a1ed38236d27",
+      "file": "File:Bruno Fernandes USMNT v Portugal Mar 31 2026-27 (cropped).jpg",
+      "reason": "unapproved_host"
+    },
+    {
+      "entityId": "f877d8df-c222-4dca-8d14-5d2a32e20d42",
+      "file": "File:Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg",
+      "reason": "unapproved_host"
+    },
+    {
+      "entityId": "a4eea025-caf8-4a8c-9be4-e048a3785de7",
+      "file": "File:Dani Olmo France v Spain 7.24.26-176 (cropped).jpg",
+      "reason": "unapproved_host"
+    },
+    {
+      "entityId": "369fa8ff-d612-4f14-94bd-44cef9961f38",
+      "file": "File:Diogo Dalot USMNT v Portugal Mar 31 2026-12.jpg",
+      "reason": "unapproved_host"
+    }
+  ],
+  "originalSha256UnavailableWhenThumbnailOnly": true
+}

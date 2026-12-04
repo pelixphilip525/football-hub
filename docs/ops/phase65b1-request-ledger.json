@@ -1,0 +1,43 @@
+{
+  "phase": "6.5b.1",
+  "separateFromEarlierPhases": true,
+  "limit": 100,
+  "remainingRequests": 95,
+  "requests": 5,
+  "failed": 0,
+  "retries": 0,
+  "uploads": 0,
+  "uploadBytes": 0,
+  "entries": [
+    {
+      "at": "2026-12-04T01:25:32.902Z",
+      "source": "commons-thumbnail-metadata",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:26:06.372Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:26:26.484Z",
+      "source": "wikidata-player-birth-date",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:26:28.315Z",
+      "source": "wikidata-player-teams",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:27:50.357Z",
+      "source": "commons-thumbnail-metadata-host-check",
+      "ok": true,
+      "note": "ok"
+    }
+  ]
+}

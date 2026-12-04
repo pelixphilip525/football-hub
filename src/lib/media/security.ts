@@ -63,7 +63,7 @@ export async function readBoundedBody(
   try {
     while (true) {
       const step = await reader.read();
-      if (step.done) break;
+      if (step.done || !step.value) break;
       total += step.value.byteLength;
       if (total > maxBytes) {
         await reader.cancel();

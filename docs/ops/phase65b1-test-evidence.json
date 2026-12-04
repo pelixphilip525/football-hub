@@ -1,0 +1,17 @@
+{
+  "rehearsal": {
+    "phase": "6.5b.1",
+    "target": "TEST",
+    "rolledBack": true,
+    "leftoverRows": 0,
+    "primaryMappingsUnchanged": true,
+    "primaryMediaUnchanged": true,
+    "uploadFailure": {
+      "status": "unassociated",
+      "deleteObject": false,
+      "key": "players/phase65b1-rehearsal/portrait/not-uploaded.webp",
+      "hash": "rehearsal"
+    },
+    "liveObjectCreated": false
+  }
+}
