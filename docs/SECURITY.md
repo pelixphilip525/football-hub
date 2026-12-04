@@ -2,7 +2,7 @@
 
 ## Media retrieval
 
-Branding downloads allow only `commons.wikimedia.org` and `upload.wikimedia.org` over HTTPS. Private addresses, credentialed URLs, and redirects to other hosts are rejected. SVG files with scripts or external references are rejected. A Commons file is stored only after that file's own license, author, and license URL are recorded. A country flag is not stored as a national-team emblem. R2 keys and database URLs stay server-side.
+Branding downloads allow only `commons.wikimedia.org`, `upload.wikimedia.org`, and the official Commons thumbnail host `thumb.wikimedia.org` over HTTPS. Private addresses, credentialed URLs, and redirects to other hosts are rejected. Thumbnail bytes are accepted only when imageinfo returns that URL for the same Commons file. SVG files with scripts or external references are rejected. A Commons file is stored only after that file's own license, author, and license URL are recorded. A country flag is not stored as a national-team emblem. R2 keys and database URLs stay server-side.
 
 ## Secrets
 

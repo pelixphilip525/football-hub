@@ -2,10 +2,10 @@
   "phase": "6.5b.1",
   "separateFromEarlierPhases": true,
   "limit": 100,
-  "remainingRequests": 95,
-  "requests": 5,
-  "failed": 0,
-  "retries": 0,
+  "remainingRequests": 86,
+  "requests": 14,
+  "failed": 1,
+  "retries": 1,
   "uploads": 0,
   "uploadBytes": 0,
   "entries": [
@@ -38,6 +38,60 @@
       "source": "commons-thumbnail-metadata-host-check",
       "ok": true,
       "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:31.285Z",
+      "source": "commons-thumbnail-metadata",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:33.726Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:35.502Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:36.990Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:38.467Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:40.293Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:41.907Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:31:43.502Z",
+      "source": "commons-thumbnail",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T01:32:32.521Z",
+      "source": "wikidata-player-birth-date",
+      "ok": false,
+      "note": "Request timed out"
     }
   ]
 }

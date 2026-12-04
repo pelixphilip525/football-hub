@@ -12,6 +12,7 @@ export const WIKIDATA_HOSTS = ["query.wikidata.org", "www.wikidata.org"] as cons
 export const WIKIMEDIA_HOSTS = [
   "commons.wikimedia.org",
   "upload.wikimedia.org",
+  "thumb.wikimedia.org",
 ] as const;
 
 export const GITHUB_RAW_HOSTS = [

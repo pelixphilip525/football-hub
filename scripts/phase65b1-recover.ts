@@ -90,31 +90,26 @@ function qidOf(value: string | undefined) {
   return value?.match(/Q\d+$/)?.[0] ?? null;
 }
 
-async function main() {
-  assertPhase65b1Approvals();
-  const capacity = JSON.parse(await readFile(join(OPS, "phase65b1-capacity-evidence.json"), "utf8")) as { productionAllowed?: boolean };
-  if (capacity.productionAllowed !== true) throw new Error("capacity gate is closed");
-  const licenseFile = JSON.parse(await readFile(join(OPS, "phase65b-license-evidence.json"), "utf8")) as {
-    items: LicenseItem[];
-    accepted: Array<{ entityId: string }>;
-  };
-  const decisions = JSON.parse(await readFile(join(OPS, "phase65b-identity-decisions.json"), "utf8")) as {
-    decisions: Array<{ entityId: string; name: string; status: string; proposedQid: string | null }>;
-  };
-  const stored = new Set(licenseFile.accepted.map((item) => item.entityId));
-  const recoverable = licenseFile.items.filter((item) => item.accepted && item.classification === "individual_portrait" && !stored.has(item.entityId));
-  const rejectedSubjects = licenseFile.items.filter((item) => item.reason === "subject_unresolved").map((item) => item.file);
-  let ledger = await loadPhaseLedger();
-  const thumbEvidence = [];
-  const accepted = [];
-  let subjectRejections = 0;
-  let licenseRejections = 0;
-  let downloadFailures = 0;
-  let thumbnailBytes = 0;
-  let optimizedBytes = 0;
+type PortraitTarget = { entityId: string; qid: string | null; name: string; file: string };
+type PortraitStats = {
+  subjectRejections: number;
+  licenseRejections: number;
+  downloadFailures: number;
+  thumbnailBytes: number;
+  optimizedBytes: number;
+};
 
-  for (let offset = 0; offset < recoverable.length && ledger.requests < 100 && accepted.length < 30; offset += 7) {
-    const slice = recoverable.slice(offset, offset + 7);
+async function ingestPortraits(input: {
+  ledger: PhaseLedger;
+  targets: PortraitTarget[];
+  thumbEvidence: Array<Record<string, unknown>>;
+  accepted: Array<Record<string, unknown>>;
+  stats: PortraitStats;
+  recoveredFromOversizedOriginal: boolean;
+}) {
+  let ledger = input.ledger;
+  for (let offset = 0; offset < input.targets.length && ledger.requests < 100 && input.accepted.length < 30; offset += 8) {
+    const slice = input.targets.slice(offset, offset + 8);
     const infoCall = await attempt(ledger, "commons-thumbnail-metadata", async () => {
       const response = await executeHttp({
         providerCode: "wikimedia_commons",
@@ -134,55 +129,59 @@ async function main() {
     ledger = infoCall.ledger;
     const pages = Object.values(infoCall.value?.query?.pages ?? {});
     for (const item of slice) {
+      if (input.accepted.length >= 30 || ledger.requests >= 100) break;
       const wanted = item.file.replace(/_/g, " ").toLowerCase();
       const page = pages.find((entry) => (entry.title ?? "").replace(/_/g, " ").toLowerCase() === wanted);
       const parsed = parseCommonsImageInfo(page ?? null);
-      const playerName = decisions.decisions.find((decision) => decision.entityId === item.entityId)?.name ?? "";
       if (!parsed?.thumbUrl) {
-        downloadFailures += 1;
-        thumbEvidence.push({ entityId: item.entityId, file: item.file, thumbUrl: null, reason: "missing_thumbnail" });
+        input.stats.downloadFailures += 1;
+        input.thumbEvidence.push({ entityId: item.entityId, file: item.file, thumbUrl: null, reason: "missing_thumbnail" });
         continue;
       }
       let thumb: URL;
       try {
         thumb = assertOfficialThumbnail(parsed.fileTitle, parsed.thumbUrl);
       } catch (error) {
-        downloadFailures += 1;
-        thumbEvidence.push({ entityId: item.entityId, file: item.file, reason: error instanceof Error ? error.message : "thumbnail_rejected" });
+        input.stats.downloadFailures += 1;
+        input.thumbEvidence.push({
+          entityId: item.entityId,
+          file: item.file,
+          thumbHost: (() => { try { return new URL(parsed.thumbUrl ?? "").hostname; } catch { return null; } })(),
+          reason: error instanceof Error ? error.message : "thumbnail_rejected",
+        });
         continue;
       }
       const freshLicense = decideReuseLicense({ shortName: parsed.licenseShortName, licenseUrl: parsed.licenseUrl, author: parsed.author });
       const description = stripHtml(parsed.description);
-      const classification = classifyPlayerPhotograph({ title: `${parsed.fileTitle} ${stripHtml(parsed.objectName) ?? ""}`, description, playerName });
+      const classification = classifyPlayerPhotograph({ title: `${parsed.fileTitle} ${stripHtml(parsed.objectName) ?? ""}`, description, playerName: item.name });
       if (classification !== "individual_portrait") {
-        subjectRejections += 1;
-        thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, reason: classification });
+        input.stats.subjectRejections += 1;
+        input.thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, reason: classification });
         continue;
       }
       if (!freshLicense.accepted) {
-        licenseRejections += 1;
-        thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, reason: freshLicense.reason });
+        input.stats.licenseRejections += 1;
+        input.thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, reason: freshLicense.reason });
         continue;
       }
-      if (ledger.requests >= 100) break;
       const download = await downloadThumb(ledger, thumb.toString());
       ledger = download.ledger;
       if (!download.bytes) {
-        downloadFailures += 1;
-        thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, thumbUrl: thumb.toString(), reason: "thumbnail_retrieval_failed" });
+        input.stats.downloadFailures += 1;
+        input.thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, thumbUrl: thumb.toString(), reason: "thumbnail_retrieval_failed" });
         continue;
       }
       const image = await optimizeBrandingImage({ bytes: download.bytes, modificationAllowed: freshLicense.modificationAllowed });
       if ((image.width ?? 0) > 512 || (image.height ?? 0) > 512) throw new Error("optimized_edge_exceeded");
       await mkdir(CACHE, { recursive: true });
       await writeFile(join(CACHE, `${image.optimizedHash}.webp`), image.bytes);
-      thumbnailBytes += download.bytes.length;
-      optimizedBytes += image.bytes.length;
+      input.stats.thumbnailBytes += download.bytes.length;
+      input.stats.optimizedBytes += image.bytes.length;
       const author = stripHtml(parsed.author);
       const record = {
         entityId: item.entityId,
         qid: item.qid,
-        name: playerName,
+        name: item.name,
         filePage: `https://commons.wikimedia.org/wiki/${encodeURIComponent(parsed.fileTitle)}`,
         originalUrl: parsed.originalUrl,
         originalWidth: parsed.originalWidth,
@@ -209,15 +208,65 @@ async function main() {
         height: image.height,
         byteSize: image.bytes.length,
         subjectEvidence: { title: parsed.fileTitle, description },
-        recoveredFromOversizedOriginal: true,
+        recoveredFromOversizedOriginal: input.recoveredFromOversizedOriginal,
       };
-      accepted.push(record);
-      thumbEvidence.push({ entityId: item.entityId, file: parsed.fileTitle, thumbUrl: thumb.toString(), thumbnailSha256: record.thumbnailSha256, providerSha1: parsed.providerSha1, originalSha256: null });
+      input.accepted.push(record);
+      input.thumbEvidence.push({
+        entityId: item.entityId,
+        file: parsed.fileTitle,
+        thumbHost: thumb.hostname,
+        thumbnailSha256: record.thumbnailSha256,
+        providerSha1: parsed.providerSha1,
+        originalSha256: null,
+      });
     }
   }
+  return ledger;
+}
 
-  const extraDecisions = [];
-  const queriedBefore = new Set(decisions.decisions.map((decision) => decision.entityId));
+async function main() {
+  assertPhase65b1Approvals();
+  const capacity = JSON.parse(await readFile(join(OPS, "phase65b1-capacity-evidence.json"), "utf8")) as { productionAllowed?: boolean };
+  if (capacity.productionAllowed !== true) throw new Error("capacity gate is closed");
+  const licenseFile = JSON.parse(await readFile(join(OPS, "phase65b-license-evidence.json"), "utf8")) as {
+    items: LicenseItem[];
+    accepted: Array<{ entityId: string }>;
+  };
+  const decisions = JSON.parse(await readFile(join(OPS, "phase65b-identity-decisions.json"), "utf8")) as {
+    decisions: Array<{ entityId: string; name: string; status: string; proposedQid: string | null }>;
+  };
+  const stored = new Set(licenseFile.accepted.map((item) => item.entityId));
+  const recoverable = licenseFile.items.filter((item) => item.accepted && item.classification === "individual_portrait" && !stored.has(item.entityId));
+  const rejectedSubjects = licenseFile.items.filter((item) => item.reason === "subject_unresolved").map((item) => item.file);
+  let ledger = await loadPhaseLedger();
+  const thumbEvidence: Array<Record<string, unknown>> = [];
+  const accepted: Array<Record<string, unknown>> = [];
+  const stats: PortraitStats = { subjectRejections: 0, licenseRejections: 0, downloadFailures: 0, thumbnailBytes: 0, optimizedBytes: 0 };
+  const priorIdentity = JSON.parse(await readFile(join(OPS, "phase65b1-identity-decisions.json"), "utf8").catch(() => "null")) as {
+    decisions?: Array<Record<string, unknown>>;
+  } | null;
+  const priorDecisions = Array.isArray(priorIdentity?.decisions) ? priorIdentity.decisions : [];
+
+  ledger = await ingestPortraits({
+    ledger,
+    targets: recoverable.map((item) => ({
+      entityId: item.entityId,
+      qid: item.qid,
+      name: decisions.decisions.find((decision) => decision.entityId === item.entityId)?.name ?? "",
+      file: item.file,
+    })),
+    thumbEvidence,
+    accepted,
+    stats,
+    recoveredFromOversizedOriginal: true,
+  });
+  const oversizedRecovered = accepted.length;
+
+  const extraDecisions: Array<Record<string, unknown> & { entityId: string; status: string; proposedQid: string | null; name?: string }> = [];
+  const queriedBefore = new Set([
+    ...decisions.decisions.map((decision) => decision.entityId),
+    ...priorDecisions.map((decision) => String(decision.entityId ?? "")),
+  ]);
   if (ledger.requests <= 70 && accepted.length < 30) {
     const properties = JSON.parse(await readFile(join(OPS, "phase65b-wikidata-property-evidence.json"), "utf8")) as {
       humanClass?: { qid?: string | null };
@@ -323,34 +372,96 @@ async function main() {
           policy: { humanClasses: ["human"], footballOccupations: ["association football player"] },
         });
         extraDecisions.push({ ...decision, name: player.name, dateOfBirth: player.dob });
+        queriedBefore.add(player.entityId);
+      }
+      const photoTargets = extraDecisions.flatMap((decision) => {
+        if (decision.status !== "verified_exact" && decision.status !== "verified_composite") return [];
+        if (!decision.proposedQid || accepted.some((item) => item.entityId === decision.entityId)) return [];
+        const imageTitle = byQid.get(decision.proposedQid)?.imageTitle;
+        if (!imageTitle) return [];
+        const file = imageTitle.startsWith("File:") ? imageTitle : `File:${imageTitle.replace(/ /g, "_")}`;
+        return [{ entityId: decision.entityId, qid: decision.proposedQid, name: String(decision.name ?? ""), file }];
+      });
+      if (photoTargets.length > 0 && ledger.requests < 100 && accepted.length < 30) {
+        ledger = await ingestPortraits({
+          ledger,
+          targets: photoTargets,
+          thumbEvidence,
+          accepted,
+          stats,
+          recoveredFromOversizedOriginal: false,
+        });
       }
     } finally {
       await primary.end();
     }
   }
 
+  const priorVerified = priorDecisions.flatMap((decision) => {
+    const status = String(decision.status ?? "");
+    const qid = typeof decision.proposedQid === "string" ? decision.proposedQid : null;
+    if ((status !== "verified_exact" && status !== "verified_composite") || !qid) return [];
+    if (accepted.some((item) => item.entityId === decision.entityId)) return [];
+    return [{ entityId: String(decision.entityId), qid, name: String(decision.name ?? "") }];
+  });
+  if (priorVerified.length > 0 && ledger.requests < 95 && accepted.length < 30) {
+    const imageCall = await attempt(ledger, "wikidata-player-image", () => sparql(`
+      SELECT ?item ?image WHERE {
+        VALUES ?item { ${priorVerified.map((item) => `wd:${item.qid}`).join(" ")} }
+        OPTIONAL { ?item wdt:P18 ?image }
+      }
+    `));
+    ledger = imageCall.ledger;
+    const priorTargets = priorVerified.flatMap((player) => {
+      const binding = (imageCall.value?.results?.bindings ?? []).find((row) => qidOf(row.item?.value) === player.qid && row.image?.value);
+      if (!binding?.image?.value) {
+        thumbEvidence.push({ entityId: player.entityId, qid: player.qid, reason: "missing_image" });
+        return [];
+      }
+      const imageTitle = decodeURIComponent(binding.image.value.split("/").pop() ?? "");
+      if (!imageTitle) return [];
+      const file = imageTitle.startsWith("File:") ? imageTitle : `File:${imageTitle.replace(/ /g, "_")}`;
+      return [{ ...player, file }];
+    });
+    if (priorTargets.length > 0) {
+      ledger = await ingestPortraits({
+        ledger,
+        targets: priorTargets,
+        thumbEvidence,
+        accepted,
+        stats,
+        recoveredFromOversizedOriginal: false,
+      });
+    }
+  }
+  const mergedDecisions = [
+    ...priorDecisions.filter((decision) => !extraDecisions.some((item) => item.entityId === decision.entityId)),
+    ...extraDecisions,
+  ];
+
   await writeFile(join(OPS, "phase65b1-thumbnail-evidence.json"), JSON.stringify({ phase: "6.5b.1", items: thumbEvidence, originalSha256UnavailableWhenThumbnailOnly: true }, null, 2));
   await writeFile(join(OPS, "phase65b1-recovery-candidates.json"), JSON.stringify({
     phase: "6.5b.1",
     oversizedCandidates: recoverable.length,
     previouslyRejectedSubjectsNotRetried: rejectedSubjects,
+    oversizedRecovered,
     recovered: accepted.length,
   }, null, 2));
   await writeFile(join(OPS, "phase65b1-license-evidence.json"), JSON.stringify({
     phase: "6.5b.1",
     checks: thumbEvidence.length,
-    licenseRejections,
-    subjectRejections,
+    licenseRejections: stats.licenseRejections,
+    subjectRejections: stats.subjectRejections,
     accepted,
   }, null, 2));
   await writeFile(join(OPS, "phase65b1-identity-decisions.json"), JSON.stringify({
     phase: "6.5b.1",
     reusedVerifiedIdentities: recoverable.length,
-    additionalQueried: extraDecisions.length,
-    verifiedExact: extraDecisions.filter((item) => item.status === "verified_exact").length,
-    verifiedComposite: extraDecisions.filter((item) => item.status === "verified_composite").length,
-    deferred: extraDecisions.filter((item) => item.status !== "verified_exact" && item.status !== "verified_composite").length,
-    decisions: extraDecisions,
+    additionalQueried: mergedDecisions.length,
+    verifiedExact: mergedDecisions.filter((item) => item.status === "verified_exact").length,
+    verifiedComposite: mergedDecisions.filter((item) => item.status === "verified_composite").length,
+    deferred: mergedDecisions.filter((item) => item.status !== "verified_exact" && item.status !== "verified_composite").length,
+    decisions: mergedDecisions,
   }, null, 2));
   console.log(JSON.stringify({
     ok: true,
@@ -358,13 +469,14 @@ async function main() {
     failed: ledger.failed,
     retries: ledger.retries,
     oversizedCandidates: recoverable.length,
+    oversizedRecovered,
     recovered: accepted.length,
-    additionalQueried: extraDecisions.length,
-    thumbnailBytes,
-    optimizedBytes,
-    subjectRejections,
-    licenseRejections,
-    downloadFailures,
+    additionalQueried: mergedDecisions.length,
+    thumbnailBytes: stats.thumbnailBytes,
+    optimizedBytes: stats.optimizedBytes,
+    subjectRejections: stats.subjectRejections,
+    licenseRejections: stats.licenseRejections,
+    downloadFailures: stats.downloadFailures,
   }));
 }
 

@@ -1,6 +1,10 @@
 /** Bounded image retrieval checks. Rejected bytes are not stored. */
 
-const APPROVED_HOSTS = new Set(["commons.wikimedia.org", "upload.wikimedia.org"]);
+const APPROVED_HOSTS = new Set([
+  "commons.wikimedia.org",
+  "upload.wikimedia.org",
+  "thumb.wikimedia.org",
+]);
 
 export class MediaRetrievalError extends Error {
   constructor(readonly reason: string) {

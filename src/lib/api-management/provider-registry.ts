@@ -72,7 +72,7 @@ const PROVIDERS: ProviderRuntimeConfig[] = [
     displayName: "Wikimedia Commons",
     kind: "public_rest",
     baseUrl: "https://commons.wikimedia.org",
-    allowedHosts: ["commons.wikimedia.org", "upload.wikimedia.org"],
+    allowedHosts: ["commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"],
     authMethod: "none",
     requiresCredential: false,
     enabled: true,

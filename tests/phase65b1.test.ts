@@ -69,7 +69,10 @@ describe("phase 6.5b.1 thumbnails", () => {
   it("accepts only an official thumbnail for the same file and rejects a bad host", () => {
     const thumb = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Player.jpg/512px-Player.jpg";
     expect(assertOfficialThumbnail("File:Player.jpg", thumb).hostname).toBe("upload.wikimedia.org");
+    const officialThumb = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Player.jpg/512px-Player.jpg";
+    expect(assertOfficialThumbnail("File:Player.jpg", officialThumb).hostname).toBe("thumb.wikimedia.org");
     expect(() => assertOfficialThumbnail("File:Player.jpg", "https://example.com/thumb/Player.jpg")).toThrow(/unapproved_host/);
+    expect(() => assertOfficialThumbnail("File:Player.jpg", "https://thumb.wikimedia.org/wikipedia/commons/a/a1/Player.jpg")).toThrow(/thumbnail_file_mismatch/);
     expect(() => assertOfficialThumbnail("File:Other.jpg", thumb)).toThrow(/thumbnail_file_mismatch/);
   });
 
