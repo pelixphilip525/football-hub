@@ -121,8 +121,8 @@ describe("phase 6.5A.1 identity resolution", () => {
     const sharedStadium = decideIdentity({
       canonical: club({ websiteHost: null, foundedYear: null }),
       candidates: [
-        item({ qid: "Q1", websiteHost: null, foundedYear: null }),
-        item({ qid: "Q2", names: ["Manchester City"], websiteHost: "mancity.com", foundedYear: null, stadiumName: "Old Trafford" }),
+        item({ qid: "Q1", websiteHost: null, foundedYear: null, names: ["Manchester United"] }),
+        item({ qid: "Q2", names: ["Manchester City"], websiteHost: null, foundedYear: null, stadiumName: "Old Trafford" }),
       ],
       policy: POLICY,
     });
