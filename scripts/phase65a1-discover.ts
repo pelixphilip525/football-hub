@@ -289,13 +289,17 @@ async function main() {
         decisions.push(decideIdentity({ canonical: entity, candidates: [], policy, qidOwners: owners }));
       }
     } else {
-      const lookup = entities.filter((entity) => entity.websiteUrl && entity.websiteHost).sort((a, b) => a.priority - b.priority);
+      const lookup = entities
+        .filter((entity) => entity.websiteUrl && entity.websiteHost)
+        .sort((a, b) => a.priority - b.priority)
+        .flatMap((entity) => (variantsOnly ? urlVariants(entity.websiteUrl ?? "") : [entity.websiteUrl ?? ""]).map((url) => url));
       const byHost = new Map<string, WikidataCandidate[]>();
-      for (let offset = 0; offset < lookup.length && ledger.requests < 190; offset += 15) {
-        const slice = lookup.slice(offset, offset + 15);
-        const call = await countedRequest(ledger, "wikidata-official-website", () => sparql(`
+      const batchSize = variantsOnly ? 40 : 15;
+      for (let offset = 0; offset < lookup.length && ledger.requests < 180; offset += batchSize) {
+        const slice = lookup.slice(offset, offset + batchSize);
+        const call = await countedRequest(ledger, variantsOnly ? "wikidata-website-variant" : "wikidata-official-website", () => sparql(`
           SELECT ?item ?itemLabel ?website ?classLabel ?countryCode ?inception ?cityLabel ?stadiumLabel ?logo ?flag ?organizerLabel WHERE {
-            VALUES ?website { ${slice.map((entity) => quote(entity.websiteUrl ?? "")).join(" ")} }
+            VALUES ?website { ${slice.map((url) => quote(url)).join(" ")} }
             ?item wdt:P856 ?website .
             OPTIONAL { ?item wdt:P31 ?class . ?class rdfs:label ?classLabel FILTER(LANG(?classLabel) = "en") }
             ${verifiedIds.has("P17") && verifiedIds.has("P297") ? "OPTIONAL { ?item wdt:P17 ?country . ?country wdt:P297 ?countryCode }" : ""}
