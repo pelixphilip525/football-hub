@@ -121,7 +121,11 @@
     "db:phase65a1-preflight": "npx tsx scripts/phase65a1-preflight.ts",
     "db:phase65a1-discover": "npx tsx scripts/phase65a1-discover.ts",
     "db:phase65a1-rehearsal": "npx tsx scripts/phase65a1-rehearsal.ts",
-    "db:phase65a1-restore": "npx tsx scripts/phase65a1-restore.ts"
+    "db:phase65a1-restore": "npx tsx scripts/phase65a1-restore.ts",
+    "db:phase65b-preflight": "npx tsx scripts/phase65b-preflight.ts",
+    "db:phase65b-discover": "npx tsx scripts/phase65b-discover.ts",
+    "db:phase65b-rehearsal": "npx tsx scripts/phase65b-rehearsal.ts",
+    "db:phase65b-import": "npx tsx scripts/phase65b-import.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",
