@@ -13,8 +13,14 @@ import { playerPhotographKey } from "../src/lib/media/keys";
 import { planPlayerMapping, reconcilePlayerUpload } from "../src/lib/media/player-resolution";
 import { headObject, retrieveObject } from "../src/lib/storage/retrieve";
 import { uploadObject } from "../src/lib/storage/upload";
+import { prepareDatabaseBackup, verifyBackupObjectChecksum } from "../src/lib/ingestion/backup-ops";
 import { assertPhase65b1Approvals } from "./phase65b1/approvals";
 import { loadPhaseLedger, savePhaseLedger } from "./phase65b1/ledger";
+
+const HASHES = [
+  "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+  "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb",
+];
 
 const OPS = join(process.cwd(), "docs", "ops");
 const MAX_PHOTOS = 30;
@@ -217,6 +223,32 @@ async function main() {
     const growth = Number(after[0]?.bytes) - Number(prior.bytes);
     if (growth > MAX_PRIMARY_GROWTH) throw new Error("primary SQL growth exceeded the phase ceiling");
     if (after[0]?.players_digest !== baseline.digests.players || after[0]?.content_digest !== baseline.digests.content) throw new Error("football content digest changed");
+    const changed = mappingWrites > 0 || Number(after[0]?.media) !== Number(prior.media);
+    let backup: Record<string, unknown> | null = null;
+    if (changed) {
+      const prepared = await prepareDatabaseBackup({
+        connectionString: primary.directUrl,
+        label: "phase65b1-player-photographs",
+        source: "neon_primary",
+        databaseBytes: Number(after[0]?.bytes),
+        migrationHashes: HASHES,
+        uploadToR2: true,
+        ownerUploadApproval: true,
+      });
+      const download = await verifyBackupObjectChecksum({ objectKey: prepared.objectKey, expectedSha256: prepared.manifest.checksum });
+      if (!download.ok) throw new Error("backup download checksum mismatch");
+      backup = {
+        objectKey: prepared.objectKey,
+        byteSize: prepared.manifest.byteSize,
+        sha256: prepared.manifest.checksum,
+        downloadVerification: download,
+        migrationHashes: HASHES,
+        backupRecoverable: false,
+        postgresBackupVerifiesImageBytes: false,
+        reason: "Checksum verification is not an isolated restore. The dump does not contain R2 image bytes.",
+      };
+      await writeFile(join(OPS, "phase65b1-backup-evidence.json"), JSON.stringify({ phase: "6.5b.1", ...backup }, null, 2));
+    }
     const testSize = await test.sql`select pg_database_size(current_database())::bigint as bytes`;
     await writeFile(join(OPS, "phase65b1-import-evidence.json"), JSON.stringify({
       phase: "6.5b.1",
@@ -236,6 +268,7 @@ async function main() {
       emblems: after[0]?.emblems,
       matches: after[0]?.matches,
       footballDigestsPreserved: true,
+      backup,
     }, null, 2));
     console.log(JSON.stringify({
       ok: true,
