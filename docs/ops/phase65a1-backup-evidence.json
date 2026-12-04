@@ -1,0 +1,11 @@
+{
+  "phase": "6.5a.1",
+  "newDumpCreated": false,
+  "reason": "Production mappings, media metadata, and associations were unchanged, so no second dump was created.",
+  "existingObject": "postgres/2026-12-04/phase65a-football-branding.dump",
+  "byteSize": 8193352,
+  "sha256": "c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df",
+  "downloadVerification": { "ok": true, "byteSize": 8193352, "sha256": "c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df" },
+  "backupRecoverable": false,
+  "containsImageBinaries": false
+}

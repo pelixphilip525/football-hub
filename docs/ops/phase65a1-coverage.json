@@ -1,0 +1,11 @@
+{
+  "phase": "6.5a.1",
+  "examined": { "competitions": 17, "clubs": 100, "nationalTeams": 66 },
+  "identity": { "verified_exact": 0, "verified_composite": 0, "ambiguous": 0, "conflicting": 0, "insufficient_evidence": 66, "not_found": 117 },
+  "mappingsInserted": 0,
+  "imported": { "competitionLogos": 0, "clubCrests": 0, "nationalEmblems": 0 },
+  "existingNationalEmblemsPreserved": 11,
+  "missingIsNotAVerifiedZero": true,
+  "requests": { "cumulative": 54, "additional": 19, "failed": 5, "retries": 5, "remaining": 146 },
+  "uploads": { "additionalObjects": 0, "additionalBytes": 0, "cumulativeObjects": 11, "cumulativeBytes": 188764 }
+}

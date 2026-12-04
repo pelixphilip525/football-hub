@@ -1,10 +1,23 @@
 # Progress tracker
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Current phase
 
-**Phase 6.5A — Competition logos, club crests, and national-team emblems** — **Complete with a partial verified batch**. Eleven national-team emblems are stored. No competition logo or club crest passed identity verification. Phase 6.4D.3B stays deferred.
+**Phase 6.5A.1 — Media identity resolution and branding recovery** — **Verification pending**. The multi-evidence resolver is in place and no additional logo passed it. The Phase 6.5A dump checksum matches, and it was not restored because a fresh Neon console reading was unavailable. The 11 national emblems remain. Phase 6.4D.3B stays deferred.
+
+## Phase 6.5A.1 summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE65A1_MEDIA_OK`, `OWNER_PHASE65A1_IDENTITY_OK`, `OWNER_PHASE65A1_IMPORT_OK`, and `OWNER_PHASE65A1_RESTORE_OK`. Phase 6.5A tokens are rejected. |
+| Baseline | Production counts match, including 17,787 matches, 19,807 external mappings, 20,026 provenance rows, and 11 media assets. Primary SQL remains 58,769,408 bytes. |
+| Inventory | 536,412,160 bytes. Stressed reserve 70,056,448 bytes with the remaining SQL ceilings and a 75 MiB restore allowance. |
+| Console | `console.neon.tech` required a login. No plan, storage, compute, or branch expiration was read. The December 3 reading was not reused. |
+| Restore | Dump checksum matches `c59307d6…364df`, 8,193,352 bytes. `football_hub_phase65a_branding_restore` was not created. `backupRecoverable` stays false. |
+| Identity | 17 competitions, 100 clubs, and 66 national teams. Verified exact 0. Verified composite 0. Not found 117. Insufficient evidence 66. No production mapping or media write. |
+| Requests | Cumulative 54. Additional 19. Failed 5. Retries 5. Remaining 146. |
+| Objects | The existing 11 objects were downloaded again and their SHA-256 values matched. New objects 0. |
 
 ## Phase 6.5A summary
 

@@ -3,7 +3,7 @@
   "execute": false,
   "downloads": 0,
   "scope": "Player photographs for players at the 30 previously collected featured clubs who already have a verified external id. Observation memberships are not a current squad.",
-  "identity": "Require a stored provider id or Wikidata id. Do not match a photograph by display name.",
+  "identity": "Use src/lib/media/resolution.ts. Accept only verified_exact or verified_composite. A name, city, stadium, or shared website host is not sufficient. Do not infer a squad from observation memberships.",
   "license": "Each file needs its own license, author, license URL, and attribution. A public page is not permission to rehost. Commons files are checked one by one.",
   "excluded": ["coach photographs", "stadium photographs", "trophies", "historical articles"],
   "proposedBudget": {
