@@ -56,6 +56,13 @@ function quote(value: string) {
   return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 }
 
+function urlVariants(value: string) {
+  const host = websiteHost(value);
+  if (!host) return [];
+  const forms = [host, `www.${host}`].flatMap((name) => [`https://${name}`, `https://${name}/`, `http://${name}`, `http://${name}/`]);
+  return [...new Set(forms)].filter((form) => form !== value.trim());
+}
+
 async function sparql(query: string) {
   const response = await executeHttp({
     providerCode: "wikidata",
@@ -169,6 +176,16 @@ async function main() {
     };
     await writeFile(join(OPS, "phase65a1-identity-field-coverage.json"), JSON.stringify(coverage, null, 2));
 
+    const variantsOnly = process.argv.includes("--variants");
+    let verifiedIds = new Set<string>();
+    let policy: TypePolicy = {
+      clubClasses: [],
+      rejectedClubClasses: [],
+      menNationalClasses: [],
+      competitionClasses: [],
+      federationClasses: [],
+    };
+    if (!variantsOnly) {
     const propertyCall = await countedRequest(ledger, "wikidata-property-labels", () => sparql(`
       SELECT ?property ?propertyLabel ?propertyDescription WHERE {
         VALUES ?property { ${Object.keys(EXPECTED_PROPERTIES).map((id) => `wd:${id}`).join(" ")} }
@@ -183,7 +200,7 @@ async function main() {
       if (!id || EXPECTED_PROPERTIES[id] !== label) return [];
       return [{ id, label, description: row.propertyDescription?.value ?? null, verified: true }];
     });
-    const verifiedIds = new Set(verifiedProperties.map((item) => item.id));
+    verifiedIds = new Set(verifiedProperties.map((item) => item.id));
     await writeFile(join(OPS, "phase65a1-wikidata-property-evidence.json"), JSON.stringify({
       phase: "6.5a.1",
       at: new Date().toISOString(),
@@ -205,13 +222,19 @@ async function main() {
       const label = row.label?.value ?? "";
       return row.count?.value === "1" ? [label] : [];
     }));
-    const policy: TypePolicy = {
+    policy = {
       clubClasses: uniqueLabels.has("association football club") ? ["association football club"] : [],
       rejectedClubClasses: uniqueLabels.has("women's association football club") ? ["women's association football club"] : [],
       menNationalClasses: uniqueLabels.has("men's national association football team") ? ["men's national association football team"] : [],
       competitionClasses: ["association football league", "association football competition"].filter((label) => uniqueLabels.has(label)),
       federationClasses: uniqueLabels.has("football federation") ? ["football federation"] : [],
     };
+    } else {
+      const savedProperties = JSON.parse(await readFile(join(OPS, "phase65a1-wikidata-property-evidence.json"), "utf8")) as { verified?: Array<{ id: string }> };
+      const savedDecisions = JSON.parse(await readFile(join(OPS, "phase65a1-identity-decisions.json"), "utf8")) as { policy?: TypePolicy };
+      verifiedIds = new Set((savedProperties.verified ?? []).map((item) => item.id));
+      if (savedDecisions.policy) policy = savedDecisions.policy;
+    }
 
     const entities: LocalEntity[] = [
       ...competitions.map((row) => ({
