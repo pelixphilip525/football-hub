@@ -207,7 +207,7 @@ async function main() {
 
     const required = ["P31", "P106", "P569", "P27", "P297", "P54", "P18"].filter((id) => !verifiedIds.has(id));
     let classBindings: Binding[] = (retainedProperties?.classCounts ?? []).map((row) => ({ label: { value: row.label ?? undefined }, count: { value: row.count ?? undefined } }));
-    let classItems: Array<{ label: string; qid: string; description: string | null }> = retainedProperties?.classItems ?? [];
+    const classItems: Array<{ label: string; qid: string; description: string | null }> = retainedProperties?.classItems ?? [];
     if (classBindings.length === 0) {
     const classCall = await countedPlayerRequest(ledger, "wikidata-player-class-labels", () => sparql(`
       SELECT ?label (COUNT(DISTINCT ?item) AS ?count) WHERE {
