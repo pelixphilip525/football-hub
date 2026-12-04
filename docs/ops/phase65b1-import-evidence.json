@@ -1,0 +1,210 @@
+{
+  "phase": "6.5b.1",
+  "mappingWrites": 0,
+  "mappingResults": [
+    {
+      "entityId": "75fd25f7-6b75-4293-84b8-9d17dcedeb03",
+      "qid": "Q126811692",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "bbfe6edf-a2f5-4743-beb1-122a0af4ca4a",
+      "qid": "Q121423143",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "b07a252c-ff6d-473b-9bfe-1e44e65c584b",
+      "qid": "Q112854266",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "6a04b18f-efd3-44e0-959e-df6ec71012b0",
+      "qid": "Q20736318",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "d4089f1b-ece2-4ebc-be2b-938416c2f5d0",
+      "qid": "Q19968626",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "c213b660-5981-4d4a-b74d-6f1393e10310",
+      "qid": "Q551192",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "e8a4724f-be4b-4d43-a95f-a6c7d002f1d1",
+      "qid": "Q20872721",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "d4139d24-c329-4f30-896f-40e6662659dc",
+      "qid": "Q20916833",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "794bd185-b676-4d1b-9586-1c613c7d2180",
+      "qid": "Q136393833",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "a82de9c5-097b-4f2b-af60-5a9cd656ac6d",
+      "qid": "Q522418",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "f88bf823-9bf1-410f-9192-7f980fe6f06c",
+      "qid": "Q29988852",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "3b829881-0eab-46dc-900d-c19d47d32720",
+      "qid": "Q66743376",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "1ee8843e-a427-420f-9730-fbd6d2abc7f3",
+      "qid": "Q23638974",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "df770cb4-def6-42ea-8967-349b6fa1821f",
+      "qid": "Q20992981",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "95db7c02-888b-40d6-befc-117485721902",
+      "qid": "Q140855105",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "2ca69f85-590c-4842-a40f-6a3808c023a8",
+      "qid": "Q97355375",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "91ae5b23-8c97-4681-a95f-d3f07ddb1fcf",
+      "qid": "Q116432094",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "c37fbc63-740b-46f6-8a61-1ea89f165100",
+      "qid": "Q116815357",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "41e9d5b3-a27f-4738-982e-62cea7c77a7c",
+      "qid": "Q66685601",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "0606ba9e-f5e6-44a9-84bf-50a8cc227292",
+      "qid": "Q19956526",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "60747810-bfd8-433e-aee2-608e92fe9800",
+      "qid": "Q108665573",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "8d10551a-f960-41fb-b525-edca6227ea39",
+      "qid": "Q115518500",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "a5603613-eae9-475a-924a-4b8ba118ec1e",
+      "qid": "Q106766554",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "eb789345-574b-43e1-b7d4-56cae7b74448",
+      "qid": "Q112206567",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "7f4aa078-ebe3-4383-9e9d-29aedbfa0491",
+      "qid": "Q55999670",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "652ca038-4bfb-448b-9f2f-1c2c823e220e",
+      "qid": "Q21693199",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "f20cc2d2-4fbf-4a98-9ba0-91d12360f766",
+      "qid": "Q28540571",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "25c7c84a-c7d9-4abc-a5e0-8dcff4a26229",
+      "qid": "Q29901014",
+      "action": "replay",
+      "reason": "mapping_exists"
+    },
+    {
+      "entityId": "2e44fbe0-114c-41be-873c-1a5c642104f1",
+      "qid": "Q135439519",
+      "action": "replay",
+      "reason": "mapping_exists"
+    }
+  ],
+  "uploaded": [],
+  "unassociated": [],
+  "primaryBytesBefore": 58867712,
+  "primaryBytesAfter": 58867712,
+  "primarySqlGrowth": 0,
+  "testSqlBytes": 24707072,
+  "mappings": 19849,
+  "provenance": 20092,
+  "media": 35,
+  "links": 35,
+  "playerPhotos": 24,
+  "emblems": 11,
+  "matches": 17787,
+  "footballDigestsPreserved": true,
+  "backup": {
+    "objectKey": "postgres/2026-12-04/phase65b1-player-photographs.dump",
+    "byteSize": 8215970,
+    "sha256": "3c30e794cb5a5189de9139b6f9de1ee7e8e715b25dbd5ee5df57cd80124f1b9d",
+    "downloadVerification": {
+      "ok": true,
+      "actualSha256": "3c30e794cb5a5189de9139b6f9de1ee7e8e715b25dbd5ee5df57cd80124f1b9d"
+    },
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "backupRecoverable": false,
+    "postgresBackupVerifiesImageBytes": false,
+    "reason": "Checksum verification is not an isolated restore. The dump does not contain R2 image bytes."
+  }
+}
