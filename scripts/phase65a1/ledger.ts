@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { reserveRequest, reserveRetry, type MediaLedger } from "../../src/lib/media/budget";
 import { loadLedger, saveLedger, type PersistedLedger } from "../phase65a/ledger";
