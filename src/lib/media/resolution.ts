@@ -125,11 +125,8 @@ export function namesCompatible(left: string, right: string) {
 }
 
 export function classifyBrandingImage(candidate: Pick<WikidataCandidate, "logoTitle" | "flagTitle">) {
-  const logo = candidate.logoTitle ?? "";
-  if (/flag of/i.test(logo) || /flag of/i.test(candidate.flagTitle ?? "")) {
-    if (!logo || /flag of/i.test(logo)) return "country_flag_not_an_emblem" as const;
-  }
   if (!candidate.logoTitle) return candidate.flagTitle ? "flag_is_not_an_emblem" as const : "logo_not_present" as const;
+  if (/flag of/i.test(candidate.logoTitle)) return "country_flag_not_an_emblem" as const;
   if (/stadium|sponsor/i.test(candidate.logoTitle)) return "unrelated_image" as const;
   return "logo_property" as const;
 }
@@ -271,7 +268,7 @@ export function decideIdentity(input: {
   if (only) {
     const websiteAgrees = Boolean(input.canonical.websiteHost
       && only.websiteHost === input.canonical.websiteHost
-      && (same(input.canonical.countryCode, only.countryCode) || input.canonical.foundedYear === only.foundedYear || same(input.canonical.city, only.city) || same(input.canonical.stadiumName, only.stadiumName)));
+      && (same(input.canonical.countryCode, only.countryCode) || (input.canonical.foundedYear !== null && input.canonical.foundedYear === only.foundedYear) || same(input.canonical.city, only.city) || same(input.canonical.stadiumName, only.stadiumName)));
     if (websiteAgrees) return record(input.canonical, "verified_composite", "official_website", only, "The official website matches and an independent attribute agrees.");
     const foundedAgrees = Boolean(input.canonical.countryCode
       && only.countryCode
