@@ -370,8 +370,8 @@ async function main() {
       }
     }
 
-    const decisions = [];
-    const candidates = [];
+    const decisions: Array<Record<string, unknown> & { entityId: string; proposedQid: string | null; status: string; name: string }> = [];
+    const candidates: Array<{ entityId: string; name: string; dateOfBirth: string; candidateCount: number; chosen: { qid: string; names: string[]; dateOfBirth: string | null; nationalities: string[]; birthplace: string | null; teams: string[]; imageTitle: string | null } | null }> = [];
     for (const player of players) {
       const canonical: PlayerCanonical = {
         entityId: player.entity_id,
