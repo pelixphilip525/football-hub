@@ -1,0 +1,37 @@
+{
+  "phase": "6.5a.1-r",
+  "at": "2026-12-04T00:34:01.841Z",
+  "inventoryBytes": 536477696,
+  "previousMeasurementNotReused": 536412160,
+  "primarySql": 58769408,
+  "testSql": 24551424,
+  "primaryConsumed": 106496,
+  "testConsumed": 385024,
+  "remainingPrimary": 1990656,
+  "remainingTest": 2760704,
+  "restoreCeiling": 78643200,
+  "projection": {
+    "projectedBytes": 619872256,
+    "stressedBytes": 929808384,
+    "unstressedReserveBytes": 380127744,
+    "stressedReserveBytes": 70191616,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "consoleGate": {
+    "ok": true,
+    "computeHours": 6.81,
+    "estimatedRemainingComputeHours": 93.19,
+    "unavailable": [
+      "billing period",
+      "project-wide billable storage",
+      "TEST branch displayed storage",
+      "restore branch displayed storage"
+    ],
+    "productionBranchStorageIsNotProjectWide": true
+  },
+  "createRestoreDatabase": true,
+  "restoreAlreadyExists": false,
+  "databasesDeleted": 0
+}
