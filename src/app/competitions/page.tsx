@@ -38,14 +38,15 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
           <option value="">All countries</option>
           {data.countries.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-        <select className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm" name="region" defaultValue={params.region ?? ""} aria-label="Region">
-          <option value="">All regions</option>
-          {data.regions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select>
+        {data.regions.length > 0 ? (
+          <select className="rounded-lg border border-border bg-card px-2 py-1.5 text-sm" name="region" defaultValue={params.region ?? ""} aria-label="Region">
+            <option value="">All regions</option>
+            {data.regions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select>
+        ) : null}
         <button className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-background" type="submit">Filter</button>
         {params.q || type || params.country || params.region ? <Link className="px-2 py-1.5 text-sm text-primary" href="/competitions">Clear</Link> : null}
       </form>
-      {data.regions.length === 0 ? <p className="text-xs text-faint">No competition has a stored region.</p> : null}
       {data.featured.length > 0 ? (
         <section>
           <h2 className="mb-2 font-display text-xl">Featured</h2>

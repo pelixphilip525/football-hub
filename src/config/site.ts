@@ -4,6 +4,6 @@ export const siteConfig = {
   description:
     "Professional football information, live scores, encyclopedia, and analytics platform.",
   locale: "en",
-  phase: 10,
-  phaseLabel: "Competitions",
+  phase: 11,
+  phaseLabel: "Clubs",
 } as const;

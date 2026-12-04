@@ -31,12 +31,16 @@ export function isCompetitionSlug(value: string) {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 80;
 }
 
-export function directorySection(input: { archived: boolean; type: string; tier: number | null }) {
+const PRIMARY_LEAGUES = new Set(["premier-league", "primera-division", "serie-a", "bundesliga", "ligue-1", "campeonato-brasileiro-s-rie-a", "pro-league"]);
+const SECONDARY_LEAGUES = new Set(["primeira-liga", "eredivisie", "super-lig", "premiership", "jupiler-pro-league", "austrian-bundesliga"]);
+
+export function directorySection(input: { archived: boolean; type: string; tier: number | null; slug?: string | null }) {
   if (input.archived) return "archived" as const;
+  if (input.slug && PRIMARY_LEAGUES.has(input.slug)) return "primary" as const;
+  if (input.slug && SECONDARY_LEAGUES.has(input.slug)) return "secondary" as const;
   if (input.type === "continental_club") return "continental" as const;
   if (input.type === "international") return "international" as const;
   if (input.type === "league" && (input.tier ?? 1) > 1) return "secondary" as const;
-  if (input.type === "league") return "primary" as const;
   return "other" as const;
 }
 
@@ -252,7 +256,7 @@ async function loadDirectory() {
   }));
 }
 
-const cachedDirectory = unstable_cache(loadDirectory, ["competition-directory-1"], { revalidate: 120 });
+const cachedDirectory = unstable_cache(loadDirectory, ["competition-directory-2"], { revalidate: 120 });
 
 export async function loadCompetitionDirectory(input: { q: string | null; type: string | null; countryId: string | null; regionId: string | null }) {
   const rows = await cachedDirectory();
@@ -266,7 +270,7 @@ export async function loadCompetitionDirectory(input: { q: string | null; type: 
   });
   const countries = [...new Map(rows.filter((row) => row.countryId && row.country).map((row) => [row.countryId, { id: row.countryId!, name: row.country! }])).values()];
   const regions = [...new Map(rows.filter((row) => row.regionId && row.region).map((row) => [row.regionId, { id: row.regionId!, name: row.region! }])).values()];
-  const featured = filtered.filter((row) => row.featured && !row.archived);
+  const featured = filtered.filter((row) => row.featured && !row.archived && row.section !== "primary" && row.section !== "secondary");
   const order = ["primary", "secondary", "continental", "international", "other", "archived"] as const;
   const sections = order
     .map((id) => ({ id, label: SECTION_LABEL[id], rows: filtered.filter((row) => row.section === id) }))

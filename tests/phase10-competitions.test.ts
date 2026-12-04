@@ -17,9 +17,10 @@ const seasons = [
 
 describe("competition centre", () => {
   it("keeps archived competitions out of the active sections", () => {
-    expect(directorySection({ archived: true, type: "league", tier: 1 })).toBe("archived");
-    expect(directorySection({ archived: false, type: "league", tier: 1 })).toBe("primary");
-    expect(directorySection({ archived: false, type: "league", tier: 2 })).toBe("secondary");
+    expect(directorySection({ archived: true, type: "league", tier: 1, slug: "pro-league" })).toBe("archived");
+    expect(directorySection({ archived: false, type: "league", tier: 1, slug: "premier-league" })).toBe("primary");
+    expect(directorySection({ archived: false, type: "league", tier: 1, slug: "primeira-liga" })).toBe("secondary");
+    expect(directorySection({ archived: false, type: "league", tier: 1, slug: "pro-league" })).toBe("primary");
     expect(directorySection({ archived: false, type: "continental_club", tier: null })).toBe("continental");
     expect(directorySection({ archived: false, type: "international", tier: null })).toBe("international");
   });

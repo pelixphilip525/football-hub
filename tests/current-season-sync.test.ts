@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  assessSyncApply,
   assertSyncApproval,
   buildSyncPlan,
+  executeCurrentSeasonSync,
+  footballDataSyncFetch,
   readFootballDataMatches,
   reconcileMatch,
   seasonFor,
@@ -56,6 +59,48 @@ describe("current season sync", () => {
     expect(assertSyncApproval("OWNER_MEDIA_COLLECT_OK").ok).toBe(false);
     expect(assertSyncApproval("OWNER_FOOTBALL_SYNC_OK").ok).toBe(true);
     expect(seasonFor("split", now).label).toBe("2026/27");
+  });
+
+  it("executes a mocked provider response without finishing an unscored match or writing standings", async () => {
+    const plan = buildSyncPlan({ mode: "all", now, competition: "PL", requestLimit: 3, dryRun: false });
+    const stored = new Map<string, { status: string; homeFt: number | null; awayFt: number | null }>([
+      ["10", { status: "scheduled", homeFt: null, awayFt: null }],
+    ]);
+    const persisted: string[] = [];
+    const requests = [
+      plan.requests.find((request) => request.operation === "standings")!,
+      plan.requests.find((request) => request.mode === "results")!,
+      plan.requests.find((request) => request.mode === "fixtures")!,
+    ];
+    const result = await executeCurrentSeasonSync({
+      requests,
+      quotaRemaining: 1,
+      fetch: (request) => footballDataSyncFetch({
+        competitionMatches: async () => ({
+          ok: true,
+          data: {
+            matches: [
+              { id: 10, status: "FINISHED", utcDate: "2026-05-17T15:00:00Z", homeTeam: { id: 1 }, awayTeam: { id: 2 }, score: { fullTime: { home: null, away: 1 } } },
+              { id: 11, status: "FINISHED", utcDate: "2026-05-17T15:00:00Z", homeTeam: { id: 1 }, awayTeam: { id: 2 }, score: { fullTime: { home: 2, away: 1 } } },
+              { id: 12, status: "SCHEDULED", utcDate: "2026-12-20T15:00:00Z", homeTeam: { id: 9 }, awayTeam: { id: 8 } },
+            ],
+          },
+        }),
+      }, request),
+      loadStored: async (id) => stored.get(id) ?? null,
+      resolveTeam: async (id) => (id === "9" ? null : `team-${id}`),
+      persist: async (row) => {
+        persisted.push(row.externalId);
+        stored.set(row.externalId, { status: row.decision.status, homeFt: row.decision.homeFt, awayFt: row.decision.awayFt });
+      },
+    });
+    expect(persisted).toEqual(["11"]);
+    expect(result.outcomes.find((row) => row.externalId === "10")?.reason).toBe("refused_finish_without_scores");
+    expect(result.outcomes.find((row) => row.externalId === "12")?.reason).toBe("unresolved_team");
+    expect(result.outcomes.some((row) => row.reason === "standings_writer_unsupported")).toBe(true);
+    expect(result.requestsUsed).toBe(1);
+    expect(result.blockers).toContain("quota_exhausted");
+    expect(assessSyncApply({ token: "OWNER_FOOTBALL_SYNC_OK", target: "primary", branchOk: true, backupRecoverable: true, quotaAvailable: true }).blockers).toContain("isolated_test_target_required");
   });
 
   it("reads a provider match list through the existing normalizer", () => {

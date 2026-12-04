@@ -30,6 +30,8 @@ export type DashboardMatch = {
   time: string | null;
   homeAsset: MediaAssetDto | null;
   awayAsset: MediaAssetDto | null;
+  homeHref: string | null;
+  awayHref: string | null;
 };
 
 export type HomeEntity = {
@@ -60,6 +62,10 @@ export function presentDashboardMatch(input: {
   awayFt: number | null;
   homeAsset?: MediaAssetDto | null;
   awayAsset?: MediaAssetDto | null;
+  homeSlug?: string | null;
+  awaySlug?: string | null;
+  homeKind?: string | null;
+  awayKind?: string | null;
 }): DashboardMatch {
   const kickoff = formatMatchKickoff({ kickoffAt: input.kickoffAt, kickoffPrecision: input.kickoffPrecision });
   const time = kickoff.showTime && input.kickoffAt ? new Date(input.kickoffAt).toISOString().slice(11, 16) : null;
@@ -75,6 +81,8 @@ export function presentDashboardMatch(input: {
     time,
     homeAsset: input.homeAsset ?? null,
     awayAsset: input.awayAsset ?? null,
+    homeHref: input.homeSlug ? `${input.homeKind === "national" ? "/national-teams" : "/clubs"}/${input.homeSlug}` : null,
+    awayHref: input.awaySlug ? `${input.awayKind === "national" ? "/national-teams" : "/clubs"}/${input.awaySlug}` : null,
   };
 }
 
@@ -116,6 +124,8 @@ async function matchQuery(where: ReturnType<typeof eq> | ReturnType<typeof and>,
       competition: competitions.name,
       home: home.name,
       away: away.name,
+      homeSlug: home.slug,
+      awaySlug: away.slug,
       homeKind: home.teamKind,
       awayKind: away.teamKind,
       homeEntityId: home.entityId,
@@ -245,6 +255,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     db.select({
       id: teams.id,
       name: teams.name,
+      slug: teams.slug,
       entityId: teams.entityId,
       assetId: mediaAssets.id,
       license: mediaAssets.license,
@@ -409,10 +420,12 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       kind: "competition" as const,
       href: `/competitions/${row.slug}`,
     })),
-    clubs: uniqueById(recent.flatMap((match) => [
-      { id: `${match.id}-h`, name: match.home, detail: match.competition, asset: match.homeAsset, kind: "club" as const },
-      { id: `${match.id}-a`, name: match.away, detail: match.competition, asset: match.awayAsset, kind: "club" as const },
-    ]).filter((row, index, list) => list.findIndex((item) => item.name === row.name) === index), 8),
+    clubs: uniqueById(recent.flatMap((match) => {
+      const rows: HomeEntity[] = [];
+      if (match.homeHref?.startsWith("/clubs/")) rows.push({ id: match.homeHref, name: match.home, detail: match.competition, asset: match.homeAsset, kind: "club", href: match.homeHref });
+      if (match.awayHref?.startsWith("/clubs/")) rows.push({ id: match.awayHref, name: match.away, detail: match.competition, asset: match.awayAsset, kind: "club", href: match.awayHref });
+      return rows;
+    }), 8),
     players: uniqueById(playerRows, 8).map((row) => ({
       id: row.id,
       name: row.name,
@@ -426,6 +439,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       detail: credit(row.attribution),
       asset: assetOf(row, "national_emblem"),
       kind: "national_team" as const,
+      href: `/national-teams/${row.slug}`,
     })),
     stadiums: venueRows.map((row) => ({
       id: row.id,
@@ -442,7 +456,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
   };
 }
 
-const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-4"], { revalidate: 300 });
+const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-5"], { revalidate: 300 });
 
 export async function loadHomepage(now: Date, requestedDay?: string | null) {
   const minute = new Date(Math.floor(now.getTime() / 60_000) * 60_000).toISOString();

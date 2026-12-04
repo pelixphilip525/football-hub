@@ -23,9 +23,9 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
         <p className="text-xs tracking-[0.14em] text-primary uppercase"><Link href={`/competitions/${match.competitionSlug}?season=${encodeURIComponent(match.seasonLabel)}`}>{match.competition}</Link>{match.season ? ` · ${match.season}` : ""}</p>
         <p className="mt-1 text-sm text-muted">{match.round ?? "Round not stored"} · {match.relation === "historical" ? "Historical fixture" : match.relation === "today" ? "Stored for today" : "Future stored fixture"}</p>
         <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-          <div className="flex min-w-0 items-center gap-2"><EntityImage asset={null} kind="club" name={match.home} size={40} fit="contain" /><h1 className="truncate font-display text-2xl sm:text-3xl">{match.home}</h1></div>
+          <div className="flex min-w-0 items-center gap-2"><EntityImage asset={null} kind={match.homeKind === "national" ? "national_team" : "club"} name={match.home} size={40} fit="contain" /><h1 className="truncate font-display text-2xl sm:text-3xl"><Link href={`${match.homeKind === "national" ? "/national-teams" : "/clubs"}/${match.homeSlug}`}>{match.home}</Link></h1></div>
           <p className="font-display text-4xl tabular-nums">{match.score ?? "–"}</p>
-          <div className="flex min-w-0 items-center justify-end gap-2"><h1 className="truncate text-right font-display text-2xl sm:text-3xl">{match.away}</h1><EntityImage asset={null} kind="club" name={match.away} size={40} fit="contain" /></div>
+          <div className="flex min-w-0 items-center justify-end gap-2"><h1 className="truncate text-right font-display text-2xl sm:text-3xl"><Link href={`${match.awayKind === "national" ? "/national-teams" : "/clubs"}/${match.awaySlug}`}>{match.away}</Link></h1><EntityImage asset={null} kind={match.awayKind === "national" ? "national_team" : "club"} name={match.away} size={40} fit="contain" /></div>
         </div>
         <p className="mt-3 text-sm capitalize text-muted">{match.live ? "Live" : match.status} · {match.date ? formatUtcDay(match.date, "long") : "Date unavailable"}{match.time ? ` · ${match.time} UTC` : " · Kickoff time not confirmed"}</p>
       </header>

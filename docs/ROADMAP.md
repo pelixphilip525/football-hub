@@ -46,8 +46,8 @@
 | 7 | Shared UI foundation | **Complete as the application shell**. Dark and light tokens, sidebar, mobile navigation, header, placeholders, and auth page styling. Match, club, and player pages are not started. |
 | 8 | Dashboard | **Complete as the homepage**. Primary-database archive, match days, derived table, clubs, national teams, players, and stadiums. News and transfers stay hidden until verified rows exist. |
 | 9 | Matches | **Complete as the match centre**. Stored match days, filters, and match detail. Events, lineups, and player statistics stay unavailable when no rows are stored. |
-| 10 | Competitions | Not started |
-| 11 | Clubs and national teams | Not started |
+| 10 | Competitions | **Complete as the competition centre**. Stored competitions, seasons, derived standings, and round lists. Official standings and a linked bracket are not stored. |
+| 11 | Clubs and national teams | **Complete as directories and profiles**. Stored clubs and national teams, observed squads, and coach appointments. Crests, trophies, colours, and confirmed current squads are not stored. |
 | 12 | Players and coaches | Not started |
 | 13 | Remaining football modules | Not started |
 | 14 | Advanced analytics and interactive features | Not started |

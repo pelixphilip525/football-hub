@@ -6,7 +6,9 @@ describe("phase 7 shell", () => {
   it("keeps administration out of the public navigation", () => {
     const items = desktopNavigation.flatMap((group) => group.items);
     expect(items.some(isAdminNav)).toBe(false);
-    expect(mobileNavigation.map((item) => item.label)).toEqual(["Home", "Matches", "Explore", "Favorites", "Profile"]);
+    expect(mobileNavigation.map((item) => item.label)).toEqual(["Home", "Matches", "Clubs", "Teams", "Explore", "Favorites", "Profile"]);
+    expect(items.find((item) => item.label === "Clubs")?.href).toBe("/clubs");
+    expect(items.find((item) => item.label === "National Teams")?.href).toBe("/national-teams");
     expect(items.find((item) => item.label === "Matches")?.href).toBe("/matches");
     expect(items.find((item) => item.label === "Competitions")?.href).toBe("/competitions");
     expect(mobileNavigation.find((item) => item.label === "Matches")?.href).toBe("/matches");

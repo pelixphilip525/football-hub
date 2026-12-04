@@ -243,6 +243,30 @@ export function reconcileMatch(stored: StoredScore | null, incoming: IncomingSco
   return { action: "update", status, homeFt, awayFt, reason: verified ? "verified_provider_score" : "status_only" };
 }
 
+export type SyncFixture = IncomingScore & {
+  homeTeamExternalId: string | null;
+  awayTeamExternalId: string | null;
+};
+
+export function readSyncFixtures(payload: unknown): SyncFixture[] {
+  const matches = payload && typeof payload === "object" && Array.isArray((payload as { matches?: unknown }).matches)
+    ? (payload as { matches: unknown[] }).matches
+    : [];
+  return matches.flatMap((row) => {
+    if (!row || typeof row !== "object") return [];
+    const normalized = normalizeFootballDataMatch(row as Record<string, unknown>);
+    if (!normalized.externalId) return [];
+    return [{
+      externalId: normalized.externalId,
+      status: normalized.status ?? "scheduled",
+      homeFt: normalized.homeScoreFt ?? null,
+      awayFt: normalized.awayScoreFt ?? null,
+      homeTeamExternalId: normalized.homeTeamExternalId ?? null,
+      awayTeamExternalId: normalized.awayTeamExternalId ?? null,
+    }];
+  });
+}
+
 export function readFootballDataMatches(payload: unknown): IncomingScore[] {
   const matches = payload && typeof payload === "object" && Array.isArray((payload as { matches?: unknown }).matches)
     ? (payload as { matches: unknown[] }).matches
@@ -258,4 +282,91 @@ export function readFootballDataMatches(payload: unknown): IncomingScore[] {
       awayFt: normalized.awayScoreFt ?? null,
     }];
   });
+}
+
+export function assessSyncApply(input: {
+  token: string | null | undefined;
+  target: string | null;
+  branchOk: boolean;
+  backupRecoverable: boolean;
+  quotaAvailable: boolean;
+}) {
+  const blockers: string[] = [];
+  const approval = assertSyncApproval(input.token);
+  if (!approval.ok) blockers.push(...approval.blockers);
+  if (input.target !== "isolated_test") blockers.push("isolated_test_target_required");
+  if (input.target === "isolated_test" && !input.branchOk) blockers.push("isolated_test_branch_not_verified");
+  if (!input.backupRecoverable) blockers.push("backupRecoverable");
+  if (!input.quotaAvailable) blockers.push("quota_unavailable");
+  return { ok: blockers.length === 0, blockers: [...blockers, "standings_writer_unsupported"] };
+}
+
+export async function footballDataSyncFetch(
+  client: {
+    competitionMatches: (code: string, query?: Record<string, string | number>) => Promise<unknown>;
+  },
+  request: PlannedRequest,
+) {
+  if (request.operation !== "matches") throw new Error("standings_writer_unsupported");
+  const result = await client.competitionMatches(request.fdCode, request.query);
+  if (result && typeof result === "object" && "ok" in result) {
+    const wrapped = result as { ok?: boolean; data?: unknown };
+    if (wrapped.ok === false) throw new Error("provider_request_failed");
+    return wrapped.data ?? {};
+  }
+  return result;
+}
+
+export async function executeCurrentSeasonSync(input: {
+  requests: PlannedRequest[];
+  quotaRemaining: number;
+  fetch: (request: PlannedRequest) => Promise<unknown>;
+  loadStored: (externalId: string) => Promise<StoredScore | null>;
+  resolveTeam: (externalId: string) => Promise<string | null>;
+  persist: (row: { externalId: string; decision: SyncDecision; homeTeamId: string; awayTeamId: string }) => Promise<void>;
+}) {
+  const completed: string[] = [];
+  const outcomes: Array<{ requestId: string; externalId?: string; action: string; reason: string }> = [];
+  let requestsUsed = 0;
+  const blockers: string[] = [];
+  for (const request of input.requests) {
+    if (request.operation === "standings") {
+      outcomes.push({ requestId: request.id, action: "blocked", reason: "standings_writer_unsupported" });
+      blockers.push("standings_writer_unsupported");
+      continue;
+    }
+    if (requestsUsed >= input.quotaRemaining) {
+      blockers.push("quota_exhausted");
+      break;
+    }
+    let payload: unknown;
+    try {
+      payload = await input.fetch(request);
+      requestsUsed += 1;
+    } catch {
+      outcomes.push({ requestId: request.id, action: "skip", reason: "provider_request_failed" });
+      continue;
+    }
+    for (const fixture of readSyncFixtures(payload)) {
+      const decision = reconcileMatch(await input.loadStored(fixture.externalId), fixture);
+      if (!fixture.homeTeamExternalId || !fixture.awayTeamExternalId) {
+        outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: "unresolved_team" });
+        continue;
+      }
+      const homeTeamId = await input.resolveTeam(fixture.homeTeamExternalId);
+      const awayTeamId = await input.resolveTeam(fixture.awayTeamExternalId);
+      if (!homeTeamId || !awayTeamId) {
+        outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: "unresolved_team" });
+        continue;
+      }
+      if (decision.action === "skip") {
+        outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: decision.reason });
+        continue;
+      }
+      await input.persist({ externalId: fixture.externalId, decision, homeTeamId, awayTeamId });
+      outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: decision.action, reason: decision.reason });
+    }
+    completed.push(request.id);
+  }
+  return { completed, outcomes, requestsUsed, blockers: [...new Set(blockers)] };
 }

@@ -50,4 +50,4 @@ Implemented in `src/app/globals.css` and `src/config/design-tokens.ts`.
 
 ## Dashboard
 
-The homepage is composed from server-loaded sections. Data comes from the primary database through server services. The client does not call football providers. The match centre at `/matches` and `/matches/[id]` uses the same stored records, canonical match IDs, and unavailable states when events, lineups, or statistics are absent.
+The homepage is composed from server-loaded sections. Data comes from the primary database through server services. The client does not call football providers. The match centre at `/matches` and `/matches/[id]` uses the same stored records, canonical match IDs, and unavailable states when events, lineups, or statistics are absent. The competition centre uses the same records, season labels, and placeholders when a logo is not stored. Club and national-team pages use the same shell, cards, and placeholders when a crest, emblem, or portrait is not stored.

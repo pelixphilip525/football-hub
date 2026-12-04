@@ -54,6 +54,7 @@ const ICONS: Record<string, LucideIcon> = {
   Profile: CircleUser,
   "Sign in": LogIn,
   Explore: Trophy,
+  Teams: Flag,
 };
 
 function NavIcon({ label }: { label: string }) {
@@ -182,10 +183,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       ) : null}
 
-      <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card lg:hidden">
+      <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t border-border bg-card lg:hidden">
         {mobileNavigation.map((item) =>
           item.href ? (
-            <Link key={item.label} href={item.href} aria-current={(item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className="flex flex-col items-center gap-1 px-1 py-2 text-[11px]">
+            <Link key={item.label} href={item.href} aria-current={(item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className="flex flex-col items-center gap-1 px-0.5 py-2 text-[10px] leading-none">
               <NavIcon label={item.label} />
               {item.label}
             </Link>
@@ -208,11 +209,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             onMouseDown={(event) => event.stopPropagation()}
           >
             <h2 id="search-title" className="font-display text-xl">Search</h2>
-            <form action="/competitions" method="get" className="mt-3 flex gap-2">
-              <input name="q" aria-label="Search competitions" placeholder="Search competitions" className="w-full rounded-lg border border-border bg-background px-3 py-2" />
+            <form action="/search" method="get" className="mt-3 flex gap-2">
+              <input name="q" aria-label="Search Football Hub" placeholder="Competitions, clubs, national teams" className="w-full rounded-lg border border-border bg-background px-3 py-2" />
               <button className="rounded-lg bg-primary px-3 text-sm font-medium text-background" type="submit">Search</button>
             </form>
-            <p className="mt-3 text-sm text-muted">Searches stored competition names.</p>
+            <p className="mt-3 text-sm text-muted">Searches stored competitions, clubs, and national teams.</p>
           </div>
         </div>
       ) : null}

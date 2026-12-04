@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntityImage } from "@/components/football/entity-image";
+import { loadTeamLinks } from "@/lib/football/team-centre";
 import { MatchCardView } from "@/components/football/match-card";
 import {
   chooseSeason,
@@ -102,6 +103,7 @@ async function Overview({ slug, seasonId, seasonLabel, now }: { slug: string; se
 async function Standings({ seasonId, type, now }: { seasonId: string; type: string; now: Date }) {
   const data = await loadSeasonTables(seasonId, type, now.toISOString());
   if (data.tables.length === 0) return <p className="text-sm text-muted">No standings can be calculated from the stored results.</p>;
+  const links = await loadTeamLinks(data.tables.flatMap((table) => table.rows.map((row) => row.teamId).filter((id): id is string => Boolean(id))));
   return (
     <div className="space-y-4">
       <p className="text-xs text-faint">{data.source === "stored" ? "These rows are stored standings. Missing values stay blank." : SCORING_NOTE}{data.partial ? " The preview stopped at 500 matches." : ""}</p>
@@ -115,7 +117,7 @@ async function Standings({ seasonId, type, now }: { seasonId: string; type: stri
               {table.rows.map((row) => (
                 <tr key={row.teamId ?? row.team} className="border-t border-border">
                   <td className="py-1.5 tabular-nums text-faint">{row.position}</td>
-                  <td>{row.team}</td>
+                  <td>{row.teamId && links.get(row.teamId) ? <Link className="hover:text-primary" href={`${links.get(row.teamId)!.kind === "national" ? "/national-teams" : "/clubs"}/${links.get(row.teamId)!.slug}`}>{row.team}</Link> : row.team}</td>
                   <td className="tabular-nums">{row.played ?? "–"}</td>
                   <td className="tabular-nums">{row.won ?? "–"}</td>
                   <td className="tabular-nums">{row.drawn ?? "–"}</td>
@@ -168,7 +170,7 @@ async function Teams({ seasonId }: { seasonId: string }) {
       {teams.map((team) => (
         <li key={team.id} data-team-slug={team.slug} data-team-kind={team.kind} className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2">
           <EntityImage asset={team.asset} kind={team.kind === "national" ? "national_team" : "club"} name={team.name} size={36} fit="contain" />
-          <span className="min-w-0"><span className="block truncate text-sm">{team.name}</span>{team.group ? <span className="block text-xs text-faint">{team.group}</span> : null}</span>
+          <span className="min-w-0"><Link className="block truncate text-sm hover:text-primary" href={`${team.kind === "national" ? "/national-teams" : "/clubs"}/${team.slug}`}>{team.name}</Link>{team.group ? <span className="block text-xs text-faint">{team.group}</span> : null}</span>
         </li>
       ))}
     </ul>
