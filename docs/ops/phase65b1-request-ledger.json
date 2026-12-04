@@ -6,8 +6,8 @@
   "requests": 74,
   "failed": 12,
   "retries": 6,
-  "uploads": 10,
-  "uploadBytes": 276112,
+  "uploads": 21,
+  "uploadBytes": 586828,
   "entries": [
     {
       "at": "2026-12-04T01:25:32.902Z",
