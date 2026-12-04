@@ -4,7 +4,7 @@ import type { AcceptedLicense } from "./policy";
 export type MediaAssetDto = {
   assetId: string | null;
   entityId: string;
-  assetType: "competition_logo" | "club_crest" | "national_emblem";
+  assetType: "competition_logo" | "club_crest" | "national_emblem" | "player_photo";
   publicUrl: string | null;
   width: number | null;
   height: number | null;
@@ -50,6 +50,30 @@ export function mediaAssetDto(input: {
     sourceFilePage: available ? input.sourceFilePage : null,
     verifiedAt: input.verifiedAt,
     trademarkNotice: available ? input.trademarkNotice : null,
+  };
+}
+
+export function playerPhotographDto(input: {
+  assetId: string | null;
+  entityId: string;
+  publicUrl: string | null;
+  width: number | null;
+  height: number | null;
+  mimeType: string | null;
+  attribution: string | null;
+  license: AcceptedLicense | null;
+  licenseUrl: string | null;
+  sourceFilePage: string | null;
+  verifiedAt: string | null;
+  objectVerified: boolean;
+  trademarkNotice: string | null;
+  initials: string | null;
+}) {
+  const asset = mediaAssetDto({ ...input, assetType: "player_photo" });
+  return {
+    ...asset,
+    placeholder: placeholderLabel("player", input.initials),
+    usesAnotherPlayer: false,
   };
 }
 

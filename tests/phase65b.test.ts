@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { playerPhotographKey } from "../src/lib/media/keys";
+import { playerPhotographDto } from "../src/lib/media/read-models";
 import { decideReuseLicense } from "../src/lib/media/policy";
 import {
   classifyPlayerPhotograph,
   decidePlayerIdentity,
   planPlayerMapping,
+  reconcilePlayerUpload,
   type PlayerCanonical,
   type PlayerCandidate,
   type PlayerTypePolicy,
@@ -127,7 +129,7 @@ describe("phase 6.5B player photographs", () => {
       existing: [{ providerCode: "wikidata", entityKind: "player", externalId: "Q187965", canonicalEntityId: "22222222-2222-4222-8222-222222222222" }],
     }).action).toBe("reject");
     const ambiguous = decidePlayerIdentity({
-      canonical: player({ nationalityCodes: [], birthplace: null, clubHistory: [] }),
+      canonical: player(),
       candidates: [candidate({ qid: "Q1" }), candidate({ qid: "Q2" })],
       policy: POLICY,
     });
@@ -144,5 +146,32 @@ describe("phase 6.5B player photographs", () => {
     expect(decideReuseLicense({ shortName: "CC BY-NC 4.0", licenseUrl: "https://creativecommons.org/licenses/by-nc/4.0/", author: "Holder" }).accepted).toBe(false);
     expect(assertApprovedImageUrl("https://upload.wikimedia.org/wikipedia/commons/a.jpg").hostname).toBe("upload.wikimedia.org");
     expect(playerPhotographKey({ entityId: player().entityId, contentHash: "a".repeat(64) })).toBe(`players/${player().entityId}/portrait/${"a".repeat(64)}.webp`);
+    const failedAfterUpload = reconcilePlayerUpload({
+      uploaded: true,
+      persisted: false,
+      key: "players/example/portrait/hash.webp",
+      hash: "a".repeat(64),
+    });
+    expect(failedAfterUpload).toEqual({ status: "unassociated", deleteObject: false, key: "players/example/portrait/hash.webp", hash: "a".repeat(64) });
+    const hidden = playerPhotographDto({
+      assetId: null,
+      entityId: player().entityId,
+      publicUrl: "https://media.example/other.webp",
+      width: null,
+      height: null,
+      mimeType: null,
+      attribution: "Someone else",
+      license: null,
+      licenseUrl: null,
+      sourceFilePage: null,
+      verifiedAt: null,
+      objectVerified: false,
+      trademarkNotice: null,
+      initials: "MS",
+    });
+    expect(hidden.availability).toBe("not_collected");
+    expect(hidden.publicUrl).toBeNull();
+    expect(hidden.placeholder.usesAnotherEntityAsset).toBe(false);
+    expect(hidden.usesAnotherPlayer).toBe(false);
   });
 });

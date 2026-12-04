@@ -57,6 +57,7 @@ export async function countedPlayerRequest<T>(ledger: PlayerLedger, source: stri
       return { ledger: next, value };
     } catch (retryError) {
       const retryMessage = retryError instanceof Error ? retryError.message : "retry_failed";
+      next.failed += 1;
       next.entries.push({ at: new Date().toISOString(), source, ok: false, note: retryMessage.slice(0, 180) });
       await savePlayerLedger(next);
       return { ledger: next, value: null };

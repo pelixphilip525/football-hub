@@ -189,3 +189,13 @@ export function planPlayerMapping(input: {
   if (rows.some((row) => row.canonicalEntityId === input.decision.entityId)) return { action: "reject" as const, reason: "existing_wikidata_mapping" };
   return { action: "insert" as const, reason: "additive_wikidata_mapping" };
 }
+
+export function reconcilePlayerUpload(input: { uploaded: boolean; persisted: boolean; key: string; hash: string }) {
+  if (input.uploaded && !input.persisted) {
+    return { status: "unassociated" as const, deleteObject: false, key: input.key, hash: input.hash };
+  }
+  if (input.uploaded && input.persisted) {
+    return { status: "associated" as const, deleteObject: false, key: input.key, hash: input.hash };
+  }
+  return { status: "not_uploaded" as const, deleteObject: false, key: input.key, hash: input.hash };
+}
