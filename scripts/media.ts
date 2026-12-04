@@ -10,13 +10,12 @@ import { join } from "node:path";
 import { openPrimaryAndTestTargets } from "../src/lib/db/target-client";
 import { COLLECTION_CATEGORIES, emptyCheckpoint, planCandidates, retryableIds, selectedCategories, type CollectionCheckpoint } from "../src/lib/media/collection/engine";
 import { PROVIDER_PERMISSIONS } from "../src/lib/media/collection/permissions";
+import { executeCollection, loadEligible, readCollectGates } from "./media-live";
 
 const STATE = join(process.cwd(), ".tmp", "media-collect");
 const CHECKPOINT = join(STATE, "checkpoint.json");
 const COVERAGE = join(process.cwd(), "docs", "ops", "media-collection-coverage.json");
 const ASSETS = join(process.cwd(), "docs", "ops", "media-asset-inventory.json");
-const FORBIDDEN = ["OWNER_PHASE65B1_MEDIA_OK", "OWNER_PHASE65B_MEDIA_OK", "OWNER_PHASE65A_MEDIA_OK", "OWNER_PHASE65A1_MEDIA_OK"];
-
 function arg(name: string) {
   const hit = process.argv.find((item) => item.startsWith(`--${name}=`));
   return hit ? hit.slice(name.length + 3) : null;
@@ -83,6 +82,13 @@ async function coverageRows() {
 
 async function main() {
   const command = process.argv[2] ?? "coverage";
+  if ((has("apply") || command === "retry") && command !== "assets") {
+    const gates = await readCollectGates();
+    if (!gates.ok) {
+      console.log(JSON.stringify({ ok: false, blockers: gates.blockers }));
+      process.exit(2);
+    }
+  }
   if (command === "assets") {
     await writeFile(ASSETS, JSON.stringify({
       phase: "media-collector",
@@ -142,28 +148,52 @@ async function main() {
     console.log(JSON.stringify({ ok: true, mode: "read-only", coverage, checkpointCompleted: checkpoint.completed.length }));
     return;
   }
-  const apply = has("apply");
-  if (apply) {
-    const token = process.env.OWNER_MEDIA_COLLECT_APPROVAL?.trim() ?? "";
-    if (FORBIDDEN.includes(token) || token !== "OWNER_MEDIA_COLLECT_OK") {
-      console.log(JSON.stringify({
-        ok: false,
-        blocker: "Set OWNER_MEDIA_COLLECT_APPROVAL=OWNER_MEDIA_COLLECT_OK. Earlier phase tokens are rejected.",
-        capacity: "Refresh Neon and R2 capacity evidence before the first production run.",
-      }));
-      process.exit(2);
-    }
+  const apply = has("apply") || command === "retry";
+  if (!apply) {
+    console.log(JSON.stringify({
+      ok: true,
+      command,
+      dryRun: true,
+      concurrency: Number(arg("concurrency") ?? 1),
+      limits,
+      planned,
+      providersEnabled: PROVIDER_PERMISSIONS.filter((item) => item.enabled).map((item) => item.provider),
+    }));
+    return;
   }
-  await saveCheckpoint(checkpoint);
-  console.log(JSON.stringify({
-    ok: true,
-    command,
-    dryRun: !apply,
-    concurrency: Number(arg("concurrency") ?? 2),
-    limits,
-    planned,
-    providersEnabled: PROVIDER_PERMISSIONS.filter((item) => item.enabled).map((item) => item.provider),
-  }));
+  const gates = await readCollectGates();
+  if (!gates.ok) {
+    console.log(JSON.stringify({ ok: false, blockers: gates.blockers }));
+    process.exit(2);
+  }
+  const { primary } = openPrimaryAndTestTargets();
+  try {
+    const loaded = await loadEligible(primary.sql, categories);
+    const wanted = command === "retry" ? new Set(retryableIds(checkpoint)) : null;
+    const items = wanted ? loaded.filter((item) => wanted.has(`${item.category}:${item.entityId}`)) : loaded;
+    const retryBase = command === "retry" ? { ...checkpoint, transient: [] } : checkpoint;
+    const next = await executeCollection({
+      sql: primary.sql,
+      items,
+      checkpoint: retryBase,
+      limits,
+      concurrency: Number(arg("concurrency") ?? 1),
+    });
+    await saveCheckpoint(next);
+    console.log(JSON.stringify({
+      ok: true,
+      command,
+      dryRun: false,
+      considered: items.length,
+      completed: next.completed.length,
+      permanent: next.permanent.length,
+      transient: next.transient.length,
+      requests: next.ledger.requests,
+      uploads: next.ledger.uploads,
+    }));
+  } finally {
+    await primary.end();
+  }
 }
 
 main().catch((error: unknown) => {
