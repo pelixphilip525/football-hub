@@ -2,13 +2,13 @@
   "phase": "6.5a.1",
   "continues": "docs/ops/phase65a-request-ledger.json",
   "reset": false,
-  "requests": 41,
+  "requests": 53,
   "failed": 5,
   "retries": 5,
   "uploads": 11,
   "uploadBytes": 188764,
-  "remainingRequests": 159,
-  "additionalRequests": 6,
+  "remainingRequests": 147,
+  "additionalRequests": 18,
   "entries": [
     {
       "at": "2026-12-03T14:56:02.701Z",
@@ -319,6 +319,78 @@
     {
       "at": "2026-12-04T00:18:39.904Z",
       "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:20.783Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:22.763Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:24.504Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:26.123Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:27.713Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:29.303Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:30.883Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:32.893Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:34.493Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:20:36.663Z",
+      "source": "wikidata-website-variant",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:21:04.660Z",
+      "source": "wikidata-website-diagnostic",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:21:23.195Z",
+      "source": "wikidata-website-diagnostic",
       "ok": true,
       "note": "ok"
     }
