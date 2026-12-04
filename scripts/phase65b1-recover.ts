@@ -371,6 +371,7 @@ async function main() {
           if (candidate && binding.teamLabel?.value && !candidate.teams.includes(binding.teamLabel.value)) candidate.teams.push(binding.teamLabel.value);
         }
       }
+      const batchDecisions: typeof extraDecisions = [];
       for (const player of players) {
         const canonical: PlayerCanonical = {
           entityId: player.entityId, name: player.name, aliases: player.displayName && player.displayName !== player.name ? [player.displayName] : [],
@@ -382,10 +383,12 @@ async function main() {
           candidates: [...byQid.values()].filter((candidate) => candidate.dateOfBirth === player.dob),
           policy: { humanClasses: ["human"], footballOccupations: ["association football player"] },
         });
-        extraDecisions.push({ ...decision, name: player.name, dateOfBirth: player.dob });
+        const saved = { ...decision, name: player.name, dateOfBirth: player.dob };
+        extraDecisions.push(saved);
+        batchDecisions.push(saved);
         queriedBefore.add(player.entityId);
       }
-      const photoTargets = extraDecisions.flatMap((decision) => {
+      const photoTargets = batchDecisions.flatMap((decision) => {
         if (decision.status !== "verified_exact" && decision.status !== "verified_composite") return [];
         if (!decision.proposedQid || skippedEntities.has(decision.entityId) || accepted.some((item) => item.entityId === decision.entityId)) return [];
         const imageTitle = byQid.get(decision.proposedQid)?.imageTitle;
@@ -403,6 +406,21 @@ async function main() {
           recoveredFromOversizedOriginal: false,
         });
       }
+      await writeFile(join(OPS, "phase65b1-identity-decisions.json"), JSON.stringify({
+        phase: "6.5b.1",
+        reusedVerifiedIdentities: recoverable.length,
+        additionalQueried: priorDecisions.length + extraDecisions.length,
+        decisions: [...priorDecisions, ...extraDecisions],
+        checkpoint: true,
+      }, null, 2));
+      await writeFile(join(OPS, "phase65b1-license-evidence.json"), JSON.stringify({
+        phase: "6.5b.1",
+        checks: thumbEvidence.length,
+        licenseRejections: stats.licenseRejections,
+        subjectRejections: stats.subjectRejections,
+        accepted,
+        checkpoint: true,
+      }, null, 2));
     } finally {
       await primary.end();
     }
