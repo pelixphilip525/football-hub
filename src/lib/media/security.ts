@@ -52,6 +52,33 @@ export function detectImageKind(bytes: Buffer): ImageKind | null {
   return null;
 }
 
+export async function readBoundedBody(body: ReadableStream<Uint8Array> | null, maxBytes: number) {
+  if (!body) throw new MediaRetrievalError("oversized_or_empty");
+  const reader = body.getReader();
+  const chunks: Buffer[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const step = await reader.read();
+      if (step.done) break;
+      total += step.value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new MediaRetrievalError("oversized_or_empty");
+      }
+      chunks.push(Buffer.from(step.value));
+    }
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      /* The reader was cancelled after the byte limit. */
+    }
+  }
+  if (total === 0) throw new MediaRetrievalError("oversized_or_empty");
+  return Buffer.concat(chunks);
+}
+
 export function assertSafeImageBytes(bytes: Buffer, limits: { maxBytes: number }) {
   if (bytes.length === 0 || bytes.length > limits.maxBytes) throw new MediaRetrievalError("oversized_or_empty");
   const sample = bytes.subarray(0, Math.min(bytes.length, 8192)).toString("utf8").toLowerCase();

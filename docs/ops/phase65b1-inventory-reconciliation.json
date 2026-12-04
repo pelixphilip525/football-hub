@@ -1,0 +1,197 @@
+{
+  "phase": "6.5b.1",
+  "priorInventoryWithTemplates": 587874304,
+  "priorInventoryWithoutTemplates": 541335552,
+  "observedGap": 46538752,
+  "templateBytesMeasuredNow": 46596096,
+  "testGrowthBetweenTheTwoInventories": 40960,
+  "unassignedSizeMovement": 16384,
+  "reconciled": true,
+  "cause": "Phase 6.5A.1-R summed every pg_database row, including six template databases. Phase 6.5B excluded templates. TEST SQL grew by 40,960 bytes between those measurements. Current template bytes are 46,596,096. After those two measured amounts, 16,384 bytes of size movement remain. The earlier inventory did not keep per-database rows, so those 16,384 bytes cannot be assigned to one database. They are smaller than every database, and every restore database from the Phase 6.5B inventory is still present.",
+  "brandingRestorePresent": true,
+  "copaRestorePresent": true,
+  "databases": [
+    {
+      "endpoint": "primary",
+      "name": "postgres",
+      "bytes": 8175616,
+      "template": false
+    },
+    {
+      "endpoint": "primary",
+      "name": "template1",
+      "bytes": 7766016,
+      "template": true
+    },
+    {
+      "endpoint": "primary",
+      "name": "template0",
+      "bytes": 7766016,
+      "template": true
+    },
+    {
+      "endpoint": "primary",
+      "name": "neondb",
+      "bytes": 58777600,
+      "template": false
+    },
+    {
+      "endpoint": "test",
+      "name": "postgres",
+      "bytes": 8216576,
+      "template": false
+    },
+    {
+      "endpoint": "test",
+      "name": "template1",
+      "bytes": 7766016,
+      "template": true
+    },
+    {
+      "endpoint": "test",
+      "name": "template0",
+      "bytes": 7766016,
+      "template": true
+    },
+    {
+      "endpoint": "test",
+      "name": "neondb",
+      "bytes": 24707072,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "postgres",
+      "bytes": 8232960,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "template1",
+      "bytes": 7766016,
+      "template": true
+    },
+    {
+      "endpoint": "restore",
+      "name": "template0",
+      "bytes": 7766016,
+      "template": true
+    },
+    {
+      "endpoint": "restore",
+      "name": "neondb",
+      "bytes": 12328960,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_restore_verify",
+      "bytes": 11829248,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase611_restore",
+      "bytes": 14155776,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase62_restore",
+      "bytes": 14532608,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63b_restore",
+      "bytes": 15286272,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c2_restore",
+      "bytes": 10600448,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3a_restore",
+      "bytes": 15392768,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore",
+      "bytes": 16089088,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c3b_restore_b",
+      "bytes": 16769024,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4a_restore",
+      "bytes": 16801792,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4b_restore",
+      "bytes": 16777216,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase63c4c_restore",
+      "bytes": 14475264,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore",
+      "bytes": 12279808,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64a_restore_b",
+      "bytes": 16949248,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64b_secondary_restore",
+      "bytes": 24403968,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d1f_finalized_restore",
+      "bytes": 50651136,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d2b_international_restore",
+      "bytes": 51281920,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase64d2c2_copa_america_restore",
+      "bytes": 51331072,
+      "template": false
+    },
+    {
+      "endpoint": "restore",
+      "name": "football_hub_phase65a_branding_restore",
+      "bytes": 51412992,
+      "template": false
+    }
+  ],
+  "inaccessibleDatabasesTreatedAsZero": false,
+  "deletionExecuted": false
+}

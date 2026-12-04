@@ -1,0 +1,258 @@
+/**
+ * Persist recovered player photographs and any new verified mappings.
+ * Does not create a restore database.
+ */
+import { loadLocalEnv } from "../src/lib/env/load-local";
+loadLocalEnv();
+
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { openPrimaryAndTestTargets } from "../src/lib/db/target-client";
+import { playerPhotographKey } from "../src/lib/media/keys";
+import { planPlayerMapping, reconcilePlayerUpload } from "../src/lib/media/player-resolution";
+import { headObject, retrieveObject } from "../src/lib/storage/retrieve";
+import { uploadObject } from "../src/lib/storage/upload";
+import { assertPhase65b1Approvals } from "./phase65b1/approvals";
+import { loadPhaseLedger, savePhaseLedger } from "./phase65b1/ledger";
+
+const OPS = join(process.cwd(), "docs", "ops");
+const MAX_PHOTOS = 30;
+const MAX_R2_BYTES = 10_000_000;
+const MAX_PRIMARY_GROWTH = 2_097_152;
+
+type Photo = {
+  entityId: string;
+  qid: string | null;
+  name: string;
+  filePage: string;
+  sourceUrl: string;
+  sourceFileId: string;
+  author: string | null;
+  license: string;
+  licenseUrl: string;
+  attribution: string;
+  trademarkNotice: string;
+  modification: string;
+  optimizedHash: string;
+  mimeType: string;
+  width: number | null;
+  height: number | null;
+  byteSize: number;
+  thumbnailSha256: string;
+  providerSha1: string | null;
+  originalSha256: null;
+  originalBytes: number | null;
+  originalWidth: number | null;
+  originalHeight: number | null;
+  thumbUrl: string;
+  thumbnailBytes: number;
+  subjectEvidence: Record<string, unknown>;
+};
+
+async function main() {
+  assertPhase65b1Approvals();
+  const capacity = JSON.parse(await readFile(join(OPS, "phase65b1-capacity-evidence.json"), "utf8")) as { productionAllowed?: boolean };
+  const baseline = JSON.parse(await readFile(join(OPS, "phase65b1-infrastructure-evidence.json"), "utf8")) as {
+    digests: { matches: string; players: string; content: string; media: string };
+    counts: { external_ids: number; media_assets: number; players: number };
+  };
+  if (capacity.productionAllowed !== true) throw new Error("capacity gate is closed");
+  const license = JSON.parse(await readFile(join(OPS, "phase65b1-license-evidence.json"), "utf8")) as { accepted: Photo[] };
+  const identity = JSON.parse(await readFile(join(OPS, "phase65b1-identity-decisions.json"), "utf8")) as {
+    decisions: Array<{ entityId: string; proposedQid: string | null; status: string; method: string | null; explanation: string; evidenceUrls: string[] }>;
+  };
+  const photos = license.accepted.slice(0, MAX_PHOTOS);
+  const verified = identity.decisions.filter((decision) => decision.status === "verified_exact" || decision.status === "verified_composite");
+  const { primary, test } = openPrimaryAndTestTargets();
+  const ledger = await loadPhaseLedger();
+  const uploaded: Array<{ entityId: string; key: string; hash: string; bytes: number }> = [];
+  const unassociated: Array<Record<string, unknown>> = [];
+  const mappingResults: Array<Record<string, unknown>> = [];
+  try {
+    const before = await primary.sql`
+      select pg_database_size(current_database())::bigint as bytes,
+        (select encode(sha256(convert_to(coalesce(string_agg(id::text, ',' order by id), ''), 'UTF8')), 'hex') from matches.matches) as matches,
+        (select encode(sha256(convert_to(coalesce(string_agg(id::text, ',' order by id), ''), 'UTF8')), 'hex') from core.players) as players,
+        (select encode(sha256(convert_to(coalesce(string_agg(
+          m.id::text || ':' || m.status || ':' || coalesce(sc.home_score_ft::text, '') || '-' || coalesce(sc.away_score_ft::text, ''),
+          ',' order by m.id), ''), 'UTF8')), 'hex')
+          from matches.matches m left join matches.match_scores sc on sc.match_id = m.id) as content,
+        (select count(*)::int from ingestion.external_entity_ids) as mappings,
+        (select count(*)::int from core.media_assets) as media,
+        (select count(*)::int from core.players) as player_rows
+    `;
+    const prior = before[0];
+    if (!prior || prior.matches !== baseline.digests.matches || prior.players !== baseline.digests.players || prior.content !== baseline.digests.content) {
+      throw new Error("football digests changed before import");
+    }
+    if (Number(prior.mappings) !== baseline.counts.external_ids || Number(prior.media) !== baseline.counts.media_assets || Number(prior.player_rows) !== baseline.counts.players) {
+      const previous = JSON.parse(await readFile(join(OPS, "phase65b1-import-evidence.json"), "utf8").catch(() => "null")) as { media?: number; mappings?: number } | null;
+      if (!previous || Number(prior.media) !== previous.media || Number(prior.mappings) !== previous.mappings) throw new Error("production counts changed before import");
+    }
+    const existing = await primary.sql<Array<{ providerCode: string; entityKind: string; externalId: string; canonicalEntityId: string }>>`
+      select provider_code as "providerCode", entity_kind as "entityKind", external_id as "externalId", canonical_entity_id::text as "canonicalEntityId"
+      from ingestion.external_entity_ids where provider_code = 'wikidata' and entity_kind = 'player'
+    `;
+    let mappingWrites = 0;
+    for (const decision of verified) {
+      const plan = planPlayerMapping({
+        decision: { ...decision, status: decision.status as "verified_exact" | "verified_composite", matching: [], contradictory: [], missing: [], revision: null },
+        existing,
+      });
+      mappingResults.push({ entityId: decision.entityId, qid: decision.proposedQid, action: plan.action, reason: plan.reason });
+      if (plan.action !== "insert" || !decision.proposedQid) continue;
+      const evidenceHash = createHash("sha256").update(`${decision.entityId}:${decision.proposedQid}:${decision.method}`).digest("hex");
+      await primary.sql.begin(async (tx) => {
+        await tx`
+          insert into ingestion.external_entity_ids (provider_code, entity_kind, external_id, canonical_entity_id, confidence)
+          values ('wikidata', 'player', ${decision.proposedQid}, ${decision.entityId}::uuid, 'verified')
+        `;
+        await tx`
+          insert into ingestion.source_provenance (canonical_entity_id, record_kind, record_id, provider_code, fetched_at, content_hash, payload)
+          values (${decision.entityId}::uuid, 'wikidata_player_mapping', ${decision.entityId}, 'wikidata', now(), ${evidenceHash},
+            ${tx.json({ qid: decision.proposedQid, method: decision.method, explanation: decision.explanation })})
+        `;
+      });
+      existing.push({ providerCode: "wikidata", entityKind: "player", externalId: decision.proposedQid, canonicalEntityId: decision.entityId });
+      mappingWrites += 1;
+    }
+    let uploadBytes = ledger.uploadBytes;
+    for (const photo of photos) {
+      if (uploadBytes + photo.byteSize > MAX_R2_BYTES) break;
+      const bytes = await readFile(join(process.cwd(), ".tmp", "phase65b1", `${photo.optimizedHash}.webp`));
+      const hash = createHash("sha256").update(bytes).digest("hex");
+      if (hash !== photo.optimizedHash || (photo.width ?? 0) > 512 || (photo.height ?? 0) > 512) throw new Error("photograph failed local verification");
+      const key = playerPhotographKey({ entityId: photo.entityId, contentHash: hash });
+      let stored = false;
+      let createdObject = false;
+      try {
+        const head = await headObject("media", key).catch(() => null);
+        if (!head || head.ContentLength !== bytes.length) {
+          createdObject = true;
+          await uploadObject({ kind: "media", key, body: bytes, contentType: photo.mimeType, cacheControl: "public, max-age=31536000, immutable" });
+          uploadBytes += bytes.length;
+          ledger.uploadBytes = uploadBytes;
+          ledger.uploads += 1;
+          await savePhaseLedger(ledger);
+        }
+        const check = await retrieveObject("media", key);
+        if (createHash("sha256").update(check.body).digest("hex") !== hash) throw new Error("stored hash mismatch");
+        stored = true;
+        if (createdObject) uploaded.push({ entityId: photo.entityId, key, hash, bytes: bytes.length });
+      } catch (error) {
+        unassociated.push({ ...reconcilePlayerUpload({ uploaded: stored, persisted: false, key, hash }), reason: error instanceof Error ? error.message : "upload_failed" });
+        continue;
+      }
+      try {
+        await primary.sql.begin(async (tx) => {
+          const existingAsset = await tx<{ id: string }[]>`select id::text as id from core.media_assets where bucket_kind = 'media' and object_key = ${key}`;
+          const id = existingAsset[0]?.id ?? (await tx<{ id: string }[]>`
+            insert into core.media_assets (
+              bucket_kind, object_key, media_category, mime_type, byte_size, width, height,
+              content_hash, source_url, license, attribution, source_provider, verified_at
+            ) values (
+              'media', ${key}, 'player_photo', ${photo.mimeType}, ${bytes.length}, ${photo.width}, ${photo.height}, ${hash},
+              ${photo.sourceUrl}, ${photo.license}, ${photo.attribution}, 'wikimedia_commons', now()
+            ) returning id::text as id
+          `)[0]?.id;
+          if (!id) throw new Error("media row missing");
+          await tx`
+            insert into core.entity_media (entity_id, media_asset_id, role, sort_order)
+            values (${photo.entityId}::uuid, ${id}::uuid, 'portrait', 0)
+            on conflict (entity_id, media_asset_id, role) do nothing
+          `;
+          const priorProvenance = await tx`
+            select id from ingestion.source_provenance
+            where record_kind = 'media_asset' and record_id = ${id} and content_hash = ${photo.thumbnailSha256}
+            limit 1
+          `;
+          if (priorProvenance.length === 0) {
+            await tx`
+              insert into ingestion.source_provenance
+                (canonical_entity_id, record_kind, record_id, provider_code, fetched_at, content_hash, payload)
+              values (
+                ${photo.entityId}::uuid, 'media_asset', ${id}, 'wikimedia_commons', now(), ${photo.thumbnailSha256},
+                ${tx.json({
+                  filePageUrl: photo.filePage,
+                  originalUrl: photo.sourceFileId,
+                  originalBytes: photo.originalBytes,
+                  originalWidth: photo.originalWidth,
+                  originalHeight: photo.originalHeight,
+                  originalSha256: photo.originalSha256,
+                  providerSha1: photo.providerSha1,
+                  thumbnailUrl: photo.thumbUrl,
+                  thumbnailBytes: photo.thumbnailBytes,
+                  thumbnailSha256: photo.thumbnailSha256,
+                  optimizedHash: hash,
+                  author: photo.author,
+                  licenseUrl: photo.licenseUrl,
+                  trademarkNotice: photo.trademarkNotice,
+                  modification: photo.modification,
+                  subjectEvidence: photo.subjectEvidence,
+                })}
+              )
+            `;
+          }
+        });
+      } catch (error) {
+        unassociated.push({ ...reconcilePlayerUpload({ uploaded: true, persisted: false, key, hash }), reason: error instanceof Error ? error.message : "sql_failed" });
+      }
+    }
+    const after = await primary.sql`
+      select pg_database_size(current_database())::bigint as bytes,
+        (select count(*)::int from ingestion.external_entity_ids) as mappings,
+        (select count(*)::int from ingestion.source_provenance) as provenance,
+        (select count(*)::int from core.media_assets) as media,
+        (select count(*)::int from core.entity_media) as links,
+        (select count(*)::int from core.media_assets where media_category = 'player_photo') as player_photos,
+        (select count(*)::int from core.media_assets where media_category = 'national_emblem') as emblems,
+        (select count(*)::int from matches.matches) as matches,
+        (select encode(sha256(convert_to(coalesce(string_agg(id::text, ',' order by id), ''), 'UTF8')), 'hex') from core.players) as players_digest,
+        (select encode(sha256(convert_to(coalesce(string_agg(
+          m.id::text || ':' || m.status || ':' || coalesce(sc.home_score_ft::text, '') || '-' || coalesce(sc.away_score_ft::text, ''),
+          ',' order by m.id), ''), 'UTF8')), 'hex')
+          from matches.matches m left join matches.match_scores sc on sc.match_id = m.id) as content_digest
+    `;
+    const growth = Number(after[0]?.bytes) - Number(prior.bytes);
+    if (growth > MAX_PRIMARY_GROWTH) throw new Error("primary SQL growth exceeded the phase ceiling");
+    if (after[0]?.players_digest !== baseline.digests.players || after[0]?.content_digest !== baseline.digests.content) throw new Error("football content digest changed");
+    const testSize = await test.sql`select pg_database_size(current_database())::bigint as bytes`;
+    await writeFile(join(OPS, "phase65b1-import-evidence.json"), JSON.stringify({
+      phase: "6.5b.1",
+      mappingWrites,
+      mappingResults,
+      uploaded,
+      unassociated,
+      primaryBytesBefore: Number(prior.bytes),
+      primaryBytesAfter: Number(after[0]?.bytes),
+      primarySqlGrowth: growth,
+      testSqlBytes: Number(testSize[0]?.bytes),
+      mappings: after[0]?.mappings,
+      provenance: after[0]?.provenance,
+      media: after[0]?.media,
+      links: after[0]?.links,
+      playerPhotos: after[0]?.player_photos,
+      emblems: after[0]?.emblems,
+      matches: after[0]?.matches,
+      footballDigestsPreserved: true,
+    }, null, 2));
+    console.log(JSON.stringify({
+      ok: true,
+      mappingWrites,
+      photographs: uploaded.length,
+      unassociated: unassociated.length,
+      growth,
+      media: after[0]?.media,
+      playerPhotos: after[0]?.player_photos,
+    }));
+  } finally {
+    await primary.end();
+    await test.end();
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});

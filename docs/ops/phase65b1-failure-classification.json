@@ -1,0 +1,15 @@
+{
+  "phase": "6.5b.1",
+  "sourceLedger": "docs/ops/phase65b-request-ledger.json",
+  "ledgerLeftUnchanged": true,
+  "failedRequestClasses": {
+    "transient_network": 5,
+    "permanent_file_size": 14,
+    "rate_limit": 0,
+    "other": 0
+  },
+  "subjectAttributionRejections": 3,
+  "licenseRejections": 0,
+  "permanentFileSizeRetries": "not performed",
+  "subjectAttributionRetries": "not performed"
+}

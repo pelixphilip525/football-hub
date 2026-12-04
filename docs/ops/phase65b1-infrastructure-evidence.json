@@ -1,0 +1,71 @@
+{
+  "phase": "6.5b.1",
+  "at": "2026-12-04T01:23:22.044Z",
+  "approvals": {
+    "media": "OWNER_PHASE65B1_MEDIA_OK",
+    "identity": "OWNER_PHASE65B1_IDENTITY_OK",
+    "import": "OWNER_PHASE65B1_IMPORT_OK",
+    "restore": "OWNER_PHASE65B1_RESTORE_OK",
+    "backupDump": "YES",
+    "backupUpload": "YES",
+    "entityMerges": "not_authorized",
+    "playerCreation": "not_authorized",
+    "cleanup": "not_authorized"
+  },
+  "targets": {
+    "primaryHost": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "testHost": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "restoreHost": "ep-tiny-waterfall-bin0r4v4.c-5.ap-southeast-1.aws.neon.tech"
+  },
+  "counts": {
+    "countries": 27,
+    "regions": 2,
+    "competitions": 18,
+    "active_competitions": 17,
+    "core_seasons": 16,
+    "competition_seasons": 78,
+    "clubs": 404,
+    "club_profiles": 404,
+    "national_teams": 66,
+    "national_profiles": 66,
+    "stadiums": 224,
+    "participants": 1480,
+    "matches": 17787,
+    "scored": 17052,
+    "extra_time": 44,
+    "shootouts": 36,
+    "players": 951,
+    "coaches": 68,
+    "external_ids": 19820,
+    "wikidata_players": 13,
+    "provenance": 20042,
+    "media_assets": 14,
+    "entity_media": 14,
+    "emblems": 11,
+    "player_photos": 3,
+    "application_tables": 78,
+    "database_bytes": "58777600",
+    "missing_regulation": 735
+  },
+  "digests": {
+    "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+    "matches": "1b1c7ca7670b129642bc2dfda4dd4fa84c99415a5d548c3aac3ffe81973cc1c4",
+    "content": "412762900534c4bb262012c570412914a9293208dfa0373a7218afebdf2a1a91",
+    "mappings": "28d1f021c4803664ed73868c33427d67c89dee8280c8073df0295d6168cb3dfb",
+    "media": "e9b18fec2557bc412ace6a0a5cb665338cf6679e21229624c93d14291e48c56d"
+  },
+  "baselineOk": true,
+  "consoleFresh": true,
+  "consoleReusedFrom": "docs/ops/phase65a1r-infrastructure-evidence.json",
+  "consoleSuppliedAt": "2026-12-03T16:32:00-08:00",
+  "consoleIsSameDayEvidence": true,
+  "r2Usage": "unavailable",
+  "r2UsageInterpretedAsZero": false,
+  "backupsBucketPrivate": true,
+  "backupOk": true,
+  "mediaOk": true,
+  "namesPresent": [
+    "restore|football_hub_phase64d2c2_copa_america_restore",
+    "restore|football_hub_phase65a_branding_restore"
+  ]
+}

@@ -13,7 +13,7 @@ Last updated: 2026-12-04
 | Approvals | `OWNER_PHASE65B_MEDIA_OK`, `OWNER_PHASE65B_IDENTITY_OK`, `OWNER_PHASE65B_IMPORT_OK`, plus backup dump and upload `YES`. Phase 6.5A and 6.5A.1 tokens are rejected. No restore, merge, or cleanup token. |
 | Targets | Primary `ep-blue-frog-bi1rmaxd`, TEST `ep-holy-rice-bimtgatl`, restore `ep-tiny-waterfall-bin0r4v4`. `ep-dark-tooth-bi64z5tf` is rejected. |
 | Baseline | 951 players, 19,807 mappings, 20,026 provenance rows, 11 media assets, 0 player photographs. Primary SQL 58,769,408. Football digests matched. |
-| Inventory | 541,335,552 before writes. 541,343,744 after. Stressed reserve 180,193,792. Console evidence reused from 2026-12-03 16:32 UTC-8. R2 account usage remains unavailable. |
+| Inventory | 541,335,552 before writes. 541,458,432 after the quality suite. Stressed reserve 180,195,292. Console evidence reused from 2026-12-03 16:32 UTC-8. R2 account usage remains unavailable. |
 | Identity | 951 players inspected. 32 queried. Verified composite 13. Verified exact 0. Ambiguous 0. Conflicting 0. Insufficient 19. |
 | Photographs | 3 imported. 7 downloads rejected because the original exceeded 2,000,000 bytes. 3 files had unresolved subject attribution. License rejections 0. |
 | Storage | Primary SQL 58,769,408 → 58,777,600 (+8,192). New R2 bytes 64,976. Media assets 14. Mappings 19,820. Provenance 20,042. |
@@ -21,6 +21,7 @@ Last updated: 2026-12-04
 | Replay | New mappings 0. New uploads 0. Three existing objects were verified. |
 | Backup | `postgres/2026-12-04/phase65b-player-photographs.dump`, SHA-256 `d2cb20517c777d0de13a7bd06ac9b1cfa8f029a4f4a49b5f66687d6793df9922`, 8,197,643 bytes. `backupRecoverable` is false. The branding dump stays recoverable. |
 | Retention | Read-only inventory only. Nothing was deleted. |
+| Quality | Lint, typecheck, build, `db:verify`, and `db:check-generate` passed. Full suite: 46 files, 310 tests, 0 failed. Both migration hashes are unchanged. |
 
 ## Phase 6.5A.1 summary
 

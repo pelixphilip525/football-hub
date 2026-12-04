@@ -24,4 +24,4 @@ Phase 6.5B stores three player portraits in `players/{uuid}/portrait/{sha256}.we
 
 ## Recovery
 
-`postgres/2026-12-04/phase65a-football-branding.dump` is a private database dump. It does not contain the image bytes. `backupRecoverable` stays false. The object keys and hashes are in `docs/ops/phase65a-r2-object-manifest.json`.
+`postgres/2026-12-04/phase65a-football-branding.dump` is a private database dump. It does not contain the image bytes. Its database metadata is restore-verified. The object keys and hashes are in `docs/ops/phase65a-r2-object-manifest.json`. `postgres/2026-12-04/phase65b-player-photographs.dump` is checksum-verified and is not restore-verified.

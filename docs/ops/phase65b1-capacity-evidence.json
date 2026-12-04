@@ -1,0 +1,31 @@
+{
+  "phase": "6.5b.1",
+  "inventoryBytes": 541458432,
+  "inventoryWithTemplates": 588054528,
+  "primarySql": 58777600,
+  "testSql": 24707072,
+  "projection": {
+    "projectedBytes": 625344512,
+    "stressedBytes": 938016768,
+    "unstressedReserveBytes": 374655488,
+    "stressedReserveBytes": 61983232,
+    "planLimitBytes": 1000000000,
+    "stressMultiplier": 1.5,
+    "accepted": true
+  },
+  "consoleGate": {
+    "ok": true,
+    "computeHours": 6.81,
+    "estimatedRemainingComputeHours": 93.19,
+    "unavailable": [
+      "billing period",
+      "project-wide billable storage",
+      "TEST branch displayed storage",
+      "restore branch displayed storage"
+    ],
+    "productionBranchStorageIsNotProjectWide": true
+  },
+  "productionAllowed": true,
+  "restoreAllowed": true,
+  "newRestoreDatabasesAuthorized": 1
+}
