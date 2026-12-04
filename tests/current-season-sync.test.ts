@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   assessSyncApply,
   assertSyncApproval,
+  assertSyncTestHost,
+  readSyncBackupEvidence,
   buildSyncPlan,
   executeCurrentSeasonSync,
   footballDataSyncFetch,
@@ -101,6 +103,15 @@ describe("current season sync", () => {
     expect(result.requestsUsed).toBe(1);
     expect(result.blockers).toContain("quota_exhausted");
     expect(assessSyncApply({ token: "OWNER_FOOTBALL_SYNC_OK", target: "primary", branchOk: true, backupRecoverable: true, quotaAvailable: true }).blockers).toContain("isolated_test_target_required");
+    const evidence = readSyncBackupEvidence(
+      { sha256: "abc", backupRecoverable: true },
+      { ok: true, checksumSha256: "abc", backupRecoverable: true, migrationHashes: ["dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be", "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"], counts: { matches: 17787 } },
+    );
+    expect(evidence.ok).toBe(true);
+    expect(readSyncBackupEvidence({ backupRecoverable: true }, { backupRecoverable: true }).ok).toBe(false);
+    expect(assertSyncTestHost({ hostFingerprint: "ep-holy-rice-bimtgatl.example", databaseName: "neondb" }).ok).toBe(true);
+    expect(assertSyncTestHost({ hostFingerprint: "ep-blue-frog-bi1rmaxd.example", databaseName: "neondb" }).ok).toBe(false);
+    expect(assertSyncTestHost({ hostFingerprint: "ep-dark-tooth-bi64z5tf.example", databaseName: "neondb" }).ok).toBe(false);
   });
 
   it("reads a provider match list through the existing normalizer", () => {

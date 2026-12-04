@@ -217,7 +217,28 @@
     "a6929f59-da25-47c3-9978-152e75efd450",
     "2d250692-714c-4ea9-afd5-792beeb8391f",
     "e95eb27b-f9ba-4712-9f9d-0dff4e1a745e",
-    "46b19140-13b8-492b-9f28-3989528db24f"
+    "46b19140-13b8-492b-9f28-3989528db24f",
+    "46499960-ae60-46de-afe1-8be9a72788f1",
+    "0f7c19b8-901e-4d36-b9e8-e3b537602453",
+    "61b6ae32-b8ef-4919-9cc6-2841df2ac350",
+    "272693d9-9e95-40ff-a7ac-72457ec6e1ec",
+    "f8ad253b-3ad5-4222-b327-03b5908e1856",
+    "e0b76d26-f490-4224-bf04-b46ab11facde",
+    "480d0db8-3935-445b-84e1-5ac48a77ef6b",
+    "e8d3f34a-0f6b-4450-aae3-9effe690bf9a",
+    "f5f69f4b-2ff2-4b99-8f80-5282cf9abe9b",
+    "e54d9938-bd38-4b62-bd8b-a7d378cfa7bd",
+    "81b0f531-2abb-4aa7-a343-4e50e27d42b9",
+    "eeb9736a-dce0-4251-bc3f-208c9cb1ea6c",
+    "d91cba43-ce13-41f1-a54c-041c87d53182",
+    "46240793-d6e0-4610-b5c6-989acbd5e56c",
+    "913f2d05-0bc8-4dc7-a2ef-dfd7765dd59d",
+    "73127476-4969-4987-acc8-1b67bbfe9597",
+    "e3f6bdf3-99f3-45f1-a104-02c9d6e96647",
+    "a1e900ef-5b17-48f8-9165-6028addcf6a4",
+    "149dd09b-d9af-43e2-851c-005518646fd1",
+    "a3aaec31-8e79-47b3-bd6e-014e61f5c2be",
+    "a6f93b82-40dc-4491-8eca-3e08bb796738"
   ],
   "decisions": [
     {
@@ -5142,6 +5163,505 @@
       "name": "W. Szczęsny",
       "dateOfBirth": "1990-04-18",
       "imageTitle": null
+    },
+    {
+      "entityId": "46499960-ae60-46de-afe1-8be9a72788f1",
+      "proposedQid": "Q118611120",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q118611120"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Tidiam Gomis",
+      "dateOfBirth": "2006-08-08",
+      "imageTitle": null
+    },
+    {
+      "entityId": "0f7c19b8-901e-4d36-b9e8-e3b537602453",
+      "proposedQid": "Q2577379",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q2577379"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Willi Orban",
+      "dateOfBirth": "1992-11-03",
+      "imageTitle": "2022-04-20 Fußball, Männer, DFB-Pokal, RB Leipzig - 1. FC Union Berlin 1DX 8250 by Stepro (cropped).jpg"
+    },
+    {
+      "entityId": "61b6ae32-b8ef-4919-9cc6-2841df2ac350",
+      "proposedQid": "Q116936581",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q116936581"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Y. Bisseck",
+      "dateOfBirth": "2000-11-29",
+      "imageTitle": null
+    },
+    {
+      "entityId": "272693d9-9e95-40ff-a7ac-72457ec6e1ec",
+      "proposedQid": "Q375798",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q375798"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Y. Bounou",
+      "dateOfBirth": "1991-04-05",
+      "imageTitle": null
+    },
+    {
+      "entityId": "f8ad253b-3ad5-4222-b327-03b5908e1856",
+      "proposedQid": "Q140792438",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q140792438"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Yago",
+      "dateOfBirth": "2006-02-05",
+      "imageTitle": null
+    },
+    {
+      "entityId": "e0b76d26-f490-4224-bf04-b46ab11facde",
+      "proposedQid": "Q131322301",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q131322301"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Yann Lienard",
+      "dateOfBirth": "2003-03-16",
+      "imageTitle": null
+    },
+    {
+      "entityId": "480d0db8-3935-445b-84e1-5ac48a77ef6b",
+      "proposedQid": "Q43252427",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q43252427"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Yuri Alberto",
+      "dateOfBirth": "2001-03-18",
+      "imageTitle": "Yuri Alberto 2022.jpg"
+    },
+    {
+      "entityId": "e8d3f34a-0f6b-4450-aae3-9effe690bf9a",
+      "proposedQid": "Q29950055",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "birthplace",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q29950055"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Éder Militão",
+      "dateOfBirth": "1998-01-18",
+      "imageTitle": "Eder Militao 2021.jpg"
+    },
+    {
+      "entityId": "f5f69f4b-2ff2-4b99-8f80-5282cf9abe9b",
+      "proposedQid": "Q1028020",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q1028020"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Íñigo Martínez",
+      "dateOfBirth": "1991-05-17",
+      "imageTitle": "UEFA EURO qualifiers Sweden vs Spain 20191015 Inigo Martinez (cropped).jpg"
+    },
+    {
+      "entityId": "e54d9938-bd38-4b62-bd8b-a7d378cfa7bd",
+      "proposedQid": "Q869214",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q869214"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ørjan Nyland",
+      "dateOfBirth": "1990-09-10",
+      "imageTitle": "Orjan Nyland France v Norway 26 June 26-023.jpg"
+    },
+    {
+      "entityId": "81b0f531-2abb-4aa7-a343-4e50e27d42b9",
+      "proposedQid": "Q21039587",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21039587"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "A. Zambo Anguissa",
+      "dateOfBirth": "1995-11-16",
+      "imageTitle": "André-Frank Zambo Anguissa.jpg"
+    },
+    {
+      "entityId": "eeb9736a-dce0-4251-bc3f-208c9cb1ea6c",
+      "proposedQid": "Q15065431",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q15065431"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Aleksandr Golovin",
+      "dateOfBirth": "1996-05-30",
+      "imageTitle": "Aleksandr Golovin.jpg"
+    },
+    {
+      "entityId": "d91cba43-ce13-41f1-a54c-041c87d53182",
+      "proposedQid": "Q27836019",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q27836019"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Alex Santana",
+      "dateOfBirth": "1995-05-13",
+      "imageTitle": null
+    },
+    {
+      "entityId": "46240793-d6e0-4610-b5c6-989acbd5e56c",
+      "proposedQid": "Q30045780",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q30045780"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Amine Gouiri",
+      "dateOfBirth": "2000-02-16",
+      "imageTitle": "RC Lens - OGC Nice (10-04-2022) 25 Amine Gouiri.jpg"
+    },
+    {
+      "entityId": "913f2d05-0bc8-4dc7-a2ef-dfd7765dd59d",
+      "proposedQid": "Q16147481",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q16147481"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Amir Rrahmani",
+      "dateOfBirth": "1994-02-24",
+      "imageTitle": null
+    },
+    {
+      "entityId": "73127476-4969-4987-acc8-1b67bbfe9597",
+      "proposedQid": "Q1155889",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q1155889"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "André Carrillo",
+      "dateOfBirth": "1991-06-14",
+      "imageTitle": "CSKA Sporting (3) (cropped).jpg"
+    },
+    {
+      "entityId": "e3f6bdf3-99f3-45f1-a104-02c9d6e96647",
+      "proposedQid": "Q116838606",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q116838606"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Bamo Meité",
+      "dateOfBirth": "2001-06-20",
+      "imageTitle": "Meite asse om 2425.png"
+    },
+    {
+      "entityId": "a1e900ef-5b17-48f8-9165-6028addcf6a4",
+      "proposedQid": "Q131740042",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q131740042"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Christian Kofane",
+      "dateOfBirth": "2006-07-26",
+      "imageTitle": null
+    },
+    {
+      "entityId": "149dd09b-d9af-43e2-851c-005518646fd1",
+      "proposedQid": "Q21066260",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21066260"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Denis Zakaria",
+      "dateOfBirth": "1996-11-20",
+      "imageTitle": "Zakaria asse asm 2425.png"
+    },
+    {
+      "entityId": "a3aaec31-8e79-47b3-bd6e-014e61f5c2be",
+      "proposedQid": "Q27915048",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q27915048"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "E. Ndicka",
+      "dateOfBirth": "1999-08-20",
+      "imageTitle": null
+    },
+    {
+      "entityId": "a6f93b82-40dc-4491-8eca-3e08bb796738",
+      "proposedQid": "Q56433997",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "nationality",
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q56433997"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Edmond Tapsoba",
+      "dateOfBirth": "1999-02-02",
+      "imageTitle": "Edmond Tapsoba, 2022-07-31, Saisoneröffnung Bayer 04, Leverkusen (1) (cropped).jpg"
     }
   ]
 }
