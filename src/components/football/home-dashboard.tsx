@@ -9,7 +9,7 @@ function number(value: number) {
 
 function MatchCard({ match }: { match: DashboardMatch }) {
   return (
-    <article className="rounded-2xl border border-border bg-elevated px-3 py-3">
+    <Link href={`/matches/${match.id}`} className="block rounded-2xl border border-border bg-elevated px-3 py-3 hover:border-primary">
       <div className="flex items-center justify-between gap-3 text-xs text-faint">
         <span className="truncate">{match.competition}</span>
         {match.live ? <span className="rounded bg-danger px-1.5 py-0.5 font-medium text-white">Live</span> : null}
@@ -29,7 +29,7 @@ function MatchCard({ match }: { match: DashboardMatch }) {
         {match.date ? formatUtcDay(match.date, "long") : "Date unavailable"}
         {match.time ? ` · ${match.time} UTC` : ""}
       </p>
-    </article>
+    </Link>
   );
 }
 

@@ -45,7 +45,7 @@
 | 6.5B.1 | Photograph recovery | **Complete with partial coverage**. 7 oversized portraits recovered. 21 new portraits and 29 mappings stored. Isolated restore passed. 879 eligible players remain unqueried. |
 | 7 | Shared UI foundation | **Complete as the application shell**. Dark and light tokens, sidebar, mobile navigation, header, placeholders, and auth page styling. Match, club, and player pages are not started. |
 | 8 | Dashboard | **Complete as the homepage**. Primary-database archive, match days, derived table, clubs, national teams, players, and stadiums. News and transfers stay hidden until verified rows exist. |
-| 9 | Matches | Not started |
+| 9 | Matches | **Complete as the match centre**. Stored match days, filters, and match detail. Events, lineups, and player statistics stay unavailable when no rows are stored. |
 | 10 | Competitions | Not started |
 | 11 | Clubs and national teams | Not started |
 | 12 | Players and coaches | Not started |

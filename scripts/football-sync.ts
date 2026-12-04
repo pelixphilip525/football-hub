@@ -52,4 +52,4 @@ const plan = buildSyncPlan({
   dryRun,
 });
 
-console.log(JSON.stringify({ ok: true, applied: false, dryRun: true, resumed: completed.length, ...plan }, null, 2));
+console.log(JSON.stringify({ ok: true, applied: false, resumed: completed.length, ...plan }, null, 2));

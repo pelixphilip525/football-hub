@@ -62,7 +62,9 @@ function NavIcon({ label }: { label: string }) {
 }
 
 function NavLink({ item, pathname, onNavigate, iconOnly = false }: { item: NavItem; pathname: string; onNavigate?: () => void; iconOnly?: boolean }) {
-  const current = item.href === pathname || (item.href === "/" && pathname === "/");
+  const current = item.href === "/"
+    ? pathname === "/"
+    : Boolean(item.href && (pathname === item.href || pathname.startsWith(`${item.href}/`)));
   const className = `flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${iconOnly ? "justify-center px-2" : ""}`;
   if (!item.href) {
     return (
@@ -183,7 +185,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card lg:hidden">
         {mobileNavigation.map((item) =>
           item.href ? (
-            <Link key={item.label} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="flex flex-col items-center gap-1 px-1 py-2 text-[11px]">
+            <Link key={item.label} href={item.href} aria-current={(item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`)) ? "page" : undefined} className="flex flex-col items-center gap-1 px-1 py-2 text-[11px]">
               <NavIcon label={item.label} />
               {item.label}
             </Link>

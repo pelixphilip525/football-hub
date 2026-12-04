@@ -50,4 +50,4 @@ Implemented in `src/app/globals.css` and `src/config/design-tokens.ts`.
 
 ## Dashboard
 
-The homepage is composed from server-loaded sections. Data comes from the primary database through server services. The client does not call football providers.
+The homepage is composed from server-loaded sections. Data comes from the primary database through server services. The client does not call football providers. The match centre at `/matches` and `/matches/[id]` uses the same stored records, canonical match IDs, and unavailable states when events, lineups, or statistics are absent.

@@ -4,6 +4,10 @@ Last updated: 2026-12-04
 
 ## Current phase
 
+**Phase 9 — Match centre** — `/matches` browses stored match days and `/matches/[id]` shows a stored fixture. Historical days are labeled as history. Events, lineups, player statistics, and official standings stay unavailable when those rows are absent. Quality suite: 339 tests passed, lint passed, production build passed, migration check reported no change, and primary migration verify passed. Phase 10 has not started.
+
+**Current-season sync** — `npm run football:sync` plans Football-Data.org requests for the verified free-list leagues. API-Football current-season access, Saudi Pro League, and UEFA competitions stay unsupported. Dry-run is the default. `--apply` requires `OWNER_FOOTBALL_SYNC_APPROVAL=OWNER_FOOTBALL_SYNC_OK` and still does not open the database or call a provider.
+
 **Phase 8 — Homepage** — the public homepage reads the primary Neon database. It shows the stored archive, match days, a derived league table, competitions, clubs, national teams, players, and stadiums. Verified portraits and emblems are served from this app. Missing crests, logos, and stadium photographs use placeholders. Live, today, and future sections stay hidden because those records are not stored. News and transfers are omitted because no verified rows exist. No current-season synchronization command exists. Quality suite: 331 tests passed, lint passed, production build passed, migration check reported no change, and primary migration verify passed. Phase 9 has not started.
 
 **Phase 7 — Frontend foundation** — application shell, dark and light tokens, navigation, media placeholder, and authentication page styling are in place.

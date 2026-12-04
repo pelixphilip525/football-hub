@@ -7,7 +7,8 @@ describe("phase 7 shell", () => {
     const items = desktopNavigation.flatMap((group) => group.items);
     expect(items.some(isAdminNav)).toBe(false);
     expect(mobileNavigation.map((item) => item.label)).toEqual(["Home", "Matches", "Explore", "Favorites", "Profile"]);
-    expect(items.find((item) => item.label === "Matches")?.href).toBeUndefined();
+    expect(items.find((item) => item.label === "Matches")?.href).toBe("/matches");
+    expect(mobileNavigation.find((item) => item.label === "Matches")?.href).toBe("/matches");
   });
 
   it("uses a category placeholder when no verified image exists", () => {
