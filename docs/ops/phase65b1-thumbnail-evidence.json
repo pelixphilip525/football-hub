@@ -79,12 +79,6 @@
       "reason": "license_url_missing"
     },
     {
-      "entityId": "3b829881-0eab-46dc-900d-c19d47d32720",
-      "file": "File:Матч_«Динамо»_-_«Барселона»_0-1._2_листопада_2021_року_—_1289339_(cropped).jpg",
-      "thumbHost": "upload.wikimedia.org",
-      "reason": "thumbnail_file_mismatch"
-    },
-    {
       "entityId": "bbfe6edf-a2f5-4743-beb1-122a0af4ca4a",
       "qid": "Q121423143",
       "reason": "missing_image"
@@ -126,10 +120,129 @@
       "originalSha256": null
     },
     {
-      "entityId": "d4139d24-c329-4f30-896f-40e6662659dc",
-      "file": "File:Allan_Rodrigues_de_Souza_1.jpg",
+      "entityId": "1ee8843e-a427-420f-9730-fbd6d2abc7f3",
+      "file": "File:Ayrton Lucas (SPA-KHI21).jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "465ed53b11aa42bffcafa5ae6fe969feb87664652c49ab2bc81ff0dbb6b92d1c",
+      "providerSha1": "85d36472865b0b2cf8195c736083b84598705f3d",
+      "originalSha256": null
+    },
+    {
+      "entityId": "df770cb4-def6-42ea-8967-349b6fa1821f",
+      "file": "File:Benjamin-Henrichs-2015-08.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "8a350df7f96cf345aa34c72f94af5b3c0a5e23d96720a51bb5be985966fb2406",
+      "providerSha1": "55cafe9dfe04b5225445707d46692815b1c7ad74",
+      "originalSha256": null
+    },
+    {
+      "entityId": "2ca69f85-590c-4842-a40f-6a3808c023a8",
+      "file": "File:Matheus-bidu-entrevista-2026 (cropped).png",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "41e9d5b3-a27f-4738-982e-62cea7c77a7c",
+      "file": "File:Bruno Fuchs 2022.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "73170bb587cd8e24c4af18055f11ca429376b3431860490a8b536133a2eb794c",
+      "providerSha1": "a75c363a8ef0ba156d40a647ed2dfa75b395f823",
+      "originalSha256": null
+    },
+    {
+      "entityId": "0606ba9e-f5e6-44a9-84bf-50a8cc227292",
+      "file": "File:BARCELONA-SANTOS - Bruno Henrique.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "39b1c18ad48cc9d662bc6c49355d7f2ce0dc6da8d044427e258769fa5c432dcc",
+      "providerSha1": "cd4d2bd3aa95fae2a07e0815a22f22f0ef121eca",
+      "originalSha256": null
+    },
+    {
+      "entityId": "60747810-bfd8-433e-aee2-608e92fe9800",
+      "file": "File:CJ Egan-Riley 26042025 (2).jpg",
+      "reason": "license_url_missing"
+    },
+    {
+      "entityId": "8d10551a-f960-41fb-b525-edca6227ea39",
+      "file": "File:Carlos-miguel-palmeiras-sport-ago-25-5.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "78ffc00aa7c21fa88ed9d09446ace986b08856b9bfbd9d2ec953e2383d4b2413",
+      "providerSha1": "0b4a01cf38d44b4b9c5d3b99d6e1f3e753753c49",
+      "originalSha256": null
+    },
+    {
+      "entityId": "a5603613-eae9-475a-924a-4b8ba118ec1e",
+      "file": "File:Castello Lukeba in 2022.png",
       "thumbHost": "upload.wikimedia.org",
-      "reason": "thumbnail_file_mismatch"
+      "thumbnailSha256": "631f0018514d6791187ee31e180670490fc0a69e00520529d5107bde8c00e932",
+      "providerSha1": "250e0666e7be0c8ba47ae001fe22aa75543dbfa2",
+      "originalSha256": null
+    },
+    {
+      "entityId": "eb789345-574b-43e1-b7d4-56cae7b74448",
+      "file": "File:Mawissa asse asm 2425.png",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "7f4aa078-ebe3-4383-9e9d-29aedbfa0491",
+      "file": "File:Austria national under-21 football team - Teamcamp October 2019 (60).jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "8f04cc24cfb8d25f8f504e24a0214f590867d1a9a5b1ec1e9a5532185a2d9207",
+      "providerSha1": "0bde3af37034f00b1aa48fa154f24d865e5f7718",
+      "originalSha256": null
+    },
+    {
+      "entityId": "652ca038-4bfb-448b-9f2f-1c2c823e220e",
+      "file": "File:2022-07-30 Fußball, Männer, DFL-Supercup, RB Leipzig - FC Bayern München 1DX 3321 by Stepro (cropped).jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "28a7a2850d81832e5dbebf1d550e7deacbd06771948fd3d92aa5203702bf22df",
+      "providerSha1": "90a01cab35fffaa0f43b1f0b7eda223471fe80d8",
+      "originalSha256": null
+    },
+    {
+      "entityId": "f20cc2d2-4fbf-4a98-9ba0-91d12360f766",
+      "file": "File:David Raum Ecuador v Germany 25 June 2026-117.jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "22457c267cca6659ae7c38ead8bfac79cca4fa0477d9cb3dae935b585086bed4",
+      "providerSha1": "323376c285f775eb6d05fcb190a4a9c0c48e15f8",
+      "originalSha256": null
+    },
+    {
+      "entityId": "25c7c84a-c7d9-4abc-a5e0-8dcff4a26229",
+      "file": "File:Derek Cornelius Canada v Qatar 18 June 2026-111 (cropped).jpg",
+      "thumbHost": "thumb.wikimedia.org",
+      "thumbnailSha256": "a74cde2fc93c913bba14bc473394e32d0c4ad7bd8895fafd971e9bf78963985d",
+      "providerSha1": "65ee3b4495967eb7832a4952c1447a14a815d7a2",
+      "originalSha256": null
+    },
+    {
+      "entityId": "2e44fbe0-114c-41be-873c-1a5c642104f1",
+      "file": "File:Dieguinho-entrevista-2025 (cropped).png",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "d4139d24-c329-4f30-896f-40e6662659dc",
+      "file": "File:Allan Rodrigues de Souza 1.jpg",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "3b829881-0eab-46dc-900d-c19d47d32720",
+      "file": "File:Матч «Динамо» - «Барселона» 0-1. 2 листопада 2021 року — 1289339 (cropped).jpg",
+      "reason": "subject_unresolved"
+    },
+    {
+      "entityId": "95db7c02-888b-40d6-befc-117485721902",
+      "qid": "Q140855105",
+      "reason": "missing_image"
+    },
+    {
+      "entityId": "91ae5b23-8c97-4681-a95f-d3f07ddb1fcf",
+      "qid": "Q116432094",
+      "reason": "missing_image"
+    },
+    {
+      "entityId": "c37fbc63-740b-46f6-8a61-1ea89f165100",
+      "qid": "Q116815357",
+      "reason": "missing_image"
     }
   ],
   "originalSha256UnavailableWhenThumbnailOnly": true

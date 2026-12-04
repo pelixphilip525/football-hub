@@ -175,7 +175,7 @@ async function main() {
                 ${photo.entityId}::uuid, 'media_asset', ${id}, 'wikimedia_commons', now(), ${photo.thumbnailSha256},
                 ${tx.json({
                   filePageUrl: photo.filePage,
-                  originalUrl: photo.sourceFileId,
+                  originalUrl: photo.originalUrl,
                   originalBytes: photo.originalBytes,
                   originalWidth: photo.originalWidth,
                   originalHeight: photo.originalHeight,

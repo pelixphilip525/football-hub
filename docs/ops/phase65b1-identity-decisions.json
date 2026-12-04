@@ -1,10 +1,10 @@
 {
   "phase": "6.5b.1",
   "reusedVerifiedIdentities": 7,
-  "additionalQueried": 16,
+  "additionalQueried": 40,
   "verifiedExact": 0,
-  "verifiedComposite": 12,
-  "deferred": 4,
+  "verifiedComposite": 29,
+  "deferred": 11,
   "decisions": [
     {
       "entityId": "75fd25f7-6b75-4293-84b8-9d17dcedeb03",
@@ -348,6 +348,530 @@
       "explanation": "Name, exact birth date, and one independent attribute identify one player.",
       "name": "Ansu Fati",
       "dateOfBirth": "2002-10-31"
+    },
+    {
+      "entityId": "ec898e91-20e5-4f30-95c4-85f7ce4bcf54",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Anthony Valencia",
+      "dateOfBirth": "2003-07-21"
+    },
+    {
+      "entityId": "cda9edb3-0827-4f7c-a8e2-7bf5087f9b6c",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Antonio Nusa",
+      "dateOfBirth": "2005-04-17"
+    },
+    {
+      "entityId": "6bdc13c0-16cd-42e4-92b5-916f4f06ed08",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Arthur Vermeeren",
+      "dateOfBirth": "2005-02-07"
+    },
+    {
+      "entityId": "65c3ff4d-f237-4c41-a590-69ceb0328c02",
+      "proposedQid": null,
+      "status": "not_found",
+      "method": null,
+      "matching": [],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [],
+      "revision": null,
+      "explanation": "No Wikidata candidate was returned.",
+      "name": "Assan Ouédraogo",
+      "dateOfBirth": "2006-05-09"
+    },
+    {
+      "entityId": "1ee8843e-a427-420f-9730-fbd6d2abc7f3",
+      "proposedQid": "Q23638974",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q23638974"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Ayrton Lucas",
+      "dateOfBirth": "1997-06-19"
+    },
+    {
+      "entityId": "df770cb4-def6-42ea-8967-349b6fa1821f",
+      "proposedQid": "Q20992981",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q20992981"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Benjamin Henrichs",
+      "dateOfBirth": "1997-02-23"
+    },
+    {
+      "entityId": "95db7c02-888b-40d6-befc-117485721902",
+      "proposedQid": "Q140855105",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q140855105"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Benno Kaltefleiter",
+      "dateOfBirth": "2008-02-14"
+    },
+    {
+      "entityId": "73b6a7d6-4f45-4a02-99b8-ae8991b3f770",
+      "proposedQid": "Q117822385",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q117822385"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Bidon",
+      "dateOfBirth": "2005-02-20"
+    },
+    {
+      "entityId": "2ca69f85-590c-4842-a40f-6a3808c023a8",
+      "proposedQid": "Q97355375",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q97355375"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Bidu",
+      "dateOfBirth": "1999-05-04"
+    },
+    {
+      "entityId": "91ae5b23-8c97-4681-a95f-d3f07ddb1fcf",
+      "proposedQid": "Q116432094",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q116432094"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Brajan Gruda",
+      "dateOfBirth": "2004-05-31"
+    },
+    {
+      "entityId": "c37fbc63-740b-46f6-8a61-1ea89f165100",
+      "proposedQid": "Q116815357",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q116815357"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Bruno Bertinato",
+      "dateOfBirth": "1998-05-31"
+    },
+    {
+      "entityId": "41e9d5b3-a27f-4738-982e-62cea7c77a7c",
+      "proposedQid": "Q66685601",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q66685601"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Bruno Fuchs",
+      "dateOfBirth": "1999-04-01"
+    },
+    {
+      "entityId": "0606ba9e-f5e6-44a9-84bf-50a8cc227292",
+      "proposedQid": "Q19956526",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q19956526"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Bruno Henrique",
+      "dateOfBirth": "1990-12-30"
+    },
+    {
+      "entityId": "60747810-bfd8-433e-aee2-608e92fe9800",
+      "proposedQid": "Q108665573",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q108665573"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "CJ Egan-Riley",
+      "dateOfBirth": "2003-01-02"
+    },
+    {
+      "entityId": "8d10551a-f960-41fb-b525-edca6227ea39",
+      "proposedQid": "Q115518500",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q115518500"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Carlos Miguel",
+      "dateOfBirth": "1998-10-09"
+    },
+    {
+      "entityId": "a5603613-eae9-475a-924a-4b8ba118ec1e",
+      "proposedQid": "Q106766554",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q106766554"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Castello Lukeba",
+      "dateOfBirth": "2002-12-17"
+    },
+    {
+      "entityId": "dca62d5a-5bf8-4ffc-bc18-1a0fbd56aead",
+      "proposedQid": "Q24082817",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q24082817"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Charles",
+      "dateOfBirth": "1996-06-19"
+    },
+    {
+      "entityId": "eb789345-574b-43e1-b7d4-56cae7b74448",
+      "proposedQid": "Q112206567",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q112206567"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Christian Mawissa",
+      "dateOfBirth": "2005-04-18"
+    },
+    {
+      "entityId": "7f4aa078-ebe3-4383-9e9d-29aedbfa0491",
+      "proposedQid": "Q55999670",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q55999670"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Christoph Baumgartner",
+      "dateOfBirth": "1999-08-01"
+    },
+    {
+      "entityId": "652ca038-4bfb-448b-9f2f-1c2c823e220e",
+      "proposedQid": "Q21693199",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q21693199"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Christopher Nkunku",
+      "dateOfBirth": "1997-11-14"
+    },
+    {
+      "entityId": "1c0404be-fb98-4b80-9bab-500d789c195c",
+      "proposedQid": "Q26251725",
+      "status": "insufficient_evidence",
+      "method": null,
+      "matching": [
+        "entity_type",
+        "date_of_birth"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q26251725"
+      ],
+      "revision": null,
+      "explanation": "Name, club, nationality, or birth year alone does not identify the player.",
+      "name": "Danilo Luiz da Silva",
+      "dateOfBirth": "1991-07-15"
+    },
+    {
+      "entityId": "f20cc2d2-4fbf-4a98-9ba0-91d12360f766",
+      "proposedQid": "Q28540571",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q28540571"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "David Raum",
+      "dateOfBirth": "1998-04-22"
+    },
+    {
+      "entityId": "25c7c84a-c7d9-4abc-a5e0-8dcff4a26229",
+      "proposedQid": "Q29901014",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality",
+        "dated_club"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q29901014"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Derek Cornelius",
+      "dateOfBirth": "1997-11-25"
+    },
+    {
+      "entityId": "2e44fbe0-114c-41be-873c-1a5c642104f1",
+      "proposedQid": "Q135439519",
+      "status": "verified_composite",
+      "method": "name_dob_corroboration",
+      "matching": [
+        "entity_type",
+        "name",
+        "date_of_birth",
+        "nationality"
+      ],
+      "contradictory": [],
+      "missing": [
+        "birthplace"
+      ],
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q135439519"
+      ],
+      "revision": null,
+      "explanation": "Name, exact birth date, and one independent attribute identify one player.",
+      "name": "Dieguinho",
+      "dateOfBirth": "2007-09-16"
     }
   ]
 }
