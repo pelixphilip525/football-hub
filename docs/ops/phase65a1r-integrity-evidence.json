@@ -1,0 +1,11 @@
+{
+  "phase": "6.5a.1-r",
+  "countsOk": true,
+  "hashesOk": true,
+  "digestMatch": true,
+  "licensedAssets": 11,
+  "primaryUnchanged": true,
+  "backupRecoverable": true,
+  "r2ObjectAvailability": "11 of 11 hashes matched in the same-session verification",
+  "postgresContainsImageBinaries": false
+}

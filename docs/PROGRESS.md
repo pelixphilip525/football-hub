@@ -4,7 +4,7 @@ Last updated: 2026-12-04
 
 ## Current phase
 
-**Phase 6.5A.1 — Media identity resolution and branding recovery** — **Verification pending**. The multi-evidence resolver is in place and no additional logo passed it. The Phase 6.5A dump checksum matches, and it was not restored because a fresh Neon console reading was unavailable. The 11 national emblems remain. Phase 6.4D.3B stays deferred.
+**Phase 6.5A.1 — Media identity resolution and branding recovery** — **Complete with partial branding coverage**. Eleven national-team emblems are stored. No competition logo or club crest qualified. The branding dump is restore-verified in `football_hub_phase65a_branding_restore`. Phase 6.4D.3B stays deferred. Phase 6.5B has not started.
 
 ## Phase 6.5A.1 summary
 
@@ -13,8 +13,8 @@ Last updated: 2026-12-04
 | Approvals | `OWNER_PHASE65A1_MEDIA_OK`, `OWNER_PHASE65A1_IDENTITY_OK`, `OWNER_PHASE65A1_IMPORT_OK`, and `OWNER_PHASE65A1_RESTORE_OK`. Phase 6.5A tokens are rejected. |
 | Baseline | Production counts match, including 17,787 matches, 19,807 external mappings, 20,026 provenance rows, and 11 media assets. Primary SQL remains 58,769,408 bytes. |
 | Inventory | 536,412,160 bytes. Stressed reserve 70,056,448 bytes with the remaining SQL ceilings and a 75 MiB restore allowance. |
-| Console | `console.neon.tech` required a login. No plan, storage, compute, or branch expiration was read. The December 3 reading was not reused. |
-| Restore | Dump checksum matches `c59307d6…364df`, 8,193,352 bytes. `football_hub_phase65a_branding_restore` was not created. `backupRecoverable` stays false. |
+| Console | Owner screenshots supplied 2026-12-03 16:32 UTC-8. Free plan, $0, 1 GB per project, 100 compute hours, 10 branches, 3 branches. Production storage 82.86 MB. Compute 4.13, 1.26, and 1.42 CU-hours. TEST and restore expire in 12 days. |
+| Restore | `football_hub_phase65a_branding_restore` on `phase53-restore-verify`. SQL 51,396,608 bytes. 78 tables, 114 foreign keys, 11 licensed assets. `backupRecoverable` is true. The dump does not contain the image bytes. |
 | Identity | 17 competitions, 100 clubs, and 66 national teams. Verified exact 0. Verified composite 0. Not found 117. Insufficient evidence 66. No production mapping or media write. |
 | Requests | Cumulative 54. Additional 19. Failed 5. Retries 5. Remaining 146. |
 | Objects | The existing 11 objects were downloaded again and their SHA-256 values matched. New objects 0. |

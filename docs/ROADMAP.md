@@ -40,7 +40,7 @@
 | 6.4D.3B | Additional club competitions | **Deferred**. No candidate passed the production import gates. |
 | 6.4E | Historical statistics and frontend data readiness | **Complete as a read-only audit**. No production football writes and no statistics materialization. |
 | 6.5A | Branding media | **Complete with a partial batch**. 11 national-team emblems. No verified competition logo or club crest. |
-| 6.5A.1 | Branding identity resolution | **Verification pending**. Resolver and property checks are in place. No additional asset qualified. The branding dump was checksum-verified and not restored. |
+| 6.5A.1 | Branding identity resolution | **Complete with partial coverage**. 11 national emblems. No additional logo qualified. Branding dump restore-verified. |
 | 6.5B | Player photographs | Not started. Plan only. |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |

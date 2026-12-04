@@ -7,7 +7,7 @@ Format: short ADR-style entries. Newest first.
 - **Date:** 2026-12-04
 - **Status:** Accepted
 - **Decision:** Require the four Phase 6.5A.1 tokens and reject Phase 6.5A tokens. Add Wikidata mappings only for `verified_exact` or `verified_composite` decisions. A name, a country, a city, a stadium, or a shared website host cannot accept an entity alone. Do not use a property until its English label matches the expected definition. Keep P3205 excluded. Do not restore the branding dump without a fresh console reading and a passing stress projection.
-- **Consequences:** No new mapping or logo was stored. The 11 emblems stay. Club and competition coverage stays uncollected. Player photographs remain a separate phase.
+- **Consequences:** No new mapping or logo was stored. The 11 emblems stay. Club and competition coverage stays uncollected. After the owner supplied a fresh console reading, the branding dump was restored and `backupRecoverable` is true. Player photographs remain a separate phase.
 
 ## ADR-055 — Phase 6.5A stores only individually licensed emblems that resolve without a name match
 
