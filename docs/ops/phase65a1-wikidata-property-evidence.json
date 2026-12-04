@@ -1,0 +1,162 @@
+{
+  "phase": "6.5a.1",
+  "at": "2026-12-04T00:18:31.871Z",
+  "excluded": [
+    "P3205"
+  ],
+  "expected": {
+    "P31": "instance of",
+    "P279": "subclass of",
+    "P17": "country",
+    "P297": "ISO 3166-1 alpha-2 code",
+    "P856": "official website",
+    "P571": "inception",
+    "P115": "home venue",
+    "P154": "logo image",
+    "P41": "flag image",
+    "P641": "sport",
+    "P664": "organizer",
+    "P131": "located in the administrative territorial entity",
+    "P576": "dissolved, abolished or demolished date",
+    "P1448": "official name"
+  },
+  "returned": [
+    {
+      "id": "P31",
+      "label": "instance of"
+    },
+    {
+      "id": "P279",
+      "label": "subclass of"
+    },
+    {
+      "id": "P17",
+      "label": "country"
+    },
+    {
+      "id": "P297",
+      "label": "ISO 3166-1 alpha-2 code"
+    },
+    {
+      "id": "P856",
+      "label": "official website"
+    },
+    {
+      "id": "P571",
+      "label": "inception"
+    },
+    {
+      "id": "P115",
+      "label": "home venue"
+    },
+    {
+      "id": "P154",
+      "label": "logo image"
+    },
+    {
+      "id": "P41",
+      "label": "flag image"
+    },
+    {
+      "id": "P641",
+      "label": "sport"
+    },
+    {
+      "id": "P664",
+      "label": "organizer"
+    },
+    {
+      "id": "P131",
+      "label": "located in the administrative territorial entity"
+    },
+    {
+      "id": "P576",
+      "label": "dissolved, abolished or demolished"
+    },
+    {
+      "id": "P1448",
+      "label": "official name"
+    }
+  ],
+  "verified": [
+    {
+      "id": "P31",
+      "label": "instance of",
+      "description": "type to which this subject corresponds/belongs. Different from P279 (subclass of); for example: K2 is an instance of mountain; volcano is a subclass of mountain",
+      "verified": true
+    },
+    {
+      "id": "P279",
+      "label": "subclass of",
+      "description": "this item is a subclass (subset) of that item; ALL instances of this item are instances of that item; different from P31 (instance of), e.g.: volcano is a subclass of mountain; Everest is an instance of mountain",
+      "verified": true
+    },
+    {
+      "id": "P17",
+      "label": "country",
+      "description": "sovereign state that this subject item is in (not to be used for human beings)",
+      "verified": true
+    },
+    {
+      "id": "P297",
+      "label": "ISO 3166-1 alpha-2 code",
+      "description": "identifier for a country in two-letter format per ISO 3166-1",
+      "verified": true
+    },
+    {
+      "id": "P856",
+      "label": "official website",
+      "description": "URL of the official page of an item (current or former). Usage: If a listed URL no longer points to the official website, do not remove it, but see the \"Hijacked or dead websites\" section of the Talk page",
+      "verified": true
+    },
+    {
+      "id": "P571",
+      "label": "inception",
+      "description": "time when an entity begins to exist; for date of official opening use P1619",
+      "verified": true
+    },
+    {
+      "id": "P115",
+      "label": "home venue",
+      "description": "home stadium or venue of a sports team or performing arts organization",
+      "verified": true
+    },
+    {
+      "id": "P154",
+      "label": "logo image",
+      "description": "graphic mark, icon, logo, or emblem commonly used by commercial enterprises, organisations, and products",
+      "verified": true
+    },
+    {
+      "id": "P41",
+      "label": "flag image",
+      "description": "image of the item's flag",
+      "verified": true
+    },
+    {
+      "id": "P641",
+      "label": "sport",
+      "description": "sport that the subject participates or participated in or is associated with",
+      "verified": true
+    },
+    {
+      "id": "P664",
+      "label": "organizer",
+      "description": "person or institution organizing an event",
+      "verified": true
+    },
+    {
+      "id": "P131",
+      "label": "located in the administrative territorial entity",
+      "description": "the item is located on the territory of the following administrative entity. Use P276 for specifying locations that are non-administrative places and for items about events. Use P1382 if the item falls only partially into the administrative entity",
+      "verified": true
+    },
+    {
+      "id": "P1448",
+      "label": "official name",
+      "description": "official name of the subject in its official language(s)",
+      "verified": true
+    }
+  ],
+  "unverifiedAreUnused": true
+}

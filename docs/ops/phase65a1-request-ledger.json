@@ -1,0 +1,326 @@
+{
+  "phase": "6.5a.1",
+  "continues": "docs/ops/phase65a-request-ledger.json",
+  "reset": false,
+  "requests": 41,
+  "failed": 5,
+  "retries": 5,
+  "uploads": 11,
+  "uploadBytes": 188764,
+  "remainingRequests": 159,
+  "additionalRequests": 6,
+  "entries": [
+    {
+      "at": "2026-12-03T14:56:02.701Z",
+      "source": "wikidata-properties",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-03T14:56:48.821Z",
+      "source": "wikidata-properties",
+      "ok": false,
+      "note": "Request timed out"
+    },
+    {
+      "at": "2026-12-03T14:57:34.851Z",
+      "source": "wikidata-team-property",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T14:57:36.839Z",
+      "source": "wikidata-fifa-property",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:04:34.782Z",
+      "source": "wikidata-label-football-data.org team ID",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:04:36.363Z",
+      "source": "wikidata-label-football-data.org competition ID",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:04:37.954Z",
+      "source": "wikidata-label-FIFA country code",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:04:39.595Z",
+      "source": "wikidata-fifa-value",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:05:10.734Z",
+      "source": "p3205-label",
+      "ok": true,
+      "note": "bindings:1"
+    },
+    {
+      "at": "2026-12-03T15:05:11.228Z",
+      "source": "p3205-value",
+      "ok": true,
+      "note": "bindings:0"
+    },
+    {
+      "at": "2026-12-03T15:05:12.158Z",
+      "source": "fifa-classes",
+      "ok": true,
+      "note": "bindings:17"
+    },
+    {
+      "at": "2026-12-03T15:06:09.935Z",
+      "source": "wikidata-national_team",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:11.577Z",
+      "source": "wikidata-national_team",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:14.429Z",
+      "source": "commons-imageinfo",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:16.939Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:18.905Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:22.096Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:23.848Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:25.836Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:27.547Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:30.676Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:32.647Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:36.980Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:38.739Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:40.657Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:42.007Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:43.817Z",
+      "source": "commons-file",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-03T15:06:45.337Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:47.138Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:47.617Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:49.107Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:49.766Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:52.337Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:53.067Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-03T15:06:54.839Z",
+      "source": "commons-file",
+      "ok": false,
+      "note": "http_429"
+    },
+    {
+      "at": "2026-12-04T00:01:51.224Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-bra"
+    },
+    {
+      "at": "2026-12-04T00:01:56.473Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-alb"
+    },
+    {
+      "at": "2026-12-04T00:02:00.813Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-eng"
+    },
+    {
+      "at": "2026-12-04T00:02:05.353Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-fin"
+    },
+    {
+      "at": "2026-12-04T00:02:09.493Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-gre"
+    },
+    {
+      "at": "2026-12-04T00:02:13.733Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-pol"
+    },
+    {
+      "at": "2026-12-04T00:02:17.775Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-tur"
+    },
+    {
+      "at": "2026-12-04T00:02:22.086Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-ukr"
+    },
+    {
+      "at": "2026-12-04T00:02:27.488Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-aus"
+    },
+    {
+      "at": "2026-12-04T00:02:31.769Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-chi"
+    },
+    {
+      "at": "2026-12-04T00:02:35.891Z",
+      "source": "r2-upload",
+      "ok": true,
+      "note": "national-ecu"
+    },
+    {
+      "at": "2026-12-04T00:18:30.763Z",
+      "source": "wikidata-property-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:32.548Z",
+      "source": "wikidata-class-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:34.761Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:36.341Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:37.924Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:39.904Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    }
+  ]
+}

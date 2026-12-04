@@ -1,0 +1,707 @@
+{
+  "phase": "6.5a.1",
+  "candidates": [
+    {
+      "entityId": "8a0329f0-47d3-426f-abc3-18f9961e3f4a",
+      "slug": "austrian-bundesliga",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "681861b1-a2dc-4269-8445-77d8ed4172a4",
+      "slug": "bundesliga",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "a2913644-f9fb-4b6c-ba7c-9f668f32681b",
+      "slug": "campeonato-brasileiro-s-rie-a",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "00cf8e04-d2a6-4b1e-90bf-8dcae765b25b",
+      "slug": "copa-america",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b4f7e414-862a-4d27-853b-aff0ac1ee12d",
+      "slug": "eredivisie",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "16bfa27c-81b3-4a92-8451-3bc45701013a",
+      "slug": "fifa-world-cup",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b5072e50-dc2b-4c39-940c-bad71d5181a6",
+      "slug": "jupiler-pro-league",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "2c46c2b1-245f-4c7c-9fa1-7617931f3f1a",
+      "slug": "ligue-1",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c42051e8-e04e-4cd3-afc6-25f900dad4d0",
+      "slug": "premier-league",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "08435d21-8ab7-4e00-b9ac-761ac0040531",
+      "slug": "premiership",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "9e315774-b1b4-4a4e-ae4f-cf606cee708a",
+      "slug": "primeira-liga",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "ea9a8ffc-94f2-4d41-b512-e2000b17e961",
+      "slug": "primera-division",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "8d0a1a8f-bccb-457d-9e29-054f7bddd205",
+      "slug": "pro-league",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c08c2fef-944f-4e18-be54-e4b2f252e770",
+      "slug": "serie-a",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "51b2c441-91c8-4b6f-8f78-963736d5ec02",
+      "slug": "super-lig",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "341a5edf-5805-46e6-aeef-5424ef74309e",
+      "slug": "uefa-champions-league",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c55d5ff8-0880-4c94-aa44-5f0b680ca0b8",
+      "slug": "uefa-european-championship",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e4e2547d-6234-41a8-84af-889ee30d0096",
+      "slug": "ac-milan",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bbce3cae-5f6e-4d45-b2b1-62e6efd5dad5",
+      "slug": "al-ahli-jeddah",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "a9bdbd48-0a47-4413-bad9-513b54fe448c",
+      "slug": "al-hilal-saudi-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "91434193-a78f-4800-b71e-52b4fa95758e",
+      "slug": "al-ittihad-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bbd20bfe-8774-416f-9dbc-075471f3f290",
+      "slug": "al-nassr",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "a2ca1520-22d6-4963-9319-ed029ced7694",
+      "slug": "arsenal-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c2adf056-85da-4e98-a184-71e5a7f45543",
+      "slug": "as-monaco-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e2c72dc8-4ec0-4e6e-9c01-22d73a2adaad",
+      "slug": "as-roma",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "aae1a731-f0ea-401c-9f28-7a16571f85f0",
+      "slug": "bayer-04-leverkusen",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c51b2cfc-c443-4aa3-a25d-d093627c9c61",
+      "slug": "borussia-dortmund",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "411601d8-47bb-4f27-bd6e-3e704f1d0a23",
+      "slug": "chelsea-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "4282c379-7a73-4d8d-8027-b35b0bdfbaa2",
+      "slug": "club-atl-tico-de-madrid",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "7217e1fc-badf-4be6-8fa3-fa7cb9e64efc",
+      "slug": "cr-flamengo",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "2d6271e5-cc70-4703-a2db-b2af6c6772cd",
+      "slug": "fc-barcelona",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "8d3e2f65-f44b-4be3-9391-ebd712cd9cb5",
+      "slug": "fc-bayern-m-nchen",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "d2513a30-885c-4e7d-a5c8-a0b54d618580",
+      "slug": "fc-internazionale-milano",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c97d63c5-9c0f-4e0b-a245-57e7c302936e",
+      "slug": "juventus-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "6db0da38-da0d-4b0e-aec1-ed19665db6f2",
+      "slug": "liverpool-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "0488f50a-9144-4e86-a14a-5ca00daa75ac",
+      "slug": "manchester-city-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "ae5d0342-848e-432e-882a-96f6d8c8ae83",
+      "slug": "manchester-united-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "9834b28d-3bfd-4dbc-b07c-72cf81434ae1",
+      "slug": "newcastle-united-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "49bfee58-2425-4dcd-b899-96505828cc2c",
+      "slug": "olympique-de-marseille",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "4a4848e7-ee71-44b1-b214-0efa3cf8b482",
+      "slug": "paris-saint-germain-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "d9ebe1d3-50cc-41fd-be13-8cd6871b0a8c",
+      "slug": "rb-leipzig",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bc4f7f20-1454-44bc-925a-b402c22f03bb",
+      "slug": "real-madrid-cf",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e4e1b510-5f45-4b6d-99e2-5418de16104b",
+      "slug": "sc-corinthians-paulista",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "fd3fafe1-50b7-4c3a-9305-7da147e34c71",
+      "slug": "se-palmeiras",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "090fe3cf-8973-4c3d-8c03-7dde0e3dd67f",
+      "slug": "sevilla-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "9de9a817-02e5-4648-8b79-8425af32a176",
+      "slug": "ssc-napoli",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "7bab994f-5f1c-4a2e-a8e0-9d407d682344",
+      "slug": "tottenham-hotspur-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "da5a105a-9ec5-492e-be81-bb559e327092",
+      "slug": "1-fc-heidenheim-1846-de",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "37c6d41d-f207-420b-a1cb-3566c5191ca8",
+      "slug": "1-fc-k-ln",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "4c17cdd2-6283-4359-a054-427252f62eec",
+      "slug": "1-fc-union-berlin",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e0a27da7-c672-49d7-bafc-fb8e19d4fb31",
+      "slug": "1-fsv-mainz-05",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bfaf8412-b233-4b86-85db-c3176985e160",
+      "slug": "abha-sa",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "5848a3cb-d8f5-4ed6-a921-81afc9dd163a",
+      "slug": "ac-ajaccio-fr",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "a408c1a0-15fe-49d0-b883-5b4ce029aa76",
+      "slug": "ac-goianiense-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "caaa90e1-8f60-45ec-b1b3-c37f385ddb7d",
+      "slug": "ac-monza",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "a6d86868-6fb8-447f-9030-653b89af3733",
+      "slug": "ac-pisa-1909-it",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "f6ae0e81-dea0-48de-b850-39942cd51d1a",
+      "slug": "acf-fiorentina",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bc841008-da9f-448a-9173-edf6bdd264b6",
+      "slug": "afc-bournemouth",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "55173d0e-307a-4703-84b6-eb80e95a6060",
+      "slug": "aj-auxerre",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b7aa4a7d-fbc1-4a1e-bb6e-b0b284d2c64a",
+      "slug": "al-adalah-sa",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "6e29db7e-0729-446c-8878-6cae1ed70121",
+      "slug": "al-baten-sa",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "09294949-46f0-4d6c-8925-5f95deb4126d",
+      "slug": "al-ettifaq",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "5da0d3f1-6e86-4224-91db-31111b6137e5",
+      "slug": "al-fateh",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b04895ee-5898-4ee0-8e9c-1681f5da84b5",
+      "slug": "al-fayha",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "fa8562b0-1963-4191-be05-24f1bd4b1965",
+      "slug": "al-hazm-sa",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bb3fa931-cb62-48af-94ca-939767b36d74",
+      "slug": "al-khaleej-saihat",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "1c068225-603e-4160-8d41-593eb17ef976",
+      "slug": "al-kholood",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "5b32da44-5fce-4a4c-8f36-3e5253f525f2",
+      "slug": "al-okhdood",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "89f79baf-eedd-47c7-b595-a68e1e3ebc03",
+      "slug": "al-orubah",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e78de5be-24ef-421b-91a0-814732a88bab",
+      "slug": "al-qadisiyah-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e9712b89-5dce-4201-bc4d-767cc160afa0",
+      "slug": "al-raed",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "21899d19-931d-43ca-8688-581940268106",
+      "slug": "al-riyadh",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "0589f522-e029-48dc-ab9d-e68a46f11c26",
+      "slug": "al-shabab",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "3d54a596-802b-4e4b-a577-0b9cf8d883dd",
+      "slug": "al-taawon",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e7e79df5-9c38-42d2-ad16-583fbd541564",
+      "slug": "al-taee-sa",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "02b710d7-3738-45af-8982-2c6203afc6be",
+      "slug": "al-wehda-club",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "3e6469f4-ee4f-42e2-879f-850c15baaa27",
+      "slug": "am-rica-fc-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "7947944a-9c11-4ce0-b9e0-b2000e874ec2",
+      "slug": "america-mineiro-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "742ccd36-d92a-4a9a-b5eb-6cddac0fadec",
+      "slug": "angers-sco",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "fe0fbcfc-0697-4ece-ae8b-4ea13bd32347",
+      "slug": "arminia-bielefeld-de",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "fda904e2-0c7e-4dbd-89f9-3e708a36494f",
+      "slug": "as-monaco-fr",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "ce53fbfe-59e1-4410-94e4-f228c6b5b1d6",
+      "slug": "as-saint-tienne-fr",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "24bff69e-e55d-43b5-83fb-57c679e7385a",
+      "slug": "aston-villa-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "ea66f6f3-1d1d-496b-911b-6174922a15a3",
+      "slug": "atalanta-bc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "8c66bd35-dc5a-4d6c-b890-e622480f256e",
+      "slug": "athletic-club",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "bc17f590-9e67-47d7-86c7-9534c1d61b61",
+      "slug": "atletico-goianiense-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "d3a942f7-069c-492f-b72c-64953de2902a",
+      "slug": "atletico-mg-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "e6299edb-ae30-4a1c-b85d-03f85dbb5129",
+      "slug": "atletico-paranaense-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "68b2b301-478f-438f-942b-cbb529ba7612",
+      "slug": "avai-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "d9b9548a-6661-4a83-bfd1-ff6dc8f7b2b4",
+      "slug": "bologna-fc-1909",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "382ea964-96b6-416b-95c4-68602b16b9f4",
+      "slug": "borussia-m-nchengladbach",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "43f6b645-da2d-469f-a0e7-eb9c84ef5fc4",
+      "slug": "botafogo-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "26ec91b3-e7b7-4b5d-9d01-0191c49cd58b",
+      "slug": "botafogo-fr",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b83ccecf-c846-4d21-a5e9-ff74d09e2ff8",
+      "slug": "brentford-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "3093edf2-08cf-416d-a9cc-4817677633d7",
+      "slug": "brighton-hove-albion-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "30821380-b51d-47f2-b7fd-6f3ec6f74ccd",
+      "slug": "burnley-fc-gb",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "528cba43-811c-4648-a39a-b39f090134e5",
+      "slug": "c-diz-cf-es",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "59e834f6-c7cd-4569-a117-eedfa3468ac3",
+      "slug": "ca-mineiro",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "5516d235-c698-479a-8599-91515a4a79ef",
+      "slug": "ca-osasuna",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "ed5b33d1-703c-4c78-a4eb-091e4ed16568",
+      "slug": "ca-paranaense",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "267092da-a5da-4c88-8d0b-5bff084714f1",
+      "slug": "cagliari-calcio",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "c5b4e1c7-790b-446f-97b5-0681fed58fa8",
+      "slug": "cd-legan-s-es",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "1452e350-cc98-4bd3-834a-78c1a730a17d",
+      "slug": "cear-sc-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "3fa2f731-b286-4507-a69a-a30718c1cb90",
+      "slug": "ceara-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "d1361729-6f0b-4c2b-b3d8-fe74e40f0dc8",
+      "slug": "chapecoense-af",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "3db6cbfa-babd-4c04-bd1d-209b11be1b20",
+      "slug": "clermont-foot-63-fr",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "badd6079-698a-4233-a801-92e9d38ee853",
+      "slug": "clube-do-remo",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "5c121f85-69ca-46a4-961f-b6e933d67658",
+      "slug": "como-1907",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "1d2d777b-63dd-4f0d-83ce-82541a881180",
+      "slug": "corinthians-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "00bbc64d-f07c-4997-af9a-75bd80b2c29f",
+      "slug": "coritiba-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "84db9367-d478-47b2-931e-c89718bad978",
+      "slug": "coritiba-fbc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b856be07-6170-41ee-8327-957f54f88639",
+      "slug": "coventry-city-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "486799fb-90be-402a-a833-b0248e011f95",
+      "slug": "cr-vasco-da-gama",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "b74bc348-2964-4764-94cd-dd4bf2544f0e",
+      "slug": "crici-ma-ec-br",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "89b249ac-62bc-40be-ae68-2ca11cd63dd0",
+      "slug": "cruzeiro-ec",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "cc11a8b4-7ed0-4d42-b3a8-1f75b76c5858",
+      "slug": "crystal-palace-fc",
+      "candidateCount": 0,
+      "qids": []
+    },
+    {
+      "entityId": "4c578157-aada-4341-ae14-c4531042dd72",
+      "slug": "cuiab-ec-br",
+      "candidateCount": 0,
+      "qids": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "phase": "6.5a.1",
+  "at": "2026-12-04T00:18:29.005Z",
+  "candidateSet": {
+    "competitions": 17,
+    "clubs": 100,
+    "nationalTeams": 66
+  },
+  "clubs": {
+    "examined": 100,
+    "country": 100,
+    "city": 17,
+    "founded": 0,
+    "website": 54,
+    "stadium": 71,
+    "featured": 30
+  },
+  "competitions": {
+    "examined": 17,
+    "country": 13,
+    "type": 17,
+    "confederation": 2,
+    "organizer": 0,
+    "website": 0,
+    "note": "Competitions have no organizer or official-website column. No name lookup was used to fill them."
+  },
+  "nationalTeams": {
+    "examined": 66,
+    "fifaCode": 66,
+    "newEvidence": 0,
+    "note": "No new non-name identity key was found. The 11 stored emblems were not requested again."
+  },
+  "aliases": 0,
+  "existingWikidataMappings": 0
+}

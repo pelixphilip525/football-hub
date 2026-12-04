@@ -100,6 +100,10 @@
   "console": null,
   "consoleFresh": false,
   "consoleLiveMeasurement": false,
+  "consoleAttempt": {
+    "at": "2026-12-04T00:18:30Z",
+    "result": "console.neon.tech returned a login page. No plan, storage, compute, branch count, or expiration was read. The December 3 console file was not reused."
+  },
   "consoleGate": {
     "ok": false,
     "unavailable": [

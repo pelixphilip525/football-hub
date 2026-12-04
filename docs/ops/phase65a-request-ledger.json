@@ -1,5 +1,5 @@
 {
-  "requests": 35,
+  "requests": 41,
   "failed": 5,
   "retries": 5,
   "uploads": 11,
@@ -280,6 +280,42 @@
       "source": "r2-upload",
       "ok": true,
       "note": "national-ecu"
+    },
+    {
+      "at": "2026-12-04T00:18:30.763Z",
+      "source": "wikidata-property-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:32.548Z",
+      "source": "wikidata-class-labels",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:34.761Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:36.341Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:37.924Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "at": "2026-12-04T00:18:39.904Z",
+      "source": "wikidata-official-website",
+      "ok": true,
+      "note": "ok"
     }
   ]
 }
