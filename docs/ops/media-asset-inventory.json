@@ -1,0 +1,25 @@
+{
+  "phase": "media-collector",
+  "prepared": [
+    "/placeholders/competition.svg",
+    "/placeholders/club.svg",
+    "/placeholders/national-team.svg",
+    "/placeholders/player.svg",
+    "/placeholders/coach.svg",
+    "/placeholders/stadium.svg",
+    "/placeholders/flag.svg",
+    "/placeholders/trophy.svg",
+    "/placeholders/history.svg"
+  ],
+  "missingPhotographicAssets": [
+    "Football Hub logo, light and dark variants",
+    "Favicon and application icons",
+    "Homepage hero photograph",
+    "Login and registration backgrounds",
+    "Stadium photographic backgrounds",
+    "Pitch and Dream XI formation graphics",
+    "Social sharing templates",
+    "Ronaldo-inspired loading animation"
+  ],
+  "note": "Placeholders are original geometric marks. They are not photographs of real players, coaches, or stadiums."
+}

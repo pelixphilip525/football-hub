@@ -20,6 +20,11 @@ const PERMANENT_FAILURES = new Set([
   "invalid_signature",
   "unsafe_url",
   "unsafe_redirect",
+  "missing_image",
+  "missing_thumbnail",
+  "provider_not_enabled",
+  "required_attribution_missing",
+  "optimized_edge_exceeded",
 ]);
 
 export function mayRetryMediaFailure(reason: string) {

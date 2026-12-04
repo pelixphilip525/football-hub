@@ -9,6 +9,7 @@ import {
   parseCommonsImageInfo,
   retrievalExceedsLimit,
 } from "../src/lib/media/thumbnail";
+import { planPlayerMapping, reconcilePlayerUpload } from "../src/lib/media/player-resolution";
 import { assertPhase65b1Approvals } from "../scripts/phase65b1/approvals";
 
 function streamOf(chunks: Uint8Array[]) {
@@ -102,5 +103,30 @@ describe("phase 6.5b.1 thumbnails", () => {
     expect(largeOut.height).toBeLessThanOrEqual(512);
     expect(smallOut.width).toBe(120);
     expect(smallOut.height).toBe(80);
+  });
+
+  it("replays an existing mapping and keeps an uploaded object when the database write fails", () => {
+    const decision = {
+      entityId: "2c772c12-0b6c-4e89-bec1-cff52fbec9ef",
+      status: "verified_composite" as const,
+      proposedQid: "Q33297140",
+      method: "name_dob_corroboration" as const,
+      matching: [],
+      contradictory: [],
+      missing: [],
+      evidenceUrls: [],
+      revision: null,
+      explanation: "already stored",
+    };
+    expect(planPlayerMapping({
+      decision,
+      existing: [{ providerCode: "wikidata", entityKind: "player", externalId: "Q33297140", canonicalEntityId: decision.entityId }],
+    }).action).toBe("replay");
+    expect(reconcilePlayerUpload({
+      uploaded: true,
+      persisted: false,
+      key: "players/example/portrait/abc.webp",
+      hash: "abc",
+    })).toEqual({ status: "unassociated", deleteObject: false, key: "players/example/portrait/abc.webp", hash: "abc" });
   });
 });

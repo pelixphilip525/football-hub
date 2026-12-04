@@ -49,3 +49,47 @@ export async function optimizeBrandingImage(input: {
     modified: true,
   };
 }
+
+export const MEDIA_PROFILES = {
+  competition_logo: { maxWidth: 256, maxHeight: 256 },
+  club_crest: { maxWidth: 256, maxHeight: 256 },
+  national_emblem: { maxWidth: 256, maxHeight: 256 },
+  country_flag: { maxWidth: 256, maxHeight: 256 },
+  player_photo: { maxWidth: 512, maxHeight: 512 },
+  coach_photo: { maxWidth: 512, maxHeight: 512 },
+  stadium_photo: { maxWidth: 1280, maxHeight: 720 },
+  trophy: { maxWidth: 512, maxHeight: 512 },
+  award: { maxWidth: 512, maxHeight: 512 },
+  historical_photo: { maxWidth: 1280, maxHeight: 1280 },
+  historical_branding: { maxWidth: 256, maxHeight: 256 },
+} as const;
+
+export type MediaProfileName = keyof typeof MEDIA_PROFILES;
+
+/** Category bounds are maximums. File-size figures are targets, not extra compression. */
+export async function optimizeMediaCategory(input: {
+  bytes: Buffer;
+  category: MediaProfileName;
+  modificationAllowed: boolean;
+}) {
+  const profile = MEDIA_PROFILES[input.category];
+  const base = await optimizeBrandingImage({ bytes: input.bytes, modificationAllowed: input.modificationAllowed });
+  if (!input.modificationAllowed || !base.modified) return base;
+  const image = sharp(base.bytes, { failOn: "error", limitInputPixels: MAX_PIXELS, animated: false });
+  const meta = await image.metadata();
+  const width = meta.width ?? base.width ?? profile.maxWidth;
+  const height = meta.height ?? base.height ?? profile.maxHeight;
+  if (width <= profile.maxWidth && height <= profile.maxHeight) return base;
+  const out = await image
+    .resize({ width: profile.maxWidth, height: profile.maxHeight, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 80, alphaQuality: 100 })
+    .toBuffer({ resolveWithObject: true });
+  return {
+    ...base,
+    bytes: out.data,
+    width: out.info.width,
+    height: out.info.height,
+    optimizedHash: sha256(out.data),
+    modified: true,
+  };
+}

@@ -87,5 +87,134 @@
   ],
   "allHashesMatch": true,
   "postgresBackupVerifiesImageBytes": false,
-  "brandingBackupRecoverable": true
+  "brandingBackupRecoverable": true,
+  "newObjects": [
+    {
+      "key": "players/2c772c12-0b6c-4e89-bec1-cff52fbec9ef/portrait/69b40c40b4c90ff70296c2ee32429c0d39afa6111b09be520706da94c277aa2b.webp",
+      "bytes": 26610,
+      "hash": "69b40c40b4c90ff70296c2ee32429c0d39afa6111b09be520706da94c277aa2b",
+      "matches": true
+    },
+    {
+      "key": "players/1fb20f6c-a336-4937-a225-cf27220e891a/portrait/2ebb11ffa55c2db95f3e54c2c54d058e184bc24d1b57d45362afeea43fcf353b.webp",
+      "bytes": 33808,
+      "hash": "2ebb11ffa55c2db95f3e54c2c54d058e184bc24d1b57d45362afeea43fcf353b",
+      "matches": true
+    },
+    {
+      "key": "players/c33f2e0a-1a7b-41e0-bc4a-ac27288d2209/portrait/243beccac4acf5e010c2e80808f5b8a99e55893cd1ac947ee5247585e5bf0857.webp",
+      "bytes": 28672,
+      "hash": "243beccac4acf5e010c2e80808f5b8a99e55893cd1ac947ee5247585e5bf0857",
+      "matches": true
+    },
+    {
+      "key": "players/3e74f126-8734-4648-b542-a1ed38236d27/portrait/74a5f5a16b7b1b5c3838bbf78e49327ba7d0c9eecc225978fe1f0ec52f9b55d9.webp",
+      "bytes": 18830,
+      "hash": "74a5f5a16b7b1b5c3838bbf78e49327ba7d0c9eecc225978fe1f0ec52f9b55d9",
+      "matches": true
+    },
+    {
+      "key": "players/f877d8df-c222-4dca-8d14-5d2a32e20d42/portrait/612792dc12465504cb7d4391759bdbb5143dbc0883965546733f0bc1ad19469e.webp",
+      "bytes": 37912,
+      "hash": "612792dc12465504cb7d4391759bdbb5143dbc0883965546733f0bc1ad19469e",
+      "matches": true
+    },
+    {
+      "key": "players/a4eea025-caf8-4a8c-9be4-e048a3785de7/portrait/cdd7b118ab81524eb1fd1f2fa5fb13271d9df22f5f51a0b45a5238363cf1ed03.webp",
+      "bytes": 33662,
+      "hash": "cdd7b118ab81524eb1fd1f2fa5fb13271d9df22f5f51a0b45a5238363cf1ed03",
+      "matches": true
+    },
+    {
+      "key": "players/369fa8ff-d612-4f14-94bd-44cef9961f38/portrait/35fc5c9493a6b6adcfa160a7056dc019f9fd8c6e79b3fc8418e1d685ec21ccb9.webp",
+      "bytes": 21954,
+      "hash": "35fc5c9493a6b6adcfa160a7056dc019f9fd8c6e79b3fc8418e1d685ec21ccb9",
+      "matches": true
+    },
+    {
+      "key": "players/794bd185-b676-4d1b-9586-1c613c7d2180/portrait/d80b37a95f9525b398a842beaf77ad40fada1f9cafc6cc9bdf4f6cdc681d22ad.webp",
+      "bytes": 27056,
+      "hash": "d80b37a95f9525b398a842beaf77ad40fada1f9cafc6cc9bdf4f6cdc681d22ad",
+      "matches": true
+    },
+    {
+      "key": "players/a82de9c5-097b-4f2b-af60-5a9cd656ac6d/portrait/f210417668b738e82adb9ea5ea1828cd333c43a67a6f492e783315e872280817.webp",
+      "bytes": 24336,
+      "hash": "f210417668b738e82adb9ea5ea1828cd333c43a67a6f492e783315e872280817",
+      "matches": true
+    },
+    {
+      "key": "players/d4089f1b-ece2-4ebc-be2b-938416c2f5d0/portrait/78abe4ad2b03941cc32d3bd5ed94d3a4b61a27132d18c4326a76cca44a12df96.webp",
+      "bytes": 23272,
+      "hash": "78abe4ad2b03941cc32d3bd5ed94d3a4b61a27132d18c4326a76cca44a12df96",
+      "matches": true
+    },
+    {
+      "key": "players/c213b660-5981-4d4a-b74d-6f1393e10310/portrait/bd56aaeb041208d744be067273a5761a27322d6e90b97a11df032277731d97a0.webp",
+      "bytes": 22618,
+      "hash": "bd56aaeb041208d744be067273a5761a27322d6e90b97a11df032277731d97a0",
+      "matches": true
+    },
+    {
+      "key": "players/1ee8843e-a427-420f-9730-fbd6d2abc7f3/portrait/d987ce7cfa30aac1a76f98a3f0c6c6a64dc116d10c8a247c0ff5cbc4309f6a20.webp",
+      "bytes": 29840,
+      "hash": "d987ce7cfa30aac1a76f98a3f0c6c6a64dc116d10c8a247c0ff5cbc4309f6a20",
+      "matches": true
+    },
+    {
+      "key": "players/df770cb4-def6-42ea-8967-349b6fa1821f/portrait/3a125992010b313d99c18a93dd3f18c09226ee4fdda6ee99f6ca6e210488deb2.webp",
+      "bytes": 17498,
+      "hash": "3a125992010b313d99c18a93dd3f18c09226ee4fdda6ee99f6ca6e210488deb2",
+      "matches": true
+    },
+    {
+      "key": "players/41e9d5b3-a27f-4738-982e-62cea7c77a7c/portrait/a98937af4dce165097e37bf8bfd5d12821ae8a6290ad1eb8cd058645d82ff2f8.webp",
+      "bytes": 29132,
+      "hash": "a98937af4dce165097e37bf8bfd5d12821ae8a6290ad1eb8cd058645d82ff2f8",
+      "matches": true
+    },
+    {
+      "key": "players/0606ba9e-f5e6-44a9-84bf-50a8cc227292/portrait/922058f32a37ba5e2d6de4c4844769f56baf6228526772f2e63b6cf370435531.webp",
+      "bytes": 43778,
+      "hash": "922058f32a37ba5e2d6de4c4844769f56baf6228526772f2e63b6cf370435531",
+      "matches": true
+    },
+    {
+      "key": "players/8d10551a-f960-41fb-b525-edca6227ea39/portrait/5ade7d8dd211e3e6aa69594f6cd4bf422dd42b4d9e2e8a9518020d351c8475a9.webp",
+      "bytes": 35380,
+      "hash": "5ade7d8dd211e3e6aa69594f6cd4bf422dd42b4d9e2e8a9518020d351c8475a9",
+      "matches": true
+    },
+    {
+      "key": "players/a5603613-eae9-475a-924a-4b8ba118ec1e/portrait/e3420f2d7dc3b6fbe9e510a73a0fb51412ea5b44616f7937d4f1c2c7d9ce217f.webp",
+      "bytes": 13086,
+      "hash": "e3420f2d7dc3b6fbe9e510a73a0fb51412ea5b44616f7937d4f1c2c7d9ce217f",
+      "matches": true
+    },
+    {
+      "key": "players/7f4aa078-ebe3-4383-9e9d-29aedbfa0491/portrait/5ffb4c5a752ff1d4baa79a90081302a020dfdb9e4f15726261e0880e61a502ec.webp",
+      "bytes": 22464,
+      "hash": "5ffb4c5a752ff1d4baa79a90081302a020dfdb9e4f15726261e0880e61a502ec",
+      "matches": true
+    },
+    {
+      "key": "players/652ca038-4bfb-448b-9f2f-1c2c823e220e/portrait/3f7afc441da6802b88be10f2254f1d0bf84ae063db6b62dae4d4b991776b2dc7.webp",
+      "bytes": 30412,
+      "hash": "3f7afc441da6802b88be10f2254f1d0bf84ae063db6b62dae4d4b991776b2dc7",
+      "matches": true
+    },
+    {
+      "key": "players/f20cc2d2-4fbf-4a98-9ba0-91d12360f766/portrait/0c6d0923e85edce02df0c5cce58919efc159f3a96d94ebf07f185b53ef1ec13f.webp",
+      "bytes": 28748,
+      "hash": "0c6d0923e85edce02df0c5cce58919efc159f3a96d94ebf07f185b53ef1ec13f",
+      "matches": true
+    },
+    {
+      "key": "players/25c7c84a-c7d9-4abc-a5e0-8dcff4a26229/portrait/f3208b8221d89f94bc5ca08fa3775ca611cb22fc2882af824ee5a3376793e085.webp",
+      "bytes": 37760,
+      "hash": "f3208b8221d89f94bc5ca08fa3775ca611cb22fc2882af824ee5a3376793e085",
+      "matches": true
+    }
+  ],
+  "phase65b1Objects": 21
 }

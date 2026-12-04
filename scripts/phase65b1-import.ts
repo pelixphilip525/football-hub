@@ -32,6 +32,7 @@ type Photo = {
   qid: string | null;
   name: string;
   filePage: string;
+  originalUrl: string | null;
   sourceUrl: string;
   sourceFileId: string;
   author: string | null;

@@ -13,5 +13,11 @@
       "hash": "rehearsal"
     },
     "liveObjectCreated": false
+  },
+  "unitSuite": {
+    "files": 47,
+    "tests": 317,
+    "failed": 0,
+    "phase65b1Tests": 7
   }
 }

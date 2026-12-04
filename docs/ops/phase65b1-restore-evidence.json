@@ -1,0 +1,40 @@
+{
+  "phase": "6.5b.1",
+  "at": "2026-12-04T02:07:43.807Z",
+  "ok": true,
+  "database": "football_hub_phase65b1_player_media_restore",
+  "endpoint": "ep-tiny-waterfall-bin0r4v4",
+  "branch": "phase53-restore-verify",
+  "backupObject": "postgres/2026-12-04/phase65b1-player-photographs.dump",
+  "checksumSha256": "3c30e794cb5a5189de9139b6f9de1ee7e8e715b25dbd5ee5df57cd80124f1b9d",
+  "byteSize": 8215970,
+  "containsImageBinaries": false,
+  "backupRecoverable": true,
+  "r2ObjectAvailability": "35 of 35 referenced objects matched",
+  "restoreSqlBytes": 51593216,
+  "counts": {
+    "application_tables": 78,
+    "foreign_keys": 114,
+    "matches": 17787,
+    "scored": 17052,
+    "players": 951,
+    "external_ids": 19849,
+    "wikidata_players": 42,
+    "provenance": 20092,
+    "media_assets": 35,
+    "entity_media": 35,
+    "player_photos": 24,
+    "emblems": 11,
+    "licensed_assets": 35,
+    "database_bytes": "51593216"
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ],
+  "digests": {
+    "matches": "1b1c7ca7670b129642bc2dfda4dd4fa84c99415a5d548c3aac3ffe81973cc1c4",
+    "players": "ff4afaf256cf34f5f0914c203e24038eaf16a3d89b641947323decf7506e1fda",
+    "content": "412762900534c4bb262012c570412914a9293208dfa0373a7218afebdf2a1a91"
+  }
+}

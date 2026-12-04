@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-04T02:29:22.391Z",
+  "dryRun": true,
+  "providers": [
+    {
+      "provider": "wikimedia_commons",
+      "enabled": true
+    },
+    {
+      "provider": "wikidata",
+      "enabled": true
+    },
+    {
+      "provider": "api_football",
+      "enabled": false
+    },
+    {
+      "provider": "football_data",
+      "enabled": false
+    },
+    {
+      "provider": "thesportsdb",
+      "enabled": false
+    },
+    {
+      "provider": "openfootball",
+      "enabled": false
+    },
+    {
+      "provider": "official_organization",
+      "enabled": false
+    }
+  ],
+  "coverage": [
+    {
+      "category": "competitions",
+      "entities": 18,
+      "images": 0,
+      "missing": 18
+    },
+    {
+      "category": "clubs",
+      "entities": 404,
+      "images": 0,
+      "missing": 404
+    },
+    {
+      "category": "national-teams",
+      "entities": 66,
+      "images": 11,
+      "missing": 55
+    },
+    {
+      "category": "players",
+      "entities": 951,
+      "images": 24,
+      "missing": 927
+    },
+    {
+      "category": "coaches",
+      "entities": 68,
+      "images": 0,
+      "missing": 68
+    },
+    {
+      "category": "stadiums",
+      "entities": 224,
+      "images": 0,
+      "missing": 224
+    },
+    {
+      "category": "flags",
+      "entities": 27,
+      "images": 0,
+      "missing": 27
+    },
+    {
+      "category": "trophies",
+      "entities": 0,
+      "images": 0,
+      "missing": 0
+    },
+    {
+      "category": "history",
+      "entities": 0,
+      "images": 0,
+      "missing": 0
+    }
+  ],
+  "priority": [
+    "competitions",
+    "clubs",
+    "national-teams",
+    "flags",
+    "players",
+    "coaches",
+    "stadiums",
+    "trophies",
+    "history"
+  ]
+}

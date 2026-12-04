@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-058 — Phase 6.5B.1 stores official Commons thumbnails without calling them original files
+
+- **Date:** 2026-12-04
+- **Status:** Accepted
+- **Decision:** Require the four Phase 6.5B.1 tokens and reject earlier tokens. Download the `thumburl` returned by Commons `imageinfo` when it is HTTPS on `commons.wikimedia.org`, `upload.wikimedia.org`, or `thumb.wikimedia.org` and the path names the same file. Do not guess a thumbnail URL. Keep the 2,000,000-byte streamed limit. Leave `originalSha256` null unless the original file itself was downloaded. Record the provider SHA1 separately from the thumbnail SHA-256 and the optimized WebP SHA-256.
+- **Consequences:** Seven oversized portraits and 14 further portraits were stored. Twenty-nine mappings were added. The isolated restore passed, so the Phase 6.5B.1 dump is recoverable as database metadata. The dump still does not contain image bytes.
+
 ## ADR-057 — Phase 6.5B accepts a player only with a day-precision birth date and one independent attribute
 
 - **Date:** 2026-12-04

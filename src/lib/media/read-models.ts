@@ -4,7 +4,7 @@ import type { AcceptedLicense } from "./policy";
 export type MediaAssetDto = {
   assetId: string | null;
   entityId: string;
-  assetType: "competition_logo" | "club_crest" | "national_emblem" | "player_photo";
+  assetType: "competition_logo" | "club_crest" | "national_emblem" | "player_photo" | "coach_photo" | "stadium_photo" | "country_flag" | "trophy" | "historical_photo";
   publicUrl: string | null;
   width: number | null;
   height: number | null;
@@ -77,7 +77,45 @@ export function playerPhotographDto(input: {
   };
 }
 
-export type PlaceholderKind = "competition" | "club" | "national_team" | "player" | "coach" | "stadium";
+export type PlaceholderKind = "competition" | "club" | "national_team" | "player" | "coach" | "stadium" | "flag" | "trophy" | "history";
+
+const PLACEHOLDER_SRC: Record<PlaceholderKind, string> = {
+  competition: "/placeholders/competition.svg",
+  club: "/placeholders/club.svg",
+  national_team: "/placeholders/national-team.svg",
+  player: "/placeholders/player.svg",
+  coach: "/placeholders/coach.svg",
+  stadium: "/placeholders/stadium.svg",
+  flag: "/placeholders/flag.svg",
+  trophy: "/placeholders/trophy.svg",
+  history: "/placeholders/history.svg",
+};
+
+export function resolveEntityMedia(input: {
+  asset: MediaAssetDto | null;
+  kind: PlaceholderKind;
+  initials?: string | null;
+}) {
+  if (input.asset?.availability === "available" && input.asset.publicUrl) {
+    return {
+      src: input.asset.publicUrl,
+      availability: input.asset.availability,
+      attribution: input.asset.attribution,
+      placeholderSrc: null,
+      usesAnotherEntityAsset: false,
+      usesCountryFlagAsEmblem: false,
+    };
+  }
+  return {
+    src: null,
+    availability: input.asset?.availability ?? "not_collected",
+    attribution: null,
+    placeholderSrc: PLACEHOLDER_SRC[input.kind],
+    usesAnotherEntityAsset: false,
+    usesCountryFlagAsEmblem: false,
+    label: placeholderLabel(input.kind, input.initials ?? null),
+  };
+}
 
 export function placeholderLabel(kind: PlaceholderKind, initials: string | null) {
   const safe = (initials ?? "").replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase();

@@ -11,7 +11,9 @@
     "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
     "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
   ],
-  "backupRecoverable": false,
+  "backupRecoverable": true,
   "postgresBackupVerifiesImageBytes": false,
-  "reason": "Checksum verification is not an isolated restore. The dump does not contain R2 image bytes."
+  "reason": "Checksum verification is not an isolated restore. The dump does not contain R2 image bytes.",
+  "restoreDatabase": "football_hub_phase65b1_player_media_restore",
+  "restoreSqlBytes": 51593216
 }

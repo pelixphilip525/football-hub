@@ -1,0 +1,19 @@
+{
+  "phase": "6.5b.1",
+  "eligiblePlayersAtPhaseStart": 951,
+  "previouslyQueried": 32,
+  "previouslyUnqueried": 919,
+  "additionalPlayersQueried": 40,
+  "remainingUnqueried": 879,
+  "oversizedCandidates": 7,
+  "oversizedRecovered": 7,
+  "verifiedExact": 0,
+  "verifiedComposite": 29,
+  "deferred": 11,
+  "newPhotographs": 21,
+  "totalPlayerPhotographs": 24,
+  "subjectRejections": 7,
+  "licenseRejections": 2,
+  "missingImage": 6,
+  "previouslyRejectedSubjectsNotRetried": 3
+}

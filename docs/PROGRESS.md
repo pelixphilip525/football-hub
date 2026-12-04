@@ -4,7 +4,24 @@ Last updated: 2026-12-04
 
 ## Current phase
 
-**Phase 6.5B — Verified player photographs** — **Complete with partial coverage**. Thirteen verified Wikidata player mappings and three licensed portraits were stored. The new dump is not restore-verified. Phase 6.5C has not started.
+**Media collector** — terminal commands are in place for inventory, dry-run planning, and gated production import. Independent collection of the remaining eligible images has not been run. Phase 6.5C has not started.
+
+**Phase 6.5B.1 — Player photograph recovery** — **Complete with partial coverage**. Seven oversized portraits were recovered from official Wikimedia thumbnails. Twenty-one new licensed portraits and 29 additive Wikidata mappings were stored. The new dump was restored and is recoverable. Phase 6.5C has not started.
+
+## Phase 6.5B.1 summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE65B1_MEDIA_OK`, `OWNER_PHASE65B1_IDENTITY_OK`, `OWNER_PHASE65B1_IMPORT_OK`, `OWNER_PHASE65B1_RESTORE_OK`, plus backup dump and upload `YES`. Earlier phase tokens are rejected. |
+| Targets | Primary `ep-blue-frog-bi1rmaxd`, TEST `ep-holy-rice-bimtgatl`, restore `ep-tiny-waterfall-bin0r4v4`. `ep-dark-tooth-bi64z5tf` is rejected. |
+| Inventory reconciliation | The 46,538,752-byte gap is the six template databases, 46,596,096 bytes, minus 40,960 of TEST growth and 16,384 of unassigned size movement. Branding and Copa América restores are still present. |
+| Photographs | 7 of 7 oversized originals recovered through official thumbnails. 21 new portraits stored. Total player photographs 24. Media assets and associations 35. The original 11 emblems and 3 portraits remain. |
+| Identity | 40 additional players queried. Verified composite 29. Verified exact 0. Deferred 11. New Wikidata mappings 29. |
+| Requests | 74. Failed 12, all transient. Retries 6. 26 of 100 remain. Earlier phase ledgers were not changed. |
+| Storage | Primary SQL 58,777,600 → 58,867,712 (+90,112). TEST SQL 24,707,072 → 24,756,224 (+49,152). New optimized R2 bytes 586,828. |
+| Backup | `postgres/2026-12-04/phase65b1-player-photographs.dump`, 8,215,970 bytes, SHA-256 `3c30e794cb5a5189de9139b6f9de1ee7e8e715b25dbd5ee5df57cd80124f1b9d`. |
+| Restore | `football_hub_phase65b1_player_media_restore`, 51,593,216 bytes. 78 tables, 114 foreign keys, both migration hashes. `backupRecoverable` is true. 35 of 35 R2 objects matched separately. |
+| Quality | Lint, typecheck, build, `db:verify`, and `db:check-generate` passed. Full suite: 47 files, 317 tests, 0 failed. |
 
 ## Phase 6.5B summary
 
