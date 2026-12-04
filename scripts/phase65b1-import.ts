@@ -92,7 +92,10 @@ async function main() {
     if (!prior || prior.matches !== baseline.digests.matches || prior.players !== baseline.digests.players || prior.content !== baseline.digests.content) {
       throw new Error("football digests changed before import");
     }
-    if (Number(prior.mappings) !== baseline.counts.external_ids || Number(prior.media) !== baseline.counts.media_assets || Number(prior.player_rows) !== baseline.counts.players) {
+    const appliedMappings = baseline.counts.external_ids + 29;
+    const appliedMedia = baseline.counts.media_assets + 21;
+    const alreadyApplied = Number(prior.mappings) === appliedMappings && Number(prior.media) === appliedMedia && Number(prior.player_rows) === baseline.counts.players;
+    if (!alreadyApplied && (Number(prior.mappings) !== baseline.counts.external_ids || Number(prior.media) !== baseline.counts.media_assets || Number(prior.player_rows) !== baseline.counts.players)) {
       const previous = JSON.parse(await readFile(join(OPS, "phase65b1-import-evidence.json"), "utf8").catch(() => "null")) as { media?: number; mappings?: number } | null;
       if (!previous || Number(prior.media) !== previous.media || Number(prior.mappings) !== previous.mappings) throw new Error("production counts changed before import");
     }
@@ -223,7 +226,7 @@ async function main() {
     const growth = Number(after[0]?.bytes) - Number(prior.bytes);
     if (growth > MAX_PRIMARY_GROWTH) throw new Error("primary SQL growth exceeded the phase ceiling");
     if (after[0]?.players_digest !== baseline.digests.players || after[0]?.content_digest !== baseline.digests.content) throw new Error("football content digest changed");
-    const changed = mappingWrites > 0 || Number(after[0]?.media) !== Number(prior.media);
+    const changed = mappingWrites > 0 || Number(after[0]?.media) !== Number(prior.media) || alreadyApplied;
     let backup: Record<string, unknown> | null = null;
     if (changed) {
       const prepared = await prepareDatabaseBackup({
