@@ -4,7 +4,21 @@ Last updated: 2026-12-03
 
 ## Current phase
 
-**Phase 6.4E — Historical statistics and data-quality audit** — **Complete as a read-only audit**. Production football rows were not changed. Derived standings are calculated in the application and are not official. Phase 6.4D.3B stays deferred.
+**Phase 6.5A — Competition logos, club crests, and national-team emblems** — **Complete with a partial verified batch**. Eleven national-team emblems are stored. No competition logo or club crest passed identity verification. Phase 6.4D.3B stays deferred.
+
+## Phase 6.5A summary
+
+| Item | Result |
+| --- | --- |
+| Approvals | `OWNER_PHASE65A_MEDIA_OK` and `OWNER_PHASE65A_IMPORT_OK`, plus backup dump and upload `YES`. Earlier tokens are rejected. |
+| Targets | Primary `ep-blue-frog-bi1rmaxd`, TEST `ep-holy-rice-bimtgatl`, restore `ep-tiny-waterfall-bin0r4v4`. |
+| Identity | Wikidata had no exact `football-data.org team ID` or competition-id property label, so clubs and competitions were not matched by name. FIFA code `P3441` was used only when exactly one item was a men's national team. |
+| Import | 11 national emblems uploaded to `football-hub-media` and linked. Iran and Mexico files were country flags and were not uploaded. Competition logos 0. Club crests 0. |
+| Football rows | Matches remain 17,787. Regulation scores, clubs, players, and coaches are unchanged. UUID and score digests match the preflight. |
+| Storage | Primary SQL 58,662,912 → 58,769,408 (+106,496). 11 R2 objects, 188,764 bytes. TEST SQL 24,166,400 → 24,395,776 (+229,376). |
+| Requests | 35 external media requests, 5 failed, 5 retries. 165 of 200 remain. |
+| Backup | `postgres/2026-12-04/phase65a-football-branding.dump`, SHA-256 `c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df`, 8,193,352 bytes. Download checksum matches. `backupRecoverable` stays false. The Copa América restore remains the latest verified recovery. |
+| Quality | The first full suite lost the TEST connection and is not green. The pre-import suite then passed 44 files and 297 tests, plus lint, typecheck, build, `db:verify`, and `db:check-generate`. |
 
 ## Phase 6.4E summary
 

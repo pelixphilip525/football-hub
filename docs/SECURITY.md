@@ -1,5 +1,9 @@
 # Security
 
+## Media retrieval
+
+Branding downloads allow only `commons.wikimedia.org` and `upload.wikimedia.org` over HTTPS. Private addresses, credentialed URLs, and redirects to other hosts are rejected. SVG files with scripts or external references are rejected. A Commons file is stored only after that file's own license, author, and license URL are recorded. A country flag is not stored as a national-team emblem. R2 keys and database URLs stay server-side.
+
 ## Secrets
 
 - Store only in `.env` / `.env.local` / host env — never in Git

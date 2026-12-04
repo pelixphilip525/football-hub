@@ -1,0 +1,31 @@
+{
+  "phase": "6.5a",
+  "sourcesUsed": [
+    {
+      "provider": "wikidata",
+      "host": "query.wikidata.org",
+      "use": "Identifier property lookup and logo property P154. Flag property P41 was recorded only so a flag would not be used as an emblem."
+    },
+    {
+      "provider": "wikimedia_commons",
+      "host": "commons.wikimedia.org",
+      "use": "Per-file imageinfo, including the license short name, license URL, and author."
+    },
+    {
+      "provider": "wikimedia_commons",
+      "host": "upload.wikimedia.org",
+      "use": "File bytes for files whose individual license passed."
+    }
+  ],
+  "sourcesNotUsed": [
+    "image search",
+    "football-data fixture API",
+    "api-football",
+    "unapproved hosts"
+  ],
+  "propertyFindings": {
+    "footballDataTeamIdLabel": "No exact English property label 'football-data.org team ID' was found. Club crests were not matched by name.",
+    "footballDataCompetitionIdLabel": "No exact English property label 'football-data.org competition ID' was found.",
+    "fifaCountryCode": "P3441. A code was accepted only when exactly one item was classed as a men's national association football team."
+  }
+}

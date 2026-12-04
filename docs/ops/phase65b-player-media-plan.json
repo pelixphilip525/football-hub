@@ -1,0 +1,17 @@
+{
+  "phase": "6.5b-plan",
+  "execute": false,
+  "downloads": 0,
+  "scope": "Player photographs for players at the 30 previously collected featured clubs who already have a verified external id. Observation memberships are not a current squad.",
+  "identity": "Require a stored provider id or Wikidata id. Do not match a photograph by display name.",
+  "license": "Each file needs its own license, author, license URL, and attribution. A public page is not permission to rehost. Commons files are checked one by one.",
+  "excluded": ["coach photographs", "stadium photographs", "trophies", "historical articles"],
+  "proposedBudget": {
+    "requests": 200,
+    "objects": 100,
+    "bytes": 50000000,
+    "primarySqlBytes": 2097152,
+    "testSqlBytes": 3145728
+  },
+  "ownerApproval": "A new token is required. The 6.5A tokens do not authorize player photographs."
+}

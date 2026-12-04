@@ -1,0 +1,55 @@
+export const PHASE65A1_LIMITS = {
+  requests: 200,
+  consumedRequests: 35,
+  additionalRequests: 165,
+  objects: 200,
+  consumedObjects: 11,
+  additionalObjects: 189,
+  uploadBytes: 50_000_000,
+  consumedUploadBytes: 188_764,
+  additionalUploadBytes: 49_811_236,
+  primarySqlCeiling: 2 * 1024 * 1024,
+  consumedPrimarySql: 106_496,
+  remainingPrimarySql: 2 * 1024 * 1024 - 106_496,
+  testSqlCeiling: 3 * 1024 * 1024,
+  consumedTestSql: 229_376,
+  remainingTestSql: 3 * 1024 * 1024 - 229_376,
+  additionalRestoreDatabases: 1,
+  restoreSqlCeiling: 75 * 1024 * 1024,
+  candidates: 183,
+} as const;
+
+export const PRIMARY_SQL_REFERENCE = 58_769_408;
+export const TEST_SQL_REFERENCE = 24_395_776;
+export const BRANDING_BACKUP = {
+  objectKey: "postgres/2026-12-04/phase65a-football-branding.dump",
+  bytes: 8_193_352,
+  sha256: "c59307d6fbd4b3fb37791ddaa62ecfb594eafaf51f69bd9d141a5c8bce4364df",
+};
+export const RESTORE_DATABASE = "football_hub_phase65a_branding_restore";
+export const EXPECTED = {
+  countries: 27,
+  regions: 2,
+  competitions: 18,
+  activeCompetitions: 17,
+  coreSeasons: 16,
+  competitionSeasons: 78,
+  clubs: 404,
+  clubProfiles: 404,
+  nationalTeams: 66,
+  nationalProfiles: 66,
+  stadiums: 224,
+  participants: 1480,
+  matches: 17787,
+  scored: 17052,
+  missingRegulation: 735,
+  extraTime: 44,
+  shootouts: 36,
+  players: 951,
+  coaches: 68,
+  externalIds: 19807,
+  provenance: 20026,
+  mediaAssets: 11,
+  entityMedia: 11,
+  applicationTables: 78,
+} as const;

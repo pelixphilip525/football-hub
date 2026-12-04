@@ -1,0 +1,30 @@
+{
+  "phase": "6.5a",
+  "firstFullSuite": {
+    "passed": false,
+    "filesFailed": 5,
+    "testsPassed": 276,
+    "testsSkipped": 21,
+    "cause": "TEST readiness probe failed with getaddrinfo ENOTFOUND and read ECONNRESET before a database response. Those runs are not a green suite."
+  },
+  "preImportSuite": {
+    "passed": true,
+    "files": 44,
+    "tests": 297,
+    "failed": 0,
+    "lint": true,
+    "typecheck": true,
+    "build": true,
+    "dbVerify": true,
+    "dbCheckGenerate": true,
+    "applicationTables": 78,
+    "migrationHashesUnchanged": true
+  },
+  "testRehearsal": {
+    "target": "TEST",
+    "rolledBack": true,
+    "primaryMediaRows": 0,
+    "liveSyntheticR2Object": false
+  },
+  "replay": { "newUploads": 0, "sqlGrowth": 0, "matches": 17787 }
+}

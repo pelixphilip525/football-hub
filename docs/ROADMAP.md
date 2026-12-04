@@ -39,6 +39,8 @@
 | 6.4D.3A | Club-competition preparation | **Complete as preparation**. The Copa América dump is recoverable. No production club-competition import. |
 | 6.4D.3B | Additional club competitions | **Deferred**. No candidate passed the production import gates. |
 | 6.4E | Historical statistics and frontend data readiness | **Complete as a read-only audit**. No production football writes and no statistics materialization. |
+| 6.5A | Branding media | **Complete with a partial batch**. 11 national-team emblems. No verified competition logo or club crest. |
+| 6.5B | Player photographs | Not started. Plan only. |
 | 7 | Shared UI foundation | Not started |
 | 8 | Dashboard | Not started |
 | 9 | Matches | Not started |

@@ -1,0 +1,23 @@
+# Media
+
+Phase 6.5A stores branding metadata in `core.media_assets` and `core.entity_media`. The image bytes are in the `football-hub-media` bucket, not in PostgreSQL.
+
+## What is stored
+
+Eleven national-team emblems. Each row has the license identifier, attribution, source URL, optimized SHA-256, and verification time. The file page, author, license URL, trademark notice, modification, and original hash are in `ingestion.source_provenance.payload`.
+
+Competition logos and club crests were not imported. Wikidata did not expose an exact football-data id property, and display names were not used as a match.
+
+A country flag is not an emblem. The Iran and Mexico files were optimized and then excluded.
+
+## Rules
+
+- Check each Commons file on its own. A public image is not reusable.
+- Public-domain copyright does not remove trademark rights. Stored assets keep that notice.
+- Do not serve raw SVG. Permitted files are WebP, kept inside 512 pixels, without cropping or upscaling.
+- Missing artwork is `not_collected`. The placeholder is initials or a generic mark, not another team's crest and not a country flag labeled as an emblem.
+- Player, coach, stadium, and trophy images are outside this phase.
+
+## Recovery
+
+`postgres/2026-12-04/phase65a-football-branding.dump` is a private database dump. It does not contain the image bytes. `backupRecoverable` stays false. The object keys and hashes are in `docs/ops/phase65a-r2-object-manifest.json`.

@@ -98,6 +98,10 @@ npm run infra:check      # live bucket + tiny PNG upload/retrieve when configure
 
 Phase 2 live test uses a 1×1 PNG under `phase2-infra-check/` or `phase2-tests/` and deletes it afterward.
 
+## Phase 6.5A branding
+
+Eleven national-team emblems are in `football-hub-media` under `national-teams/{uuid}/emblem/{sha256}.webp`. History and backup buckets stayed private. The private dump `postgres/2026-12-04/phase65a-football-branding.dump` does not contain those image bytes. Its checksum matches the downloaded object, and `backupRecoverable` remains false until a later isolated restore. No R2 object was deleted.
+
 ## Phase 3 media metadata
 
 `core.media_assets` / `entity_media` store R2 keys, hashes, licenses, dimensions — not binary blobs. Cold historical datasets belong in private `football-hub-history` as Parquet (future phases).

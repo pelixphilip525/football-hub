@@ -1,0 +1,34 @@
+{
+  "phase": "6.5a",
+  "examined": { "competitions": 17, "clubs": 100, "nationalTeams": 66 },
+  "imported": { "competitionLogos": 0, "clubCrests": 0, "nationalEmblems": 11 },
+  "coverage": {
+    "activeCompetitionsWithLogo": "0 of 17",
+    "examinedClubsWithCrest": "0 of 100",
+    "nationalTeamsWithEmblem": "11 of 66"
+  },
+  "missingIsNotAVerifiedZero": true,
+  "deferredReasons": {
+    "no_verified_external_id": 49,
+    "identifier_property_unverified": 68,
+    "flag_is_not_an_emblem": 46,
+    "ambiguous_identity": 2,
+    "logo_not_present": 1,
+    "retrieval_failed": 4
+  },
+  "excludedAfterOptimization": [
+    { "slug": "national-irn", "reason": "country_flag_not_an_emblem", "file": "File:Flag of Iran (official).svg" },
+    { "slug": "national-mex", "reason": "country_flag_not_an_emblem", "file": "File:Flag of Mexico.svg" }
+  ],
+  "licenseChecks": { "filesInspected": 17, "accepted": 17, "rejected": 0 },
+  "uploadedObjects": 11,
+  "uploadedBytes": 188764,
+  "optimization": {
+    "filesOptimized": 13,
+    "originalBytes": 1413212,
+    "optimizedBytes": 204546,
+    "note": "Two optimized files were country flags and were not uploaded."
+  },
+  "duplicatesSkippedOnReplay": 11,
+  "unassociatedObjects": 0
+}

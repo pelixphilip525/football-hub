@@ -2,6 +2,13 @@
 
 Format: short ADR-style entries. Newest first.
 
+## ADR-055 — Phase 6.5A stores only individually licensed emblems that resolve without a name match
+
+- **Date:** 2026-12-04
+- **Status:** Accepted
+- **Decision:** Require `OWNER_PHASE65A_MEDIA_OK` and `OWNER_PHASE65A_IMPORT_OK`. Reject the 6.4E tokens. Keep extended license evidence in `ingestion.source_provenance.payload` and the display fields on `core.media_assets`. Do not add a migration. Resolve crests through a verified external id or a FIFA code that selects exactly one men's national team. Do not match by display name. Do not store a country flag as an emblem. Convert permitted files to WebP inside 512 pixels. Leave the new database dump `backupRecoverable=false`.
+- **Consequences:** Eleven national emblems are in `football-hub-media` and linked to existing teams. Club and competition branding stays uncollected. Player photographs are not in this phase.
+
 ## ADR-054 — Phase 6.4E audits production and calculates statistics without writing them
 
 - **Date:** 2026-12-03
