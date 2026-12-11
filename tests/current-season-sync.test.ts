@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  classifyTeamLookup,
   assessSyncApply,
   assertSyncApproval,
+  assertSyncProductionApproval,
+  assertSyncProductionHost,
   assertSyncTestHost,
+  buildRetainedSyncResponse,
+  PRODUCTION_NEW_MATCH_LIMIT,
+  syncCheckpointFile,
+  verifyRetainedSyncResponse,
   readSyncBackupEvidence,
   buildSyncPlan,
   executeCurrentSeasonSync,
@@ -90,7 +97,7 @@ describe("current season sync", () => {
         }),
       }, request),
       loadStored: async (id) => stored.get(id) ?? null,
-      resolveTeam: async (id) => (id === "9" ? null : `team-${id}`),
+      resolveTeam: async (id) => (id === "9" ? { id: null, reason: "unresolved_team" } : { id: `team-${id}`, reason: "mapped" }),
       persist: async (row) => {
         persisted.push(row.externalId);
         stored.set(row.externalId, { status: row.decision.status, homeFt: row.decision.homeFt, awayFt: row.decision.awayFt });
@@ -112,6 +119,44 @@ describe("current season sync", () => {
     expect(assertSyncTestHost({ hostFingerprint: "ep-holy-rice-bimtgatl.example", databaseName: "neondb" }).ok).toBe(true);
     expect(assertSyncTestHost({ hostFingerprint: "ep-blue-frog-bi1rmaxd.example", databaseName: "neondb" }).ok).toBe(false);
     expect(assertSyncTestHost({ hostFingerprint: "ep-dark-tooth-bi64z5tf.example", databaseName: "neondb" }).ok).toBe(false);
+    expect(classifyTeamLookup({ mapped: false, exactNameMatches: 2, countryVerified: true }).reason).toBe("ambiguous_team");
+    expect(classifyTeamLookup({ mapped: false, exactNameMatches: 1, countryVerified: false }).reason).toBe("name_only_not_accepted");
+    expect(classifyTeamLookup({ mapped: false, exactNameMatches: 0, countryVerified: false }).action).toBe("create");
+    expect(classifyTeamLookup({ mapped: true, exactNameMatches: 0, countryVerified: false }).reason).toBe("mapped");
+  });
+
+  it("keeps production authorization, checkpoints, capacity, and replay separate", async () => {
+    expect(assertSyncApproval("OWNER_FOOTBALL_SYNC_PRODUCTION_OK").ok).toBe(false);
+    expect(assertSyncProductionApproval("OWNER_FOOTBALL_SYNC_OK").ok).toBe(false);
+    expect(assertSyncProductionApproval("OWNER_FOOTBALL_SYNC_PRODUCTION_OK").ok).toBe(true);
+    expect(syncCheckpointFile("production")).not.toBe(syncCheckpointFile("isolated_test"));
+    expect(assertSyncProductionHost({ hostFingerprint: "ep-blue-frog-bi1rmaxd.example", databaseName: "neondb" }).ok).toBe(true);
+    expect(assertSyncProductionHost({ hostFingerprint: "ep-holy-rice-bimtgatl.example", databaseName: "neondb" }).ok).toBe(false);
+    const blocked = assessSyncApply({ token: "OWNER_FOOTBALL_SYNC_PRODUCTION_OK", target: "production", branchOk: true, backupRecoverable: true, quotaAvailable: true });
+    expect(blocked.blockers).toContain("capacity_not_accepted");
+    const completedId = buildSyncPlan({ mode: "results", now, competition: "PL", requestLimit: 1 }).requests[0]!.id;
+    const productionPlan = buildSyncPlan({ mode: "results", now, competition: "PL", requestLimit: 1, completed: [] });
+    expect(productionPlan.requests.map((request) => request.id)).toContain(completedId);
+    const retained = buildRetainedSyncResponse({
+      requestId: completedId,
+      provider: "football_data",
+      retrievedAt: "2026-12-06T00:00:00.000Z",
+      payload: { "X-Auth-Token": "secret-value", matches: [{ id: 1 }] },
+    });
+    expect(JSON.stringify(retained)).not.toContain("secret-value");
+    expect(verifyRetainedSyncResponse(retained).ok).toBe(true);
+    const result = await executeCurrentSeasonSync({
+      requests: [productionPlan.requests[0]!],
+      quotaRemaining: 1,
+      maxInserts: 0,
+      fetch: async () => ({ matches: [{ id: 1, status: "SCHEDULED", utcDate: "2026-12-20T15:00:00Z", homeTeam: { id: 1 }, awayTeam: { id: 2 } }] }),
+      loadStored: async () => null,
+      resolveTeam: async () => ({ id: "team-1", reason: "mapped" }),
+      persist: async () => { throw new Error("insert_not_allowed"); },
+    });
+    expect(result.outcomes[0]?.reason).toBe("new_match_limit");
+    expect(result.requestsUsed).toBe(1);
+    expect(PRODUCTION_NEW_MATCH_LIMIT).toBe(50);
   });
 
   it("reads a provider match list through the existing normalizer", () => {

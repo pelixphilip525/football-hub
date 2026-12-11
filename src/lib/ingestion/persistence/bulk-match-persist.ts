@@ -37,6 +37,7 @@ export type BulkMatchPersistResult = {
   scoresUpserted: number;
   mappingsInserted: number;
   provenanceInserted: number;
+  updated: number;
   failed: number;
   deferred: Array<{ index: number; reason: string }>;
   matchIds: string[];
@@ -98,6 +99,7 @@ export async function bulkPersistMatches(input: {
   let scoresUpserted = 0;
   let mappingsInserted = 0;
   let provenanceInserted = 0;
+  let updated = 0;
   let failed = 0;
   let sqlRoundTrips = 0;
 
@@ -160,6 +162,7 @@ export async function bulkPersistMatches(input: {
       scoresUpserted: 0,
       mappingsInserted: 0,
       provenanceInserted: 0,
+      updated: 0,
       failed,
       deferred,
       matchIds,
@@ -271,7 +274,6 @@ export async function bulkPersistMatches(input: {
           if (mapped) {
             const mid = matchByEntity.get(mapped);
             if (mid) {
-              unchanged += 1;
               matchIds[item.index] = mid;
               reuse.push({ item, matchId: mid });
               continue;
@@ -292,12 +294,173 @@ export async function bulkPersistMatches(input: {
           continue;
         }
         if (bucket.length === 1) {
-          unchanged += 1;
           matchIds[item.index] = bucket[0]!;
           reuse.push({ item, matchId: bucket[0]! });
           continue;
         }
         toInsert.push(item);
+      }
+
+      if (reuse.length) {
+        const reuseIds = reuse.map((item) => item.matchId);
+        sqlRoundTrips += 1;
+        const storedRows = await tx<
+          { id: string; status: string; home_ft: number | null; away_ft: number | null }[]
+        >`
+          select m.id::text, m.status, s.home_score_ft as home_ft, s.away_score_ft as away_ft
+          from matches.matches m
+          left join matches.match_scores s on s.match_id = m.id
+          where m.id = any(${reuseIds}::uuid[])
+        `;
+        const storedById = new Map(storedRows.map((row) => [row.id, row]));
+        const statusIds: string[] = [];
+        const statusValues: string[] = [];
+        const scoreIds: string[] = [];
+        const homeScores: number[] = [];
+        const awayScores: number[] = [];
+        for (const wrapped of reuse) {
+          const item = wrapped.item;
+          const current = storedById.get(wrapped.matchId);
+          const incomingVerified = item.row.homeScoreFt != null && item.row.awayScoreFt != null;
+          const storedVerified = current?.status === "finished" && current.home_ft != null && current.away_ft != null;
+          if (storedVerified && !incomingVerified) {
+            unchanged += 1;
+            continue;
+          }
+          const sameStatus = current?.status === item.status;
+          const sameScore = !incomingVerified || (current?.home_ft === item.row.homeScoreFt && current?.away_ft === item.row.awayScoreFt);
+          if (sameStatus && sameScore) {
+            unchanged += 1;
+            continue;
+          }
+          statusIds.push(wrapped.matchId);
+          statusValues.push(item.status);
+          if (incomingVerified) {
+            scoreIds.push(wrapped.matchId);
+            homeScores.push(item.row.homeScoreFt!);
+            awayScores.push(item.row.awayScoreFt!);
+          }
+          updated += 1;
+        }
+        if (statusIds.length) {
+          sqlRoundTrips += 1;
+          await tx`
+            update matches.matches m
+            set status = v.status, updated_at = now()
+            from unnest(${statusIds}::text[], ${statusValues}::text[]) as v(id, status)
+            where m.id = v.id::uuid
+          `;
+          sqlRoundTrips += 1;
+          await tx`
+            insert into matches.match_status_history (match_id, status, note)
+            select x.id::uuid, x.status, 'provider_status'
+            from unnest(${statusIds}::text[], ${statusValues}::text[]) as x(id, status)
+          `;
+        }
+        if (scoreIds.length) {
+          sqlRoundTrips += 1;
+          await tx`
+            insert into matches.match_scores (match_id, home_score_ft, away_score_ft)
+            select x.id::uuid, x.home_ft::smallint, x.away_ft::smallint
+            from unnest(${scoreIds}::text[], ${homeScores}::int[], ${awayScores}::int[]) as x(id, home_ft, away_ft)
+            on conflict (match_id) do update set
+              home_score_ft = coalesce(excluded.home_score_ft, match_scores.home_score_ft),
+              away_score_ft = coalesce(excluded.away_score_ft, match_scores.away_score_ft),
+              updated_at = now()
+          `;
+          scoresUpserted += scoreIds.length;
+        }
+        sqlRoundTrips += 1;
+        const entities = await tx<{ id: string; match_id: string }[]>`
+          select id::text, metadata->>'matchId' as match_id
+          from core.entity_registry
+          where metadata->>'matchId' = any(${reuseIds}::text[])
+        `;
+        const entityByMatch = new Map(entities.map((row) => [row.match_id, row.id]));
+        const missingRegistry = reuse.filter((item) => !entityByMatch.get(item.matchId));
+        if (missingRegistry.length) {
+          const keys = missingRegistry.map((item) => `match:${item.item.identityKey}`);
+          const names = missingRegistry.map((item) => `Match ${item.item.lockKey.slice(0, 40)}`);
+          const hashes = missingRegistry.map((item) => item.item.contentHash);
+          sqlRoundTrips += 1;
+          const created = await tx<{ id: string; canonical_key: string }[]>`
+            insert into core.entity_registry (entity_kind, canonical_key, display_name, metadata)
+            select 'match', x.canonical_key, x.display_name, jsonb_build_object('phase', ${phaseLabel}::text, 'hash', x.content_hash)
+            from unnest(${keys}::text[], ${names}::text[], ${hashes}::text[])
+              as x(canonical_key, display_name, content_hash)
+            on conflict (canonical_key) do update set updated_at = now()
+            returning id::text, canonical_key
+          `;
+          const createdByKey = new Map(created.map((row) => [row.canonical_key, row.id]));
+          const entityIds = missingRegistry.map((item) => createdByKey.get(`match:${item.item.identityKey}`) ?? "");
+          const matchIdsForRegistry = missingRegistry.map((item) => item.matchId);
+          sqlRoundTrips += 1;
+          await tx`
+            update core.entity_registry er
+            set metadata = coalesce(er.metadata, '{}'::jsonb) || jsonb_build_object('matchId', v.match_id)
+            from unnest(${entityIds}::text[], ${matchIdsForRegistry}::text[]) as v(entity_id, match_id)
+            where er.id = v.entity_id::uuid
+          `;
+          missingRegistry.forEach((item, index) => {
+            const entityId = entityIds[index];
+            if (entityId) entityByMatch.set(item.matchId, entityId);
+          });
+        }
+        const existingMaps = await tx<{ external_id: string }[]>`
+          select external_id
+          from ingestion.external_entity_ids
+          where entity_kind = 'match'
+            and external_id = any(${reuse.map((item) => item.item.row.externalId ?? "")}::text[])
+        `;
+        sqlRoundTrips += 1;
+        const alreadyMapped = new Set(existingMaps.map((row) => row.external_id));
+        const changedIds = new Set(statusIds);
+        const mapEntities: string[] = [];
+        const mapProviders: string[] = [];
+        const mapExternals: string[] = [];
+        const provEntities: string[] = [];
+        const provRecords: string[] = [];
+        const provProviders: string[] = [];
+        const provHashes: string[] = [];
+        for (const wrapped of reuse) {
+          const item = wrapped.item;
+          const entityId = entityByMatch.get(wrapped.matchId);
+          if (!entityId || !item.row.providerCode || !item.row.externalId) continue;
+          mapEntities.push(entityId);
+          mapProviders.push(item.row.providerCode);
+          mapExternals.push(item.row.externalId);
+          if (!changedIds.has(wrapped.matchId) && alreadyMapped.has(item.row.externalId)) continue;
+          provEntities.push(entityId);
+          provRecords.push(wrapped.matchId);
+          provProviders.push(item.row.providerCode);
+          provHashes.push(item.contentHash);
+        }
+        if (mapEntities.length) {
+          sqlRoundTrips += 1;
+          await tx`
+            insert into ingestion.external_entity_ids (
+              provider_code, entity_kind, external_id, canonical_entity_id
+            )
+            select x.provider_code, 'match', x.external_id, x.canonical_entity_id::uuid
+            from unnest(${mapProviders}::text[], ${mapExternals}::text[], ${mapEntities}::text[])
+              as x(provider_code, external_id, canonical_entity_id)
+            on conflict (provider_code, entity_kind, external_id) do nothing
+          `;
+          mappingsInserted += mapEntities.length;
+        }
+        if (provEntities.length) {
+          sqlRoundTrips += 1;
+          await tx`
+            insert into ingestion.source_provenance (
+              canonical_entity_id, record_kind, record_id, provider_code, content_hash, payload
+            )
+            select x.canonical_entity_id::uuid, 'match', x.record_id, x.provider_code, x.content_hash,
+                   jsonb_build_object('phase', ${phaseLabel}::text, 'reused', true)
+            from unnest(${provEntities}::text[], ${provRecords}::text[], ${provProviders}::text[], ${provHashes}::text[])
+              as x(canonical_entity_id, record_id, provider_code, content_hash)
+          `;
+          provenanceInserted += provEntities.length;
+        }
       }
 
       for (let offset = 0; offset < toInsert.length; offset += chunkSize) {
@@ -490,7 +653,6 @@ export async function bulkPersistMatches(input: {
         }
       }
 
-      void reuse;
     });
   } catch (e) {
     failed = input.rows.length;
@@ -499,6 +661,7 @@ export async function bulkPersistMatches(input: {
     scoresUpserted = 0;
     mappingsInserted = 0;
     provenanceInserted = 0;
+    updated = 0;
     deferred.push({
       index: -1,
       reason: e instanceof Error ? e.message : String(e),
@@ -512,6 +675,7 @@ export async function bulkPersistMatches(input: {
     scoresUpserted,
     mappingsInserted,
     provenanceInserted,
+    updated,
     failed,
     deferred,
     matchIds,

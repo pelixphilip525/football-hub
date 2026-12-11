@@ -1,4 +1,7 @@
+import { createHash } from "node:crypto";
+import type postgres from "postgres";
 import { normalizeFootballDataMatch } from "./normalizers/football-data";
+import { batchInsertClubsWithProfiles } from "./persistence/batch-club-insert";
 
 /**
  * Current-season sync planner. Dry-run by default.
@@ -7,6 +10,8 @@ import { normalizeFootballDataMatch } from "./normalizers/football-data";
  */
 
 export const SYNC_APPROVAL = "OWNER_FOOTBALL_SYNC_OK";
+export const SYNC_PRODUCTION_APPROVAL = "OWNER_FOOTBALL_SYNC_PRODUCTION_OK";
+export const PRODUCTION_NEW_MATCH_LIMIT = 50;
 
 const FORBIDDEN_TOKENS = [
   "OWNER_MEDIA_COLLECT_OK",
@@ -80,10 +85,21 @@ export type SyncPlan = {
 };
 
 export function assertSyncApproval(token: string | null | undefined) {
-  if (!token || FORBIDDEN_TOKENS.includes(token) || token !== SYNC_APPROVAL) {
+  if (token === SYNC_PRODUCTION_APPROVAL || !token || FORBIDDEN_TOKENS.includes(token) || token !== SYNC_APPROVAL) {
     return { ok: false as const, blockers: [`OWNER_FOOTBALL_SYNC_APPROVAL=${SYNC_APPROVAL}`] };
   }
   return { ok: true as const, blockers: [] as string[] };
+}
+
+export function assertSyncProductionApproval(token: string | null | undefined) {
+  if (token === SYNC_APPROVAL || !token || FORBIDDEN_TOKENS.includes(token) || token !== SYNC_PRODUCTION_APPROVAL) {
+    return { ok: false as const, blockers: [`OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL=${SYNC_PRODUCTION_APPROVAL}`] };
+  }
+  return { ok: true as const, blockers: [] as string[] };
+}
+
+export function syncCheckpointFile(target: string | null) {
+  return target === "production" ? "checkpoint-production.json" : "checkpoint.json";
 }
 
 export function seasonFor(style: SeasonStyle, now: Date) {
@@ -246,7 +262,20 @@ export function reconcileMatch(stored: StoredScore | null, incoming: IncomingSco
 export type SyncFixture = IncomingScore & {
   homeTeamExternalId: string | null;
   awayTeamExternalId: string | null;
+  homeName: string | null;
+  awayName: string | null;
+  homeCountry: string | null;
+  awayCountry: string | null;
+  kickoffAt: string | null;
 };
+
+export function classifyTeamLookup(input: { mapped: boolean; exactNameMatches: number; countryVerified: boolean }) {
+  if (input.mapped) return { action: "use" as const, reason: "mapped" };
+  if (input.exactNameMatches > 1) return { action: "defer" as const, reason: "ambiguous_team" };
+  if (input.exactNameMatches === 1 && !input.countryVerified) return { action: "defer" as const, reason: "name_only_not_accepted" };
+  if (input.exactNameMatches === 1 && input.countryVerified) return { action: "use" as const, reason: "recovered" };
+  return { action: "create" as const, reason: "new_team" };
+}
 
 export function readSyncFixtures(payload: unknown): SyncFixture[] {
   const matches = payload && typeof payload === "object" && Array.isArray((payload as { matches?: unknown }).matches)
@@ -254,8 +283,13 @@ export function readSyncFixtures(payload: unknown): SyncFixture[] {
     : [];
   return matches.flatMap((row) => {
     if (!row || typeof row !== "object") return [];
-    const normalized = normalizeFootballDataMatch(row as Record<string, unknown>);
+    const record = row as Record<string, unknown>;
+    const normalized = normalizeFootballDataMatch(record);
     if (!normalized.externalId) return [];
+    const home = record.homeTeam as Record<string, unknown> | undefined;
+    const away = record.awayTeam as Record<string, unknown> | undefined;
+    const homeArea = home?.area as Record<string, unknown> | undefined;
+    const awayArea = away?.area as Record<string, unknown> | undefined;
     return [{
       externalId: normalized.externalId,
       status: normalized.status ?? "scheduled",
@@ -263,6 +297,11 @@ export function readSyncFixtures(payload: unknown): SyncFixture[] {
       awayFt: normalized.awayScoreFt ?? null,
       homeTeamExternalId: normalized.homeTeamExternalId ?? null,
       awayTeamExternalId: normalized.awayTeamExternalId ?? null,
+      homeName: typeof home?.name === "string" ? home.name : null,
+      awayName: typeof away?.name === "string" ? away.name : null,
+      homeCountry: typeof homeArea?.code === "string" ? homeArea.code : null,
+      awayCountry: typeof awayArea?.code === "string" ? awayArea.code : null,
+      kickoffAt: normalized.kickoffAt ?? null,
     }];
   });
 }
@@ -323,29 +362,53 @@ export function assertSyncTestHost(identity: { hostFingerprint: string; database
   return { ok: true as const, blockers: [] as string[] };
 }
 
+export function assertSyncProductionHost(identity: { hostFingerprint: string; databaseName: string | null }) {
+  const host = identity.hostFingerprint.toLowerCase();
+  if (host.includes("holy-rice") || host.includes("dark-tooth")) {
+    return { ok: false as const, blockers: ["test_or_rejected_host"] };
+  }
+  if (!host.includes("blue-frog") || identity.databaseName !== "neondb") {
+    return { ok: false as const, blockers: ["production_host_not_verified"] };
+  }
+  return { ok: true as const, blockers: [] as string[] };
+}
+
 export function assessSyncApply(input: {
   token: string | null | undefined;
   target: string | null;
   branchOk: boolean;
   backupRecoverable: boolean;
   quotaAvailable: boolean;
+  capacityAccepted?: boolean;
 }) {
   const blockers: string[] = [];
-  const approval = assertSyncApproval(input.token);
+  const production = input.target === "production";
+  const approval = production ? assertSyncProductionApproval(input.token) : assertSyncApproval(input.token);
   if (!approval.ok) blockers.push(...approval.blockers);
-  if (input.target !== "isolated_test") blockers.push("isolated_test_target_required");
+  if (!production && input.target !== "isolated_test") blockers.push("isolated_test_target_required");
   if (input.target === "isolated_test" && !input.branchOk) blockers.push("isolated_test_branch_not_verified");
+  if (production && !input.branchOk) blockers.push("production_host_not_verified");
   if (!input.backupRecoverable) blockers.push("backup_not_restore_verified");
   if (!input.quotaAvailable) blockers.push("quota_unavailable");
-  return { ok: blockers.length === 0, blockers: [...blockers, "standings_writer_unsupported"] };
+  if (production && input.capacityAccepted !== true) blockers.push("capacity_not_accepted");
+  return { ok: blockers.length === 0, blockers };
 }
 
 export async function footballDataSyncFetch(
   client: {
     competitionMatches: (code: string, query?: Record<string, string | number>) => Promise<unknown>;
+    competitionStandings?: (code: string) => Promise<unknown>;
   },
   request: PlannedRequest,
 ) {
+  if (request.operation === "standings") {
+    if (!client.competitionStandings) throw new Error("standings_writer_unsupported");
+    const table = await client.competitionStandings(request.fdCode);
+    if (table && typeof table === "object" && "ok" in table && (table as { ok?: boolean }).ok === false) {
+      throw new Error("provider_request_failed");
+    }
+    return table && typeof table === "object" && "data" in table ? (table as { data?: unknown }).data ?? {} : table;
+  }
   if (request.operation !== "matches") throw new Error("standings_writer_unsupported");
   const result = await client.competitionMatches(request.fdCode, request.query);
   if (result && typeof result === "object" && "ok" in result) {
@@ -361,15 +424,18 @@ export async function executeCurrentSeasonSync(input: {
   quotaRemaining: number;
   fetch: (request: PlannedRequest) => Promise<unknown>;
   loadStored: (externalId: string) => Promise<StoredScore | null>;
-  resolveTeam: (externalId: string) => Promise<string | null>;
-  persist: (row: { externalId: string; decision: SyncDecision; homeTeamId: string; awayTeamId: string }) => Promise<{ applied: boolean; reason: string } | void>;
+  resolveTeam: (externalId: string, hint?: { name: string | null; countryIso2: string | null }) => Promise<{ id: string; reason: string } | { id: null; reason: string }>;
+  persist: (row: { externalId: string; decision: SyncDecision; homeTeamId: string; awayTeamId: string; kickoffAt: string | null; fdCode: string; seasonYear: number | null }) => Promise<{ applied: boolean; reason: string } | void>;
+  persistStandings?: (request: PlannedRequest, payload: unknown) => Promise<{ applied: boolean; reason: string }>;
+  maxInserts?: number;
 }) {
   const completed: string[] = [];
   const outcomes: Array<{ requestId: string; externalId?: string; action: string; reason: string }> = [];
   let requestsUsed = 0;
+  let inserts = 0;
   const blockers: string[] = [];
   for (const request of input.requests) {
-    if (request.operation === "standings") {
+    if (request.operation === "standings" && !input.persistStandings) {
       outcomes.push({ requestId: request.id, action: "blocked", reason: "standings_writer_unsupported" });
       blockers.push("standings_writer_unsupported");
       continue;
@@ -386,24 +452,43 @@ export async function executeCurrentSeasonSync(input: {
       outcomes.push({ requestId: request.id, action: "skip", reason: "provider_request_failed" });
       continue;
     }
+    if (request.operation === "standings" && input.persistStandings) {
+      const written = await input.persistStandings(request, payload);
+      outcomes.push({ requestId: request.id, action: written.applied ? "update" : "skip", reason: written.reason });
+      if (written.applied) completed.push(request.id);
+      continue;
+    }
     for (const fixture of readSyncFixtures(payload)) {
       const decision = reconcileMatch(await input.loadStored(fixture.externalId), fixture);
       if (!fixture.homeTeamExternalId || !fixture.awayTeamExternalId) {
         outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: "unresolved_team" });
         continue;
       }
-      const homeTeamId = await input.resolveTeam(fixture.homeTeamExternalId);
-      const awayTeamId = await input.resolveTeam(fixture.awayTeamExternalId);
-      if (!homeTeamId || !awayTeamId) {
-        outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: "unresolved_team" });
+      const home = await input.resolveTeam(fixture.homeTeamExternalId, { name: fixture.homeName, countryIso2: fixture.homeCountry });
+      const away = await input.resolveTeam(fixture.awayTeamExternalId, { name: fixture.awayName, countryIso2: fixture.awayCountry });
+      if (!home.id || !away.id) {
+        outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: home.id ? away.reason : home.reason });
         continue;
       }
       if (decision.action === "skip") {
         outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: decision.reason });
         continue;
       }
-      const written = await input.persist({ externalId: fixture.externalId, decision, homeTeamId, awayTeamId });
+      if (decision.action === "insert" && input.maxInserts != null && inserts >= input.maxInserts) {
+        outcomes.push({ requestId: request.id, externalId: fixture.externalId, action: "skip", reason: "new_match_limit" });
+        continue;
+      }
+      const written = await input.persist({
+        externalId: fixture.externalId,
+        decision,
+        homeTeamId: home.id,
+        awayTeamId: away.id,
+        kickoffAt: fixture.kickoffAt,
+        fdCode: request.fdCode,
+        seasonYear: typeof request.query.season === "number" ? request.query.season : null,
+      });
       const applied = written == null || written.applied !== false;
+      if (applied && decision.action === "insert") inserts += 1;
       outcomes.push({
         requestId: request.id,
         externalId: fixture.externalId,
@@ -414,4 +499,152 @@ export async function executeCurrentSeasonSync(input: {
     completed.push(request.id);
   }
   return { completed, outcomes, requestsUsed, blockers: [...new Set(blockers)] };
+}
+
+function finiteNumber(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) return Number(value);
+  return null;
+}
+
+export async function resolveSyncTeam(
+  sql: postgres.Sql,
+  externalId: string,
+  hint?: { name: string | null; countryIso2: string | null },
+): Promise<{ id: string; reason: string } | { id: null; reason: string }> {
+  const mapped = await sql<Array<{ id: string }>>`
+    select t.id::text as id
+    from ingestion.external_entity_ids e
+    join core.teams t on t.entity_id = e.canonical_entity_id
+    where e.provider_code = 'football_data' and e.entity_kind in ('club', 'national_team') and e.external_id = ${externalId}
+    limit 2`;
+  if (mapped.length > 1) return { id: null, reason: "ambiguous_team" };
+  if (mapped[0]) return { id: mapped[0].id, reason: "mapped" };
+  const names = hint?.name ? await sql<Array<{ id: string; iso2: string | null }>>`
+    select t.id::text as id, c.iso2
+    from core.teams t
+    left join core.countries c on c.id = t.country_id
+    where lower(t.name) = lower(${hint.name}) and t.is_archived = false
+    limit 3` : [];
+  const countryIso2 = hint?.countryIso2 ?? null;
+  const countryVerified = names.length === 1 && countryIso2 != null && names[0]?.iso2?.toLowerCase() === countryIso2.toLowerCase();
+  const decision = classifyTeamLookup({ mapped: false, exactNameMatches: names.length, countryVerified });
+  if (decision.action === "defer") return { id: null, reason: decision.reason };
+  if (decision.action === "use" && names[0]) {
+    const entity = await sql<Array<{ entity_id: string }>>`select entity_id::text from core.teams where id = ${names[0].id}::uuid`;
+    if (entity[0]) {
+      await sql`
+        insert into ingestion.external_entity_ids (provider_code, entity_kind, external_id, canonical_entity_id)
+        values ('football_data', 'club', ${externalId}, ${entity[0].entity_id}::uuid)
+        on conflict (provider_code, entity_kind, external_id) do nothing`;
+    }
+    return { id: names[0].id, reason: "recovered" };
+  }
+  if (!hint?.name) return { id: null, reason: "unresolved_team" };
+  const created = await batchInsertClubsWithProfiles({ sql, rows: [{ name: hint.name }] });
+  const teamId = created.teamIds[0];
+  if (!teamId) return { id: null, reason: "team_not_created" };
+  const entity = await sql<Array<{ entity_id: string }>>`select entity_id::text from core.teams where id = ${teamId}::uuid`;
+  if (!entity[0]) return { id: null, reason: "team_not_created" };
+  await sql`
+    insert into ingestion.external_entity_ids (provider_code, entity_kind, external_id, canonical_entity_id)
+    values ('football_data', 'club', ${externalId}, ${entity[0].entity_id}::uuid)
+    on conflict (provider_code, entity_kind, external_id) do nothing`;
+  return { id: teamId, reason: "created" };
+}
+
+export async function persistOfficialStandings(
+  sql: postgres.Sql,
+  input: { competitionSeasonId: string; payload: unknown; resolveTeamId: (externalId: string) => Promise<string | null> },
+): Promise<{ applied: boolean; reason: string }> {
+  const groups = input.payload && typeof input.payload === "object" && Array.isArray((input.payload as { standings?: unknown }).standings)
+    ? (input.payload as { standings: Array<{ table?: unknown[] }> }).standings
+    : [];
+  const rows = groups.flatMap((group) => (Array.isArray(group.table) ? group.table : []));
+  if (rows.length === 0) return { applied: false, reason: "standings_empty" };
+  const teamIds: string[] = [];
+  const parsed = rows.map((item) => {
+    const row = item && typeof item === "object" ? item as Record<string, unknown> : {};
+    const team = row.team && typeof row.team === "object" ? row.team as Record<string, unknown> : {};
+    return {
+      teamExternalId: team.id == null ? "" : String(team.id),
+      rank: finiteNumber(row.position),
+      played: finiteNumber(row.playedGames),
+      won: finiteNumber(row.won),
+      drawn: finiteNumber(row.draw),
+      lost: finiteNumber(row.lost),
+      goalsFor: finiteNumber(row.goalsFor),
+      goalsAgainst: finiteNumber(row.goalsAgainst),
+      goalDifference: finiteNumber(row.goalDifference),
+      points: finiteNumber(row.points),
+    };
+  });
+  for (const item of parsed) {
+    if (!item.teamExternalId) return { applied: false, reason: "unresolved_team" };
+    const teamId = await input.resolveTeamId(item.teamExternalId);
+    if (!teamId) return { applied: false, reason: "unresolved_team" };
+    teamIds.push(teamId);
+  }
+  const existing = await sql<Array<{ id: string }>>`
+    select id::text as id from statistics.standings
+    where competition_season_id = ${input.competitionSeasonId}::uuid and scope = 'overall' and stage_id is null
+    limit 1`;
+  const standingsId = existing[0]?.id ?? (await sql<Array<{ id: string }>>`
+    insert into statistics.standings (competition_season_id, scope, name)
+    values (${input.competitionSeasonId}::uuid, 'overall', 'Official')
+    returning id::text`)[0]?.id;
+  if (!standingsId) return { applied: false, reason: "standings_not_stored" };
+  for (let index = 0; index < parsed.length; index += 1) {
+    const item = parsed[index]!;
+    await sql`
+      insert into statistics.standing_rows (
+        standings_id, team_id, rank, played, won, drawn, lost, goals_for, goals_against, goal_difference, points
+      ) values (
+        ${standingsId}::uuid, ${teamIds[index]}::uuid, ${item.rank}, ${item.played},
+        ${item.won}, ${item.drawn}, ${item.lost}, ${item.goalsFor},
+        ${item.goalsAgainst}, ${item.goalDifference}, ${item.points}
+      )
+      on conflict (standings_id, team_id) do update set
+        rank = excluded.rank, played = excluded.played, won = excluded.won, drawn = excluded.drawn,
+        lost = excluded.lost, goals_for = excluded.goals_for, goals_against = excluded.goals_against,
+        goal_difference = excluded.goal_difference, points = excluded.points, updated_at = now()`;
+  }
+  return { applied: true, reason: "official_standings" };
+}
+
+const SECRET_KEY = /token|authorization|api[-_]?key|secret|password/i;
+
+export function redactProviderPayload(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(redactProviderPayload);
+  if (!value || typeof value !== "object") return value;
+  const out: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+    out[key] = SECRET_KEY.test(key) ? "[redacted]" : redactProviderPayload(item);
+  }
+  return out;
+}
+
+export function buildRetainedSyncResponse(input: { requestId: string; provider: string; retrievedAt: string; payload: unknown }) {
+  const payload = redactProviderPayload(input.payload);
+  const encoded = JSON.stringify(payload);
+  return {
+    requestId: input.requestId,
+    provider: input.provider,
+    retrievedAt: input.retrievedAt,
+    source: "football-data.org",
+    sha256: createHash("sha256").update(encoded).digest("hex"),
+    byteSize: Buffer.byteLength(encoded),
+    payload,
+  };
+}
+
+export function verifyRetainedSyncResponse(record: unknown) {
+  if (!record || typeof record !== "object") return { ok: false as const, reason: "retained_response_missing" };
+  const row = record as { requestId?: unknown; sha256?: unknown; payload?: unknown };
+  if (typeof row.requestId !== "string" || typeof row.sha256 !== "string") return { ok: false as const, reason: "retained_response_invalid" };
+  const encoded = JSON.stringify(row.payload ?? null);
+  const sha256 = createHash("sha256").update(encoded).digest("hex");
+  if (sha256 !== row.sha256) return { ok: false as const, reason: "retained_checksum_mismatch" };
+  if (/postgres(?:ql)?:\/\//i.test(encoded)) return { ok: false as const, reason: "retained_response_has_secret" };
+  return { ok: true as const, requestId: row.requestId, payload: row.payload };
 }

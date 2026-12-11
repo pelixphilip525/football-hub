@@ -1,0 +1,73 @@
+{
+  "measuredAt": "2026-12-11T20:05:00.000Z",
+  "accepted": true,
+  "consoleFresh": true,
+  "planLimitBytes": 1000000000,
+  "stressMultiplier": 1.5,
+  "console": {
+    "capturedOn": "2026-12-11",
+    "project": "football-hub",
+    "plan": "Free Plan",
+    "monthlyUsd": 0,
+    "storageAllowanceVisible": "1 GB storage",
+    "storageAllowanceScope": "What's included per project",
+    "storageAllowance": "1 GB per project",
+    "computeLimitHours": 100,
+    "computeLimitVisible": "100 compute hours",
+    "branchLimit": 10,
+    "branchLimitVisible": "10 branches",
+    "branchCount": 3,
+    "branches": [
+      {
+        "name": "production",
+        "displayedStorage": "83.42 MB",
+        "computeHours": 0.3
+      },
+      {
+        "name": "phase3-migration-test",
+        "displayedStorage": null,
+        "computeHours": 1.98
+      },
+      {
+        "name": "phase53-restore-verify",
+        "displayedStorage": null,
+        "computeHours": 0
+      }
+    ],
+    "computeHours": 2.28,
+    "estimatedRemainingComputeHours": 97.72,
+    "computeAssumption": "Remaining compute assumes the three displayed branch readings belong to the current period and cover every branch. The billing period was not shown."
+  },
+  "primary": {
+    "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb",
+    "bytes": 59129856,
+    "matches": 17787
+  },
+  "test": {
+    "host": "ep-holy-rice-bimtgatl.c-5.ap-southeast-1.aws.neon.tech",
+    "database": "neondb",
+    "bytes": 25239552,
+    "matches": 2152
+  },
+  "sqlInventoryBytes": 640573440,
+  "sqlByEndpoint": {
+    "primary": 82837504,
+    "test": 48988160,
+    "restore": 508747776
+  },
+  "authorizedGrowthBytes": 35600,
+  "projectedRestoreBytes": 0,
+  "projectedBytes": 640609040,
+  "stressedBytes": 960913560,
+  "stressedReserveBytes": 39086440,
+  "matchRelationBytesPerRow": 712,
+  "estimatedMatchRelationBytesFor50": 35600,
+  "unavailable": [
+    "billing period",
+    "project-wide billable storage",
+    "TEST branch displayed storage",
+    "restore branch displayed storage"
+  ],
+  "note": "2026-12-11 Billing and Branches screenshots. Visible allowance is 1 GB storage under What's included per project, recorded as 1 GB per project. Storage dashes are unavailable, not zero. 83.42 MB is the production branch figure, not project-wide billable storage. SQL inventory covers all 31 databases on the three branches, including template databases, and is not Neon billable storage. Restore databases are already inside that inventory, so no extra restore projection was added. First-import growth is 35,600 bytes for 50 match-relation rows."
+}
