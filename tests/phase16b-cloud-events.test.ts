@@ -8,7 +8,7 @@ import {
 } from "@/lib/api-management";
 import { createMockJsonTransport } from "@/lib/providers/shared/mock-transport";
 import { footballDataRequestSatisfied } from "@/lib/ingestion/current-season-sync";
-import { proposedBudgetsActive } from "@/lib/workers/collection-policy";
+import { dailyAttemptCount, proposedBudgetsActive, recurringGate } from "@/lib/workers/collection-policy";
 import { classifyCollectionWorkload } from "@/lib/workers/workload-plan";
 import {
   collectOneMappedFixtureEvents,
@@ -255,6 +255,15 @@ describe("cloud fixture event collection", () => {
     expect(classifyCollectionWorkload("current_results", { requestId: "football_data:PL:results:2026-11-29:2026-12-27", mediaRequests: 100 }).reason).toBe("rolling_window_pending_approval");
     expect(proposedBudgetsActive(undefined)).toBe(false);
     expect(proposedBudgetsActive("OWNER_COLLECTION_BUDGET_OK")).toBe(true);
+    expect(dailyAttemptCount({ collectedIds: ["af:837992"], at: "2026-12-13T15:57:34.860Z", httpCount: 1 } as never, new Date("2026-12-14T06:15:00Z"))).toBe(0);
+    expect(dailyAttemptCount({ usageDate: "2026-12-14", httpCount: 2 }, new Date("2026-12-14T06:15:00Z"))).toBe(2);
+    const blocked = recurringGate({ budgetToken: undefined, syncToken: undefined, paused: false, storageAllows: true, footballDataKey: false });
+    expect(blocked.executeFootballData).toBe(false);
+    expect(blocked.slice.footballDataPerRun).toBe(0);
+    expect(blocked.slice.batchRetrieval).toBe(false);
+    const open = recurringGate({ budgetToken: "OWNER_COLLECTION_BUDGET_OK", syncToken: "OWNER_FOOTBALL_SYNC_PRODUCTION_OK", paused: false, storageAllows: true, footballDataKey: true });
+    expect(open.executeFootballData).toBe(true);
+    expect(open.slice.matchDetailRun).toBe(4);
     expect(classifyCollectionWorkload("media_discovery", { mediaRequests: 100 }).reason).toBe("media_budget_exhausted");
     expect(classifyCollectionWorkload("players", { mediaRequests: 100 }).reason).toBe("no_remaining_approved_budget");
     expect(classifyCollectionWorkload("news", { mediaRequests: 100 }).reason).toBe("unsupported");

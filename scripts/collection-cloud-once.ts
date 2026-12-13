@@ -1,7 +1,9 @@
 import { createSqlStore } from "../src/lib/api-management";
+import { evaluateApiStorageGate } from "../src/lib/api-management/storage-gate";
 import { openDatabaseTarget } from "../src/lib/db/target-client";
 import { loadLocalEnv } from "../src/lib/env/load-local";
 import { collectOneMappedFixtureEvents } from "../src/lib/workers/bounded-events";
+import { recurringGate } from "../src/lib/workers/collection-policy";
 
 loadLocalEnv();
 
@@ -17,8 +19,25 @@ async function main() {
   try {
     const host = primary.identity.hostFingerprint.replace("-pooler", "");
     if (!host.startsWith("ep-blue-frog-bi1rmaxd") || primary.identity.databaseName !== "neondb") process.exit(2);
+    if (process.env.OWNER_SCHEDULER_PAUSE === "PAUSE") {
+      console.log(JSON.stringify({ ok: true, providerRequests: 0, reason: "paused" }));
+      return;
+    }
+    const [size] = await primary.sql<{ bytes: string }[]>`select pg_database_size(current_database())::text as bytes`;
+    const storage = evaluateApiStorageGate(Number(size?.bytes ?? 0));
+    const gate = recurringGate({
+      budgetToken: process.env.OWNER_COLLECTION_BUDGET_APPROVAL,
+      syncToken: process.env.OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL,
+      paused: false,
+      storageAllows: storage.allowNonessentialIngestion,
+      footballDataKey: Boolean(process.env.FOOTBALL_DATA_KEY_01?.trim()),
+    });
+    if (!storage.allowNonessentialIngestion) {
+      console.log(JSON.stringify({ ok: true, providerRequests: 0, reason: "storage_restricted", blockers: gate.blockers }));
+      return;
+    }
     const store = createSqlStore(primary.sql);
-    const result = await collectOneMappedFixtureEvents(primary.sql, store, { details: true });
+    const result = await collectOneMappedFixtureEvents(primary.sql, store, { details: true, budget: gate.slice.matchDetailDaily });
     const ok = result.imported === true || result.reason === "budget_complete";
     console.log(JSON.stringify({ ok, ...result }));
     if (!ok) process.exit(2);

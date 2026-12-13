@@ -23,3 +23,41 @@ export function proposedBudgetsActive(token: string | null | undefined) {
 export function nextCollectionRunLabel() {
   return "06:15 UTC daily";
 }
+
+export function dailyAttemptCount(
+  checkpoint: { usageDate?: string; httpCount?: number; at?: string },
+  now = new Date(),
+) {
+  const today = now.toISOString().slice(0, 10);
+  if (checkpoint.usageDate === today) return checkpoint.httpCount ?? 0;
+  if (!checkpoint.usageDate && checkpoint.at?.startsWith(today)) return checkpoint.httpCount ?? 0;
+  return 0;
+}
+
+/** One GitHub Actions job is limited to 15 minutes, so a run takes a slice of the daily cap. */
+export function runSlice(approved: boolean) {
+  return {
+    matchDetailDaily: approved ? PROPOSED_DAILY_BUDGETS.apiFootball.matchDetails : ACTIVE_MATCH_DETAIL_CAP,
+    matchDetailRun: 4,
+    footballDataPerRun: approved ? 1 : 0,
+    mediaPerRun: 0,
+    batchRetrieval: false,
+  };
+}
+
+export function recurringGate(input: {
+  budgetToken?: string | null;
+  syncToken?: string | null;
+  paused: boolean;
+  storageAllows: boolean;
+  footballDataKey: boolean;
+}) {
+  const approved = proposedBudgetsActive(input.budgetToken);
+  const blockers: string[] = [];
+  if (!approved) blockers.push("budget_approval_required");
+  if (input.paused) blockers.push("paused");
+  if (!input.storageAllows) blockers.push("storage_restricted");
+  if (approved && input.syncToken !== "OWNER_FOOTBALL_SYNC_PRODUCTION_OK") blockers.push("football_sync_approval_required");
+  if (approved && !input.footballDataKey) blockers.push("football_data_key_missing");
+  return { approved, executeFootballData: blockers.length === 0, blockers, slice: runSlice(approved) };
+}

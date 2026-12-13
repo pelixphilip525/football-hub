@@ -24,6 +24,9 @@ jobs:
           API_FOOTBALL_KEY_01: ${{ secrets.API_FOOTBALL_KEY_01 }}
           API_FOOTBALL_KEY_02: ${{ secrets.API_FOOTBALL_KEY_02 }}
           API_FOOTBALL_KEY_03: ${{ secrets.API_FOOTBALL_KEY_03 }}
+          OWNER_COLLECTION_BUDGET_APPROVAL: ${{ secrets.OWNER_COLLECTION_BUDGET_APPROVAL }}
+          OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL: ${{ secrets.OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL }}
+          FOOTBALL_DATA_KEY_01: ${{ secrets.FOOTBALL_DATA_KEY_01 }}
         run: npx tsx scripts/collection-cloud-once.ts
       - name: Run due schedules and the local quality check
         if: ${{ !cancelled() }}
@@ -32,6 +35,10 @@ jobs:
           DATABASE_DIRECT_URL: ${{ secrets.DATABASE_DIRECT_URL }}
           OWNER_COLLECTION_WORKER_APPROVAL: ${{ secrets.OWNER_COLLECTION_WORKER_APPROVAL }}
           OWNER_SCHEDULER_ACTIVATION: ${{ secrets.OWNER_SCHEDULER_ACTIVATION }}
+          OWNER_COLLECTION_BUDGET_APPROVAL: ${{ secrets.OWNER_COLLECTION_BUDGET_APPROVAL }}
+          OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL: ${{ secrets.OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL }}
+          FOOTBALL_DATA_KEY_01: ${{ secrets.FOOTBALL_DATA_KEY_01 }}
         run: |
           npx tsx scripts/collection-schedule.ts
           npx tsx scripts/collection-worker.ts --target=production --once
+          npx tsx scripts/collection-recurring.ts

@@ -9,8 +9,10 @@ import {
 import { persistResolvedFixture } from "@/lib/ingestion/persistence/resolved-fixture";
 import { createApiFootballClient } from "@/lib/providers/api-football/operations";
 
+import { ACTIVE_MATCH_DETAIL_CAP, dailyAttemptCount } from "@/lib/workers/collection-policy";
+
 const JOB_KEY = "events_lineups_statistics:cloud";
-const REMAINING_BUDGET = 8;
+const REMAINING_BUDGET = ACTIVE_MATCH_DETAIL_CAP;
 const EVENTS_PATH = "/fixtures/events";
 const NO_RETRY = { maxRetries: 0, baseDelayMs: 0, maxDelayMs: 0, jitterRatio: 0 };
 
@@ -45,6 +47,8 @@ type Checkpoint = {
   collectedIds?: string[];
   chargedIds?: string[];
   httpCount?: number;
+  usageDate?: string;
+  at?: string;
   detailPending?: Array<{ externalId: string; endpoints: DetailName[] }>;
 };
 
@@ -60,7 +64,7 @@ function diagnostic(input: Omit<CollectionDiagnostic, "provider" | "endpoint">):
 export async function collectOneMappedFixtureEvents(
   sql: postgres.Sql,
   store: ApiManagementStore,
-  options: { env?: CredentialEnvMap; transport?: HttpTransport; details?: boolean } = {},
+  options: { env?: CredentialEnvMap; transport?: HttpTransport; details?: boolean; budget?: number } = {},
 ) {
   const env = options.env ?? process.env;
   const groups = await store.listQuotaGroups("api_football");
@@ -108,10 +112,11 @@ export async function collectOneMappedFixtureEvents(
   const checkpoint = prior[0]?.checkpoint_json ?? {};
   const collectedIds = checkpoint.collectedIds ?? [];
   const chargedIds = checkpoint.chargedIds ?? [];
-  const httpCount = checkpoint.httpCount ?? 0;
+  const httpCount = dailyAttemptCount(checkpoint);
+  const usageDate = new Date().toISOString().slice(0, 10);
   const spent = new Set([...collectedIds, ...chargedIds]);
-  const used = collectedIds.length + chargedIds.length + httpCount;
-  if (used >= REMAINING_BUDGET) {
+  const dailyCap = options.budget ?? REMAINING_BUDGET;
+  if (httpCount >= dailyCap) {
     return { providerRequests: 0, imported: false as const, reason: "budget_complete" as const, collected: collectedIds.length };
   }
   const pending = checkpoint.detailPending?.[0];
@@ -119,7 +124,7 @@ export async function collectOneMappedFixtureEvents(
   if (options.details && pending && pendingFixture != null && pending.endpoints.length > 0) {
     const engine = createApiEngine({ store, env, transport: options.transport, retryPolicy: NO_RETRY });
     const client = createApiFootballClient(engine);
-    const room = REMAINING_BUDGET - used;
+    const room = Math.min(4, dailyCap - httpCount);
     let detailRequests = 0;
     const still: DetailName[] = [];
     const payloads: Record<DetailName, unknown> = { lineups: { response: [] }, statistics: { response: [] }, players: { response: [] } };
@@ -153,6 +158,7 @@ export async function collectOneMappedFixtureEvents(
       checkpointJson: {
         collectedIds,
         chargedIds,
+        usageDate,
         httpCount: httpCount + detailRequests,
         detailPending: still.length > 0 ? [{ externalId: pending.externalId, endpoints: still }] : [],
         lastExternalId: pending.externalId,
@@ -222,6 +228,7 @@ export async function collectOneMappedFixtureEvents(
         checkpointJson: {
           collectedIds,
           chargedIds: retryEligible ? chargedIds : [...chargedIds, externalId],
+          usageDate,
           httpCount: httpCount + 1,
           lastExternalId: externalId,
           providerRequests: 1,
@@ -262,7 +269,7 @@ export async function collectOneMappedFixtureEvents(
   let detailRequests = 0;
   const detailPending: DetailName[] = [];
   if (options.details && written.imported) {
-    const room = REMAINING_BUDGET - (nextIds.length + chargedIds.length + httpCount);
+    const room = Math.min(3, dailyCap - httpCount - 1);
     const payloads: Record<DetailName, unknown> = {
       lineups: { response: [] },
       statistics: { response: [] },
@@ -301,7 +308,8 @@ export async function collectOneMappedFixtureEvents(
     checkpointJson: {
       collectedIds: nextIds,
       chargedIds: written.imported ? chargedIds : [...chargedIds, externalId],
-      httpCount: httpCount + detailRequests,
+      usageDate,
+      httpCount: httpCount + 1 + detailRequests,
       detailPending: detailPending.length > 0 ? [{ externalId, endpoints: detailPending }] : [],
       lastExternalId: externalId,
       providerRequests: 1 + detailRequests,
