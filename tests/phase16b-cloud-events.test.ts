@@ -8,6 +8,7 @@ import {
 } from "@/lib/api-management";
 import { createMockJsonTransport } from "@/lib/providers/shared/mock-transport";
 import { footballDataRequestSatisfied } from "@/lib/ingestion/current-season-sync";
+import { proposedBudgetsActive } from "@/lib/workers/collection-policy";
 import { classifyCollectionWorkload } from "@/lib/workers/workload-plan";
 import {
   collectOneMappedFixtureEvents,
@@ -251,6 +252,9 @@ describe("cloud fixture event collection", () => {
 
   it("classifies schedules and exhausted categories without a provider call", () => {
     expect(classifyCollectionWorkload("official_standings", { requestId: "football_data:PL:standings:2026", mediaRequests: 100 }).reason).toBe("already_collected");
+    expect(classifyCollectionWorkload("current_results", { requestId: "football_data:PL:results:2026-11-29:2026-12-27", mediaRequests: 100 }).reason).toBe("rolling_window_pending_approval");
+    expect(proposedBudgetsActive(undefined)).toBe(false);
+    expect(proposedBudgetsActive("OWNER_COLLECTION_BUDGET_OK")).toBe(true);
     expect(classifyCollectionWorkload("media_discovery", { mediaRequests: 100 }).reason).toBe("media_budget_exhausted");
     expect(classifyCollectionWorkload("players", { mediaRequests: 100 }).reason).toBe("no_remaining_approved_budget");
     expect(classifyCollectionWorkload("news", { mediaRequests: 100 }).reason).toBe("unsupported");

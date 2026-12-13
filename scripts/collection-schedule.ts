@@ -2,7 +2,7 @@ import { createSqlStore } from "../src/lib/api-management";
 import { openDatabaseTarget } from "../src/lib/db/target-client";
 import { loadLocalEnv } from "../src/lib/env/load-local";
 import { readFileSync } from "node:fs";
-import { buildSyncPlan, footballDataRequestSatisfied } from "../src/lib/ingestion/current-season-sync";
+import { buildSyncPlan, COMPLETED_FOOTBALL_DATA_REQUESTS } from "../src/lib/ingestion/current-season-sync";
 import { scheduleTick } from "../src/lib/ingestion/schedule-policy";
 import { enqueueWorkload } from "../src/lib/workers/run-cycle";
 
@@ -52,7 +52,7 @@ async function main() {
         mode,
         requestId: request?.id ?? null,
         providerRequests: 0,
-        reason: request && footballDataRequestSatisfied(request.id) ? "already_collected" : request ? "pending_outside_completed_window" : "no_request",
+        reason: request && COMPLETED_FOOTBALL_DATA_REQUESTS.includes(request.id) ? "already_collected" : request ? "rolling_window_pending_approval" : "no_request",
       };
     });
     const media = JSON.parse(readFileSync("docs/ops/phase16a6-media-pass.json", "utf8")) as { requests?: number };

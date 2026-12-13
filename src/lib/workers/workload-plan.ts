@@ -1,4 +1,4 @@
-import { footballDataRequestSatisfied } from "@/lib/ingestion/current-season-sync";
+import { COMPLETED_FOOTBALL_DATA_REQUESTS } from "@/lib/ingestion/current-season-sync";
 
 const WITHOUT_BUDGET = new Set([
   "clubs",
@@ -21,10 +21,10 @@ export function classifyCollectionWorkload(
     return { outcome: "local" as const, providerRequests: 0, reason: "duplicate_check" };
   }
   if (workload === "current_results" || workload === "official_standings" || workload === "current_fixtures") {
-    if (!input.requestId || footballDataRequestSatisfied(input.requestId)) {
+    if (input.requestId && COMPLETED_FOOTBALL_DATA_REQUESTS.includes(input.requestId)) {
       return { outcome: "already_collected" as const, providerRequests: 0, reason: "already_collected" };
     }
-    return { outcome: "pending_approval" as const, providerRequests: 0, reason: "pending_outside_completed_window" };
+    return { outcome: "pending_approval" as const, providerRequests: 0, reason: "rolling_window_pending_approval" };
   }
   if (workload === "media_discovery") {
     return input.mediaRequests >= 100
