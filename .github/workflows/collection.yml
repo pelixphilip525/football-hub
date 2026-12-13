@@ -27,6 +27,12 @@ jobs:
           OWNER_COLLECTION_BUDGET_APPROVAL: ${{ secrets.OWNER_COLLECTION_BUDGET_APPROVAL }}
           OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL: ${{ secrets.OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL }}
           FOOTBALL_DATA_KEY_01: ${{ secrets.FOOTBALL_DATA_KEY_01 }}
+          OWNER_MEDIA_COLLECT_APPROVAL: ${{ secrets.OWNER_MEDIA_COLLECT_APPROVAL }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_MEDIA_BUCKET: ${{ secrets.R2_MEDIA_BUCKET }}
         run: npx tsx scripts/collection-cloud-once.ts
       - name: Run due schedules and the local quality check
         if: ${{ !cancelled() }}

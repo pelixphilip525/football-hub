@@ -2,8 +2,12 @@ import { createSqlStore } from "../src/lib/api-management";
 import { evaluateApiStorageGate } from "../src/lib/api-management/storage-gate";
 import { openDatabaseTarget } from "../src/lib/db/target-client";
 import { loadLocalEnv } from "../src/lib/env/load-local";
+import { liveDeps, loadEligible, readCollectGates } from "./media-live";
 import { collectOneMappedFixtureEvents } from "../src/lib/workers/bounded-events";
-import { recurringGate } from "../src/lib/workers/collection-policy";
+import { collectOneDurableMedia } from "../src/lib/workers/bounded-media";
+import { collectOneCatalog } from "../src/lib/workers/catalog-collect";
+import { ACTIVE_MATCH_DETAIL_CAP, recurringGate } from "../src/lib/workers/collection-policy";
+import { runCollectorPasses } from "../src/lib/workers/run-due";
 
 loadLocalEnv();
 
@@ -37,10 +41,36 @@ async function main() {
       return;
     }
     const store = createSqlStore(primary.sql);
-    const result = await collectOneMappedFixtureEvents(primary.sql, store, { details: true, budget: gate.slice.matchDetailDaily });
-    const ok = result.imported === true || result.reason === "budget_complete";
-    console.log(JSON.stringify({ ok, ...result }));
-    if (!ok) process.exit(2);
+    const budget = gate.approved ? gate.slice.matchDetailDaily : ACTIVE_MATCH_DETAIL_CAP;
+    const deadlineMs = Date.now() + 12 * 60 * 1000;
+    let mediaItems: Awaited<ReturnType<typeof loadEligible>> | null = null;
+    const jobs = await runCollectorPasses({
+      budget,
+      deadlineMs,
+      confirmed: async () => {
+        const today = new Date().toISOString().slice(0, 10);
+        const [row] = await primary.sql<{ n: number }[]>`
+          select coalesce(sum(u.confirmed_count), 0)::int as n
+          from system.api_usage_daily u
+          join system.api_quota_groups g on g.id = u.quota_group_id
+          where g.provider_code = 'api_football' and u.usage_date = ${today}`;
+        return Number(row?.n ?? 0);
+      },
+      events: (remaining) => collectOneMappedFixtureEvents(primary.sql, store, { details: true, budget, runCap: remaining }),
+      catalog: (remaining) => collectOneCatalog(primary.sql, store, { budgetRemaining: remaining }),
+      media: async () => {
+        if (process.env.OWNER_MEDIA_COLLECT_APPROVAL !== "OWNER_MEDIA_COLLECT_OK" || !process.env.R2_ACCOUNT_ID?.trim() || !process.env.R2_ACCESS_KEY_ID?.trim()) {
+          return { providerRequests: 0, imported: false as const, reason: "media_not_configured" as const };
+        }
+        const gates = await readCollectGates();
+        mediaItems ??= await loadEligible(primary.sql, ["players", "coaches", "clubs", "national-teams", "competitions", "stadiums"]);
+        return collectOneDurableMedia({ sql: primary.sql, store, items: mediaItems, deps: liveDeps(primary.sql), gatesOk: gates.ok, storageAllows: storage.allowNonessentialIngestion });
+      },
+    });
+    const providerRequests = jobs.reduce((sum, job) => sum + job.providerRequests, 0);
+    const failed = jobs.some((job) => job.providerRequests > 0 && job.imported === false && !("retryEligible" in job && job.retryEligible === true));
+    console.log(JSON.stringify({ ok: !failed, providerRequests, jobs }));
+    if (failed) process.exitCode = 2;
   } finally {
     await primary.end();
   }

@@ -30,6 +30,15 @@ export async function loadEligible(sql: postgres.Sql, categories: CollectionCate
   if (categories.includes("coaches")) items.push(...await people(sql, "coaches", "core.coaches", "portrait"));
   if (categories.includes("national-teams")) items.push(...await teams(sql, "national-teams", "national", "emblem"));
   if (categories.includes("clubs")) items.push(...await teams(sql, "clubs", "club", "crest"));
+  if (categories.includes("stadiums")) {
+    const rows = await sql<Array<{ entity_id: string; name: string; qid: string }>>`
+      select s.entity_id::text as entity_id, s.name, e.external_id as qid
+      from core.stadiums s
+      join ingestion.external_entity_ids e on e.canonical_entity_id = s.entity_id and e.provider_code = 'wikidata'
+      where not exists (select 1 from core.entity_media em where em.entity_id = s.entity_id and em.role = 'photo')
+    `;
+    items.push(...rows.map((row) => item("stadiums", row)));
+  }
   if (categories.includes("competitions")) {
     const rows = await sql<Array<{ entity_id: string; name: string; qid: string }>>`
       select c.entity_id::text as entity_id, c.name, e.external_id as qid

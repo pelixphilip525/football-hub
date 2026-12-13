@@ -64,7 +64,7 @@ function diagnostic(input: Omit<CollectionDiagnostic, "provider" | "endpoint">):
 export async function collectOneMappedFixtureEvents(
   sql: postgres.Sql,
   store: ApiManagementStore,
-  options: { env?: CredentialEnvMap; transport?: HttpTransport; details?: boolean; budget?: number } = {},
+  options: { env?: CredentialEnvMap; transport?: HttpTransport; details?: boolean; budget?: number; runCap?: number } = {},
 ) {
   const env = options.env ?? process.env;
   const groups = await store.listQuotaGroups("api_football");
@@ -116,7 +116,8 @@ export async function collectOneMappedFixtureEvents(
   const usageDate = new Date().toISOString().slice(0, 10);
   const spent = new Set([...collectedIds, ...chargedIds]);
   const dailyCap = options.budget ?? REMAINING_BUDGET;
-  if (httpCount >= dailyCap) {
+  const runCap = options.runCap ?? 4;
+  if (runCap <= 0 || httpCount >= dailyCap) {
     return { providerRequests: 0, imported: false as const, reason: "budget_complete" as const, collected: collectedIds.length };
   }
   const pending = checkpoint.detailPending?.[0];
@@ -124,7 +125,7 @@ export async function collectOneMappedFixtureEvents(
   if (options.details && pending && pendingFixture != null && pending.endpoints.length > 0) {
     const engine = createApiEngine({ store, env, transport: options.transport, retryPolicy: NO_RETRY });
     const client = createApiFootballClient(engine);
-    const room = Math.min(4, dailyCap - httpCount);
+    const room = Math.min(4, dailyCap - httpCount, runCap);
     let detailRequests = 0;
     const still: DetailName[] = [];
     const payloads: Record<DetailName, unknown> = { lineups: { response: [] }, statistics: { response: [] }, players: { response: [] } };
@@ -269,7 +270,7 @@ export async function collectOneMappedFixtureEvents(
   let detailRequests = 0;
   const detailPending: DetailName[] = [];
   if (options.details && written.imported) {
-    const room = Math.min(3, dailyCap - httpCount - 1);
+    const room = Math.min(3, dailyCap - httpCount - 1, runCap - 1);
     const payloads: Record<DetailName, unknown> = {
       lineups: { response: [] },
       statistics: { response: [] },
