@@ -1,3 +1,4 @@
+import { getServerEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "./supabase/server";
 
 export type AuthSessionSummary = {
@@ -8,6 +9,10 @@ export type AuthSessionSummary = {
 
 /** Validate the current cookie session on the server. */
 export async function getAuthSession(): Promise<AuthSessionSummary> {
+  const env = getServerEnv();
+  if (!env.NEXT_PUBLIC_SUPABASE_URL || !env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    return { authenticated: false, userId: null, email: null };
+  }
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();
 

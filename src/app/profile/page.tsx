@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { getAuthSession } from "@/lib/auth/session";
 import { getOwnUserProfile } from "@/lib/auth/profiles";
@@ -6,6 +7,7 @@ import { signOutAction } from "@/lib/auth/actions";
 export const instant = false;
 
 export default async function ProfilePage() {
+  await connection();
   const session = await getAuthSession();
   if (!session.authenticated || !session.userId) {
     return null;
