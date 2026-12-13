@@ -6,7 +6,7 @@ import { liveDeps, loadEligible, readCollectGates } from "./media-live";
 import { collectOneMappedFixtureEvents } from "../src/lib/workers/bounded-events";
 import { collectOneDurableMedia } from "../src/lib/workers/bounded-media";
 import { collectOneCatalog } from "../src/lib/workers/catalog-collect";
-import { ACTIVE_MATCH_DETAIL_CAP, recurringGate } from "../src/lib/workers/collection-policy";
+import { ACTIVE_MATCH_DETAIL_CAP, PROPOSED_DAILY_BUDGETS, catalogDailyCap, recurringGate } from "../src/lib/workers/collection-policy";
 import { runCollectorPasses } from "../src/lib/workers/run-due";
 
 loadLocalEnv();
@@ -40,8 +40,20 @@ async function main() {
       console.log(JSON.stringify({ ok: true, providerRequests: 0, reason: "storage_restricted", blockers: gate.blockers }));
       return;
     }
+    const [enabledSchedules] = await primary.sql<{ n: number }[]>`select count(*)::int as n from system.collection_schedules where enabled = true`;
+    if ((enabledSchedules?.n ?? 0) === 0) {
+      console.log(JSON.stringify({ ok: true, providerRequests: 0, reason: "paused" }));
+      return;
+    }
     const store = createSqlStore(primary.sql);
-    const budget = gate.approved ? gate.slice.matchDetailDaily : ACTIVE_MATCH_DETAIL_CAP;
+    const locked = await store.tryAcquireLock("collection:cloud", "github-actions", Date.now() + 14 * 60 * 1000, Date.now());
+    if (!locked) {
+      console.log(JSON.stringify({ ok: true, providerRequests: 0, reason: "worker_already_running" }));
+      return;
+    }
+    try {
+    const budget = gate.approved ? PROPOSED_DAILY_BUDGETS.apiFootball.sharedMaximum : ACTIVE_MATCH_DETAIL_CAP;
+    const eventsBudget = gate.approved ? PROPOSED_DAILY_BUDGETS.apiFootball.matchDetails : ACTIVE_MATCH_DETAIL_CAP;
     const deadlineMs = Date.now() + 12 * 60 * 1000;
     let mediaItems: Awaited<ReturnType<typeof loadEligible>> | null = null;
     const jobs = await runCollectorPasses({
@@ -56,8 +68,8 @@ async function main() {
           where g.provider_code = 'api_football' and u.usage_date = ${today}`;
         return Number(row?.n ?? 0);
       },
-      events: (remaining) => collectOneMappedFixtureEvents(primary.sql, store, { details: true, budget, runCap: remaining }),
-      catalog: (remaining) => collectOneCatalog(primary.sql, store, { budgetRemaining: remaining }),
+      events: (remaining) => collectOneMappedFixtureEvents(primary.sql, store, { details: true, budget: eventsBudget, runCap: remaining }),
+      catalog: (remaining, category) => collectOneCatalog(primary.sql, store, { budgetRemaining: remaining, category, categoryCap: catalogDailyCap(category, gate.approved) }),
       media: async () => {
         if (process.env.OWNER_MEDIA_COLLECT_APPROVAL !== "OWNER_MEDIA_COLLECT_OK" || !process.env.R2_ACCOUNT_ID?.trim() || !process.env.R2_ACCESS_KEY_ID?.trim()) {
           return { providerRequests: 0, imported: false as const, reason: "media_not_configured" as const };
@@ -71,6 +83,9 @@ async function main() {
     const failed = jobs.some((job) => job.providerRequests > 0 && job.imported === false && !("retryEligible" in job && job.retryEligible === true));
     console.log(JSON.stringify({ ok: !failed, providerRequests, jobs }));
     if (failed) process.exitCode = 2;
+    } finally {
+      await store.releaseLock("collection:cloud", "github-actions");
+    }
   } finally {
     await primary.end();
   }

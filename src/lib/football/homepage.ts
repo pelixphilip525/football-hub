@@ -3,6 +3,7 @@ import { and, asc, desc, eq, gte, lt, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { getDb } from "@/lib/db/client";
 import {
+  coaches,
   competitions,
   competitionSeasons,
   seasons,
@@ -14,6 +15,7 @@ import {
 } from "@/lib/db/schema/core";
 import { transfers } from "@/lib/db/schema/history";
 import { matchScores, matches } from "@/lib/db/schema/matches";
+import { standingRows, standings as standingsTable } from "@/lib/db/schema/statistics";
 import { formatMatchKickoff } from "@/lib/football/kickoff-display";
 import { storedMediaAsset } from "@/lib/media/delivery";
 import type { MediaAssetDto } from "@/lib/media/read-models";
@@ -89,6 +91,13 @@ export function presentDashboardMatch(input: {
 
 const dateLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const fullDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export function selectMatchday(dates: string[], today: string, requested: string | null) {
+  if (requested) return requested;
+  const ordered = [...dates].sort();
+  if (ordered.includes(today)) return today;
+  return ordered.filter((day) => day <= today).at(-1) ?? ordered[0] ?? null;
+}
 
 export function formatUtcDay(isoDate: string, style: "short" | "long" = "short") {
   const parsed = new Date(`${isoDate}T00:00:00.000Z`);
@@ -222,18 +231,36 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     }).from(matches),
     db.select({ day: sql<string>`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')` })
       .from(matches)
-      .where(sql`${matches.kickoffAt} is not null`)
+      .where(and(
+        gte(matches.kickoffAt, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 2))),
+        lt(matches.kickoffAt, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 8))),
+        sql`not (${matches.status} = 'scheduled' and ${matches.kickoffAt} < ${now})`,
+      ))
       .groupBy(sql`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')`)
-      .orderBy(desc(sql`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')`))
-      .limit(10),
+      .orderBy(asc(sql`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')`)),
     matchQuery(eq(matches.status, "live"), "asc", 6),
     matchQuery(and(eq(matches.status, "scheduled"), gte(matches.kickoffAt, now)), "asc", 6),
     matchQuery(eq(matches.status, "finished"), "desc", 8),
-    db.select({ id: competitions.id, name: competitions.name, slug: competitions.slug })
+    db.select({
+      id: competitions.id,
+      name: competitions.name,
+      slug: competitions.slug,
+      entityId: competitions.entityId,
+      assetId: mediaAssets.id,
+      license: mediaAssets.license,
+      attribution: mediaAssets.attribution,
+      contentHash: mediaAssets.contentHash,
+      mimeType: mediaAssets.mimeType,
+      width: mediaAssets.width,
+      height: mediaAssets.height,
+      verifiedAt: mediaAssets.verifiedAt,
+    })
       .from(competitions)
+      .leftJoin(entityMedia, and(eq(entityMedia.entityId, competitions.entityId), eq(entityMedia.role, "crest")))
+      .leftJoin(mediaAssets, eq(mediaAssets.id, entityMedia.mediaAssetId))
       .where(and(eq(competitions.isArchived, false), eq(competitions.isFeatured, true)))
-      .orderBy(asc(competitions.name))
-      .limit(12),
+      .orderBy(sql`${mediaAssets.id} is null`, asc(competitions.name))
+      .limit(8),
     db.select({
       id: players.id,
       slug: players.slug,
@@ -303,28 +330,60 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       .limit(6),
   ]);
 
+  const today = nowIso.slice(0, 10);
   const dates = dayRows.map((row) => String(row.day).slice(0, 10));
-  const matchday = requestedDay ?? dates[0] ?? null;
+  const matchday = selectMatchday(dates, today, requestedDay);
   const dayStart = matchday ? new Date(`${matchday}T00:00:00.000Z`) : null;
   const dayEnd = dayStart ? new Date(dayStart.getTime() + 86_400_000) : null;
   const matchdayMatches = dayStart && dayEnd
-    ? await matchQuery(and(gte(matches.kickoffAt, dayStart), lt(matches.kickoffAt, dayEnd)), "asc", 18)
+    ? await matchQuery(and(gte(matches.kickoffAt, dayStart), lt(matches.kickoffAt, dayEnd), sql`not (${matches.status} = 'scheduled' and ${matches.kickoffAt} < ${now})`), "asc", 12)
     : [];
 
-  const [competitionCount, clubCount, nationalCount, playerCount, stadiumCount] = await Promise.all([
+  const [competitionCount, clubCount, nationalCount, playerCount, stadiumCount, coachCount] = await Promise.all([
     db.select({ n: sql<number>`count(*)::int` }).from(competitions).where(eq(competitions.isArchived, false)),
     db.select({ n: sql<number>`count(*)::int` }).from(teams).where(and(eq(teams.teamKind, "club"), eq(teams.isArchived, false))),
     db.select({ n: sql<number>`count(*)::int` }).from(teams).where(and(eq(teams.teamKind, "national"), eq(teams.isArchived, false))),
     db.select({ n: sql<number>`count(*)::int` }).from(players).where(eq(players.isArchived, false)),
     db.select({ n: sql<number>`count(*)::int` }).from(stadiums).where(eq(stadiums.isArchived, false)),
+    db.select({ n: sql<number>`count(*)::int` }).from(coaches).where(eq(coaches.isArchived, false)),
   ]);
 
   const current = seasonRows[0] ?? null;
-  let standings: Array<{ team: string; played: number; goalDifference: number; points: number }> = [];
+  let standings: Array<{ team: string; played: number; wins: number; draws: number; losses: number; goalDifference: number; points: number }> = [];
   let standingsTitle = "Standings";
   let standingsHref: string | null = null;
   let standingsNote = "";
   if (current) {
+    const official = await db.select({
+      team: teams.name,
+      played: standingRows.played,
+      wins: standingRows.won,
+      draws: standingRows.drawn,
+      losses: standingRows.lost,
+      goalDifference: standingRows.goalDifference,
+      points: standingRows.points,
+    }).from(standingRows)
+      .innerJoin(standingsTable, eq(standingsTable.id, standingRows.standingsId))
+      .innerJoin(teams, eq(teams.id, standingRows.teamId))
+      .where(eq(standingsTable.competitionSeasonId, current.id))
+      .orderBy(asc(standingRows.rank))
+      .limit(8);
+    standingsTitle = current.season || current.competition;
+    standingsHref = `/competitions/${current.slug}?tab=standings&season=${encodeURIComponent(current.label)}`;
+    if (official.length > 0) {
+      standings = official.map((row) => ({
+        team: row.team,
+        played: row.played ?? 0,
+        wins: row.wins ?? 0,
+        draws: row.draws ?? 0,
+        losses: row.losses ?? 0,
+        goalDifference: row.goalDifference ?? 0,
+        points: row.points ?? 0,
+      }));
+      standingsNote = "Official stored table.";
+    }
+  }
+  if (current && standings.length === 0) {
     const home = alias(teams, "table_home");
     const away = alias(teams, "table_away");
     const fixtures = await db
@@ -379,6 +438,9 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
     standings = table.rows.slice(0, 8).map((row) => ({
       team: names.get(row.teamId) ?? "Unknown team",
       played: row.played,
+      wins: row.wins,
+      draws: row.draws,
+      losses: row.losses,
       goalDifference: row.goalDifference,
       points: row.points,
     }));
@@ -413,19 +475,21 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       nationalTeams: Number(nationalCount[0]?.n ?? 0),
       players: Number(playerCount[0]?.n ?? 0),
       stadiums: Number(stadiumCount[0]?.n ?? 0),
+      coaches: Number(coachCount[0]?.n ?? 0),
     },
+    today,
     live,
     upcoming,
     recent,
     matchday,
-    latestDay: dates[0] ?? null,
+    latestDay: today,
     dates: matchday && !dates.includes(matchday) ? [matchday, ...dates] : dates,
     matchdayMatches,
     competitions: competitionRows.map((row) => ({
       id: row.id,
       name: row.name,
       detail: null,
-      asset: null,
+      asset: assetOf(row, "competition_logo"),
       kind: "competition" as const,
       href: `/competitions/${row.slug}`,
     })),
@@ -473,7 +537,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
   };
 }
 
-const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-8"], { revalidate: 300 });
+const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-9"], { revalidate: 300 });
 
 export async function loadHomepage(now: Date, requestedDay?: string | null) {
   const minute = new Date(Math.floor(now.getTime() / 60_000) * 60_000).toISOString();

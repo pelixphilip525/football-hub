@@ -24,18 +24,20 @@ export type CatalogCheckpoint = {
   transfers?: string[];
   teams?: string[];
   seenOn?: Record<string, string>;
+  usageDate?: string;
+  daily?: Partial<Record<CatalogCategory, number>>;
 };
 
 type Payload = { response?: unknown };
 
-export function nextCatalogTarget(rows: CatalogTarget[], checkpoint: CatalogCheckpoint): { category: CatalogCategory; target: CatalogTarget } | null {
+export function nextCatalogTarget(rows: CatalogTarget[], checkpoint: CatalogCheckpoint, only?: CatalogCategory): { category: CatalogCategory; target: CatalogTarget } | null {
   const done = {
     squads: new Set(checkpoint.squads ?? []),
     coaches: new Set(checkpoint.coaches ?? []),
     transfers: new Set(checkpoint.transfers ?? []),
     teams: new Set(checkpoint.teams ?? []),
   };
-  for (const category of ORDER) {
+  for (const category of only ? [only] : ORDER) {
     const target = rows.find((row) => {
       if (done[category].has(row.externalId)) return false;
       if (category === "transfers") return done.squads.has(row.externalId);
@@ -73,10 +75,29 @@ export function confirmedToday(rows: Array<{ n?: number | string | null }>) {
   return Number(rows[0]?.n ?? 0);
 }
 
+function seenOnFor(checkpoint: CatalogCheckpoint, externalId: string) {
+  return checkpoint.seenOn?.[externalId] ?? new Date().toISOString().slice(0, 10);
+}
+
+async function saveCatalog(store: ApiManagementStore, checkpoint: CatalogCheckpoint, category: CatalogCategory, externalId: string, seenOn: string, today: string, daily: Partial<Record<CatalogCategory, number>>) {
+  await store.upsertJob({
+    jobKey: JOB_KEY,
+    workload: "catalog",
+    status: "completed",
+    checkpointJson: {
+      ...checkpoint,
+      usageDate: today,
+      daily: { ...daily, [category]: (daily[category] ?? 0) + 1 },
+      seenOn: { ...checkpoint.seenOn, [externalId]: seenOn },
+      [category]: [...(checkpoint[category] ?? []), externalId],
+    } as Record<string, unknown>,
+  });
+}
+
 export async function collectOneCatalog(
   sql: postgres.Sql,
   store: ApiManagementStore,
-  options: { env?: CredentialEnvMap; transport?: HttpTransport; budgetRemaining?: number } = {},
+  options: { env?: CredentialEnvMap; transport?: HttpTransport; budgetRemaining?: number; category?: CatalogCategory; categoryCap?: number } = {},
 ) {
   if ((options.budgetRemaining ?? 1) <= 0) {
     return { providerRequests: 0, imported: false as const, reason: "budget_complete" as const };
@@ -92,6 +113,16 @@ export async function collectOneCatalog(
   const prior = await sql<{ checkpoint_json: CatalogCheckpoint | null }[]>`
     select checkpoint_json from system.sync_jobs where job_key = ${JOB_KEY} limit 1`;
   const checkpoint = prior[0]?.checkpoint_json ?? {};
+  const today = new Date().toISOString().slice(0, 10);
+  const daily = checkpoint.usageDate === today ? checkpoint.daily ?? {} : {};
+  if (options.category) {
+    const used = options.category === "coaches" || options.category === "transfers"
+      ? (daily.coaches ?? 0) + (daily.transfers ?? 0)
+      : (daily[options.category] ?? 0);
+    if (used >= (options.categoryCap ?? Number.POSITIVE_INFINITY)) {
+      return { providerRequests: 0, imported: false as const, reason: "budget_complete" as const, category: options.category };
+    }
+  }
   const rows = await sql<CatalogTarget[]>`
     select e.external_id as "externalId", t.id::text as "teamId", t.team_kind as "teamKind", t.name
     from ingestion.external_entity_ids e
@@ -99,7 +130,7 @@ export async function collectOneCatalog(
     where e.provider_code = 'api_football' and e.entity_kind in ('club', 'team')
       and e.external_id ~ '^[0-9]+$'
     order by t.id`;
-  const next = nextCatalogTarget(rows, checkpoint);
+  const next = nextCatalogTarget(rows, checkpoint, options.category);
   if (!next) return { providerRequests: 0, imported: false as const, reason: "no_missing_target" as const };
   const engine = createApiEngine({ store, env, transport: options.transport, retryPolicy: NO_RETRY });
   const client = createApiFootballClient(engine);
@@ -113,28 +144,20 @@ export async function collectOneCatalog(
         : await client.teams({ id: teamId });
   if (!result.ok) {
     const status = "statusCode" in result ? result.statusCode ?? null : null;
+    const retryEligible = isTransientProviderFailure(result.errorClass, status);
+    if (!retryEligible) await saveCatalog(store, checkpoint, next.category, next.target.externalId, seenOnFor(checkpoint, next.target.externalId), today, daily);
     return {
       providerRequests: 1,
       imported: false as const,
       reason: result.errorClass,
       category: next.category,
       externalId: next.target.externalId,
-      retryEligible: isTransientProviderFailure(result.errorClass, status),
+      retryEligible,
     };
   }
-  const seenOn = checkpoint.seenOn?.[next.target.externalId] ?? new Date().toISOString().slice(0, 10);
+  const seenOn = seenOnFor(checkpoint, next.target.externalId);
   const written = await persistCatalog(sql, next.category, next.target, result.data as Payload, seenOn);
-  const key = next.category;
-  await store.upsertJob({
-    jobKey: JOB_KEY,
-    workload: "catalog",
-    status: "completed",
-    checkpointJson: {
-      ...checkpoint,
-      seenOn: { ...checkpoint.seenOn, [next.target.externalId]: seenOn },
-      [key]: [...(checkpoint[key] ?? []), next.target.externalId],
-    } as Record<string, unknown>,
-  });
+  await saveCatalog(store, checkpoint, next.category, next.target.externalId, seenOn, today, daily);
   return { providerRequests: 1, imported: true as const, reason: "persisted" as const, category: next.category, teamKind: next.target.teamKind, externalId: next.target.externalId, written };
 }
 

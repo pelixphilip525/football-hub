@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "15 6 * * *"
 
+concurrency:
+  group: football-hub-collection
+  cancel-in-progress: false
+
 jobs:
   worker:
     runs-on: ubuntu-latest

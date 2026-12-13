@@ -119,10 +119,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <aside className={`fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-card lg:flex lg:flex-col ${collapsed ? "lg:w-20" : "lg:w-64"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-[#0B121C] lg:flex lg:flex-col ${collapsed ? "lg:w-[72px]" : "lg:w-[230px]"}`}>
         <div className="flex items-center gap-2 px-4 py-4">
           <BrandMark />
-          {collapsed ? null : <span className="font-display text-lg tracking-tight">Football Hub</span>}
+          {collapsed ? null : <span className="font-display text-lg tracking-tight">FOOTBALL <span className="text-primary">HUB</span></span>}
         </div>
         <nav aria-label="Primary" className="flex-1 space-y-5 overflow-y-auto px-3 pb-4">
           {desktopNavigation.map((group) => (
@@ -136,12 +136,18 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </nav>
+        {collapsed ? null : (
+          <Link href="/competitions" className="mx-3 mb-2 rounded-xl border border-border bg-elevated p-3 text-sm">
+            <span className="block text-xs tracking-wide text-primary uppercase">Featured</span>
+            Supported competitions
+          </Link>
+        )}
         <button type="button" className="m-3 rounded-lg border border-border px-3 py-2 text-sm" onClick={() => setCollapsed((value) => !value)}>
           {collapsed ? "Expand" : "Collapse"}
         </button>
       </aside>
 
-      <div className={collapsed ? "lg:pl-20" : "lg:pl-64"}>
+      <div className={collapsed ? "lg:pl-[72px]" : "lg:pl-[230px]"}>
         <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
           <button type="button" className="rounded-lg border border-border px-3 py-2 text-sm lg:hidden" aria-expanded={open} aria-controls="mobile-drawer" onClick={() => setDrawerPath(pathname)}>
             Menu
@@ -150,7 +156,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             <BrandMark className="h-7 w-7 shrink-0" />
             <span className="hidden font-display tracking-tight sm:inline">Football Hub</span>
           </Link>
-          <button type="button" className="ml-auto rounded-lg border border-border px-3 py-2 text-sm text-muted" onClick={() => setSearchPath(pathname)}>
+          <Link href="/favorites" className="ml-auto text-sm text-muted">Favorites</Link>
+          <button type="button" className="rounded-lg border border-border px-3 py-2 text-sm text-muted" onClick={() => setSearchPath(pathname)}>
             Search
             <span className="ml-2 hidden text-faint sm:inline">Ctrl K</span>
           </button>

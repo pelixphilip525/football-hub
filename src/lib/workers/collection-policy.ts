@@ -34,6 +34,13 @@ export function dailyAttemptCount(
   return 0;
 }
 
+export function catalogDailyCap(category: "squads" | "coaches" | "transfers" | "teams", approved: boolean) {
+  if (!approved) return ACTIVE_MATCH_DETAIL_CAP;
+  if (category === "squads") return PROPOSED_DAILY_BUDGETS.apiFootball.playersSquads;
+  if (category === "teams") return PROPOSED_DAILY_BUDGETS.apiFootball.contingency;
+  return PROPOSED_DAILY_BUDGETS.apiFootball.coachesTransfers;
+}
+
 /** One GitHub Actions job is limited to 15 minutes, so a run takes a slice of the daily cap. */
 export function runSlice(approved: boolean) {
   return {
