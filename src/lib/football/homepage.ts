@@ -217,8 +217,8 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       live: sql<number>`count(*) filter (where ${matches.status} = 'live')::int`,
       future: sql<number>`count(*) filter (where ${matches.status} = 'scheduled' and ${matches.kickoffAt} >= ${now})::int`,
       pastScheduled: sql<number>`count(*) filter (where ${matches.status} = 'scheduled' and ${matches.kickoffAt} < ${now})::int`,
-      earliest: sql<Date | null>`min(${matches.kickoffAt})`,
-      latest: sql<Date | null>`max(${matches.kickoffAt})`,
+      earliest: sql<Date | null>`min(${matches.kickoffAt}) filter (where ${matches.status} = 'finished')`,
+      latest: sql<Date | null>`max(${matches.kickoffAt}) filter (where ${matches.status} = 'finished')`,
     }).from(matches),
     db.select({ day: sql<string>`to_char(${matches.kickoffAt} at time zone 'utc', 'YYYY-MM-DD')` })
       .from(matches)
