@@ -67,7 +67,7 @@
 | 16A.1 | Administrator setup and recovery readiness | TEST and production each have the verified administrator. The pre-migration dump has a clean local restore. A post-migration backup is not approved. |
 | 16A.5 | Missing football data collectors | Durable production quota accounting is in place. The post-import dump is clean-restore-verified in `football_hub_postimport_20261212`. The Lask Linz link and retained Champions League replay are applied. Retrieval stays off until a separate approval. The scheduler stays off. |
 | 16A.6 | Collector verification and automation shell | The 30-request verification probe is approved and not yet executed. Media retrieval, the worker, and the scheduler stay off production. The post-import dump remains 18,071 matches and 7 official tables. |
-| 16B | Automatic cloud collection | Run 49128571965 succeeded without a provider call. The workflow now accepts `af:` fixture ids and runs daily at 06:15 UTC. Events are still 0 until the next run. |
+| 16B | Automatic cloud collection | The failed run did not reserve quota. The workflow passes `API_FOOTBALL_KEY_01` through `API_FOOTBALL_KEY_03` and stops before HTTP when the secret is absent. Events stay 0 until a run with the secret. |
 | 16 | Automation, optimization and production deployment | The site is https://football-hub-iota.vercel.app/. Phase 16B is the cloud collection pass. |
 
 ## Phase 3 exit criteria (met)
