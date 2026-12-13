@@ -18,7 +18,7 @@ async function main() {
     const host = primary.identity.hostFingerprint.replace("-pooler", "");
     if (!host.startsWith("ep-blue-frog-bi1rmaxd") || primary.identity.databaseName !== "neondb") process.exit(2);
     const store = createSqlStore(primary.sql);
-    const result = await collectOneMappedFixtureEvents(primary.sql, store);
+    const result = await collectOneMappedFixtureEvents(primary.sql, store, { details: true });
     const ok = result.imported === true || result.reason === "budget_complete";
     console.log(JSON.stringify({ ok, ...result }));
     if (!ok) process.exit(2);

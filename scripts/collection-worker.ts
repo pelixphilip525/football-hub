@@ -6,8 +6,10 @@ import { openDatabaseTarget } from "../src/lib/db/target-client";
 import { assertIsolatedTestBranchGate, getTestBranchUrls } from "../src/lib/db/test-branch";
 import { openNeonWebsocketSql } from "../src/lib/db/neon-websocket-sql";
 import { loadLocalEnv } from "../src/lib/env/load-local";
+import { buildSyncPlan } from "../src/lib/ingestion/current-season-sync";
 import { persistResolvedFixture } from "../src/lib/ingestion/persistence/resolved-fixture";
 import { collectOneMappedFixtureEvents } from "../src/lib/workers/bounded-events";
+import { classifyCollectionWorkload } from "../src/lib/workers/workload-plan";
 import { workerTick } from "../src/lib/workers/collection-cycle";
 import { enqueueWorkload, runCollectionCycle } from "../src/lib/workers/run-cycle";
 
@@ -30,10 +32,23 @@ function loadPayload(name: string) {
 function handlers(sql: postgres.Sql, store: ReturnType<typeof createSqlStore>, allowHttp: boolean) {
   return Object.fromEntries(KNOWN.map((workload) => [workload, async () => {
     if (workload === "events_lineups_statistics" && allowHttp) {
-      return { checkpoint: await collectOneMappedFixtureEvents(sql, store) };
+      return { checkpoint: await collectOneMappedFixtureEvents(sql, store, { details: true }) };
     }
     if (workload !== "events_lineups_statistics") {
-      return { checkpoint: { providerRequests: 0, productionWrites: false, skipped: workload } };
+      const mode = workload === "official_standings" ? "standings" as const : workload === "current_results" ? "results" as const : null;
+      const requestId = mode ? buildSyncPlan({ mode, now: new Date(), requestLimit: 1, dryRun: true }).requests[0]?.id ?? null : null;
+      const mediaRequests = workload === "media_discovery"
+        ? ((JSON.parse(readFileSync("docs/ops/phase16a6-media-pass.json", "utf8")) as { requests?: number }).requests ?? 100)
+        : 100;
+      const decision = classifyCollectionWorkload(workload, { requestId, mediaRequests });
+      if (workload === "data_quality") {
+        const [row] = await sql<{ n: number }[]>`
+          select count(*)::int as n from (
+            select match_id, event_key from matches.match_events group by 1, 2 having count(*) > 1
+          ) d`;
+        return { checkpoint: { ...decision, duplicateKeys: row?.n ?? 0 } };
+      }
+      return { checkpoint: { ...decision, productionWrites: false } };
     }
     const eventsPayload = loadPayload(`af-events-${FIXTURE}.json`);
     const statisticsPayload = loadPayload(`af-statistics-${FIXTURE}.json`);
@@ -53,7 +68,7 @@ function handlers(sql: postgres.Sql, store: ReturnType<typeof createSqlStore>, a
   }]));
 }
 
-async function runOnce(sql: postgres.Sql, workload: string | null, allowHttp: boolean) {
+async function runOnce(sql: postgres.Sql, workload: string | null, allowHttp: boolean, workloads?: string[]) {
   const store = createSqlStore(sql);
   if (workload) {
     if (!KNOWN.includes(workload)) throw new Error("unknown_workload");
@@ -70,7 +85,7 @@ async function runOnce(sql: postgres.Sql, workload: string | null, allowHttp: bo
     quotaOk: true,
     storageOk: true,
     shuttingDown,
-    workloads: workload ? [workload] : undefined,
+    workloads: workload ? [workload] : workloads,
     handlers: handlers(sql, store, allowHttp),
   });
 }
@@ -92,8 +107,14 @@ async function main() {
     try {
       const host = primary.identity.hostFingerprint.replace("-pooler", "");
       if (!host.startsWith("ep-blue-frog-bi1rmaxd") || primary.identity.databaseName !== "neondb") process.exit(2);
-      const result = await runOnce(primary.sql, workload, true);
-      console.log(JSON.stringify({ ...result, providerRequests: 0, database: "neondb" }));
+      const steps = [];
+      for (let index = 0; index < 3; index += 1) {
+        const step = await runOnce(primary.sql, workload, true, workload ? undefined : ["current_results", "official_standings", "data_quality"]);
+        steps.push(step);
+        if (!step.executed) break;
+      }
+      const providerRequests = steps.reduce((sum, step) => sum + Number(step.providerRequests ?? 0), 0);
+      console.log(JSON.stringify({ ok: true, providerRequests, steps, database: "neondb" }));
     } finally {
       await primary.end();
     }

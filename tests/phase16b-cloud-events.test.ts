@@ -8,6 +8,7 @@ import {
 } from "@/lib/api-management";
 import { createMockJsonTransport } from "@/lib/providers/shared/mock-transport";
 import { footballDataRequestSatisfied } from "@/lib/ingestion/current-season-sync";
+import { classifyCollectionWorkload } from "@/lib/workers/workload-plan";
 import {
   collectOneMappedFixtureEvents,
   isFreePlanEventsKickoff,
@@ -220,6 +221,40 @@ describe("cloud fixture event collection", () => {
     expect(checkpoint.collectedIds ?? []).not.toContain("af:931906");
     expect(checkpoint.chargedIds ?? []).not.toContain("af:931906");
     expect(JSON.stringify(result)).not.toContain("secret-value");
+  });
+
+  it("keeps a transient lineup retry off the completed event list", async () => {
+    const store = createMemoryStore();
+    await seed(store);
+    const urls: string[] = [];
+    const transport: HttpTransport = async (input) => {
+      const url = String(input);
+      urls.push(url);
+      const status = url.includes("/fixtures/lineups") ? 503 : 200;
+      return new Response(JSON.stringify({ results: status === 200 ? 1 : 0, response: status === 200 ? [{ type: "Goal" }] : [] }), {
+        status,
+        headers: { "content-type": "application/json" },
+      });
+    };
+    const result = await collectOneMappedFixtureEvents(
+      scriptSql({ checkpoint: null, rows: [{ external_id: "af:931906", kickoff_at: "2022-08-25 16:05:00+00" }] }),
+      store,
+      { env: { API_FOOTBALL_KEY_01: "secret-value" }, transport, details: true },
+    );
+    expect(result.imported).toBe(true);
+    expect(result.providerRequests).toBe(4);
+    expect(result.retryEligible).toBe(true);
+    expect(urls.some((url) => url.includes("/fixtures/events"))).toBe(true);
+    expect(urls.filter((url) => url.includes("/fixtures/events"))).toHaveLength(1);
+    expect(JSON.stringify(result)).not.toContain("secret-value");
+  });
+
+  it("classifies schedules and exhausted categories without a provider call", () => {
+    expect(classifyCollectionWorkload("official_standings", { requestId: "football_data:PL:standings:2026", mediaRequests: 100 }).reason).toBe("already_collected");
+    expect(classifyCollectionWorkload("media_discovery", { mediaRequests: 100 }).reason).toBe("media_budget_exhausted");
+    expect(classifyCollectionWorkload("players", { mediaRequests: 100 }).reason).toBe("no_remaining_approved_budget");
+    expect(classifyCollectionWorkload("news", { mediaRequests: 100 }).reason).toBe("unsupported");
+    expect(classifyCollectionWorkload("data_quality", { mediaRequests: 100 }).providerRequests).toBe(0);
   });
 
   it("treats overlapping completed Football-Data windows as already collected", () => {

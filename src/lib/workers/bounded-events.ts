@@ -40,7 +40,13 @@ export type CollectionDiagnostic = {
   retryEligible: boolean;
 };
 
-type Checkpoint = { collectedIds?: string[]; chargedIds?: string[]; httpCount?: number };
+type DetailName = "lineups" | "statistics" | "players";
+type Checkpoint = {
+  collectedIds?: string[];
+  chargedIds?: string[];
+  httpCount?: number;
+  detailPending?: Array<{ externalId: string; endpoints: DetailName[] }>;
+};
 
 export function isTransientProviderFailure(errorClass: string, httpStatus: number | null) {
   if (errorClass === "rate_limited" || errorClass === "unavailable" || errorClass === "timeout" || errorClass === "network") return true;
@@ -54,7 +60,7 @@ function diagnostic(input: Omit<CollectionDiagnostic, "provider" | "endpoint">):
 export async function collectOneMappedFixtureEvents(
   sql: postgres.Sql,
   store: ApiManagementStore,
-  options: { env?: CredentialEnvMap; transport?: HttpTransport } = {},
+  options: { env?: CredentialEnvMap; transport?: HttpTransport; details?: boolean } = {},
 ) {
   const env = options.env ?? process.env;
   const groups = await store.listQuotaGroups("api_football");
@@ -104,8 +110,64 @@ export async function collectOneMappedFixtureEvents(
   const chargedIds = checkpoint.chargedIds ?? [];
   const httpCount = checkpoint.httpCount ?? 0;
   const spent = new Set([...collectedIds, ...chargedIds]);
-  if (spent.size >= REMAINING_BUDGET || httpCount >= REMAINING_BUDGET) {
+  const used = collectedIds.length + chargedIds.length + httpCount;
+  if (used >= REMAINING_BUDGET) {
     return { providerRequests: 0, imported: false as const, reason: "budget_complete" as const, collected: collectedIds.length };
+  }
+  const pending = checkpoint.detailPending?.[0];
+  const pendingFixture = pending ? normalizeFixtureId(pending.externalId) : null;
+  if (options.details && pending && pendingFixture != null && pending.endpoints.length > 0) {
+    const engine = createApiEngine({ store, env, transport: options.transport, retryPolicy: NO_RETRY });
+    const client = createApiFootballClient(engine);
+    const room = REMAINING_BUDGET - used;
+    let detailRequests = 0;
+    const still: DetailName[] = [];
+    const payloads: Record<DetailName, unknown> = { lineups: { response: [] }, statistics: { response: [] }, players: { response: [] } };
+    for (const name of pending.endpoints) {
+      if (detailRequests >= room) {
+        still.push(name);
+        continue;
+      }
+      const detail = name === "lineups" ? await client.fixtureLineups(pendingFixture) : name === "statistics" ? await client.fixtureStatistics(pendingFixture) : await client.fixturePlayers(pendingFixture);
+      detailRequests += 1;
+      if (!detail.ok) {
+        const status = "statusCode" in detail ? detail.statusCode ?? null : null;
+        if (isTransientProviderFailure(detail.errorClass, status)) still.push(name);
+        continue;
+      }
+      payloads[name] = detail.data;
+    }
+    if (detailRequests > 0) {
+      await persistResolvedFixture(sql, {
+        fixtureExternalId: pending.externalId,
+        eventsPayload: { response: [] },
+        lineupsPayload: payloads.lineups,
+        statisticsPayload: payloads.statistics,
+        playersPayload: payloads.players,
+      });
+    }
+    await store.upsertJob({
+      jobKey: JOB_KEY,
+      workload: "events_lineups_statistics",
+      status: "completed",
+      checkpointJson: {
+        collectedIds,
+        chargedIds,
+        httpCount: httpCount + detailRequests,
+        detailPending: still.length > 0 ? [{ externalId: pending.externalId, endpoints: still }] : [],
+        lastExternalId: pending.externalId,
+        providerRequests: detailRequests,
+        at: new Date().toISOString(),
+      },
+    });
+    return {
+      providerRequests: detailRequests,
+      imported: true as const,
+      reason: still.length > 0 ? "detail_retry_pending" as const : "persisted" as const,
+      externalId: pending.externalId,
+      retryEligible: still.length > 0,
+      collected: collectedIds.length,
+    };
   }
   const rows = await sql<{ external_id: string; kickoff_at: string | null }[]>`
     select e.external_id, m.kickoff_at::text as kickoff_at
@@ -196,23 +258,61 @@ export async function collectOneMappedFixtureEvents(
     lineupsPayload: { response: [] },
     playersPayload: { response: [] },
   });
-  const nextIds = [...collectedIds, externalId];
+  const nextIds = written.imported ? [...collectedIds, externalId] : collectedIds;
+  let detailRequests = 0;
+  const detailPending: DetailName[] = [];
+  if (options.details && written.imported) {
+    const room = REMAINING_BUDGET - (nextIds.length + chargedIds.length + httpCount);
+    const payloads: Record<DetailName, unknown> = {
+      lineups: { response: [] },
+      statistics: { response: [] },
+      players: { response: [] },
+    };
+    for (const name of ["lineups", "statistics", "players"] as const) {
+      if (detailRequests >= room) break;
+      const detail = name === "lineups"
+        ? await client.fixtureLineups(fixtureId)
+        : name === "statistics"
+          ? await client.fixtureStatistics(fixtureId)
+          : await client.fixturePlayers(fixtureId);
+      detailRequests += 1;
+      if (!detail.ok) {
+        const status = "statusCode" in detail ? detail.statusCode ?? null : null;
+        if (isTransientProviderFailure(detail.errorClass, status)) detailPending.push(name);
+        continue;
+      }
+      payloads[name] = detail.data;
+    }
+    if (detailRequests > 0) {
+      await persistResolvedFixture(sql, {
+        fixtureExternalId: externalId,
+        eventsPayload: { response: [] },
+        lineupsPayload: payloads.lineups,
+        statisticsPayload: payloads.statistics,
+        playersPayload: payloads.players,
+      });
+    }
+  }
+  const retryEligible = detailPending.length > 0;
   await store.upsertJob({
     jobKey: JOB_KEY,
     workload: "events_lineups_statistics",
     status: written.imported ? "completed" : "failed",
     checkpointJson: {
-      collectedIds: written.imported ? nextIds : collectedIds,
+      collectedIds: nextIds,
       chargedIds: written.imported ? chargedIds : [...chargedIds, externalId],
+      httpCount: httpCount + detailRequests,
+      detailPending: detailPending.length > 0 ? [{ externalId, endpoints: detailPending }] : [],
       lastExternalId: externalId,
-      providerRequests: 1,
+      providerRequests: 1 + detailRequests,
       at: new Date().toISOString(),
     },
   });
   return {
-    providerRequests: 1,
+    providerRequests: 1 + detailRequests,
     externalId,
-    collected: written.imported ? nextIds.length : collectedIds.length,
+    collected: nextIds.length,
+    retryEligible,
     diagnostic: diagnostic({
       fixtureId,
       httpStatus: 200,
@@ -220,7 +320,7 @@ export async function collectOneMappedFixtureEvents(
       credentialAvailable: true,
       credentialEnvVar,
       quotaReserved: true,
-      retryEligible: false,
+      retryEligible,
     }),
     ...written,
   };

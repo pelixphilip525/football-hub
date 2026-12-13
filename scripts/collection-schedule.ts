@@ -42,6 +42,8 @@ async function main() {
       await enqueueWorkload(store, plan.workload, `${plan.workload}:schedule`);
       queued.push(plan.workload);
     }
+    await enqueueWorkload(store, "data_quality", "data_quality:schedule");
+    queued.push("data_quality");
     const now = new Date();
     const due = (["results", "standings"] as const).map((mode) => {
       const plan = buildSyncPlan({ mode, now, requestLimit: 1, dryRun: true });
