@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { createApiEngine, createMemoryStore, syncCredentialsFromEnv } from "../src/lib/api-management";
+import { createApiEngine, createMemoryStore, createSqlStore, syncCredentialsFromEnv } from "../src/lib/api-management";
+import { assertProductionQuotaReady } from "../src/lib/api-management/durable-quota";
 import { openNeonWebsocketSql } from "../src/lib/db/neon-websocket-sql";
 import { getTestBranchUrls, assertIsolatedTestBranchGate, parseEndpointIdentity } from "../src/lib/db/test-branch";
 import { loadLocalEnv } from "../src/lib/env/load-local";
@@ -12,12 +13,15 @@ import {
   assertSyncTestHost,
   buildRetainedSyncResponse,
   buildSyncPlan,
+  ensureCompetitionSeason,
   executeCurrentSeasonSync,
   footballDataSyncFetch,
   CURRENT_SEASON_COMPETITIONS,
+  assessFreshCapacity,
   persistOfficialStandings,
+  POST_MIGRATION_BACKUP,
   PRODUCTION_NEW_MATCH_LIMIT,
-  readSyncBackupEvidence,
+  readPostMigrationRecovery,
   resolveSyncTeam,
   syncCheckpointFile,
   verifyRetainedSyncResponse,
@@ -60,61 +64,179 @@ const plan = buildSyncPlan({
   competition: arg("competition"),
   from: arg("from"),
   to: arg("to"),
-  requestLimit: arg("request-limit") ? Number(arg("request-limit")) : 8,
+  requestLimit: Math.min(arg("request-limit") ? Number(arg("request-limit")) : 8, 30),
   completed,
   dryRun,
 });
 
 if (!apply) {
-  if (flag("preflight")) {
-    if (target === "production") {
-      const evidence = readSyncBackupEvidence(
-        JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase65b1-backup-evidence.json"), "utf8")),
-        JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase65b1-restore-evidence.json"), "utf8")),
-      );
+  if (flag("verify") && target === "production") {
+    void (async () => {
       const direct = process.env.DATABASE_DIRECT_URL?.trim();
-      const pooled = process.env.DATABASE_URL?.trim();
       const identity = direct ? parseEndpointIdentity(direct) : null;
-      const pooledIdentity = pooled ? parseEndpointIdentity(pooled) : null;
       const host = identity ? assertSyncProductionHost(identity) : { ok: false as const, blockers: ["production_host_not_verified"] };
-      const sameHost = identity && pooledIdentity
-        ? identity.hostFingerprint.replace("-pooler", "") === pooledIdentity.hostFingerprint.replace("-pooler", "")
-        : false;
-      const credentialSlots = Object.keys(process.env).filter((key) => /^FOOTBALL_DATA_KEY_\d+$/.test(key) && process.env[key]?.trim()).length;
-      const capacityPath = path.join(process.cwd(), "docs/ops/football-sync-capacity.json");
-      const capacity = existsSync(capacityPath) ? JSON.parse(readFileSync(capacityPath, "utf8")) as { accepted?: boolean; consoleFresh?: boolean } : null;
-      const capacityAccepted = capacity?.accepted === true && capacity?.consoleFresh === true;
-      const blockers = [
-        ...evidence.blockers,
-        ...host.blockers,
-        ...(sameHost ? [] : ["production_pooled_direct_mismatch"]),
-        ...(credentialSlots > 0 ? [] : ["football_data_credential_missing"]),
-        ...(capacityAccepted ? [] : ["capacity_console_not_refreshed"]),
-      ];
-      console.log(JSON.stringify({
-        ok: blockers.length === 0,
-        applied: false,
-        source: "preflight",
-        target: "production",
-        providerRequest: false,
-        databaseWrite: false,
-        productionHost: identity?.hostFingerprint ?? null,
-        productionDatabase: identity?.databaseName ?? null,
-        pooledMatchesDirect: sameHost,
-        backup: evidence,
-        credentialSlots,
-        quota: plan.quota,
-        capacityAccepted,
-        consoleFresh: capacity?.consoleFresh === true,
-        maxNewMatches: PRODUCTION_NEW_MATCH_LIMIT,
-        requests: plan.requests.map((request) => request.id),
-        blockers,
-      }, null, 2));
-      process.exit(blockers.length === 0 ? 0 : 2);
-    }
-    const evidence = readSyncBackupEvidence(
-      JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase65b1-backup-evidence.json"), "utf8")),
-      JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase65b1-restore-evidence.json"), "utf8")),
+      if (!direct || !host.ok) {
+        console.log(JSON.stringify({ ok: false, providerRequest: false, databaseWrite: false, blockers: host.blockers }));
+        process.exit(2);
+      }
+      const sql = openNeonWebsocketSql(direct);
+      try {
+        const [size] = await sql<{ bytes: string }[]>`select pg_database_size(current_database())::text as bytes`;
+        const [counts] = await sql<{ matches: number; clubs: number; national_teams: number; players: number; coaches: number; administrators: number }[]>`
+          select
+            (select count(*)::int from matches.matches) as matches,
+            (select count(*)::int from core.teams where team_kind = 'club' and is_archived = false) as clubs,
+            (select count(*)::int from core.teams where team_kind = 'national' and is_archived = false) as national_teams,
+            (select count(*)::int from core.players) as players,
+            (select count(*)::int from core.coaches) as coaches,
+            (select jsonb_array_length(value_json->'ids') from system.infrastructure_meta where key = 'auth.admin_supabase_user_ids') as administrators`;
+        const newClubs = await sql<{ name: string; slug: string }[]>`
+          select name, slug from core.teams
+          where team_kind = 'club' and created_at >= '2026-12-12 13:00:00+00'
+          order by name`;
+        const inserted = await sql<{ slug: string; matches: number }[]>`
+          select c.slug, count(*)::int as matches
+          from matches.matches m
+          join core.competition_seasons cs on cs.id = m.competition_season_id
+          join core.competitions c on c.id = cs.competition_id
+          where m.created_at >= '2026-12-12 13:00:00+00'
+          group by c.slug
+          order by c.slug`;
+        const official = await sql<{ slug: string; name: string; rows: number; fetched_at: string | null }[]>`
+          select c.slug, st.name, count(r.id)::int as rows, max(p.fetched_at)::text as fetched_at
+          from statistics.standings st
+          join statistics.standing_rows r on r.standings_id = st.id
+          join core.competition_seasons cs on cs.id = st.competition_season_id
+          join core.competitions c on c.id = cs.competition_id
+          left join ingestion.source_provenance p on p.record_kind = 'standings' and p.record_id = st.id::text and p.provider_code = 'football_data'
+          where st.name like 'Official%'
+          group by c.slug, st.name
+          order by c.slug, st.name`;
+        const [dupes] = await sql<{ match_ids: number; team_ids: number }[]>`
+          select
+            (select count(*)::int from (
+              select external_id from ingestion.external_entity_ids
+              where provider_code = 'football_data' and entity_kind = 'match'
+              group by external_id having count(*) > 1
+            ) d) as match_ids,
+            (select count(*)::int from (
+              select external_id, entity_kind from ingestion.external_entity_ids
+              where provider_code = 'football_data' and entity_kind in ('club', 'national_team')
+              group by external_id, entity_kind having count(*) > 1
+            ) d) as team_ids`;
+        const kept = await sql<{ id: string }[]>`
+          select id::text as id from (
+            select id from core.teams where id = 'a2548010-33ae-462c-8b5f-a7b9404bb911'::uuid
+            union all select id from matches.matches where id = 'fbd18876-5f4d-44d3-a226-b089b9af3915'::uuid
+          ) kept`;
+        console.log(JSON.stringify({
+          ok: true,
+          providerRequest: false,
+          databaseWrite: false,
+          productionHost: identity?.hostFingerprint ?? null,
+          databaseBytes: Number(size?.bytes ?? 0),
+          counts,
+          newClubs,
+          insertedSinceSync: inserted,
+          officialStandings: official,
+          duplicateExternalIds: dupes,
+          representativeIdsFound: kept.length,
+          blockers: [],
+        }, null, 2));
+        process.exit(0);
+      } finally {
+        await sql.end();
+      }
+    })().catch((error: unknown) => {
+      const message = error instanceof Error ? error.message.replace(/postgres(?:ql)?:\/\/\S+/gi, "[redacted]") : "verify failed";
+      console.log(JSON.stringify({ ok: false, providerRequest: false, databaseWrite: false, blockers: [message] }));
+      process.exit(1);
+    });
+  } else if (flag("preflight")) {
+    if (target === "production") {
+      void (async () => {
+        const evidence = readPostMigrationRecovery(
+          JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase16a3-backup-evidence.json"), "utf8")),
+          JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase16a3-clean-restore-evidence.json"), "utf8")),
+        );
+        const direct = process.env.DATABASE_DIRECT_URL?.trim();
+        const pooled = process.env.DATABASE_URL?.trim();
+        const testDirect = process.env.TEST_DATABASE_DIRECT_URL?.trim();
+        const identity = direct ? parseEndpointIdentity(direct) : null;
+        const pooledIdentity = pooled ? parseEndpointIdentity(pooled) : null;
+        const testIdentity = testDirect ? parseEndpointIdentity(testDirect) : null;
+        const host = identity ? assertSyncProductionHost(identity) : { ok: false as const, blockers: ["production_host_not_verified"] };
+        const testHost = testIdentity ? assertSyncTestHost(testIdentity) : { ok: false as const, blockers: ["isolated_test_host_not_verified"] };
+        const sameHost = identity && pooledIdentity
+          ? identity.hostFingerprint.replace("-pooler", "") === pooledIdentity.hostFingerprint.replace("-pooler", "")
+          : false;
+        const distinct = identity && testIdentity
+          ? identity.hostFingerprint.replace("-pooler", "") !== testIdentity.hostFingerprint.replace("-pooler", "")
+          : false;
+        const credentialSlots = Object.keys(process.env).filter((key) => /^FOOTBALL_DATA_KEY_\d+$/.test(key) && process.env[key]?.trim()).length;
+        const capacityPath = path.join(process.cwd(), "docs/ops/football-sync-capacity.json");
+        const capacity = existsSync(capacityPath) ? JSON.parse(readFileSync(capacityPath, "utf8")) as { planLimitBytes?: number } : null;
+        let databaseBytes: number | null = null;
+        let migrationCount: number | null = null;
+        const hashes: string[] = [];
+        if (direct && host.ok) {
+          const sql = openNeonWebsocketSql(direct);
+          try {
+            const [size] = await sql<{ bytes: string; migrations: number }[]>`
+              select pg_database_size(current_database())::text as bytes,
+                (select count(*)::int from drizzle.__drizzle_migrations) as migrations`;
+            databaseBytes = Number(size?.bytes ?? 0);
+            migrationCount = size?.migrations ?? null;
+            const rows = await sql<{ hash: string }[]>`select hash from drizzle.__drizzle_migrations order by created_at`;
+            hashes.push(...rows.map((row) => row.hash));
+          } finally {
+            await sql.end();
+          }
+        }
+        const fresh = databaseBytes != null && capacity?.planLimitBytes
+          ? assessFreshCapacity({ planLimitBytes: capacity.planLimitBytes, databaseBytes })
+          : { ok: false as const, blockers: ["capacity_not_measured"], projected: null };
+        const hashMatch = JSON.stringify(hashes) === JSON.stringify(POST_MIGRATION_BACKUP.hashes);
+        const blockers = [
+          ...evidence.blockers,
+          ...host.blockers,
+          ...testHost.blockers,
+          ...(sameHost ? [] : ["production_pooled_direct_mismatch"]),
+          ...(distinct ? [] : ["production_matches_test_host"]),
+          ...(credentialSlots > 0 ? [] : ["football_data_credential_missing"]),
+          ...fresh.blockers,
+          ...(hashMatch ? [] : ["live_migration_hash_mismatch"]),
+        ];
+        console.log(JSON.stringify({
+          ok: blockers.length === 0,
+          applied: false,
+          source: "preflight",
+          target: "production",
+          providerRequest: false,
+          databaseWrite: false,
+          productionHost: identity?.hostFingerprint ?? null,
+          productionDatabase: identity?.databaseName ?? null,
+          testHost: testIdentity?.hostFingerprint ?? null,
+          distinctFromTest: distinct,
+          backupRecoverable: evidence.backupRecoverable,
+          databaseBytes,
+          migrationCount,
+          capacityProjected: fresh.projected,
+          credentialSlots,
+          activeCompetitions: plan.supported.map((item) => item.fdCode),
+          skipped: plan.unsupported.map((item) => item.name),
+          blockers,
+        }, null, 2));
+        process.exit(blockers.length === 0 ? 0 : 2);
+      })().catch((error: unknown) => {
+        const message = error instanceof Error ? error.message.replace(/postgres(?:ql)?:\/\/\S+/gi, "[redacted]") : "preflight failed";
+        console.log(JSON.stringify({ ok: false, providerRequest: false, databaseWrite: false, blockers: [message] }));
+        process.exit(1);
+      });
+    } else {
+    const evidence = readPostMigrationRecovery(
+      JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase16a3-backup-evidence.json"), "utf8")),
+      JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase16a3-clean-restore-evidence.json"), "utf8")),
     );
     const branch = assertIsolatedTestBranchGate(process.env);
     const host = branch.ok ? assertSyncTestHost(branch.testDirect) : { ok: false as const, blockers: [branch.code] };
@@ -137,11 +259,14 @@ if (!apply) {
       blockers: [...evidence.blockers, ...host.blockers, ...(credentialSlots > 0 ? [] : ["football_data_credential_missing"])],
     }, null, 2));
     process.exit(evidence.ok && branch.ok && host.ok && credentialSlots > 0 ? 0 : 2);
+    }
+  } else {
+    console.log(JSON.stringify({ ok: true, applied: false, resumed: completed.length, ...plan }, null, 2));
+    process.exit(0);
   }
-  console.log(JSON.stringify({ ok: true, applied: false, resumed: completed.length, ...plan }, null, 2));
-  process.exit(0);
 }
 
+if (apply) {
 const production = target === "production";
 const approval = production
   ? assertSyncProductionApproval(process.env.OWNER_FOOTBALL_SYNC_PRODUCTION_APPROVAL)
@@ -179,9 +304,9 @@ if (fixture) {
     console.log(JSON.stringify({ ok: true, applied: false, target: "fixture", source: "fixture", resumed: completed.length, ...result }, null, 2));
   });
 } else {
-  const evidence = readSyncBackupEvidence(
-    JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase65b1-backup-evidence.json"), "utf8")),
-    JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase65b1-restore-evidence.json"), "utf8")),
+  const evidence = readPostMigrationRecovery(
+    JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase16a3-backup-evidence.json"), "utf8")),
+    JSON.parse(readFileSync(path.join(process.cwd(), "docs/ops/phase16a3-clean-restore-evidence.json"), "utf8")),
   );
   const branch = production ? null : assertIsolatedTestBranchGate(process.env);
   const testHost = branch?.ok ? assertSyncTestHost(branch.testDirect) : { ok: false as const, blockers: [branch?.ok === false ? branch.code : "isolated_test_branch_not_verified"] };
@@ -236,13 +361,24 @@ if (fixture) {
   }
   const urls = production ? null : getTestBranchUrls();
   const test = openNeonWebsocketSql(production ? pooled! : urls!.pooled);
-  const store = createMemoryStore();
-  void syncCredentialsFromEnv(store, process.env).then(async () => {
+  const store = production ? createSqlStore(test) : createMemoryStore();
+  void (async () => {
+    if (production) {
+      const ready = await assertProductionQuotaReady(store);
+      if (!ready.ok) {
+        console.log(JSON.stringify({ ok: false, applied: false, blockers: [ready.reason], note: "No provider request was sent." }));
+        await test.end();
+        process.exit(2);
+      }
+    } else {
+      await syncCredentialsFromEnv(store, process.env);
+    }
     const client = createFootballDataClient(createApiEngine({
       store,
       retryPolicy: { maxRetries: 0, baseDelayMs: 0, maxDelayMs: 0, jitterRatio: 0 },
     }));
     try {
+      let requestsSent = 0;
       const result = await executeCurrentSeasonSync({
         requests: plan.requests,
         quotaRemaining: plan.requestLimit,
@@ -254,7 +390,19 @@ if (fixture) {
             if (!verified.ok || verified.requestId !== request.id) throw new Error(verified.ok ? "retained_request_mismatch" : verified.reason);
             return verified.payload;
           }
+          if (requestsSent > 0) await new Promise((resolve) => setTimeout(resolve, 6500));
+          requestsSent += 1;
           const payload = await footballDataSyncFetch(client, request);
+          await test`
+            update system.api_credential_refs
+            set last_success_at = now(), updated_at = now()
+            where provider_code = 'football_data' and is_enabled = true
+              and secret_env_var = (
+                select secret_env_var from system.api_credential_refs
+                where provider_code = 'football_data' and is_enabled = true
+                order by secret_env_var
+                limit 1
+              )`;
           const retained = buildRetainedSyncResponse({ requestId: request.id, provider: "football_data", retrievedAt: new Date().toISOString(), payload });
           const dir = path.join(process.cwd(), ".tmp", "football-sync", "responses", production ? "production" : "isolated_test");
           mkdirSync(dir, { recursive: true });
@@ -276,20 +424,19 @@ if (fixture) {
         resolveTeam: (externalId, hint) => resolveSyncTeam(test, externalId, hint),
         persist: async (row) => {
           const spec = CURRENT_SEASON_COMPETITIONS.find((item) => item.fdCode === row.fdCode);
-          if (!spec || row.seasonYear == null) return { applied: false, reason: "competition_unresolved" };
-          const seasons = await test<Array<{ id: string }>>`
-            select cs.id::text as id
-            from core.competitions c
-            join core.competition_seasons cs on cs.competition_id = c.id
-            join core.seasons s on s.id = cs.season_id
-            where c.slug = ${spec.slug} and s.start_year = ${row.seasonYear}
-            limit 2`;
-          if (seasons.length !== 1) return { applied: false, reason: seasons.length ? "ambiguous_season" : "competition_unresolved" };
+          if (!spec?.fdCode || row.seasonYear == null) return { applied: false, reason: "competition_unresolved" };
+          const season = await ensureCompetitionSeason(test, {
+            slug: spec.slug,
+            seasonYear: row.seasonYear,
+            seasonStyle: spec.seasonStyle,
+            fdCode: spec.fdCode,
+          });
+          if (season.id === null) return { applied: false, reason: season.reason };
           const result = await bulkPersistMatches({
             sql: test,
             phaseLabel: "current-season-sync",
             rows: [{
-              competitionSeasonId: seasons[0]!.id,
+              competitionSeasonId: season.id,
               homeTeamId: row.homeTeamId,
               awayTeamId: row.awayTeamId,
               status: row.decision.status,
@@ -311,17 +458,16 @@ if (fixture) {
         persistStandings: async (request, payload) => {
           const spec = CURRENT_SEASON_COMPETITIONS.find((item) => item.fdCode === request.fdCode);
           const year = typeof request.query.season === "number" ? request.query.season : null;
-          if (!spec || year == null) return { applied: false, reason: "competition_unresolved" };
-          const seasons = await test<Array<{ id: string }>>`
-            select cs.id::text as id
-            from core.competitions c
-            join core.competition_seasons cs on cs.competition_id = c.id
-            join core.seasons s on s.id = cs.season_id
-            where c.slug = ${spec.slug} and s.start_year = ${year}
-            limit 2`;
-          if (seasons.length !== 1) return { applied: false, reason: seasons.length ? "ambiguous_season" : "competition_unresolved" };
+          if (!spec?.fdCode || year == null) return { applied: false, reason: "competition_unresolved" };
+          const season = await ensureCompetitionSeason(test, {
+            slug: spec.slug,
+            seasonYear: year,
+            seasonStyle: spec.seasonStyle,
+            fdCode: spec.fdCode,
+          });
+          if (season.id === null) return { applied: false, reason: season.reason };
           return persistOfficialStandings(test, {
-            competitionSeasonId: seasons[0]!.id,
+            competitionSeasonId: season.id,
             payload,
             resolveTeamId: async (externalId) => {
               const found = await resolveSyncTeam(test, externalId);
@@ -349,5 +495,6 @@ if (fixture) {
     } finally {
       await test.end();
     }
-  });
+  })();
+}
 }

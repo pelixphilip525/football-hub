@@ -1,0 +1,36 @@
+{
+  "phase": "16A.4",
+  "at": "2026-12-12T15:22:14.226Z",
+  "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+  "database": "neondb",
+  "objectKey": "postgres/2026-12-12/phase16a4-post-import.dump",
+  "sha256": "3bf3907d23d02374e3b4657aa6591e0c437904a8a780f9b655b019768835dbf3",
+  "byteSize": 8420056,
+  "uploaded": true,
+  "downloadChecksumMatches": true,
+  "restoreValidated": true,
+  "restoreDatabaseCreated": true,
+  "restoreDatabaseName": "football_hub_postimport_20261212",
+  "neonDatabaseCreated": false,
+  "sqlBytes": 60137472,
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb",
+    "73ca31325ccdfceaebaf31960201010ff424e98e22ff1d9a45ba140e63a83625",
+    "0a6cd528d7b87175cffb8af89cec9a675d92cb153958c6bf11752bce62b4ea73"
+  ],
+  "counts": {
+    "matches": 18071,
+    "clubs": 408,
+    "nationalTeams": 66,
+    "players": 951,
+    "coaches": 68,
+    "stadiums": 224,
+    "mediaAssets": 71,
+    "officialStandings": 7,
+    "administrators": 1,
+    "enabledSchedules": 0,
+    "newsArticles": 0,
+    "foreignKeys": 117
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "phase": "current-season-sync",
+  "at": "2026-12-11T21:52:22.656Z",
+  "objectKey": "postgres/2026-12-11/current-season-pl-20261211.dump",
+  "byteSize": 8274220,
+  "sha256": "39342d96fc78eb7ae1c5eda68542260306dc53eebe76e652e5987bd14d80bab6",
+  "downloadVerification": {
+    "ok": true,
+    "actualSha256": "39342d96fc78eb7ae1c5eda68542260306dc53eebe76e652e5987bd14d80bab6"
+  },
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+  ],
+  "matches": 17817,
+  "databaseBytes": 59219968,
+  "backupRecoverable": true,
+  "restoreVerified": true,
+  "postgresBackupVerifiesImageBytes": false,
+  "restore": {
+    "at": "2026-12-12T10:34:20.709Z",
+    "database": "football_hub_restore_20261211",
+    "engine": "local-postgresql",
+    "serverVersion": "18.4",
+    "serverAddr": "127.0.0.1/32",
+    "neonUnchanged": true,
+    "pgAttverLinesRemoved": 711,
+    "schemasAlreadyPresent": 8,
+    "clubs": 404,
+    "nationalTeams": 66,
+    "players": 951,
+    "coaches": 68,
+    "stadiums": 224,
+    "matches": 17817,
+    "mediaAssets": 71,
+    "mediaHashed": 71,
+    "mediaPrivateKeys": 71,
+    "mediaBytes": 1731440,
+    "foreignKeys": 114,
+    "invalidForeignKeys": 0,
+    "migrationHashes": [
+      "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+      "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb"
+    ],
+    "representativeUuidHits": {
+      "a2548010-33ae-462c-8b5f-a7b9404bb911": 1,
+      "54e35fe0-af2c-4807-a0f7-d564d47d3615": 1,
+      "d212e433-d98f-4559-90b8-02d4e5d0224d": 1,
+      "f277e7b1-4425-4342-8de2-e9978c7cd42c": 1,
+      "e6de3e31-f31b-47f6-89c3-6142a336f935": 1,
+      "fbd18876-5f4d-44d3-a226-b089b9af3915": 1,
+      "008481d8-242c-4dca-a363-e6e394e285ad": 1
+    }
+  },
+  "reason": "Restored on local PostgreSQL 18.4 into football_hub_restore_20261211 after removing 711 Neon-only pg_attver clauses. Counts, two migration hashes, 114 foreign keys, and representative UUIDs matched. Image bytes are not in the dump. Neon was not changed."
+}

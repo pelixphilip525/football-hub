@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "createBackup": false,
+  "objectKey": "postgres/2026-12-12/phase16a4-post-import.dump",
+  "sha256": "3bf3907d23d02374e3b4657aa6591e0c437904a8a780f9b655b019768835dbf3",
+  "downloadChecksumMatches": true,
+  "restoreValidated": true,
+  "restoreDatabaseCreated": true,
+  "reason": "Clean local restore of the post-import dump succeeded. No Neon database was created. Earlier local restore databases were preserved.",
+  "restoreDatabaseName": "football_hub_postimport_20261212"
+}

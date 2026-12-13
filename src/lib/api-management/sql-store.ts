@@ -16,6 +16,20 @@ export type SqlClient = postgres.Sql;
 
 const DEFAULT_MAX_ATTEMPTS = 5;
 
+function mapCredential(r: Record<string, unknown>): CredentialRecord {
+  return {
+    id: String(r.id),
+    provider: String(r.provider_code),
+    secretEnvVar: String(r.secret_env_var),
+    quotaGroupId: String(r.quota_group_id),
+    label: r.label == null ? null : String(r.label),
+    health: String(r.health) as CredentialHealth,
+    isEnabled: Boolean(r.is_enabled),
+    priorityWeight: Number(r.priority_weight ?? 100),
+    cooldownUntil: r.cooldown_until == null ? null : new Date(String(r.cooldown_until)).toISOString(),
+  };
+}
+
 function mapJob(row: Record<string, unknown>): SyncJobRow {
   const checkpoint = (row.checkpoint_json as Record<string, unknown> | null) ?? null;
   const maxAttempts =
@@ -223,51 +237,21 @@ export function createSqlStore(sql: SqlClient): ApiManagementStore {
         returning *
       `;
       const r = rows[0]!;
-      return {
-        id: String(r.id),
-        provider: String(r.provider_code),
-        secretEnvVar: String(r.secret_env_var),
-        quotaGroupId: String(r.quota_group_id),
-        label: r.label == null ? null : String(r.label),
-        health: String(r.health) as CredentialHealth,
-        isEnabled: Boolean(r.is_enabled),
-        priorityWeight: Number(r.priority_weight ?? 100),
-      } satisfies CredentialRecord;
+      return mapCredential(r);
     },
 
     async listCredentials(providerCode) {
       const rows = await sql`
         select * from system.api_credential_refs where provider_code = ${providerCode}
       `;
-      return rows.map(
-        (r) =>
-          ({
-            id: String(r.id),
-            provider: String(r.provider_code),
-            secretEnvVar: String(r.secret_env_var),
-            quotaGroupId: String(r.quota_group_id),
-            label: r.label == null ? null : String(r.label),
-            health: String(r.health) as CredentialHealth,
-            isEnabled: Boolean(r.is_enabled),
-            priorityWeight: Number(r.priority_weight ?? 100),
-          }) satisfies CredentialRecord,
-      );
+      return rows.map((r) => mapCredential(r));
     },
 
     async getCredential(id) {
       const rows = await sql`select * from system.api_credential_refs where id = ${id} limit 1`;
       const r = rows[0];
       if (!r) return null;
-      return {
-        id: String(r.id),
-        provider: String(r.provider_code),
-        secretEnvVar: String(r.secret_env_var),
-        quotaGroupId: String(r.quota_group_id),
-        label: r.label == null ? null : String(r.label),
-        health: String(r.health) as CredentialHealth,
-        isEnabled: Boolean(r.is_enabled),
-        priorityWeight: Number(r.priority_weight ?? 100),
-      };
+      return mapCredential(r);
     },
 
     async setCredentialEnabled(id, enabled) {
@@ -279,9 +263,25 @@ export function createSqlStore(sql: SqlClient): ApiManagementStore {
     },
 
     async setCredentialHealth(id, health) {
+      if (health === "healthy") {
+        await sql`
+          update system.api_credential_refs
+          set health = ${health}, last_success_at = now(), updated_at = now()
+          where id = ${id}
+        `;
+        return;
+      }
       await sql`
         update system.api_credential_refs
         set health = ${health}, updated_at = now()
+        where id = ${id}
+      `;
+    },
+
+    async setCredentialCooldown(id, untilIso) {
+      await sql`
+        update system.api_credential_refs
+        set cooldown_until = ${untilIso}::timestamptz, updated_at = now()
         where id = ${id}
       `;
     },
@@ -468,6 +468,16 @@ export function createSqlStore(sql: SqlClient): ApiManagementStore {
       `;
     },
 
+    async transferLock(lockKey, fromOwner, toOwner, expiresAtMs) {
+      const rows = await sql`
+        update system.distributed_locks
+        set owner = ${toOwner}, expires_at = ${new Date(expiresAtMs).toISOString()}::timestamptz, updated_at = now()
+        where lock_key = ${lockKey} and owner = ${fromOwner}
+        returning lock_key
+      `;
+      return rows.length > 0;
+    },
+
     async getLock(lockKey) {
       const rows = await sql`
         select * from system.distributed_locks where lock_key = ${lockKey} limit 1
@@ -555,6 +565,17 @@ export function createSqlStore(sql: SqlClient): ApiManagementStore {
             `;
       const r = rows[0];
       return r ? mapJob(r as Record<string, unknown>) : null;
+    },
+
+    async recoverExpiredLeases(nowMs) {
+      const rows = await sql`
+        update system.sync_jobs
+        set status = 'retry', lease_owner = null, lease_expires_at = null, updated_at = now()
+        where status = 'running'
+          and lease_expires_at is not null
+          and lease_expires_at <= ${new Date(nowMs).toISOString()}::timestamptz
+        returning id`;
+      return rows.length;
     },
 
     async completeJob(id, status) {

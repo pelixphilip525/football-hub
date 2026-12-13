@@ -1,0 +1,29 @@
+{
+  "verifiedOn": "2026-12-12",
+  "execution": "disabled",
+  "liveCalls": 11,
+  "verificationBudget": {
+    "maxRequests": 30,
+    "approved": true,
+    "used": 11,
+    "proposed": [
+      "1 Football-Data.org competition list",
+      "1 API-Football status request for quota headers",
+      "Up to 10 single-competition fixture requests for competitions with no retained response"
+    ]
+  },
+  "estimates": [
+    {"id": "initial_fd_current_season", "requests": 24, "note": "One fixtures call and one standings call for each of the 12 in-scope competitions on the 2026-12-12 free-plan list: PL, PD, SA, BL1, FL1, BSA, PPL, DED, CL, EC, WC, and CLI. Championship ELC was on the list and is outside this scope. This assumes one response per call. Split the date window if a response is truncated."},
+    {"id": "recurring_fd_fixtures_tables", "requestsPerDay": 24, "reserve": 6, "note": "A daily pass is the fastest honest schedule. The free plan does not include live scores. Keep 6 requests for retries and stay under 10 calls per minute."},
+    {"id": "recurring_af_current_season", "requestsPerDay": 0, "note": "The free plan rejected season 2025 and the Next parameter. Do not schedule current-season API-Football collection. The account limit is 100 requests per day and 10 per minute."},
+    {"id": "historical_backfill", "requests": "more than one free day", "note": "Event, lineup, and statistic backfill cannot fit in 100 API-Football requests. Football-Data.org free tier does not include that depth."},
+    {"id": "media", "requests": "unscheduled", "note": "Each file still needs its own license decision."}
+  ],
+  "storageGrowth": "Fixture and table rows are small beside the 59,432,960-byte database measured at dump time. Match-event history and media bytes are the material growth and are not approved.",
+  "priorities": [
+    "Keep collection disabled until Phase 16A.4 is separately approved.",
+    "Refresh current fixtures and standings for the 12 in-scope Football-Data.org competitions.",
+    "Do not schedule API-Football current-season requests on the free plan.",
+    "Leave live scores, lineups, events, and full historical imports off the free plans."
+  ]
+}

@@ -119,6 +119,8 @@ export interface CredentialRecord {
   isEnabled: boolean;
   priorityWeight: number;
   label?: string | null;
+  /** Persisted provider cooldown. A future instant means the credential stays ineligible. */
+  cooldownUntil?: string | null;
 }
 
 export interface QuotaReservation {

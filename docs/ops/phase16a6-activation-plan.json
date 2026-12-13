@@ -1,0 +1,42 @@
+{
+  "productionImport": false,
+  "productionImportReason": "fixture 1035037 has no api_football match mapping",
+  "mediaRetrieval": true,
+  "mediaRequests": 100,
+  "mediaUploads": 10,
+  "mediaUploadBytes": 221738,
+  "worker": "retained fixture handler implemented; production requires OWNER_COLLECTION_WORKER_OK",
+  "scheduler": "enqueue path implemented; 0 production schedules enabled",
+  "backup": {
+    "currentDump": "postgres/2026-12-12/phase16a4-post-import.dump",
+    "dumpMatches": 18071,
+    "dumpOfficialStandings": 7,
+    "productionMatches": 18072,
+    "productionOfficialStandings": 8,
+    "nextDump": "postgres/2026-12-12/phase16a6-post-repair.dump",
+    "nextDumpSha256": "6a767b85bb75b8a3cf12bc34f529e861b0801e840fd386be242b9823387987d9",
+    "nextDumpBytes": 8423504,
+    "downloadChecksumMatches": true,
+    "restoreValidated": true,
+    "restoreDatabaseName": "football_hub_postrepair_20261212"
+  },
+  "approvals": [
+    "OWNER_COLLECTION_IMPORT_OK for representative production football imports",
+    "OWNER_MEDIA_COLLECT_OK for licensed media retrieval",
+    "OWNER_BACKUP_UPLOAD_APPROVAL=YES for a new production dump",
+    "OWNER_SCHEDULER_ACTIVATION_OK for production schedules",
+    "A host environment for the worker, with the existing Neon, Supabase, and R2 variables"
+  ],
+  "deployment": {
+    "app": "Vercel, vercel.json present, not deployed from this step",
+    "database": "Neon production and the existing TEST branch",
+    "auth": "Supabase",
+    "storage": "Cloudflare R2",
+    "ci": "GitHub Actions ci.yml runs typecheck, lint, and unit tests",
+    "worker": "GitHub Actions collection.yml is manual. It runs one retained production cycle when OWNER_COLLECTION_WORKER_APPROVAL is OWNER_COLLECTION_WORKER_OK. It does not make a provider request."
+  },
+  "restoreValidated": true,
+  "restoreDatabaseCreated": true,
+  "restoreDatabaseName": "football_hub_postrepair_20261212",
+  "reason": "Clean local restore of the post-repair dump succeeded. No Neon database was created. Earlier local restore databases were preserved."
+}

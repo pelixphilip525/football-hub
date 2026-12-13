@@ -1,0 +1,278 @@
+{
+  "verifiedOn": "2026-12-12",
+  "rawResponsesRetained": false,
+  "productionFootballWrites": false,
+  "requests": {
+    "football_data": 5,
+    "api_football": 6,
+    "contingency": 1,
+    "total": 11
+  },
+  "attempts": [
+    {
+      "provider": "football_data",
+      "endpoint": "GET /competitions",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "competitions": 13,
+        "codes": [
+          "BSA",
+          "ELC",
+          "PL",
+          "CL",
+          "EC",
+          "FL1",
+          "BL1",
+          "SA",
+          "DED",
+          "PPL",
+          "CLI",
+          "PD",
+          "WC"
+        ],
+        "seasons": [
+          {
+            "code": "BSA",
+            "seasonId": 2474,
+            "startDate": "2026-01-28",
+            "endDate": "2026-12-02"
+          },
+          {
+            "code": "ELC",
+            "seasonId": 2509,
+            "startDate": "2026-08-14",
+            "endDate": "2027-05-01"
+          },
+          {
+            "code": "PL",
+            "seasonId": 2502,
+            "startDate": "2026-08-21",
+            "endDate": "2027-05-30"
+          },
+          {
+            "code": "CL",
+            "seasonId": 2557,
+            "startDate": "2026-09-08",
+            "endDate": "2027-01-27"
+          },
+          {
+            "code": "EC",
+            "seasonId": 1537,
+            "startDate": "2024-06-14",
+            "endDate": "2024-07-14"
+          },
+          {
+            "code": "FL1",
+            "seasonId": 2497,
+            "startDate": "2026-08-22",
+            "endDate": "2027-05-29"
+          },
+          {
+            "code": "BL1",
+            "seasonId": 2522,
+            "startDate": "2026-08-28",
+            "endDate": "2027-05-22"
+          },
+          {
+            "code": "SA",
+            "seasonId": 2494,
+            "startDate": "2026-08-23",
+            "endDate": "2027-05-30"
+          },
+          {
+            "code": "DED",
+            "seasonId": 2493,
+            "startDate": "2026-08-07",
+            "endDate": "2027-05-23"
+          },
+          {
+            "code": "PPL",
+            "seasonId": 2526,
+            "startDate": "2026-08-08",
+            "endDate": "2027-05-16"
+          },
+          {
+            "code": "CLI",
+            "seasonId": 2466,
+            "startDate": "2026-02-04",
+            "endDate": "2026-11-28"
+          },
+          {
+            "code": "PD",
+            "seasonId": 2518,
+            "startDate": "2026-08-16",
+            "endDate": "2027-05-30"
+          },
+          {
+            "code": "WC",
+            "seasonId": 2398,
+            "startDate": "2026-06-11",
+            "endDate": "2026-07-19"
+          }
+        ]
+      },
+      "headers": {
+        "x-requests-available-minute": "9"
+      }
+    },
+    {
+      "provider": "football_data",
+      "endpoint": "GET /competitions/PL/matches",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "matches": 7,
+        "dateFrom": "2026-12-06",
+        "dateTo": "2026-12-12"
+      },
+      "headers": {
+        "x-requests-available-minute": "9"
+      }
+    },
+    {
+      "provider": "football_data",
+      "endpoint": "GET /competitions/PL/standings",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "tables": 1,
+        "rows": 20
+      },
+      "headers": {
+        "x-requests-available-minute": "8"
+      }
+    },
+    {
+      "provider": "football_data",
+      "endpoint": "GET /competitions/PPL/matches",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "competition": "PPL",
+        "matches": 9,
+        "dateFrom": "2026-12-06",
+        "dateTo": "2026-12-12"
+      },
+      "headers": {
+        "x-requests-available-minute": "7"
+      }
+    },
+    {
+      "provider": "football_data",
+      "endpoint": "GET /competitions/PPL/standings",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "competition": "PPL",
+        "tables": 1
+      },
+      "headers": {
+        "x-requests-available-minute": "6"
+      }
+    },
+    {
+      "provider": "api_football",
+      "endpoint": "GET /status",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "plan": "Free",
+        "active": true,
+        "requestsCurrent": 0,
+        "requestsLimitDay": 100
+      },
+      "headers": {
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "9",
+        "x-ratelimit-requests-limit": "100",
+        "x-ratelimit-requests-remaining": "100"
+      }
+    },
+    {
+      "provider": "api_football",
+      "endpoint": "GET /leagues?id=307&season=2025",
+      "bucket": "planned",
+      "ok": false,
+      "statusCode": null,
+      "errorClass": "provider_error",
+      "summary": {
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      },
+      "headers": {}
+    },
+    {
+      "provider": "api_football",
+      "endpoint": "GET /leagues?id=307&season=2024",
+      "bucket": "contingency",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "seasons": [
+          2024
+        ],
+        "coverage": null
+      },
+      "headers": {
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "8",
+        "x-ratelimit-requests-limit": "100",
+        "x-ratelimit-requests-remaining": "98"
+      }
+    },
+    {
+      "provider": "api_football",
+      "endpoint": "GET /fixtures?league=307&season=2024&next=1",
+      "bucket": "planned",
+      "ok": false,
+      "statusCode": null,
+      "errorClass": "provider_error",
+      "summary": {
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to the Next parameter.\"}"
+      },
+      "headers": {}
+    },
+    {
+      "provider": "api_football",
+      "endpoint": "GET /standings?league=307&season=2024",
+      "bucket": "planned",
+      "ok": true,
+      "statusCode": null,
+      "errorClass": null,
+      "summary": {
+        "tables": 1
+      },
+      "headers": {
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "7",
+        "x-ratelimit-requests-limit": "100",
+        "x-ratelimit-requests-remaining": "97"
+      }
+    },
+    {
+      "provider": "api_football",
+      "endpoint": "GET /leagues?id=39&season=2025",
+      "bucket": "planned",
+      "ok": false,
+      "statusCode": null,
+      "errorClass": "provider_error",
+      "summary": {
+        "message": "API-Football returned errors payload: {\"plan\":\"Free plans do not have access to this season, try from 2022 to 2024.\"}"
+      },
+      "headers": {}
+    }
+  ]
+}

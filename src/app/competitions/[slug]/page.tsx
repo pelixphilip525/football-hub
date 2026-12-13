@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EntityImage } from "@/components/football/entity-image";
+import { FavoriteBar } from "@/components/football/favorite-bar";
 import { loadTeamLinks } from "@/lib/football/team-centre";
 import { MatchCardView } from "@/components/football/match-card";
 import {
@@ -63,7 +64,7 @@ export default async function CompetitionPage({ params, searchParams }: { params
         </form>
         {choice.historical && choice.current ? <p className="mt-3 text-sm text-gold">Showing {season?.name || season?.label}, a historical season. The current season is {choice.current.name || choice.current.label}{choice.emptyCurrent ? " and has no stored results." : "."}</p> : null}
         {choice.requestedMissing ? <p className="mt-2 text-sm text-muted">That season is not stored. The latest season with results is shown instead.</p> : null}
-        <p className="mt-3 text-xs text-faint">Sign in to save this competition. No competition logo is stored.</p>
+        <div className="mt-3 flex flex-wrap items-center gap-3"><FavoriteBar kind="competition" entityId={header.competition.id} returnPath={`/competitions/${slug}`} /><p className="text-xs text-faint">No competition logo is stored. <Link className="text-primary" href={`/statistics?competition=${slug}${season ? `&season=${encodeURIComponent(season.label)}` : ""}`}>Calculated statistics</Link> · <Link className="text-primary" href="/transfers">Transfers</Link> · <Link className="text-primary" href={`/history/${slug}`}>History</Link> · <Link className="text-primary" href="/awards">Awards</Link> · <Link className="text-primary" href="/rivalries">Rivalries</Link> · <Link className="text-primary" href={`/calendar?competition=${slug}`}>Calendar</Link></p></div>
       </header>
       <nav className="flex gap-2 overflow-x-auto text-sm" aria-label="Competition sections">
         {tabs.map((item) => (
@@ -106,7 +107,7 @@ async function Standings({ seasonId, type, now }: { seasonId: string; type: stri
   const links = await loadTeamLinks(data.tables.flatMap((table) => table.rows.map((row) => row.teamId).filter((id): id is string => Boolean(id))));
   return (
     <div className="space-y-4">
-      <p className="text-xs text-faint">{data.source === "stored" ? "These rows are stored standings. Missing values stay blank." : SCORING_NOTE}{data.partial ? " The preview stopped at 500 matches." : ""}</p>
+      <p className="text-xs text-faint">{data.source === "official" ? "Official table from Football-Data.org. Missing values stay blank. Free-plan scores are delayed, not live." : SCORING_NOTE}{data.partial ? " The preview stopped at 500 matches." : ""}</p>
       {data.tables.map((table) => (
         <section key={table.name} className="overflow-x-auto rounded-2xl border border-border bg-card p-3">
           <h2 className="font-display text-xl">{table.name}</h2>
@@ -181,7 +182,7 @@ async function Stats({ seasonId, type, now }: { seasonId: string; type: string; 
   const data = await loadSeasonStats(seasonId, type, now.toISOString());
   return (
     <section className="space-y-3">
-      <p className="text-xs text-faint">Counts use stored matches. Goals use regulation scores only. A missing score is not counted as zero.{data.derived ? " Team order is calculated, not official." : ""}</p>
+      <p className="text-xs text-faint">Counts use stored matches. Goals use regulation scores only. A missing score is not counted as zero.{data.derived ? " Team order is calculated, not official." : " Official table from Football-Data.org. Free-plan scores are delayed, not live."}</p>
       <dl className="grid gap-3 sm:grid-cols-3">
         <Stat label="Matches" value={String(data.matches)} />
         <Stat label="Finished" value={String(data.finished)} />

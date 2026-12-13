@@ -29,7 +29,17 @@ export async function listFavoritesForUser(supabaseUserId: string) {
   const profile = await requireOwnedProfile(supabaseUserId);
   const db = getDb();
   return db
-    .select()
+    .select({
+      id: userFavorites.id,
+      userProfileId: userFavorites.userProfileId,
+      favoriteType: userFavorites.favoriteType,
+      teamId: userFavorites.teamId,
+      playerId: userFavorites.playerId,
+      competitionId: userFavorites.competitionId,
+      matchId: userFavorites.matchId,
+      createdAt: userFavorites.createdAt,
+      updatedAt: userFavorites.updatedAt,
+    })
     .from(userFavorites)
     .where(eq(userFavorites.userProfileId, profile.id))
     .limit(200);

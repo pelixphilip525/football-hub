@@ -472,6 +472,8 @@ export const mediaAssets = coreSchema.table(
     contentHash: text("content_hash"),
     sourceUrl: text("source_url"),
     license: text("license"),
+    licenseUrl: text("license_url"),
+    author: text("author"),
     attribution: text("attribution"),
     sourceProvider: text("source_provider"),
     verifiedAt: timestamp("verified_at", { withTimezone: true }),

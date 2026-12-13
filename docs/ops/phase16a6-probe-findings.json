@@ -1,0 +1,21 @@
+{
+  "externalHttp": 11,
+  "repeated": false,
+  "apiFootball": {
+    "status": "available",
+    "dayRemainingAfterStatus": 98,
+    "callsAfterStatus": 9,
+    "fixturesBatch": { "league": 39, "season": 2024, "results": 380 },
+    "sampleFixtureId": 1208021,
+    "events": 16,
+    "lineups": 2,
+    "teamStatistics": 2,
+    "playerStatistics": 2,
+    "squads": 1,
+    "playerPage": 20,
+    "coaches": 3,
+    "transfers": 320
+  },
+  "statsbomb": { "competitions": "response received; the open-data file is an array, so the result count was not an envelope" },
+  "notCalled": ["football_data", "live", "season_2025_or_later", "rss", "wikimedia_bytes"]
+}

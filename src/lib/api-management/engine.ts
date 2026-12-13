@@ -2,7 +2,7 @@ import type { z } from "zod";
 import { createMemoryResponseCache, type ResponseCache } from "./cache";
 import { allowRequest, recordOutcome } from "./circuit-breaker";
 import { systemClock } from "./clock";
-import { selectCredential } from "./credential-selector";
+import { putCredentialCooldown, selectCredential } from "./credential-selector";
 import type { CredentialEnvMap } from "./credential-env";
 import { ApiManagementError } from "./errors";
 import { isCapabilityUsable } from "./provider-capabilities";
@@ -159,17 +159,32 @@ export function createApiEngine(options: CreateApiEngineOptions): ApiEngine {
         );
       }
 
-      const http = await executeHttp({
-        providerCode: req.provider,
-        method: req.method,
-        path: req.path,
-        query: req.query,
-        body: req.body,
-        secret: selection.secret,
-        timeoutMs: req.timeoutMs,
-        transport: options.transport,
-        correlationId: identity,
-      });
+      let http: Awaited<ReturnType<typeof executeHttp>>;
+      try {
+        http = await executeHttp({
+          providerCode: req.provider,
+          method: req.method,
+          path: req.path,
+          query: req.query,
+          body: req.body,
+          secret: selection.secret,
+          timeoutMs: req.timeoutMs,
+          transport: options.transport,
+          correlationId: identity,
+        });
+      } catch (error) {
+        if (error instanceof ApiManagementError && error.errorClass === "rate_limited" && selection.credential) {
+          const until = clock.now().getTime() + (error.retryAfterMs ?? 60_000);
+          await putCredentialCooldown(
+            options.store,
+            selection.credential.id,
+            `cooldown:${selection.credential.id}`,
+            until,
+            clock.now().getTime(),
+          );
+        }
+        throw error;
+      }
 
       let data = http.json as T;
       if (schema) {

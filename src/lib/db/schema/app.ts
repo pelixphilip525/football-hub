@@ -1,5 +1,6 @@
 import {
   boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -10,7 +11,8 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { competitions, players, teams } from "./core";
+import { sql } from "drizzle-orm";
+import { competitions, coaches, players, stadiums, teams } from "./core";
 import { matches } from "./matches";
 import { timestamps } from "./_shared";
 
@@ -56,6 +58,8 @@ export const userFavorites = appSchema.table(
       onDelete: "cascade",
     }),
     matchId: uuid("match_id").references(() => matches.id, { onDelete: "cascade" }),
+    coachId: uuid("coach_id").references(() => coaches.id, { onDelete: "cascade" }),
+    stadiumId: uuid("stadium_id").references(() => stadiums.id, { onDelete: "cascade" }),
     ...timestamps,
   },
   (t) => [
@@ -64,6 +68,12 @@ export const userFavorites = appSchema.table(
     uniqueIndex("user_favorites_player_unique").on(t.userProfileId, t.playerId),
     uniqueIndex("user_favorites_competition_unique").on(t.userProfileId, t.competitionId),
     uniqueIndex("user_favorites_match_unique").on(t.userProfileId, t.matchId),
+    uniqueIndex("user_favorites_coach_unique").on(t.userProfileId, t.coachId),
+    uniqueIndex("user_favorites_stadium_unique").on(t.userProfileId, t.stadiumId),
+    check(
+      "user_favorites_one_entity_check",
+      sql`(((${t.teamId} is not null)::int + (${t.playerId} is not null)::int + (${t.competitionId} is not null)::int + (${t.matchId} is not null)::int + (${t.coachId} is not null)::int + (${t.stadiumId} is not null)::int) = 1)`,
+    ),
   ],
 );
 
@@ -75,6 +85,7 @@ export const dreamXiSquads = appSchema.table(
       .notNull()
       .references(() => userProfiles.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
+    description: text("description"),
     formation: text("formation"),
     isPublic: boolean("is_public").default(false).notNull(),
     ...timestamps,

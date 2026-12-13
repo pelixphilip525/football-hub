@@ -1,15 +1,18 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  check,
   index,
   integer,
   jsonb,
   pgSchema,
+  smallint,
   text,
   timestamp,
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { competitions } from "./core";
 import { timestamps } from "./_shared";
 
 export const systemSchema = pgSchema("system");
@@ -57,11 +60,14 @@ export const apiCredentialRefs = systemSchema.table(
     health: text("health").notNull().default("unknown"),
     priorityWeight: integer("priority_weight").default(100).notNull(),
     isEnabled: boolean("is_enabled").default(true).notNull(),
+    cooldownUntil: timestamp("cooldown_until", { withTimezone: true }),
+    lastSuccessAt: timestamp("last_success_at", { withTimezone: true }),
     ...timestamps,
   },
   (t) => [
     uniqueIndex("api_credential_refs_env_unique").on(t.secretEnvVar),
     index("api_credential_refs_provider_idx").on(t.providerCode, t.isEnabled),
+    index("api_credential_refs_cooldown_idx").on(t.cooldownUntil),
   ],
 );
 
@@ -162,6 +168,44 @@ export const storageMetrics = systemSchema.table(
     notes: text("notes"),
   },
   (t) => [index("storage_metrics_measured_idx").on(t.measuredAt)],
+);
+
+export const collectionSchedules = systemSchema.table(
+  "collection_schedules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    name: text("name").notNull(),
+    frequencyMinutes: integer("frequency_minutes").notNull(),
+    timeZone: text("time_zone").notNull(),
+    enabled: boolean("enabled").notNull().default(false),
+    competitionId: uuid("competition_id").references(() => competitions.id, { onDelete: "set null" }),
+    requestBudget: integer("request_budget").notNull(),
+    concurrency: smallint("concurrency").notNull().default(1),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex("collection_schedules_name_unique").on(t.name),
+    index("collection_schedules_enabled_idx").on(t.enabled, t.frequencyMinutes),
+    check("collection_schedules_frequency_check", sql`${t.frequencyMinutes} >= 5`),
+    check("collection_schedules_budget_check", sql`${t.requestBudget} >= 0`),
+    check("collection_schedules_concurrency_check", sql`${t.concurrency} >= 1 and ${t.concurrency} <= 4`),
+  ],
+);
+
+export const adminAudit = systemSchema.table(
+  "admin_audit",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    actorId: text("actor_id").notNull(),
+    action: text("action").notNull(),
+    target: text("target"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("admin_audit_created_idx").on(t.createdAt),
+    check("admin_audit_actor_check", sql`${t.actorId} ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'`),
+    check("admin_audit_secret_check", sql`${t.action} !~* '(secret|password|token|api[_-]?key|postgres://)' and (${t.target} is null or ${t.target} !~* '(secret|password|token|api[_-]?key|postgres://)')`),
+  ],
 );
 
 export const systemLogs = systemSchema.table(

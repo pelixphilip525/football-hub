@@ -6,9 +6,11 @@ import {
   pgSchema,
   smallint,
   text,
+  timestamp,
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import {
   competitionSeasons,
   competitions,
@@ -167,4 +169,23 @@ export const historicalMilestones = historySchema.table(
     ...timestamps,
   },
   (t) => [index("historical_milestones_entity_idx").on(t.entityKind, t.entityId)],
+);
+
+export const newsArticles = historySchema.table(
+  "news_articles",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    title: text("title").notNull(),
+    sourceName: text("source_name").notNull(),
+    canonicalUrl: text("canonical_url"),
+    sourceProvider: text("source_provider"),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    license: text("license"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("news_articles_canonical_url_unique").on(t.canonicalUrl).where(sql`${t.canonicalUrl} is not null`),
+    uniqueIndex("news_articles_dated_unique").on(t.sourceName, t.title, t.publishedAt).where(sql`${t.publishedAt} is not null`),
+    uniqueIndex("news_articles_undated_unique").on(t.sourceName, t.title).where(sql`${t.canonicalUrl} is null and ${t.publishedAt} is null`),
+  ],
 );

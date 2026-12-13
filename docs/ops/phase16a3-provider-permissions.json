@@ -1,0 +1,75 @@
+{
+  "verifiedOn": "2026-12-12",
+  "liveCalls": 0,
+  "providers": [
+    {
+      "provider": "football_data",
+      "status": "allowed_with_conditions",
+      "sourceUrl": "https://www.football-data.org/pricing",
+      "coverageUrl": "https://www.football-data.org/coverage",
+      "termsUrl": "https://www.football-data.org/client/register",
+      "storage": "conditional",
+      "attribution": "Data provided by football-data.org",
+      "commercial": "The free plan is for one registered application. Resale is not granted by the pricing page.",
+      "caching": "Not stated as unrestricted. Keep responses only for the registered application.",
+      "redistribution": "restricted",
+      "freePlan": "12 competitions, delayed scores, fixtures, delayed schedules, league tables, 10 calls/minute. Lineups, squads, events, and live scores are paid tiers."
+    },
+    {
+      "provider": "api_football",
+      "status": "allowed_with_conditions",
+      "sourceUrl": "https://www.api-football.com/pricing",
+      "termsUrl": "https://www.api-football.com/terms",
+      "storage": "conditional",
+      "attribution": "Required by project policy; the pricing page does not grant image or resale rights.",
+      "commercial": "Accounts are individual. Multiple free accounts are forbidden. Direct resale of the data is forbidden.",
+      "caching": "Not stated as unrestricted permanent storage.",
+      "redistribution": "restricted",
+      "freePlan": "100 requests/day, reset 00:00 UTC on dashboard plans. All endpoints are listed, but free historical seasons are limited and can change without notice."
+    },
+    {
+      "provider": "openfootball",
+      "status": "allowed",
+      "sourceUrl": "https://github.com/openfootball/football.json/blob/master/LICENSE.md",
+      "storage": "conditional",
+      "attribution": "CC0 1.0. Credit is not required by the license.",
+      "commercial": "CC0 includes commercial use of the waived rights.",
+      "caching": "Allowed for the CC0 dataset files that were actually retrieved.",
+      "redistribution": "allowed_for_cc0_files",
+      "freePlan": "Static JSON. A public file is not evidence that every competition or season exists."
+    },
+    {
+      "provider": "wikidata",
+      "status": "allowed_with_conditions",
+      "sourceUrl": "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/Copyright",
+      "storage": "conditional",
+      "attribution": "Wikidata data is CC0. Commons images returned beside a query are not CC0.",
+      "commercial": "CC0 data may be used commercially. Person-image rights are separate.",
+      "caching": "Bounded SPARQL only. Do not treat query results as a bulk export.",
+      "redistribution": "allowed_for_cc0_data",
+      "freePlan": "No API key. Polite rate limits apply."
+    },
+    {
+      "provider": "wikimedia_commons",
+      "status": "allowed_with_conditions",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "storage": "per_file",
+      "attribution": "per_file",
+      "commercial": "per_file",
+      "caching": "Only after the file license allows it.",
+      "redistribution": "per_file",
+      "freePlan": "Metadata is public. A file page is not permission to store the bytes."
+    },
+    {
+      "provider": "statsbomb",
+      "status": "allowed_with_conditions",
+      "sourceUrl": "https://github.com/statsbomb/open-data/blob/master/README.md",
+      "storage": "conditional",
+      "attribution": "Published research or insights must name StatsBomb and use its logo.",
+      "commercial": "Public use is described for research and genuine football-analytics interest, not as an unrestricted feed.",
+      "caching": "The open-data repository files may be kept for that stated use.",
+      "redistribution": "restricted",
+      "freePlan": "Selected open competitions only. Current top-flight seasons are not the open-data set."
+    }
+  ]
+}

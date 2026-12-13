@@ -67,6 +67,10 @@ export interface ApiManagementStore {
   getCredential(id: string): Promise<CredentialRecord | null>;
   setCredentialEnabled(id: string, enabled: boolean): Promise<void>;
   setCredentialHealth(id: string, health: CredentialHealth): Promise<void>;
+  /** Writes system.api_credential_refs.cooldown_until when the store is durable. */
+  setCredentialCooldown?(id: string, untilIso: string): Promise<void>;
+  /** Moves a held lock to a new owner. Used so a quota confirmation is recorded once. */
+  transferLock?(lockKey: string, fromOwner: string, toOwner: string, expiresAtMs: number): Promise<boolean>;
 
   getOrCreateUsageDaily(
     quotaGroupId: string,
@@ -138,6 +142,8 @@ export interface ApiManagementStore {
     leaseMs: number;
     workloads?: string[];
   }): Promise<SyncJobRow | null>;
+
+  recoverExpiredLeases(nowMs: number): Promise<number>;
 
   completeJob(id: string, status: "completed" | "failed", error?: string): Promise<void>;
 }
@@ -369,6 +375,13 @@ export function createMemoryStore(): ApiManagementStore {
       }
     },
 
+    async transferLock(lockKey, fromOwner, toOwner, expiresAtMs) {
+      const existing = locks.get(lockKey);
+      if (!existing || existing.owner !== fromOwner) return false;
+      locks.set(lockKey, { lockKey, owner: toOwner, expiresAtMs });
+      return true;
+    },
+
     async getLock(lockKey) {
       return locks.get(lockKey) ?? null;
     },
@@ -440,6 +453,17 @@ export function createMemoryStore(): ApiManagementStore {
       };
       jobs.set(job.id, next);
       return { ...next };
+    },
+
+    async recoverExpiredLeases(nowMs) {
+      let recovered = 0;
+      for (const [id, job] of jobs) {
+        if (job.status === "running" && job.leaseExpiresAtMs != null && job.leaseExpiresAtMs <= nowMs) {
+          jobs.set(id, { ...job, status: "retry", leaseOwner: null, leaseExpiresAtMs: null });
+          recovered += 1;
+        }
+      }
+      return recovered;
     },
 
     async completeJob(id, status) {

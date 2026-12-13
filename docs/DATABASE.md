@@ -128,6 +128,25 @@ Modeled application tables: **78** (4 Phase 2 foundations extended + **74** new 
 ### app
 `user_profiles`, `user_preferences`, `user_favorites`, `dream_xi_squads`, `dream_xi_picks`, `notification_preferences`
 
+### Application migration `0002_phase14d_app_columns`
+
+Applied on the isolated TEST branch `phase3-migration-test` (`ep-holy-rice-bimtgatl`). Not applied to production (`ep-blue-frog-bi1rmaxd` still has two Drizzle migrations). Production pages do not select or write `description`, `coach_id`, or `stadium_id`.
+
+```sql
+ALTER TABLE "app"."dream_xi_squads" ADD COLUMN "description" text;
+ALTER TABLE "app"."user_favorites" ADD COLUMN "coach_id" uuid;
+ALTER TABLE "app"."user_favorites" ADD COLUMN "stadium_id" uuid;
+ALTER TABLE "app"."user_favorites" ADD CONSTRAINT "user_favorites_coach_id_coaches_id_fk" FOREIGN KEY ("coach_id") REFERENCES "core"."coaches"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "app"."user_favorites" ADD CONSTRAINT "user_favorites_stadium_id_stadiums_id_fk" FOREIGN KEY ("stadium_id") REFERENCES "core"."stadiums"("id") ON DELETE cascade ON UPDATE no action;
+CREATE UNIQUE INDEX "user_favorites_coach_unique" ON "app"."user_favorites" USING btree ("user_profile_id","coach_id");
+CREATE UNIQUE INDEX "user_favorites_stadium_unique" ON "app"."user_favorites" USING btree ("user_profile_id","stadium_id");
+ALTER TABLE "app"."user_favorites" ADD CONSTRAINT "user_favorites_one_entity_check" CHECK (((team_id is not null)::int + (player_id is not null)::int + (competition_id is not null)::int + (match_id is not null)::int + (coach_id is not null)::int + (stadium_id is not null)::int) = 1);
+```
+
+TEST database size moved from 26,116,096 bytes to 26,148,864 bytes when the migration was applied. A later read on 2026-12-12 reported 26,796,032 bytes. Existing favorite rows had exactly one entity id, so the check applied. A rolled-back TEST transaction stored a Dream XI description, a coach favorite, and a stadium favorite, rejected a duplicate coach favorite (`23505`), a missing coach (`23503`), and a row with two entity ids (`23514`), and left another profile's favorites empty.
+
+`npm run db:phase32-migrate` invokes `drizzle-kit migrate` against `TEST_DATABASE_DIRECT_URL`. On Windows that command crashed with `UV_HANDLE_CLOSING` and exit code -1073740791 before the migration committed. The statements and the hash were then applied in one TEST transaction. The hash is the SHA-256 of `drizzle/0002_phase14d_app_columns.sql`: `73ca31325ccdfceaebaf31960201010ff424e98e22ff1d9a45ba140e63a83625`. A read-only check on 2026-12-12 found that hash as the third TEST migration. On 2026-12-12, after the clean local restore and a 403-test suite, `npm run db:migrate` applied `0002` and `0003` on production. Production now has four hashes. `app.user_favorites` still has 0 rows and 0 rows that fail the expanded exactly-one check. After any Windows crash, read `drizzle.__drizzle_migrations` before retrying so a committed migration is not applied twice.
+
 ### Phase 3.1 table review notes
 
 Kept intentionally for upcoming phases (may stay empty until used): ingestion conflict/merge tables, system quota/job/lock tables, history awards/rivalries/milestones, dream XI, rankings. No redundant duplicate stats tables identified beyond match-level vs season-level summaries (both required). JSONB limited to rules/metadata/provenance payloads — not primary fact storage.
@@ -136,7 +155,15 @@ Kept intentionally for upcoming phases (may stay empty until used): ingestion co
 
 `system.api_credential_refs` + `api_quota_groups` already support dynamic credentials: env-var references only, `is_enabled`, `health`, provider- and account-level groups via `shared_allowance`. Adding keys does **not** require schema or migration changes.
 
-Phase 4 engine also uses `api_usage_daily`, `rate_limit_windows`, `sync_jobs`, `job_runs`, and `distributed_locks` for reservation, rate windows, job leases, and idempotency locks. **No Phase 4 migration** was applied. Optional future additive columns (credential cooldown timestamps, durable reservation ledger) remain deferred.
+Phase 15B did not persist schedules. `drizzle/0003_phase16a2_operations.sql` now creates `system.collection_schedules` with a unique name, a competition foreign key, a minimum frequency of 5 minutes, a non-negative budget, and concurrency from 1 to 4. New rows default to disabled. It is applied on TEST only.
+
+Phase 4 engine also uses `api_usage_daily`, `rate_limit_windows`, `sync_jobs`, `job_runs`, and `distributed_locks` for reservation, rate windows, job leases, and idempotency locks. **No Phase 4 migration** was applied. Credential cooldown and last-success timestamps are columns on `system.api_credential_refs` in migration 0003, applied on TEST only. A durable reservation ledger remains deferred.
+
+Phase 15C uses existing `media_assets`, `entity_media`, `data_conflicts`, and `entity_merges`. No new table was required for the read-only review. Media assets have no separate author or license-URL column. A durable media-collection checkpoint table does not exist; the collection checkpoint remains an in-memory object. The schedule table above remains unapplied. Production migration `0002_phase14d_app_columns` remains unapplied.
+
+On 2026-12-12, `npm run db:phase32-migrate` applied `0003_phase16a2_operations` on TEST with standard `drizzle-kit migrate` and exit 0. The earlier `UV_HANDLE_CLOSING` crash did not reproduce. That crash comes from the migrate spinner's `setInterval` during process shutdown and, on the earlier attempt, happened before the transaction committed. Do not insert a journal row by hand after a crash. Read `drizzle.__drizzle_migrations` first. Drizzle applies every journal entry whose `when` is newer than the latest stored `created_at`, inside one transaction, then stores the SHA-256 of each file. Production now has all four hashes. The apply grew SQL size by 188,416 bytes, from 59,219,968 to 59,408,384. Foreign keys are 117. Collection schedules remain empty and disabled.
+
+`0003` adds `history.news_articles` with unique source URL and source/title/date indexes, `system.admin_audit` with a UUID actor check and a secret-text check, author and license URL columns on `core.media_assets`, and cooldown columns on `system.api_credential_refs`. Media resume uses the existing `ingestion.sync_checkpoints` table. Provider requests stay in `api_usage_daily`, `rate_limit_windows`, `job_runs`, and `source_provenance`; no per-request journal was added. Audit rows store an actor, action, and target only. There is no automatic purge. The file hash is `0a6cd528d7b87175cffb8af89cec9a675d92cb153958c6bf11752bce62b4ea73`. Empty TEST relations measured 73,728, 49,152, and 65,536 bytes. Production SQL size after `0002` and `0003` is 59,408,384 bytes. Phase 16A.2-R reads those tables and columns. Disabled schedule writes are accepted only when the process direct URL host equals the TEST host. Production schedule creation stays refused. News reads return an empty list. Future administrator changes write `system.admin_audit` only when the list changes.
 
 ## ER overview
 

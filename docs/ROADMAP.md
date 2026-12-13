@@ -48,11 +48,26 @@
 | 9 | Matches | **Complete as the match centre**. Stored match days, filters, and match detail. Events, lineups, and player statistics stay unavailable when no rows are stored. |
 | 10 | Competitions | **Complete as the competition centre**. Stored competitions, seasons, derived standings, and round lists. Official standings and a linked bracket are not stored. |
 | 11 | Clubs and national teams | **Complete as directories and profiles**. Stored clubs and national teams, observed squads, and coach appointments. Crests, trophies, colours, and confirmed current squads are not stored. |
-| 12 | Players and coaches | Not started |
-| 13 | Remaining football modules | Not started |
-| 14 | Advanced analytics and interactive features | Not started |
-| 15 | Administration and data-quality management | Not started |
-| 16 | Automation, optimization and production deployment | Not started |
+| 12 | Players and coaches | **Complete as directories and profiles**. Stored players and coaches, observed memberships, and open appointments. Statistics, transfers, achievements, and coaching records are not stored. |
+| 13A | Stadiums and statistics | **Complete as directories and calculated statistics**. Stored stadiums and regulation-score metrics. No stadium photographs, coordinates, hosted-match links, player statistics, or coaching records are stored. |
+| 13B | Transfers and news | **Complete as directories and dry-run collection**. Zero stored transfers. News sources are registered and disabled. No articles were collected. |
+| 13C | Legends, history and awards | **Complete as directories**. Stored seasons are listed. Legends, awards, trophies, champions, and milestones are empty. No trophy provider request ran. |
+| 13D | Rivalries | **Complete as a head-to-head explorer**. No verified rivalry designation is stored. Comparisons use stored meetings and regulation scores. |
+| 13 | Football modules | Phase 13 directories are in place. Phase 14 is not started |
+| 14A | Comparisons and rankings | **Complete as calculated views**. Stored attributes and regulation scores only. No official ranking, rating, or coefficient is stored. |
+| 14B | Dream XI | **Complete as a squad builder**. Stored players, existing squad tables, guest drafts, and owner-only private squads. Descriptions persist when the description column is present. No chemistry, price, or rating. |
+| 14C | Calendar and favorites | **Complete as stored views**. Month, week, and day calendars, timezone display, ICS download, and session-owned favorites, including coaches and stadiums when those columns are present. |
+| 14D | Settings, search, and refinement | **Complete**. `/settings` and grouped search are in place. The additive application migration is applied on the isolated TEST branch only. |
+| 14 | Advanced analytics and interactive features | Phase 14 is complete. Phase 15A is complete |
+| 15A | Administration foundation | **Complete as a read-only overview**. Server-side administrator list. No automatic grant. Other admin modules stay disabled. |
+| 15B | Providers, jobs, and schedules | **Complete as controls**. Read-only reconciliation, dry-run plans, and schedule validation. No provider call, production collection, or scheduler. |
+| 15C | Coverage, media, and quality | **Complete as read-only review**. Stored coverage, media inventory, and conflict previews. No production merge, upload, or collection. |
+| 15D | Users, backups, logs, and infrastructure | **Complete as read-only operations**. Profiles, backup evidence, redacted logs, and execution policy. No production grant, restore, or migration. |
+| 15 | Administration and data-quality management | Phase 15 is complete. Phase 16A.2 activation is complete. Phase 16A.3 has not started |
+| 16A.1 | Administrator setup and recovery readiness | TEST and production each have the verified administrator. The pre-migration dump has a clean local restore. A post-migration backup is not approved. |
+| 16A.5 | Missing football data collectors | Durable production quota accounting is in place. The post-import dump is clean-restore-verified in `football_hub_postimport_20261212`. The Lask Linz link and retained Champions League replay are applied. Retrieval stays off until a separate approval. The scheduler stays off. |
+| 16A.6 | Collector verification and automation shell | The 30-request verification probe is approved and not yet executed. Media retrieval, the worker, and the scheduler stay off production. The post-import dump remains 18,071 matches and 7 official tables. |
+| 16 | Automation, optimization and production deployment | Phase 16A.4 stored the current season. Phase 16A.5 is the missing-collector pass. The scheduler stays off. |
 
 ## Phase 3 exit criteria (met)
 

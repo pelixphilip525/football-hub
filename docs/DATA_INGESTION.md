@@ -1,5 +1,7 @@
 # Data ingestion & reconciliation
 
+Phase 16A.4 collection plan: `docs/ops/phase16a3-collection-plan.json`. Execution is disabled. The initial Football-Data.org pass is 24 requests for fixtures and standings across the 12 in-scope free-plan competitions, plus 6 retry requests. A daily repeat is the planned frequency. API-Football current-season collection stays at 0 requests because the free plan rejected season 2025. No schedule is active.
+
 ## Pipeline stages
 
 1. Schedule  
@@ -171,3 +173,41 @@ Current provider seasons observed: most FD leagues **2026/27**; BSA/SPL **2026**
 ## Phase 6.3C.4C
 
 Initial 30-club player collection **closed**. Historical path: `bulkPersistMatches`. Phase **6.4B** added 5599 secondary-league matches (NL/PT/AT 2021–26; BE/SCO/TR 2024–26 where files exist). Phase **6.4C** added 2372 Brazilian and Saudi matches. Phase **6.4D.1-R** added 452 cached UEFA Champions League main-draw matches. Phase **6.4D.1-F** attached four retained Football-Data.org club ids and inserted the 51 fixtures those ids had deferred. A completed season checkpoint is annotated so it is not read as full source coverage. Missing FT scores stay null. Kickoff display contract: `src/lib/football/kickoff-display.ts`. Derived stats remain unofficial (`split_stage_rules_not_applied`) and apply to any competition season with verified finished scores.
+
+## Current-season synchronization
+
+`npm run football:sync` requests Football-Data.org results for one verified free-list competition at a time. The first production request, `football_data:PL:results:2026-11-27:2026-12-25`, stored 30 Premier League 2026/27 matches. One retained response stays under gitignored `.tmp/` and is not a permanent copy of every poll. The offline replay added no rows. Evidence is `docs/ops/football-sync-capacity.json` and `docs/ops/football-sync-backup-evidence.json`.
+
+## Stored coverage (read on 2026-12-11, no provider request)
+
+| Dataset | Frontend | Collector | Stored rows |
+| --- | --- | --- | --- |
+| Current-season fixtures | Matches and calendar | `football:sync`, dry-run unless approved | 30 Premier League 2026/27 fixtures inside 17,817 matches |
+| Live scores | Hidden when no live row is stored | Not running | No separate live feed |
+| Official standings | Calculated tables are labeled calculated | Writer exists; not run for this inventory | 0 `statistics.standings` |
+| Match events | Unavailable state | Not run | 0 |
+| Lineups | Unavailable state | Not run | 0 |
+| Player statistics | Unavailable, not shown as zero | Not run | 0 `player_season_statistics` |
+| Coach statistics | Unavailable | Not run | 0 `coach_season_statistics` |
+| Transfers | Directory, homepage section hidden | Dry-run | 0 |
+| News | Empty state | Sources registered and disabled | No article table |
+| Legends | Empty state | No collector | 0 milestones |
+| Awards | Empty state | No collector | 0 |
+| Trophies | Empty state | Planned, not called | 0 |
+| Rivalries | Head-to-head from stored matches | No designation collector | 0 |
+| Club crests | Placeholder | Not collected | 0 entity-media links |
+| Competition logos | Placeholder | Not collected | 0 entity-media links |
+| Player portraits | Verified asset or placeholder | Closed recovery batches | 60 entity-media links |
+| Coach portraits | Placeholder | Not collected | 0 |
+| Stadium photographs | Placeholder | Not collected | 0 |
+| National emblems | Verified asset | Closed | 11 entity-media links |
+
+Also stored: 404 clubs, 66 national teams, 951 players, 68 coaches, 224 stadiums, 17,091 finished matches. No collection command was started for this reading.
+
+## Phase 15B job controls
+
+`/admin/jobs` previews a dry-run plan for an allowlisted workload. News and live scores stay unsupported or disabled. Estimates are planning figures, not guaranteed request counts or coverage. Production queue, cancel, resume, and retry buttons do not write. Schedule checks reject intervals under five minutes, unknown quota, unknown permission, and estimates above a known daily allowance. No scheduler process is enabled.
+
+## Phase 15C review
+
+`/admin/coverage` reads these stored counts and shows a percentage only when the denominator is a stored set. `/admin/media` lists stored assets and a dry-run media plan. It does not upload, replace, or delete objects. Automatic identity discovery is not a collection mode.

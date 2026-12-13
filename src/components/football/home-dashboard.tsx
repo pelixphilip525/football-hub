@@ -202,6 +202,12 @@ export function HomeDashboard({
           <h2 className="font-display text-2xl tracking-tight">Stadiums</h2>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">{data.stadiums.map((item) => <EntityCard key={item.id} item={item} />)}</ul>
         </section>
+        {data.transfers.length > 0 ? (
+          <section className="rounded-3xl border border-border bg-card p-5 xl:col-span-12">
+            <h2 className="font-display text-2xl tracking-tight">Transfers</h2>
+            <ul className="mt-4 space-y-2">{data.transfers.map((item) => <li key={item.id}><Link className="text-sm hover:text-primary" href={item.href}>{item.name}</Link><span className="block text-xs text-faint">{item.detail}</span></li>)}</ul>
+          </section>
+        ) : null}
         <section className="rounded-3xl border border-border bg-card p-5 xl:col-span-5">
           <h2 className="font-display text-2xl tracking-tight">Archive</h2>
           <p className="mt-1 text-sm text-muted">{number(data.archive.matches)} stored fixtures · {data.archive.nationalTeams} national teams</p>

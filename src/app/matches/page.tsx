@@ -74,7 +74,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
         </select>
         <button className="rounded-lg border border-border px-3 py-1.5 text-sm" type="submit">Filter</button>
       </form>
-      <p className="text-xs text-faint">Favorite team filters are available after you sign in. Past scheduled fixtures are not labeled upcoming.</p>
+      <p className="text-sm"><Link className="text-primary" href="/calendar">Calendar</Link> · <Link className="text-primary" href="/calendar?favorites=1">Favorite teams</Link> · <Link className="text-primary" href="/favorites">Favorites</Link></p>
       {data.matches.length === 0 ? <p className="text-sm text-muted">No stored fixture matches this date and filter.</p> : [...groups.entries()].map(([name, rows]) => (
         <section key={name}>
           <h2 className="mb-2 font-display text-xl">{name}</h2>

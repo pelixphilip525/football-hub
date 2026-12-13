@@ -93,6 +93,10 @@ export async function selectCredential(
     if (!secret) continue;
     const cooldown = await opts.store.getLock(cooldownLockKey(cred.id));
     if (cooldown && cooldown.expiresAtMs > nowMs) continue;
+    if (cred.cooldownUntil) {
+      const until = Date.parse(cred.cooldownUntil);
+      if (Number.isFinite(until) && until > nowMs) continue;
+    }
     const group = await opts.store.getQuotaGroup(cred.quotaGroupId);
     if (!group) continue;
     eligible.push({ cred, group, secret });
@@ -136,4 +140,7 @@ export async function putCredentialCooldown(
   nowMs: number,
 ): Promise<void> {
   await store.tryAcquireLock(cooldownLockKey(credentialId), owner, untilMs, nowMs);
+  if (store.setCredentialCooldown) {
+    await store.setCredentialCooldown(credentialId, new Date(untilMs).toISOString());
+  }
 }

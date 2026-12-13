@@ -1,0 +1,34 @@
+{
+  "phase": "16A.3",
+  "at": "2026-12-12T12:14:19.618Z",
+  "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+  "database": "neondb",
+  "objectKey": "postgres/2026-12-12/phase16a3-post-migration.dump",
+  "sha256": "01b0d2a03579538f3c9282df5deeb6c52e0e9802ad482d8aa90a52da1abe255f",
+  "byteSize": 8286780,
+  "uploaded": true,
+  "downloadChecksumMatches": true,
+  "restoreValidated": true,
+  "restoreDatabaseCreated": true,
+  "neonDatabaseCreated": false,
+  "sqlBytes": 59432960,
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb",
+    "73ca31325ccdfceaebaf31960201010ff424e98e22ff1d9a45ba140e63a83625",
+    "0a6cd528d7b87175cffb8af89cec9a675d92cb153958c6bf11752bce62b4ea73"
+  ],
+  "counts": {
+    "matches": 17817,
+    "clubs": 404,
+    "nationalTeams": 66,
+    "players": 951,
+    "coaches": 68,
+    "stadiums": 224,
+    "mediaAssets": 71,
+    "administrators": 1,
+    "schedules": 0,
+    "newsArticles": 0,
+    "foreignKeys": 117
+  }
+}

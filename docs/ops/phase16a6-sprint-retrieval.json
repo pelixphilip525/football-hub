@@ -1,0 +1,65 @@
+{
+  "finished": true,
+  "productionImport": false,
+  "externalHttp": 11,
+  "budget": 19,
+  "apiFootballMappings": 2329,
+  "sampleFixtureId": 1035037,
+  "attempts": [
+    {
+      "id": "af-fixtures-pl-2023",
+      "ok": true,
+      "results": 380
+    },
+    {
+      "id": "af-events-1035037",
+      "ok": true,
+      "results": 15
+    },
+    {
+      "id": "af-lineups-1035037",
+      "ok": true,
+      "results": 2
+    },
+    {
+      "id": "af-statistics-1035037",
+      "ok": true,
+      "results": 2
+    },
+    {
+      "id": "af-players-1035037",
+      "ok": true,
+      "results": 2
+    },
+    {
+      "id": "af-fixtures-ids",
+      "ok": false,
+      "results": null
+    },
+    {
+      "id": "af-players-pl-2024-page2",
+      "ok": true,
+      "results": 20
+    },
+    {
+      "id": "af-standings-pl-2023",
+      "ok": true,
+      "results": 1
+    },
+    {
+      "id": "af-squad-44",
+      "ok": true,
+      "results": 1
+    },
+    {
+      "id": "af-coaches-44",
+      "ok": true,
+      "results": 4
+    },
+    {
+      "id": "af-transfers-44",
+      "ok": true,
+      "results": 278
+    }
+  ]
+}

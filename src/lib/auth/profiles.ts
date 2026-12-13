@@ -24,7 +24,7 @@ export async function ensureUserProfile(
     .limit(1);
 
   if (existing[0]) {
-    if (displayName && displayName !== existing[0].displayName) {
+    if (displayName && !existing[0].displayName) {
       const updated = await db
         .update(userProfiles)
         .set({ displayName, updatedAt: new Date() })

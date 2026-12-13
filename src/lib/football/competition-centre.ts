@@ -382,12 +382,28 @@ export async function loadSeasonTables(seasonId: string, type: string, calculate
       points: standingRows.points,
       deduction: standingRows.pointsDeduction,
       form: standingRows.form,
-    }).from(standings).innerJoin(standingRows, eq(standingRows.standingsId, standings.id)).innerJoin(teams, eq(teams.id, standingRows.teamId)).where(eq(standings.competitionSeasonId, seasonId)).orderBy(asc(standingRows.rank)),
+      scope: standings.scope,
+      tableName: standings.name,
+      updatedAt: standings.updatedAt,
+    }).from(standings).innerJoin(standingRows, eq(standingRows.standingsId, standings.id)).innerJoin(teams, eq(teams.id, standingRows.teamId)).where(eq(standings.competitionSeasonId, seasonId)).orderBy(asc(standings.name), asc(standingRows.rank)),
     seasonFixtures(seasonId),
     db.select({ teamId: competitionParticipants.teamId, group: competitionGroups.name }).from(competitionParticipants).leftJoin(competitionGroups, eq(competitionGroups.id, competitionParticipants.groupId)).where(eq(competitionParticipants.competitionSeasonId, seasonId)),
   ]);
   if (official.length > 0) {
-    return { source: "stored" as const, partial: false, tables: [{ name: "Stored standings", rows: official.map((row) => ({ ...row, position: row.position ?? 0, form: row.form ?? "" })) }] };
+    const grouped = new Map<string, typeof official>();
+    for (const row of official) {
+      const name = row.tableName && row.tableName !== "Official" ? row.tableName : row.scope === "overall" ? "Official" : row.scope;
+      grouped.set(name, [...(grouped.get(name) ?? []), row]);
+    }
+    return {
+      source: "official" as const,
+      partial: false,
+      updatedAt: official.reduce<string | null>((latest, row) => {
+        const value = row.updatedAt ? new Date(row.updatedAt).toISOString() : null;
+        return value && (!latest || value > latest) ? value : latest;
+      }, null),
+      tables: [...grouped.entries()].map(([name, rows]) => ({ name, partial: false, missing: 0, rows: rows.map((row) => ({ ...row, position: row.position ?? 0, form: row.form ?? "" })) })),
+    };
   }
   const finished = fixtures.filter((row) => row.status === "finished");
   const tables: Array<{ name: string; rows: ReturnType<typeof derivedTable>["rows"]; partial: boolean; missing: number }> = [];
@@ -442,7 +458,7 @@ export async function loadSeasonMatches(input: { seasonId: string; round: string
     filters.push(lt(matches.kickoffAt, new Date(start.getTime() + 86_400_000)));
   }
   if (input.mode === "results") filters.push(eq(matches.status, "finished"));
-  if (input.mode === "fixtures") filters.push(sql`${matches.status} = 'live' or (${matches.status} = 'scheduled' and ${matches.kickoffAt} >= ${input.now})`);
+  if (input.mode === "fixtures") filters.push(sql`(${matches.status} = 'live' or (${matches.status} = 'scheduled' and ${matches.kickoffAt} >= ${input.now}))`);
   const rows = await db
     .select({
       id: matches.id,

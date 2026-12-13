@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
+import { SearchPalette } from "@/components/shell/search-palette";
 import {
   ArrowLeftRight,
   Award,
@@ -82,6 +83,7 @@ function NavLink({ item, pathname, onNavigate, iconOnly = false }: { item: NavIt
       aria-label={iconOnly ? item.label : undefined}
       onClick={onNavigate}
       className={`${className} ${current ? "bg-primary font-medium text-background" : "text-foreground hover:bg-elevated"}`}
+      suppressHydrationWarning
     >
       <NavIcon label={item.label} />
       {iconOnly ? <span className="sr-only">{item.label}</span> : item.label}
@@ -113,7 +115,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [pathname]);
 
-  if (pathname.startsWith("/auth")) return <>{children}</>;
+  if (pathname.startsWith("/auth") || pathname.startsWith("/admin")) return <>{children}</>;
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
@@ -199,24 +201,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </nav>
 
-      {searchOpen ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-24" role="presentation" onMouseDown={() => setSearchPath(null)}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="search-title"
-            className="w-full max-w-lg rounded-2xl border border-border bg-card p-4"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <h2 id="search-title" className="font-display text-xl">Search</h2>
-            <form action="/search" method="get" className="mt-3 flex gap-2">
-              <input name="q" aria-label="Search Football Hub" placeholder="Competitions, clubs, national teams" className="w-full rounded-lg border border-border bg-background px-3 py-2" />
-              <button className="rounded-lg bg-primary px-3 text-sm font-medium text-background" type="submit">Search</button>
-            </form>
-            <p className="mt-3 text-sm text-muted">Searches stored competitions, clubs, and national teams.</p>
-          </div>
-        </div>
-      ) : null}
+      {searchOpen ? <SearchPalette onClose={() => setSearchPath(null)} /> : null}
     </div>
   );
 }

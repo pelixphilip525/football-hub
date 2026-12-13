@@ -167,8 +167,15 @@ export async function confirmReservation(
   quotaGroup: QuotaGroup,
   clock: Clock = systemClock,
 ): Promise<void> {
+  const lockKey = reservationLockKey(reservation.requestKey);
+  const confirmedOwner = `confirmed:${reservation.requestKey}`;
+  const existing = await store.getLock(lockKey);
+  if (existing?.owner === confirmedOwner) return;
   const date = usageDateKey(quotaGroup, clock);
   await store.confirmDaily(reservation.quotaGroupId, date, reservation.units);
+  if (existing && store.transferLock) {
+    await store.transferLock(lockKey, existing.owner, confirmedOwner, existing.expiresAtMs);
+  }
 }
 
 /**

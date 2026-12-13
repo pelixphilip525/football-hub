@@ -1,0 +1,116 @@
+{
+  "finished": true,
+  "productionImport": false,
+  "externalHttp": 11,
+  "budget": 30,
+  "skipped": [
+    "football_data_events",
+    "football_data_lineups",
+    "api_football_live",
+    "api_football_season_2025_or_later",
+    "api_football_next",
+    "rss",
+    "wikimedia_media_bytes"
+  ],
+  "planned": [
+    "af-status",
+    "af-fixtures-pl-2024",
+    "af-squad-pl-2024",
+    "af-players-pl-2024",
+    "af-coaches",
+    "af-transfers",
+    "sb-competitions"
+  ],
+  "apiFootballDayRemainingAfterStatus": 98,
+  "sampleFixtureId": 1208021,
+  "attempts": [
+    {
+      "id": "af-status",
+      "provider": "api_football",
+      "operation": "status",
+      "ok": true,
+      "errorClass": null,
+      "results": null
+    },
+    {
+      "id": "af-fixtures-pl-2024",
+      "provider": "api_football",
+      "operation": "fixtures",
+      "ok": true,
+      "errorClass": null,
+      "results": 380
+    },
+    {
+      "id": "af-events-1208021",
+      "provider": "api_football",
+      "operation": "fixture_events",
+      "ok": true,
+      "errorClass": null,
+      "results": 16
+    },
+    {
+      "id": "af-lineups-1208021",
+      "provider": "api_football",
+      "operation": "fixture_lineups",
+      "ok": true,
+      "errorClass": null,
+      "results": 2
+    },
+    {
+      "id": "af-statistics-1208021",
+      "provider": "api_football",
+      "operation": "fixture_statistics",
+      "ok": true,
+      "errorClass": null,
+      "results": 2
+    },
+    {
+      "id": "af-player-statistics-1208021",
+      "provider": "api_football",
+      "operation": "fixture_players",
+      "ok": true,
+      "errorClass": null,
+      "results": 2
+    },
+    {
+      "id": "af-squad-pl-2024",
+      "provider": "api_football",
+      "operation": "squads",
+      "ok": true,
+      "errorClass": null,
+      "results": 1
+    },
+    {
+      "id": "af-players-pl-2024",
+      "provider": "api_football",
+      "operation": "players",
+      "ok": true,
+      "errorClass": null,
+      "results": 20
+    },
+    {
+      "id": "af-coaches",
+      "provider": "api_football",
+      "operation": "coaches",
+      "ok": true,
+      "errorClass": null,
+      "results": 3
+    },
+    {
+      "id": "af-transfers",
+      "provider": "api_football",
+      "operation": "transfers",
+      "ok": true,
+      "errorClass": null,
+      "results": 320
+    },
+    {
+      "id": "sb-competitions",
+      "provider": "statsbomb",
+      "operation": "competitions",
+      "ok": true,
+      "errorClass": null,
+      "results": null
+    }
+  ]
+}

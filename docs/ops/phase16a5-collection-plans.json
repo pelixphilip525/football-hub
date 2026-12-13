@@ -1,0 +1,14 @@
+{
+  "scheduler": "off",
+  "worker": "off",
+  "retrieval": false,
+  "externalHttpApproved": false,
+  "categories": ["players", "squads", "coaches", "events", "lineups", "match_statistics", "player_statistics", "coach_statistics", "transfers", "awards", "trophies", "history", "rivalries", "news"],
+  "passes": {
+    "initialBackfill": "Not scheduled. Request counts are unmeasured until the verification budget is approved.",
+    "missingRecordEnrichment": "Not scheduled. Use retained responses and local fixtures first.",
+    "recurringSynchronization": "Described only. The worker and scheduler stay off."
+  },
+  "storageGrowthBytes": 0,
+  "duration": "Not estimated from a live run. No new provider requests were sent."
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "16A.6",
+  "generatedAt": "2026-12-12T16:18:25.373Z",
+  "approval": "OWNER_MEDIA_COLLECT_OK",
+  "requestLimit": 100,
+  "byteBudget": 26214400,
+  "requests": 100,
+  "uploads": 10,
+  "uploadBytes": 221738,
+  "completed": 10,
+  "permanent": 38,
+  "transient": 0,
+  "failed": 43,
+  "retries": 5,
+  "clubsConsidered": 0,
+  "competitionsConsidered": 0,
+  "nationalTeamsConsidered": 0,
+  "coachesConsidered": 0,
+  "playersRemainingAfterBudget": 116,
+  "identityRule": "wikidata_mapping_required",
+  "productionSchedulesEnabled": 0
+}

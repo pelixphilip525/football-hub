@@ -72,6 +72,7 @@ export function createApiFootballClient(engine: ApiEngine) {
       team?: number;
       next?: number;
       last?: number;
+      ids?: string;
     }) => get(op("fixtures", "historical_fixtures", "/fixtures", query)),
     liveFixtures: () =>
       get(op("fixtures_live", "live_scores", "/fixtures", { live: "all" })),

@@ -1,0 +1,15 @@
+{
+  "phase": "16A.3",
+  "approved": true,
+  "backupTaken": true,
+  "createBackup": false,
+  "createDatabase": false,
+  "restoreValidated": true,
+  "objectKey": "postgres/2026-12-12/phase16a3-post-migration.dump",
+  "sha256": "01b0d2a03579538f3c9282df5deeb6c52e0e9802ad482d8aa90a52da1abe255f",
+  "priorDumpSha256": "39342d96fc78eb7ae1c5eda68542260306dc53eebe76e652e5987bd14d80bab6",
+  "proposedRestoreDatabase": "football_hub_postmigration_20261212",
+  "restoreNameApproved": true,
+  "reason": "Clean local restore of the post-migration dump succeeded. No Neon database was created. Earlier local restore databases were preserved.",
+  "restoreDatabase": "football_hub_postmigration_20261212"
+}

@@ -15,6 +15,20 @@
       "when": 1796141775021,
       "tag": "0001_phase3_football_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797047731368,
+      "tag": "0002_phase14d_app_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797072089305,
+      "tag": "0003_phase16a2_operations",
+      "breakpoints": true
     }
   ]
 }

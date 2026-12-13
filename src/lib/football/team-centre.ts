@@ -120,7 +120,7 @@ export async function loadTeamProfile(slug: string, kind: "club" | "national") {
   const [row] = await db.select({
     id: teams.id, slug: teams.slug, name: teams.name, kind: teams.teamKind, founded: teams.foundedDate, entityId: teams.entityId,
     country: countries.name, confederation: confederations.name, city: clubProfiles.city, website: clubProfiles.websiteUrl,
-    stadium: stadiums.name, capacity: stadiums.capacity, association: nationalTeamProfiles.associationName, fifa: nationalTeamProfiles.fifaCode,
+    stadium: stadiums.name, stadiumSlug: stadiums.slug, capacity: stadiums.capacity, association: nationalTeamProfiles.associationName, fifa: nationalTeamProfiles.fifaCode,
     assetId: crestAsset.id, license: crestAsset.license, attribution: crestAsset.attribution, contentHash: crestAsset.contentHash, mimeType: crestAsset.mimeType, width: crestAsset.width, height: crestAsset.height, verifiedAt: crestAsset.verifiedAt,
   }).from(teams).leftJoin(countries, eq(countries.id, teams.countryId)).leftJoin(confederations, eq(confederations.id, teams.confederationId)).leftJoin(clubProfiles, eq(clubProfiles.teamId, teams.id)).leftJoin(stadiums, eq(stadiums.id, clubProfiles.venueStadiumId)).leftJoin(nationalTeamProfiles, eq(nationalTeamProfiles.teamId, teams.id)).leftJoin(crest, and(eq(crest.entityId, teams.entityId), eq(crest.role, kind === "national" ? "emblem" : "crest"))).leftJoin(crestAsset, eq(crestAsset.id, crest.mediaAssetId)).where(and(eq(teams.slug, slug), eq(teams.teamKind, kind))).limit(1);
   if (!row) return null;
@@ -155,7 +155,7 @@ export async function loadTeamMatches(input: { teamId: string; mode: "results" |
   const away = alias(teams, "club_away");
   const filters = [input.side === "home" ? eq(matches.homeTeamId, input.teamId) : input.side === "away" ? eq(matches.awayTeamId, input.teamId) : or(eq(matches.homeTeamId, input.teamId), eq(matches.awayTeamId, input.teamId))!];
   if (input.mode === "results") filters.push(eq(matches.status, "finished"));
-  if (input.mode === "fixtures") filters.push(sql`${matches.status} = 'live' or (${matches.status} = 'scheduled' and ${matches.kickoffAt} >= ${input.now})`);
+  if (input.mode === "fixtures") filters.push(sql`(${matches.status} = 'live' or (${matches.status} = 'scheduled' and ${matches.kickoffAt} >= ${input.now}))`);
   if (input.competitionId && isMatchId(input.competitionId)) filters.push(eq(competitions.id, input.competitionId));
   if (input.season) filters.push(eq(seasons.label, input.season.slice(0, 20)));
   const rows = await db.select({

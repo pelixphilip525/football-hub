@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   classifyTeamLookup,
+  officialStandingGroups,
+  readPostMigrationRecovery,
   assessSyncApply,
   assertSyncApproval,
   assertSyncProductionApproval,
@@ -25,11 +27,13 @@ describe("current season sync", () => {
   it("plans the free-list leagues and reports current-season gaps", () => {
     const plan = buildSyncPlan({ mode: "plan", now, dryRun: true });
     expect(plan.seasonLabel).toBe("2026/27");
-    expect(plan.supported.map((item) => item.fdCode)).toEqual(["PL", "PD", "SA", "BL1", "FL1", "PPL", "DED"]);
+    expect(plan.supported.map((item) => item.fdCode)).toEqual(["PL", "PPL", "PD", "SA", "BL1", "FL1", "DED", "CL"]);
     expect(plan.unsupported.map((item) => item.name)).toContain("Saudi Pro League");
-    expect(plan.unsupported.map((item) => item.name)).toContain("UEFA Champions League");
+    expect(plan.unsupported.map((item) => item.name)).toContain("Campeonato Brasileiro Série A");
+    expect(plan.unsupported.map((item) => item.name)).toContain("FIFA World Cup");
     expect(plan.requests.some((request) => request.fdCode === "BSA")).toBe(false);
-    expect(plan.estimatedRequests).toBe(21);
+    expect(plan.requests.some((request) => request.fdCode === "ELC")).toBe(false);
+    expect(plan.estimatedRequests).toBe(24);
     expect(plan.dryRun).toBe(true);
   });
 
@@ -123,6 +127,13 @@ describe("current season sync", () => {
     expect(classifyTeamLookup({ mapped: false, exactNameMatches: 1, countryVerified: false }).reason).toBe("name_only_not_accepted");
     expect(classifyTeamLookup({ mapped: false, exactNameMatches: 0, countryVerified: false }).action).toBe("create");
     expect(classifyTeamLookup({ mapped: true, exactNameMatches: 0, countryVerified: false }).reason).toBe("mapped");
+    expect(officialStandingGroups({ standings: [{ type: "TOTAL", group: "GROUP_A", table: [{ position: 1, team: { id: 10 }, points: 3 }] }, { type: "HOME", table: [{ position: 1, team: { id: 10 } }] }] }).ok && officialStandingGroups({ standings: [{ type: "TOTAL", group: "GROUP_A", table: [{ position: 1, team: { id: 10 }, points: 3 }] }] })).toBeTruthy();
+    const groups = officialStandingGroups({ standings: [{ stage: "KNOCKOUT", type: "TOTAL" }] });
+    expect(groups.ok).toBe(false);
+    expect(readPostMigrationRecovery(
+      { objectKey: "postgres/2026-12-12/phase16a3-post-migration.dump", sha256: "01b0d2a03579538f3c9282df5deeb6c52e0e9802ad482d8aa90a52da1abe255f" },
+      { dumpSha256: "01b0d2a03579538f3c9282df5deeb6c52e0e9802ad482d8aa90a52da1abe255f", cleanRestoreVerified: true, restoreErrors: 0, database: "football_hub_postmigration_20261212", matches: 17817, migrationHashes: ["dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be", "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb", "73ca31325ccdfceaebaf31960201010ff424e98e22ff1d9a45ba140e63a83625", "0a6cd528d7b87175cffb8af89cec9a675d92cb153958c6bf11752bce62b4ea73"] },
+    ).backupRecoverable).toBe(true);
   });
 
   it("keeps production authorization, checkpoints, capacity, and replay separate", async () => {

@@ -1,0 +1,40 @@
+{
+  "phase": "16A.6",
+  "at": "2026-12-12T15:58:52.860Z",
+  "host": "ep-blue-frog-bi1rmaxd.c-5.ap-southeast-1.aws.neon.tech",
+  "database": "neondb",
+  "objectKey": "postgres/2026-12-12/phase16a6-post-repair.dump",
+  "sha256": "6a767b85bb75b8a3cf12bc34f529e861b0801e840fd386be242b9823387987d9",
+  "byteSize": 8423504,
+  "uploaded": true,
+  "downloadChecksumMatches": true,
+  "restoreValidated": true,
+  "restoreDatabaseCreated": true,
+  "restoreDatabaseName": "football_hub_postrepair_20261212",
+  "neonDatabaseCreated": false,
+  "containsChampionsLeagueRepair": true,
+  "earlierDump": "postgres/2026-12-12/phase16a4-post-import.dump",
+  "earlierDumpMatches": 18071,
+  "earlierDumpOfficialStandings": 7,
+  "sqlBytes": 60137472,
+  "migrationHashes": [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb",
+    "73ca31325ccdfceaebaf31960201010ff424e98e22ff1d9a45ba140e63a83625",
+    "0a6cd528d7b87175cffb8af89cec9a675d92cb153958c6bf11752bce62b4ea73"
+  ],
+  "counts": {
+    "matches": 18072,
+    "clubs": 408,
+    "nationalTeams": 66,
+    "players": 951,
+    "coaches": 68,
+    "stadiums": 224,
+    "mediaAssets": 71,
+    "officialStandings": 8,
+    "administrators": 1,
+    "enabledSchedules": 0,
+    "newsArticles": 0,
+    "foreignKeys": 117
+  }
+}

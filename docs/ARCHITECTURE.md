@@ -94,6 +94,10 @@ Visitor → Server Component / Route Handler → domain service → PostgreSQL /
 
 Never: Visitor → external football API.
 
+## Collection execution contract
+
+An administrator preview becomes a validated plan, then a row in the existing `system.sync_jobs` queue. A future worker, started from the CLI or a cloud host, uses the existing API engine and ingestion engine, writes to Neon and R2, and stores a job report. Phase 15B does not deploy that worker or enable a scheduler. Normal scheduled operation must not depend on Cursor.
+
 ## Out of scope until later phases
 
 Microservices, Cloudflare D1 (optional later), bulk imports, continuous provider polling workers (Phase 5+).

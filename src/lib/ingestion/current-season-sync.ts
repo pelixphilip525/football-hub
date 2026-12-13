@@ -42,19 +42,55 @@ export type SyncCompetition = {
   note: string;
 };
 
+export const POST_MIGRATION_BACKUP = {
+  objectKey: "postgres/2026-12-12/phase16a3-post-migration.dump",
+  sha256: "01b0d2a03579538f3c9282df5deeb6c52e0e9802ad482d8aa90a52da1abe255f",
+  hashes: [
+    "dcce4b48a36d75989077732cb21984a82268144cffe37e8f06587a6df02a73be",
+    "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb",
+    "73ca31325ccdfceaebaf31960201010ff424e98e22ff1d9a45ba140e63a83625",
+    "0a6cd528d7b87175cffb8af89cec9a675d92cb153958c6bf11752bce62b4ea73",
+  ],
+};
+
+/** Season windows from the 2026-12-12 free-plan competition list. ELC is outside this scope. */
+export const LIVE_SEASON_WINDOWS: Record<string, { start: string; end: string; seasonYear: number }> = {
+  PL: { start: "2026-08-21", end: "2027-05-30", seasonYear: 2026 },
+  PPL: { start: "2026-08-08", end: "2027-05-16", seasonYear: 2026 },
+  PD: { start: "2026-08-16", end: "2027-05-30", seasonYear: 2026 },
+  SA: { start: "2026-08-23", end: "2027-05-30", seasonYear: 2026 },
+  BL1: { start: "2026-08-28", end: "2027-05-22", seasonYear: 2026 },
+  FL1: { start: "2026-08-22", end: "2027-05-29", seasonYear: 2026 },
+  BSA: { start: "2026-01-28", end: "2026-12-02", seasonYear: 2026 },
+  DED: { start: "2026-08-07", end: "2027-05-23", seasonYear: 2026 },
+  CL: { start: "2026-09-08", end: "2027-01-27", seasonYear: 2026 },
+  CLI: { start: "2026-02-04", end: "2026-11-28", seasonYear: 2026 },
+  WC: { start: "2026-06-11", end: "2026-07-19", seasonYear: 2026 },
+  EC: { start: "2024-06-14", end: "2024-07-14", seasonYear: 2024 },
+};
+
 export const CURRENT_SEASON_COMPETITIONS: SyncCompetition[] = [
-  { slug: "premier-league", name: "Premier League", primary: true, fdCode: "PL", afLeagueId: 39, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "la-liga", name: "La Liga", primary: true, fdCode: "PD", afLeagueId: 140, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "serie-a", name: "Serie A", primary: true, fdCode: "SA", afLeagueId: 135, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "bundesliga", name: "Bundesliga", primary: true, fdCode: "BL1", afLeagueId: 78, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "ligue-1", name: "Ligue 1", primary: true, fdCode: "FL1", afLeagueId: 61, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "brasileirao", name: "Campeonato Brasileiro Série A", primary: true, fdCode: "BSA", afLeagueId: 71, support: "football_data_when_listed", seasonStyle: "calendar", note: "Included only when the free competition list still returns BSA. Not requested until that check passes." },
-  { slug: "saudi-pro-league", name: "Saudi Pro League", primary: true, fdCode: null, afLeagueId: 307, support: "api_football_historical_only", seasonStyle: "calendar", note: "Absent from the verified Football-Data.org free list. API-Football free access was observed for 2022–2024, not the current season." },
-  { slug: "primeira-liga", name: "Primeira Liga", primary: false, fdCode: "PPL", afLeagueId: 94, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "eredivisie", name: "Eredivisie", primary: false, fdCode: "DED", afLeagueId: 88, support: "football_data_free_list", seasonStyle: "split", note: "On the verified Football-Data.org free list." },
-  { slug: "champions-league", name: "UEFA Champions League", primary: false, fdCode: "CL", afLeagueId: 2, support: "unverified_free_tier", seasonStyle: "split", note: "Not in the verified free-list includes. Current-season access is not assumed." },
-  { slug: "european-championship", name: "European Championship", primary: false, fdCode: "EC", afLeagueId: 4, support: "unverified_free_tier", seasonStyle: "calendar", note: "Not in the verified free-list includes." },
+  { slug: "premier-league", name: "Premier League", primary: true, fdCode: "PL", afLeagueId: 39, support: "football_data_free_list", seasonStyle: "split", note: "Live-verified fixtures and standings on 2026-12-12." },
+  { slug: "primeira-liga", name: "Primeira Liga", primary: false, fdCode: "PPL", afLeagueId: 94, support: "football_data_free_list", seasonStyle: "split", note: "Live-verified fixtures and standings on 2026-12-12." },
+  { slug: "primera-division", name: "La Liga", primary: true, fdCode: "PD", afLeagueId: 140, support: "football_data_free_list", seasonStyle: "split", note: "On the 2026-12-12 free-plan list. Canonical slug is primera-division." },
+  { slug: "serie-a", name: "Serie A", primary: true, fdCode: "SA", afLeagueId: 135, support: "football_data_free_list", seasonStyle: "split", note: "On the 2026-12-12 free-plan list. Match payloads were not requested." },
+  { slug: "bundesliga", name: "Bundesliga", primary: true, fdCode: "BL1", afLeagueId: 78, support: "football_data_free_list", seasonStyle: "split", note: "On the 2026-12-12 free-plan list. Match payloads were not requested." },
+  { slug: "ligue-1", name: "Ligue 1", primary: true, fdCode: "FL1", afLeagueId: 61, support: "football_data_free_list", seasonStyle: "split", note: "On the 2026-12-12 free-plan list. Match payloads were not requested." },
+  { slug: "campeonato-brasileiro-s-rie-a", name: "Campeonato Brasileiro Série A", primary: true, fdCode: "BSA", afLeagueId: 71, support: "football_data_free_list", seasonStyle: "calendar", note: "Listed season ended 2026-12-02." },
+  { slug: "eredivisie", name: "Eredivisie", primary: false, fdCode: "DED", afLeagueId: 88, support: "football_data_free_list", seasonStyle: "split", note: "On the 2026-12-12 free-plan list. Match payloads were not requested." },
+  { slug: "uefa-champions-league", name: "UEFA Champions League", primary: false, fdCode: "CL", afLeagueId: 2, support: "football_data_free_list", seasonStyle: "split", note: "On the 2026-12-12 free-plan list. Canonical slug is uefa-champions-league." },
+  { slug: "copa-libertadores", name: "Copa Libertadores", primary: false, fdCode: "CLI", afLeagueId: 13, support: "football_data_free_list", seasonStyle: "calendar", note: "CLI season ended 2026-11-28." },
+  { slug: "fifa-world-cup", name: "FIFA World Cup", primary: false, fdCode: "WC", afLeagueId: 1, support: "football_data_free_list", seasonStyle: "calendar", note: "Listed season ended 2026-07-19." },
+  { slug: "uefa-european-championship", name: "European Championship", primary: false, fdCode: "EC", afLeagueId: 4, support: "football_data_free_list", seasonStyle: "calendar", note: "Listed season ended 2024-07-14." },
+  { slug: "saudi-pro-league", name: "Saudi Pro League", primary: true, fdCode: null, afLeagueId: 307, support: "api_football_historical_only", seasonStyle: "calendar", note: "Absent from the Football-Data.org free list. API-Football is not called in this phase." },
 ];
+
+export function competitionIsActive(code: string, now: Date) {
+  const window = LIVE_SEASON_WINDOWS[code];
+  if (!window) return false;
+  const day = now.toISOString().slice(0, 10);
+  return day >= window.start && day <= window.end;
+}
 
 export type PlannedRequest = {
   id: string;
@@ -124,8 +160,58 @@ export function syncWindow(now: Date, from: string | null, to: string | null) {
   };
 }
 
-function executable(competition: SyncCompetition) {
-  return competition.support === "football_data_free_list" && competition.fdCode != null;
+export async function ensureCompetitionSeason(
+  sql: postgres.Sql,
+  input: { slug: string; seasonYear: number; seasonStyle: SeasonStyle; fdCode: string },
+): Promise<{ id: string } | { id: null; reason: string }> {
+  const competitions = await sql<Array<{ id: string }>>`
+    select id::text as id from core.competitions
+    where slug = ${input.slug} and is_archived = false
+    limit 2`;
+  if (competitions.length !== 1) return { id: null, reason: competitions.length ? "ambiguous_competition" : "competition_unresolved" };
+  const competitionId = competitions[0]!.id;
+  const linked = await sql<Array<{ id: string }>>`
+    select cs.id::text as id
+    from core.competition_seasons cs
+    join core.seasons s on s.id = cs.season_id
+    where cs.competition_id = ${competitionId}::uuid and s.start_year = ${input.seasonYear}
+    limit 2`;
+  if (linked.length > 1) return { id: null, reason: "ambiguous_season" };
+  if (linked[0]) return { id: linked[0].id };
+
+  const anchor = new Date(Date.UTC(input.seasonYear, input.seasonStyle === "split" ? 7 : 0, 1));
+  const season = seasonFor(input.seasonStyle, anchor);
+  const endYear = input.seasonStyle === "calendar" ? input.seasonYear : input.seasonYear + 1;
+  const window = LIVE_SEASON_WINDOWS[input.fdCode];
+  const inserted = await sql<Array<{ id: string }>>`
+    insert into core.seasons (label, start_year, end_year)
+    values (${season.label}, ${input.seasonYear}, ${endYear})
+    on conflict (label) do nothing
+    returning id::text`;
+  const seasonId = inserted[0]?.id ?? (await sql<Array<{ id: string }>>`
+    select id::text as id from core.seasons
+    where label = ${season.label} and start_year = ${input.seasonYear} and end_year = ${endYear}
+    limit 1`)[0]?.id;
+  if (!seasonId) return { id: null, reason: "competition_unresolved" };
+  const created = await sql<Array<{ id: string }>>`
+    insert into core.competition_seasons (competition_id, season_id, name, start_date, end_date, is_current)
+    values (
+      ${competitionId}::uuid, ${seasonId}::uuid, ${season.label},
+      ${window?.start ?? null}::date, ${window?.end ?? null}::date, true
+    )
+    on conflict (competition_id, season_id) do update set updated_at = now()
+    returning id::text`;
+  const id = created[0]?.id;
+  if (!id) return { id: null, reason: "competition_unresolved" };
+  await sql`
+    update core.competition_seasons
+    set is_current = false, updated_at = now()
+    where competition_id = ${competitionId}::uuid and id <> ${id}::uuid and is_current = true`;
+  return { id };
+}
+
+function executable(competition: SyncCompetition, now: Date) {
+  return competition.support === "football_data_free_list" && competition.fdCode != null && competitionIsActive(competition.fdCode, now);
 }
 
 export function buildSyncPlan(input: {
@@ -145,8 +231,8 @@ export function buildSyncPlan(input: {
     const needle = input.competition.toLowerCase();
     return competition.slug === needle || competition.fdCode?.toLowerCase() === needle || competition.name.toLowerCase() === needle;
   });
-  const supported = selected.filter(executable);
-  const unsupported = selected.filter((competition) => !executable(competition));
+  const supported = selected.filter((competition) => executable(competition, input.now));
+  const unsupported = selected.filter((competition) => !executable(competition, input.now));
   const season = seasonFor("split", input.now);
   const window = syncWindow(input.now, input.from ?? null, input.to ?? null);
   const modes: Array<Exclude<SyncMode, "plan" | "all">> =
@@ -156,17 +242,18 @@ export function buildSyncPlan(input: {
   const requests: PlannedRequest[] = [];
   for (const competition of supported) {
     const code = competition.fdCode!;
+    const seasonYear = LIVE_SEASON_WINDOWS[code]?.seasonYear ?? seasonFor(competition.seasonStyle, input.now).year;
     for (const mode of modes) {
       if (mode === "standings") {
         requests.push({
-          id: `football_data:${code}:standings:${season.year}`,
+          id: `football_data:${code}:standings:${seasonYear}`,
           mode,
           provider: "football_data",
           competition: competition.name,
           fdCode: code,
           operation: "standings",
           path: `/competitions/${code}/standings`,
-          query: {},
+          query: { season: seasonYear },
           estimatedRequests: 1,
         });
         continue;
@@ -180,7 +267,7 @@ export function buildSyncPlan(input: {
         fdCode: code,
         operation: "matches",
         path: `/competitions/${code}/matches`,
-        query: { season: season.year, status, dateFrom: window.from, dateTo: window.to },
+        query: { season: seasonYear, status, dateFrom: window.from, dateTo: window.to },
         estimatedRequests: 1,
       });
     }
@@ -328,6 +415,38 @@ const RESTORE_HASHES = [
   "4615bb8c052e6bccf0bdb393776d94915b995851bb3e99c2fecdee0097441aeb",
 ];
 
+export function readPostMigrationRecovery(backup: unknown, restore: unknown) {
+  const blockers: string[] = [];
+  const dump = backup && typeof backup === "object" ? backup as Record<string, unknown> : null;
+  const recovered = restore && typeof restore === "object" ? restore as Record<string, unknown> : null;
+  if (!dump || !recovered) blockers.push("backup_evidence_missing");
+  if (dump?.objectKey !== POST_MIGRATION_BACKUP.objectKey) blockers.push("backup_object_mismatch");
+  if (dump?.sha256 !== POST_MIGRATION_BACKUP.sha256 || recovered?.dumpSha256 !== POST_MIGRATION_BACKUP.sha256) blockers.push("backup_checksum_mismatch");
+  if (recovered?.cleanRestoreVerified !== true || recovered?.restoreErrors !== 0 || recovered?.database !== "football_hub_postmigration_20261212") {
+    blockers.push("backup_not_restore_verified");
+  }
+  const hashes = Array.isArray(recovered?.migrationHashes) ? recovered.migrationHashes : [];
+  if (JSON.stringify(hashes) !== JSON.stringify(POST_MIGRATION_BACKUP.hashes)) blockers.push("migration_hash_mismatch");
+  if (recovered?.matches !== 17817) blockers.push("restore_match_count_missing");
+  return {
+    ok: blockers.length === 0,
+    blockers,
+    backupRecoverable: blockers.length === 0,
+    sha256: POST_MIGRATION_BACKUP.sha256,
+    objectKey: POST_MIGRATION_BACKUP.objectKey,
+    database: typeof recovered?.database === "string" ? recovered.database : null,
+    matches: typeof recovered?.matches === "number" ? recovered.matches : null,
+  };
+}
+
+export function assessFreshCapacity(input: { planLimitBytes: number; databaseBytes: number; stressMultiplier?: number }) {
+  const projected = Math.ceil(input.databaseBytes * (input.stressMultiplier ?? 1.5));
+  if (!Number.isFinite(input.planLimitBytes) || projected >= input.planLimitBytes) {
+    return { ok: false as const, blockers: ["capacity_exceeded"], projected };
+  }
+  return { ok: true as const, blockers: [] as string[], projected };
+}
+
 export function readSyncBackupEvidence(backup: unknown, restore: unknown) {
   const blockers: string[] = [];
   const dump = backup && typeof backup === "object" ? backup as Record<string, unknown> : null;
@@ -397,13 +516,14 @@ export function assessSyncApply(input: {
 export async function footballDataSyncFetch(
   client: {
     competitionMatches: (code: string, query?: Record<string, string | number>) => Promise<unknown>;
-    competitionStandings?: (code: string) => Promise<unknown>;
+    competitionStandings?: (code: string, query?: { season?: number }) => Promise<unknown>;
   },
   request: PlannedRequest,
 ) {
   if (request.operation === "standings") {
     if (!client.competitionStandings) throw new Error("standings_writer_unsupported");
-    const table = await client.competitionStandings(request.fdCode);
+    const season = typeof request.query.season === "number" ? request.query.season : undefined;
+    const table = await client.competitionStandings(request.fdCode, season == null ? undefined : { season });
     if (table && typeof table === "object" && "ok" in table && (table as { ok?: boolean }).ok === false) {
       throw new Error("provider_request_failed");
     }
@@ -449,6 +569,7 @@ export async function executeCurrentSeasonSync(input: {
       payload = await input.fetch(request);
       requestsUsed += 1;
     } catch {
+      requestsUsed += 1;
       outcomes.push({ requestId: request.id, action: "skip", reason: "provider_request_failed" });
       continue;
     }
@@ -553,63 +674,114 @@ export async function resolveSyncTeam(
   return { id: teamId, reason: "created" };
 }
 
+export type OfficialTable = {
+  scope: string;
+  name: string;
+  rows: Array<{
+    teamExternalId: string;
+    rank: number | null;
+    played: number | null;
+    won: number | null;
+    drawn: number | null;
+    lost: number | null;
+    goalsFor: number | null;
+    goalsAgainst: number | null;
+    goalDifference: number | null;
+    points: number | null;
+    pointsDeduction: number | null;
+  }>;
+};
+
+export function officialStandingGroups(payload: unknown): { ok: true; tables: OfficialTable[] } | { ok: false; reason: "standings_empty" | "standings_not_applicable" } {
+  const groups = payload && typeof payload === "object" && Array.isArray((payload as { standings?: unknown }).standings)
+    ? (payload as { standings: Array<Record<string, unknown>> }).standings
+    : [];
+  const tables: OfficialTable[] = [];
+  for (const group of groups) {
+    const type = typeof group.type === "string" ? group.type : "TOTAL";
+    if (type !== "TOTAL") continue;
+    const stage = typeof group.stage === "string" ? group.stage : "";
+    if (/knockout/i.test(stage) && !Array.isArray(group.table)) continue;
+    const rows = Array.isArray(group.table) ? group.table : [];
+    if (rows.length === 0) continue;
+    const parsed = rows.map((item) => {
+      const row = item && typeof item === "object" ? item as Record<string, unknown> : {};
+      const team = row.team && typeof row.team === "object" ? row.team as Record<string, unknown> : {};
+      return {
+        teamExternalId: team.id == null ? "" : String(team.id),
+        rank: finiteNumber(row.position),
+        played: finiteNumber(row.playedGames),
+        won: finiteNumber(row.won),
+        drawn: finiteNumber(row.draw),
+        lost: finiteNumber(row.lost),
+        goalsFor: finiteNumber(row.goalsFor),
+        goalsAgainst: finiteNumber(row.goalsAgainst),
+        goalDifference: finiteNumber(row.goalDifference),
+        points: finiteNumber(row.points),
+        pointsDeduction: finiteNumber(row.pointsDeduction),
+      };
+    });
+    const scope = typeof group.group === "string" && group.group ? group.group : "overall";
+    tables.push({ scope, name: stage ? `Official ${stage}` : "Official", rows: parsed });
+  }
+  if (tables.length === 0) return { ok: false, reason: groups.length === 0 ? "standings_empty" : "standings_not_applicable" };
+  return { ok: true, tables };
+}
+
 export async function persistOfficialStandings(
   sql: postgres.Sql,
   input: { competitionSeasonId: string; payload: unknown; resolveTeamId: (externalId: string) => Promise<string | null> },
 ): Promise<{ applied: boolean; reason: string }> {
-  const groups = input.payload && typeof input.payload === "object" && Array.isArray((input.payload as { standings?: unknown }).standings)
-    ? (input.payload as { standings: Array<{ table?: unknown[] }> }).standings
-    : [];
-  const rows = groups.flatMap((group) => (Array.isArray(group.table) ? group.table : []));
-  if (rows.length === 0) return { applied: false, reason: "standings_empty" };
-  const teamIds: string[] = [];
-  const parsed = rows.map((item) => {
-    const row = item && typeof item === "object" ? item as Record<string, unknown> : {};
-    const team = row.team && typeof row.team === "object" ? row.team as Record<string, unknown> : {};
-    return {
-      teamExternalId: team.id == null ? "" : String(team.id),
-      rank: finiteNumber(row.position),
-      played: finiteNumber(row.playedGames),
-      won: finiteNumber(row.won),
-      drawn: finiteNumber(row.draw),
-      lost: finiteNumber(row.lost),
-      goalsFor: finiteNumber(row.goalsFor),
-      goalsAgainst: finiteNumber(row.goalsAgainst),
-      goalDifference: finiteNumber(row.goalDifference),
-      points: finiteNumber(row.points),
-    };
-  });
-  for (const item of parsed) {
-    if (!item.teamExternalId) return { applied: false, reason: "unresolved_team" };
-    const teamId = await input.resolveTeamId(item.teamExternalId);
-    if (!teamId) return { applied: false, reason: "unresolved_team" };
-    teamIds.push(teamId);
+  const grouped = officialStandingGroups(input.payload);
+  if (!grouped.ok) return { applied: false, reason: grouped.reason };
+  let wrote = false;
+  for (const table of grouped.tables) {
+    const teamIds: string[] = [];
+    for (const item of table.rows) {
+      if (!item.teamExternalId) return { applied: false, reason: "unresolved_team" };
+      const teamId = await input.resolveTeamId(item.teamExternalId);
+      if (!teamId) return { applied: false, reason: "unresolved_team" };
+      teamIds.push(teamId);
+    }
+    const existing = await sql<Array<{ id: string }>>`
+      select id::text as id from statistics.standings
+      where competition_season_id = ${input.competitionSeasonId}::uuid and scope = ${table.scope} and name = ${table.name} and stage_id is null
+      limit 1`;
+    const standingsId = existing[0]?.id ?? (await sql<Array<{ id: string }>>`
+      insert into statistics.standings (competition_season_id, scope, name)
+      values (${input.competitionSeasonId}::uuid, ${table.scope}, ${table.name})
+      returning id::text`)[0]?.id;
+    if (!standingsId) return { applied: false, reason: "standings_not_stored" };
+    for (let index = 0; index < table.rows.length; index += 1) {
+      const item = table.rows[index]!;
+      await sql`
+        insert into statistics.standing_rows (
+          standings_id, team_id, rank, played, won, drawn, lost, goals_for, goals_against, goal_difference, points, points_deduction
+        ) values (
+          ${standingsId}::uuid, ${teamIds[index]}::uuid, ${item.rank}, ${item.played},
+          ${item.won}, ${item.drawn}, ${item.lost}, ${item.goalsFor},
+          ${item.goalsAgainst}, ${item.goalDifference}, ${item.points}, ${item.pointsDeduction}
+        )
+        on conflict (standings_id, team_id) do update set
+          rank = excluded.rank, played = excluded.played, won = excluded.won, drawn = excluded.drawn,
+          lost = excluded.lost, goals_for = excluded.goals_for, goals_against = excluded.goals_against,
+          goal_difference = excluded.goal_difference, points = excluded.points,
+          points_deduction = coalesce(excluded.points_deduction, statistics.standing_rows.points_deduction),
+          updated_at = now()`;
+    }
+    const marked = await sql`
+      update ingestion.source_provenance
+      set fetched_at = now(), updated_at = now()
+      where record_kind = 'standings' and record_id = ${standingsId} and provider_code = 'football_data'
+      returning id`;
+    if (marked.length === 0) {
+      await sql`
+        insert into ingestion.source_provenance (record_kind, record_id, provider_code, fetched_at)
+        values ('standings', ${standingsId}, 'football_data', now())`;
+    }
+    wrote = true;
   }
-  const existing = await sql<Array<{ id: string }>>`
-    select id::text as id from statistics.standings
-    where competition_season_id = ${input.competitionSeasonId}::uuid and scope = 'overall' and stage_id is null
-    limit 1`;
-  const standingsId = existing[0]?.id ?? (await sql<Array<{ id: string }>>`
-    insert into statistics.standings (competition_season_id, scope, name)
-    values (${input.competitionSeasonId}::uuid, 'overall', 'Official')
-    returning id::text`)[0]?.id;
-  if (!standingsId) return { applied: false, reason: "standings_not_stored" };
-  for (let index = 0; index < parsed.length; index += 1) {
-    const item = parsed[index]!;
-    await sql`
-      insert into statistics.standing_rows (
-        standings_id, team_id, rank, played, won, drawn, lost, goals_for, goals_against, goal_difference, points
-      ) values (
-        ${standingsId}::uuid, ${teamIds[index]}::uuid, ${item.rank}, ${item.played},
-        ${item.won}, ${item.drawn}, ${item.lost}, ${item.goalsFor},
-        ${item.goalsAgainst}, ${item.goalDifference}, ${item.points}
-      )
-      on conflict (standings_id, team_id) do update set
-        rank = excluded.rank, played = excluded.played, won = excluded.won, drawn = excluded.drawn,
-        lost = excluded.lost, goals_for = excluded.goals_for, goals_against = excluded.goals_against,
-        goal_difference = excluded.goal_difference, points = excluded.points, updated_at = now()`;
-  }
-  return { applied: true, reason: "official_standings" };
+  return { applied: wrote, reason: "official_standings" };
 }
 
 const SECRET_KEY = /token|authorization|api[-_]?key|secret|password/i;

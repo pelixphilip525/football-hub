@@ -1,0 +1,133 @@
+{
+  "approved": true,
+  "apply": true,
+  "provider": "football_data",
+  "quotaGroup": "shared-default",
+  "usageDate": "2026-12-12",
+  "reason": "Applied. The 2026-12-12 football_data shared-default row moved from reserved 5 and confirmed 5 to reserved 29 and confirmed 29. The added 24 are the retained current-season requests.",
+  "excluded": [
+    {
+      "requestId": "football_data:PL:results:2026-11-27:2026-12-25",
+      "retrievedAt": "2026-12-11T20:06:07.219Z",
+      "reason": "Retained file from the earlier live check, outside the 24 current-season requests."
+    }
+  ],
+  "requests": [
+    {
+      "requestId": "football_data:PL:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:17:17.173Z"
+    },
+    {
+      "requestId": "football_data:PL:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:19:42.636Z"
+    },
+    {
+      "requestId": "football_data:PL:standings:2026",
+      "retrievedAt": "2026-12-12T13:20:16.946Z"
+    },
+    {
+      "requestId": "football_data:PPL:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:21:59.416Z"
+    },
+    {
+      "requestId": "football_data:PPL:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:25:32.326Z"
+    },
+    {
+      "requestId": "football_data:PPL:standings:2026",
+      "retrievedAt": "2026-12-12T13:28:56.135Z"
+    },
+    {
+      "requestId": "football_data:PD:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:30:55.967Z"
+    },
+    {
+      "requestId": "football_data:PD:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:31:36.236Z"
+    },
+    {
+      "requestId": "football_data:PD:standings:2026",
+      "retrievedAt": "2026-12-12T13:32:10.876Z"
+    },
+    {
+      "requestId": "football_data:SA:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:38:29.018Z"
+    },
+    {
+      "requestId": "football_data:SA:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:40:25.918Z"
+    },
+    {
+      "requestId": "football_data:SA:standings:2026",
+      "retrievedAt": "2026-12-12T13:41:51.238Z"
+    },
+    {
+      "requestId": "football_data:BL1:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:43:07.829Z"
+    },
+    {
+      "requestId": "football_data:BL1:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:45:18.932Z"
+    },
+    {
+      "requestId": "football_data:BL1:standings:2026",
+      "retrievedAt": "2026-12-12T13:47:41.860Z"
+    },
+    {
+      "requestId": "football_data:FL1:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:55:19.261Z"
+    },
+    {
+      "requestId": "football_data:FL1:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T13:56:46.622Z"
+    },
+    {
+      "requestId": "football_data:FL1:standings:2026",
+      "retrievedAt": "2026-12-12T13:58:39.202Z"
+    },
+    {
+      "requestId": "football_data:DED:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T14:01:04.079Z"
+    },
+    {
+      "requestId": "football_data:DED:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T14:03:06.500Z"
+    },
+    {
+      "requestId": "football_data:DED:standings:2026",
+      "retrievedAt": "2026-12-12T14:05:01.020Z"
+    },
+    {
+      "requestId": "football_data:CL:fixtures:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T14:06:38.804Z"
+    },
+    {
+      "requestId": "football_data:CL:results:2026-11-28:2026-12-26",
+      "retrievedAt": "2026-12-12T14:06:47.973Z"
+    },
+    {
+      "requestId": "football_data:CL:standings:2026",
+      "retrievedAt": "2026-12-12T14:07:27.710Z"
+    }
+  ],
+  "proposedDelta": {
+    "reserved": 24,
+    "confirmed": 24
+  },
+  "sameMinutePairs": [
+    [
+      "football_data:CL:fixtures:2026-11-28:2026-12-26",
+      "football_data:CL:results:2026-11-28:2026-12-26"
+    ]
+  ],
+  "minuteLimit": 10,
+  "applied": true,
+  "before": {
+    "reserved": 5,
+    "confirmed": 5
+  },
+  "after": {
+    "reserved": 29,
+    "confirmed": 29
+  }
+}

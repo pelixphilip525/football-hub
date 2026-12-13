@@ -1,0 +1,62 @@
+{
+  "verifiedOn": "2026-12-12",
+  "liveCalls": 11,
+  "credentialValidity": "shared-account-accepted",
+  "keysShareAccountQuota": true,
+  "rotationForbidden": true,
+  "providers": [
+    {
+      "provider": "api_football",
+      "configuredSlots": 3,
+      "validity": "accepted",
+      "documentedDailyLimit": 100,
+      "documentedMinuteLimit": 10,
+      "conservativeDailyLimit": 100,
+      "reset": "00:00 UTC for dashboard plans",
+      "lastSuccess": "2026-12-12 live status request. The credential last_success_at column was not updated by that check.",
+      "cooldown": "none stored",
+      "health": "status request accepted plan Free. Header x-ratelimit-requests-limit was 100 and x-ratelimit-limit was 10.",
+    },
+    {
+      "provider": "football_data",
+      "configuredSlots": 3,
+      "validity": "accepted",
+      "documentedDailyLimit": null,
+      "documentedMinuteLimit": 10,
+      "conservativeDailyLimit": 100,
+      "conservativeDailyNote": "The stored daily figure is an internal safety budget, not a provider entitlement.",
+      "reset": "not stated as a daily window; the published free limit is 10 calls/minute",
+      "lastSuccess": "2026-12-12 live competition list. The credential last_success_at column was not updated by that check.",
+      "cooldown": "none stored",
+      "health": "competition list accepted. Header x-requests-available-minute fell from 9 to 6 across five requests. That header is remaining capacity, not a new daily entitlement.",
+    },
+    {
+      "provider": "wikidata",
+      "configuredSlots": 0,
+      "validity": "not_applicable",
+      "documentedDailyLimit": null,
+      "documentedMinuteLimit": null
+    },
+    {
+      "provider": "wikimedia_commons",
+      "configuredSlots": 0,
+      "validity": "not_applicable",
+      "documentedDailyLimit": null,
+      "documentedMinuteLimit": null
+    },
+    {
+      "provider": "openfootball",
+      "configuredSlots": 0,
+      "validity": "not_applicable",
+      "documentedDailyLimit": null,
+      "documentedMinuteLimit": null
+    },
+    {
+      "provider": "statsbomb",
+      "configuredSlots": 0,
+      "validity": "not_applicable",
+      "documentedDailyLimit": null,
+      "documentedMinuteLimit": null
+    }
+  ]
+}

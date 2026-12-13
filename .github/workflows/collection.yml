@@ -1,0 +1,22 @@
+name: collection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run one retained collection cycle
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_DIRECT_URL: ${{ secrets.DATABASE_DIRECT_URL }}
+          OWNER_COLLECTION_WORKER_APPROVAL: ${{ secrets.OWNER_COLLECTION_WORKER_APPROVAL }}
+        run: npm run collection:worker -- --once --target=production --workload=events_lineups_statistics

@@ -1,0 +1,54 @@
+{
+  "approved": true,
+  "productionWrites": true,
+  "providerRequests": 0,
+  "source": "retained football_data_CL_standings_2026.json and football_data_CL_results_2026-11-28_2026-12-26.json",
+  "standings": {
+    "seasonId": 2557,
+    "stage": "LEAGUE_STAGE",
+    "keptType": "TOTAL",
+    "teams": 36,
+    "mapped": 35,
+    "unresolved": [
+      {
+        "externalId": "2016",
+        "providerName": "LASK Linz",
+        "exactNameMatches": 1,
+        "storedTeamId": "0eb9651a-04e6-4138-93b1-76993a15f20c",
+        "storedCountryIso2": "AT",
+        "providerCountryOnTeam": null,
+        "storedName": "Lask Linz",
+        "applied": true,
+        "proposal": "Link external id 2016 to the existing club. Do not create a second club and do not change its country. The retained team object has no country, so automatic name recovery stays name_only_not_accepted until this link is approved."
+      }
+    ]
+  },
+  "match575317": {
+    "status": "FINISHED",
+    "kickoff": "2026-12-09T20:00:00Z",
+    "homeExternalId": "2016",
+    "homeName": "LASK Linz",
+    "awayExternalId": "613",
+    "awayName": "Fenerbahçe SK",
+    "awayMapped": true,
+    "deferredReason": "name_only_not_accepted"
+  },
+  "afterApproval": "Retained Champions League replay completed with no new HTTP. Match 575317 was inserted and the official table is stored.",
+  "linkedAt": "2026-12-12T15:40:31.452Z",
+  "link": {
+    "externalId": "2016",
+    "teamId": "0eb9651a-04e6-4138-93b1-76993a15f20c",
+    "countryUnchanged": true,
+    "clubCreated": false
+  },
+  "replay": {
+    "source": "retained_response",
+    "providerRequests": 0,
+    "match575317": "inserted",
+    "officialStandings": 8,
+    "standingRows": 168,
+    "matches": 18072,
+    "clubs": 408,
+    "countryUnchanged": true
+  }
+}

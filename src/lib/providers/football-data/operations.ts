@@ -35,8 +35,8 @@ export function createFootballDataClient(engine: ApiEngine) {
       get(
         op("competition_matches", "historical_fixtures", `/competitions/${code}/matches`, query),
       ),
-    competitionStandings: (code: string) =>
-      get(op("competition_standings", "standings", `/competitions/${code}/standings`)),
+    competitionStandings: (code: string, query?: { season?: number }) =>
+      get(op("competition_standings", "standings", `/competitions/${code}/standings`, query)),
     competitionScorers: (code: string) =>
       get(op("competition_scorers", "top_scorers", `/competitions/${code}/scorers`)),
     match: (id: number) =>

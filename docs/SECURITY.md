@@ -20,6 +20,22 @@ Branding downloads allow only `commons.wikimedia.org`, `upload.wikimedia.org`, a
 - Validate `getUser()` / `requireAuthSession()` on the server before Neon `app.*` access
 - Neon profile helpers enforce ownership by session user id (`src/lib/auth/profiles.ts`)
 - Never assume Supabase RLS applies to Neon
+- `/admin` and `/admin/*` require a server-verified Supabase user whose id is listed in `system.infrastructure_meta` key `auth.admin_supabase_user_ids`
+- The list is `{"ids":["<supabase-user-uuid>"]}`. Email, browser state, and profile settings cannot grant access
+- No registration path adds an administrator. The owner inserts that row manually and does not share the SQL with a client
+
+## Owner bootstrap
+
+No administrator is created by the application. To grant one account, copy that user's UUID from the Supabase Authentication dashboard and run this statement on the intended database only:
+
+```sql
+insert into system.infrastructure_meta (key, value_json)
+values ('auth.admin_supabase_user_ids', '{"ids":["<supabase-user-uuid>"]}'::jsonb)
+on conflict (key) do update
+set value_json = excluded.value_json, updated_at = now();
+```
+
+Do not run that statement against production until the owner chooses the account. A missing row denies every signed-in user. Job, schedule, coverage, media, and quality pages, their status route, and their mutation actions each call that check again. The mutation action refuses production execution. User, backup, log, infrastructure, and settings pages call the same administrator check. `scripts/admin-bootstrap.ts` is a dry-run unless `--approve` is present. A TEST write also requires a verified Supabase user and a database host that differs from production. It appends that user to `auth.admin_supabase_user_ids` and keeps every existing id. A production write also requires `--confirm=GRANT-PRODUCTION-ADMIN`. On 2026-12-12 the production command was run after migration verification. It added the verified user once, and a repeat reported `added: false` with count 1. A later grant or revoke writes `system.admin_audit` in the same transaction only when the id list changes. The completed production grant was not backfilled. `scripts/admin-revoke.ts` removes one TEST id only after Supabase returns 404 for it, the hosts differ, and `--approve` is present. It locks the row and keeps every other id. On 2026-12-12 it removed `92fac6f9-eb5e-42a3-8149-3af44b3f975d` and left `ca52cee5-4934-4e7a-b25a-50aaefb4742c`. Production has that one administrator. Job reports redact fields whose names look like secrets. An existing administrator list is not replaced by these pages.
 
 ## Infrastructure health endpoint
 
@@ -52,7 +68,7 @@ Branding downloads allow only `commons.wikimedia.org`, `upload.wikimedia.org`, a
 - Process cache/usage snapshots must never include secrets or fingerprints
 - Phase 4.1 live smoke: secrets never printed; only env var names reported; fingerprints omitted; budgets enforced in harness
 - Credential counts are dynamic (`*_KEY_N`); never hardcode key limits in application code
-- Backup scripts never print connection strings or passwords; R2 backup uploads stay on private `football-hub-backups`
+- Backup scripts never print connection strings or passwords; R2 backup uploads stay on private `football-hub-backups`. The 2026-12-12 post-migration object is `postgres/2026-12-12/phase16a3-post-migration.dump`. Its checksum matched the download. Local PostgreSQL 18.4 restored it without errors into `football_hub_postmigration_20261212`. Image bytes are not in the dump.
 - Import preflight backup waiver requires explicit token match — never silent
 
 ## Compliance

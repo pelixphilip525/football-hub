@@ -1,0 +1,16 @@
+{
+  "execution": "disabled",
+  "scheduler": "off",
+  "worker": "off",
+  "provider": "football_data",
+  "apiFootballRequests": 0,
+  "frequency": "daily",
+  "minuteLimit": 10,
+  "plannedRequestsPerActiveCompetition": 3,
+  "retryReserve": 6,
+  "httpCap": 30,
+  "skipInactive": true,
+  "inactiveOn2026-12-12": ["BSA", "CLI", "WC", "EC"],
+  "excluded": ["ELC"],
+  "note": "A daily pass covers fixtures, results, and standings for competitions whose verified season window contains the run date. Historical collection is not a daily job. This file does not start a worker."
+}

@@ -161,3 +161,7 @@ No primary migration. Optional deferred columns: `cooldown_until`, durable reser
 ## Optional deferred schema
 
 Dedicated `cooldown_until` / reservation ledger columns would improve observability. Phase 4 uses locks + existing counters — **no primary migration**.
+
+## Phase 15B administration
+
+`/admin/providers` reads configured env-slot names, stored credential references, capability rows, and today's quota counters. A null daily limit is unknown remaining quota, not zero. Keys that share a quota group do not add allowance. Reconciliation is read-only: it does not insert, delete, or reset credential or usage rows. The page does not call a provider. Secret values and authorization headers are not rendered. On 2026-12-12 a live check used 11 of the approved 30 requests. API-Football headers showed 100 requests per day and 10 per minute. Football-Data.org returned `x-requests-available-minute` only. The stored daily figure of 100 for Football-Data.org remains an internal safety budget. Extra keys were not called.

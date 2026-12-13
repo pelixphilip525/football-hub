@@ -54,4 +54,8 @@ fh-pg-backup-*/
 
 # disposable local tooling workspaces
 .tmp/
+.restore/
 
+
+.vercel
+.env*

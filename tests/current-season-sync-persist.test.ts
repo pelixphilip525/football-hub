@@ -10,6 +10,7 @@ import { persistOfficialStandings, resolveSyncTeam } from "@/lib/ingestion/curre
 const hasTest = Boolean(process.env.TEST_DATABASE_URL?.trim()) && Boolean(process.env.TEST_DATABASE_DIRECT_URL?.trim());
 
 describe("current season sync persistence", () => {
+  // A solo run finished in about 38s. In the unit project it shared TEST with the integration fork and passed 60s.
   it.runIf(hasTest)("inserts, replays, updates, recovers, and rolls back on isolated TEST", async () => {
     const test = openDatabaseTarget({
       kind: "test",
@@ -236,5 +237,5 @@ describe("current season sync persistence", () => {
       expect(after[0]).toEqual(before[0]);
       await test.end();
     }
-  });
+  }, 120_000);
 });

@@ -1,0 +1,16 @@
+{
+  "approved": true,
+  "execute": true,
+  "productionImport": false,
+  "maxExternalHttpAttempts": 30,
+  "proposedAttempts": 0,
+  "providers": {
+    "football_data": "Current-season responses are already retained. Do not repeat them.",
+    "api_football": "Free-plan current season is restricted. Historical seasons 2022-2024 need a separate approved probe.",
+    "statsbomb": "Open historical events and lineups can be read from local files. No HTTP until approved.",
+    "openfootball": "Supported historical results already have an import path. No new HTTP in this plan.",
+    "wikidata": "Verified entity enrichment only. No HTTP until approved.",
+    "rss": "All news sources stay disabled."
+  },
+  "consumed": 11
+}

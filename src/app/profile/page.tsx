@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAuthSession } from "@/lib/auth/session";
 import { getOwnUserProfile } from "@/lib/auth/profiles";
 import { signOutAction } from "@/lib/auth/actions";
@@ -38,6 +39,7 @@ export default async function ProfilePage() {
         </div>
       </dl>
 
+      <p className="mt-6 flex flex-wrap gap-4 text-sm"><Link className="text-primary" href="/settings">Settings</Link><Link className="text-primary" href="/favorites">Favorites</Link><Link className="text-primary" href="/calendar">Calendar</Link><Link className="text-primary" href="/dream-xi">Your Dream XI squads</Link></p>
       <form action={signOutAction} className="mt-8">
         <button
           type="submit"

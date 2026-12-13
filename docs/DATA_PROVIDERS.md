@@ -75,6 +75,14 @@ Public attribution must credit providers and media licenses. Respect each provid
 
 Do not claim free-plan coverage for unverified leagues. Do not bypass AF free-plan errors.
 
+## Phase 16A.3 live check
+
+On 2026-12-12 the approved check used 11 requests: 5 Football-Data.org, 6 API-Football, including 1 contingency. No raw response was stored and no football row was imported. The free-plan list contained BSA, ELC, PL, CL, EC, FL1, BL1, SA, DED, PPL, CLI, PD, and WC. Premier League and Primeira Liga fixtures and standings were live-verified for 2026-12-06 through 2026-12-12. API-Football identified the account as Free, with headers showing 100 requests per day and 10 per minute. Season 2025 was rejected for leagues 39 and 307. The Saudi 2024 standings call returned one table. The `next` fixture parameter was rejected. Events, lineups, squads, and transfers were not requested.
+
+## Phase 16A.3 permission check
+
+Checked on 2026-12-12 without a live football request. Football-Data.org free tier documents 12 competitions, delayed fixtures and tables, and 10 calls per minute. Lineups, squads, events, and live scores are paid. API-Football documents 100 requests per day for one account; extra keys do not add quota, and direct resale is forbidden. OpenFootball `football.json` is CC0. Wikidata data is CC0, while Commons files are per-file. StatsBomb Open Data requires attribution and is not a current top-flight feed. A missing cell in `docs/ops/phase16a3-coverage-matrix.json` is untested. Unverified permissions do not authorize collection.
+
 ## Phase boundary
 
 - Phase 4 / 4.1: typed adapters + mocked tests + limited live smoke  

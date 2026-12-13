@@ -12,6 +12,7 @@ import {
   stadiums,
   teams,
 } from "@/lib/db/schema/core";
+import { transfers } from "@/lib/db/schema/history";
 import { matchScores, matches } from "@/lib/db/schema/matches";
 import { formatMatchKickoff } from "@/lib/football/kickoff-display";
 import { storedMediaAsset } from "@/lib/media/delivery";
@@ -235,6 +236,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       .limit(12),
     db.select({
       id: players.id,
+      slug: players.slug,
       name: players.displayName,
       entityId: players.entityId,
       assetId: mediaAssets.id,
@@ -272,7 +274,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       .where(and(eq(teams.teamKind, "national"), eq(teams.isArchived, false)))
       .orderBy(sql`${mediaAssets.id} is null`, asc(teams.name))
       .limit(16),
-    db.select({ id: stadiums.id, name: stadiums.name, city: stadiums.city, capacity: stadiums.capacity, entityId: stadiums.entityId })
+    db.select({ id: stadiums.id, slug: stadiums.slug, name: stadiums.name, city: stadiums.city, capacity: stadiums.capacity, entityId: stadiums.entityId })
       .from(stadiums)
       .where(and(eq(stadiums.isArchived, false), sql`${stadiums.capacity} is not null`))
       .orderBy(desc(stadiums.capacity))
@@ -387,6 +389,13 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       : "Calculated from stored regulation scores. Tie-breakers and point deductions are not included.";
   }
 
+  const transferRows = await db.select({
+    id: transfers.id,
+    player: players.displayName,
+    date: transfers.effectiveDate,
+    type: transfers.transferType,
+  }).from(transfers).innerJoin(players, eq(players.id, transfers.playerId)).orderBy(desc(transfers.effectiveDate)).limit(4);
+
   const totals = span[0];
   const earliest = totals?.earliest ? new Date(totals.earliest).toISOString().slice(0, 10) : null;
   const latest = totals?.latest ? new Date(totals.latest).toISOString().slice(0, 10) : null;
@@ -432,6 +441,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       detail: credit(row.attribution),
       asset: assetOf(row, "player_photo"),
       kind: "player" as const,
+      href: `/players/${row.slug}`,
     })),
     nationalTeams: uniqueById(nationalRows, 8).map((row) => ({
       id: row.id,
@@ -447,6 +457,13 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
       detail: [row.city, row.capacity ? row.capacity.toLocaleString("en-GB") : null].filter(Boolean).join(" · ") || null,
       asset: null,
       kind: "stadium" as const,
+      href: `/stadiums/${row.slug}`,
+    })),
+    transfers: transferRows.map((row) => ({
+      id: row.id,
+      name: row.player,
+      detail: [row.date, row.type.replaceAll("_", " ")].filter(Boolean).join(" · ") || null,
+      href: `/transfers/${row.id}`,
     })),
     standings,
     standingsTitle,
@@ -456,7 +473,7 @@ async function loadHomepageData(nowIso: string, requestedDay: string | null) {
   };
 }
 
-const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-5"], { revalidate: 300 });
+const cachedHomepage = unstable_cache(loadHomepageData, ["homepage-dashboard-8"], { revalidate: 300 });
 
 export async function loadHomepage(now: Date, requestedDay?: string | null) {
   const minute = new Date(Math.floor(now.getTime() / 60_000) * 60_000).toISOString();

@@ -1,0 +1,14 @@
+{
+  "backup": {
+    "objectKey": "postgres/2026-12-12/phase16a4-post-import.dump",
+    "matches": 18071,
+    "officialStandings": 7,
+    "note": "This dump does not contain the Champions League repair."
+  },
+  "productionAfterRepair": {
+    "matches": 18072,
+    "officialStandings": 8,
+    "clubs": 408
+  },
+  "nextRecoveryPoint": "Not taken. A new dump needs a separate approval."
+}

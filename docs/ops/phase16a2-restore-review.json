@@ -1,0 +1,22 @@
+{
+  "phase": "16A.2",
+  "at": "2026-12-12T10:45:00.000Z",
+  "objectKey": "postgres/2026-12-11/current-season-pl-20261211.dump",
+  "sha256": "39342d96fc78eb7ae1c5eda68542260306dc53eebe76e652e5987bd14d80bab6",
+  "existingDatabase": "football_hub_restore_20261211",
+  "pgAttverLinesRemoved": 711,
+  "nonPgAttverLinesRemoved": 0,
+  "removedStatement": "ALTER TABLE ONLY <table> ALTER COLUMN <column> SET (pg_attver=<integer>);",
+  "createStatements": 201,
+  "createStatementsAfterFilter": 201,
+  "copyStatements": 79,
+  "copyStatementsAfterFilter": 79,
+  "alterStatements": 917,
+  "alterStatementsAfterFilter": 206,
+  "createStatementsPreserved": true,
+  "schemaAlreadyExistsErrorsOnPartialTarget": 8,
+  "partialTargetRecoverable": true,
+  "cleanRestoreVerified": true,
+  "proposedCleanDatabase": "football_hub_restore_20261212",
+  "cleanDatabaseCreated": true
+}
