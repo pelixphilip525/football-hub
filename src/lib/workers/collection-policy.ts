@@ -1,3 +1,5 @@
+import { RESULTS_REFRESH_LIMIT } from "@/lib/ingestion/current-season-sync";
+
 /** Proposed daily caps. They do not authorize production HTTP by themselves. */
 export const PROPOSED_DAILY_BUDGETS = {
   apiFootball: {
@@ -42,11 +44,11 @@ export function catalogDailyCap(category: "squads" | "coaches" | "transfers" | "
 }
 
 /** One GitHub Actions job is limited to 15 minutes, so a run takes a slice of the daily cap. */
-export function runSlice(approved: boolean) {
+export function runSlice(approved: boolean, resultsReady = false) {
   return {
     matchDetailDaily: approved ? PROPOSED_DAILY_BUDGETS.apiFootball.matchDetails : ACTIVE_MATCH_DETAIL_CAP,
     matchDetailRun: 4,
-    footballDataPerRun: approved ? 1 : 0,
+    footballDataPerRun: resultsReady ? RESULTS_REFRESH_LIMIT : 0,
     mediaPerRun: 0,
     batchRetrieval: false,
   };
@@ -61,10 +63,11 @@ export function recurringGate(input: {
 }) {
   const approved = proposedBudgetsActive(input.budgetToken);
   const blockers: string[] = [];
-  if (!approved) blockers.push("budget_approval_required");
   if (input.paused) blockers.push("paused");
   if (!input.storageAllows) blockers.push("storage_restricted");
-  if (approved && input.syncToken !== "OWNER_FOOTBALL_SYNC_PRODUCTION_OK") blockers.push("football_sync_approval_required");
-  if (approved && !input.footballDataKey) blockers.push("football_data_key_missing");
-  return { approved, executeFootballData: blockers.length === 0, blockers, slice: runSlice(approved) };
+  if (input.syncToken !== "OWNER_FOOTBALL_SYNC_PRODUCTION_OK") blockers.push("football_sync_approval_required");
+  if (!input.footballDataKey) blockers.push("football_data_key_missing");
+  const resultsReady = blockers.length === 0;
+  if (!approved) blockers.push("budget_approval_required");
+  return { approved, executeFootballData: resultsReady, blockers, slice: runSlice(approved, resultsReady) };
 }

@@ -14,6 +14,7 @@ import {
   verifyRetainedSyncResponse,
   readSyncBackupEvidence,
   buildSyncPlan,
+  staleResultTargets,
   executeCurrentSeasonSync,
   footballDataSyncFetch,
   readFootballDataMatches,
@@ -35,6 +36,17 @@ describe("current season sync", () => {
     expect(plan.requests.some((request) => request.fdCode === "ELC")).toBe(false);
     expect(plan.estimatedRequests).toBe(24);
     expect(plan.dryRun).toBe(true);
+  });
+
+  it("picks free-list competitions that still have a recent scheduled kickoff", () => {
+    const targets = staleResultTargets([
+      { slug: "bundesliga", stale: 4 },
+      { slug: "serie-a", stale: 1 },
+      { slug: "saudi-pro-league", stale: 9 },
+      { slug: "fifa-world-cup", stale: 3 },
+      { slug: "premier-league", stale: 0 },
+    ], now);
+    expect(targets).toEqual(["bundesliga", "serie-a"]);
   });
 
   it("limits and resumes without repeating a completed request", () => {

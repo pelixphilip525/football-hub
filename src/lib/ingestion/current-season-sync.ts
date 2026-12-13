@@ -182,17 +182,39 @@ export const COMPLETED_FOOTBALL_DATA_REQUESTS = [
   "football_data:CL:standings:2026",
 ];
 
-export function footballDataRequestSatisfied(requestId: string, completed = COMPLETED_FOOTBALL_DATA_REQUESTS) {
+export const RESULTS_REFRESH_LIMIT = 8;
+
+export function footballDataRequestSatisfied(requestId: string, completed = COMPLETED_FOOTBALL_DATA_REQUESTS, now = new Date()) {
   if (completed.includes(requestId)) return true;
   const parts = requestId.split(":");
   if (parts.length !== 5 || parts[0] !== "football_data") return false;
   const [, code, mode, from, to] = parts;
   if (mode !== "results" && mode !== "fixtures") return false;
+  const today = now.toISOString().slice(0, 10);
   return completed.some((id) => {
     const other = id.split(":");
     if (other.length !== 5 || other[1] !== code || other[2] !== mode) return false;
-    return from <= other[4]! && other[3]! <= to;
+    const covers = other[3]! <= from && other[4]! >= to;
+    return covers && other[4]! < today;
   });
+}
+
+/** Free-list competitions with a scheduled kickoff already in the past, most stale first. */
+export function staleResultTargets(
+  rows: Array<{ slug: string; stale: number }>,
+  now: Date,
+  limit = RESULTS_REFRESH_LIMIT,
+) {
+  const active = new Set(
+    CURRENT_SEASON_COMPETITIONS
+      .filter((competition) => competition.fdCode != null && competition.support === "football_data_free_list" && competitionIsActive(competition.fdCode, now))
+      .map((competition) => competition.slug),
+  );
+  return rows
+    .filter((row) => row.stale > 0 && active.has(row.slug))
+    .sort((a, b) => b.stale - a.stale || a.slug.localeCompare(b.slug))
+    .slice(0, Math.max(0, limit))
+    .map((row) => row.slug);
 }
 
 export function syncWindow(now: Date, from: string | null, to: string | null) {

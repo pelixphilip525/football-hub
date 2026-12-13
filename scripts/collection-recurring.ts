@@ -2,19 +2,20 @@ import { spawnSync } from "node:child_process";
 import { evaluateApiStorageGate } from "../src/lib/api-management/storage-gate";
 import { openDatabaseTarget } from "../src/lib/db/target-client";
 import { loadLocalEnv } from "../src/lib/env/load-local";
+import { staleResultTargets } from "../src/lib/ingestion/current-season-sync";
 import { recurringGate } from "../src/lib/workers/collection-policy";
 
 loadLocalEnv();
 
-function runOne(mode: "results" | "standings") {
+function runOne(mode: "results" | "standings", competition: string) {
   const child = spawnSync(
     "npx",
-    ["tsx", "scripts/football-sync.ts", "--target=production", `--mode=${mode}`, "--apply", "--request-limit=1"],
+    ["tsx", "scripts/football-sync.ts", "--target=production", `--mode=${mode}`, "--apply", "--request-limit=1", `--competition=${competition}`],
     { encoding: "utf8", shell: true },
   );
   const text = `${child.stdout ?? ""}\n${child.stderr ?? ""}`.replace(/postgres(?:ql)?:\/\/\S+/gi, "[redacted]");
   const line = text.trim().split("\n").filter(Boolean).at(-1) ?? "";
-  return { mode, status: child.status, summary: line.slice(0, 500) };
+  return { mode, competition, status: child.status, summary: line.slice(0, 500) };
 }
 
 async function main() {
@@ -53,10 +54,39 @@ async function main() {
       }));
       return;
     }
-    const results = runOne("results");
-    const standings = runOne("standings");
-    const ok = results.status === 0 && standings.status === 0;
-    console.log(JSON.stringify({ ok, providerRequests: 2, results, standings }));
+    const stale = await primary.sql<{ slug: string; stale: number }[]>`
+      select c.slug, count(*)::int as stale
+      from matches.matches m
+      join core.competition_seasons cs on cs.id = m.competition_season_id
+      join core.competitions c on c.id = cs.competition_id
+      where m.status = 'scheduled'
+        and m.kickoff_at < now()
+        and m.kickoff_at >= now() - interval '14 days'
+      group by c.slug`;
+    const slugs = staleResultTargets(stale, new Date(), gate.slice.footballDataPerRun);
+    if (slugs.length === 0) {
+      console.log(JSON.stringify({ ok: true, providerRequests: 0, reason: "no_past_scheduled_in_window", approved: gate.approved }));
+      return;
+    }
+    const results = [];
+    for (let index = 0; index < slugs.length; index += 1) {
+      if (index > 0) await new Promise((resolve) => setTimeout(resolve, 6500));
+      results.push(runOne("results", slugs[index]!));
+    }
+    let standings: { mode: string; status: number | null; summary: string } | null = null;
+    if (gate.approved) {
+      await new Promise((resolve) => setTimeout(resolve, 6500));
+      standings = runOne("standings", slugs[0]!);
+    }
+    const ok = results.every((item) => item.status === 0) && (standings == null || standings.status === 0);
+    console.log(JSON.stringify({
+      ok,
+      providerRequests: results.length + (standings ? 1 : 0),
+      approved: gate.approved,
+      competitions: slugs,
+      results,
+      standings,
+    }));
     if (!ok) process.exitCode = 2;
   } finally {
     await primary.end();

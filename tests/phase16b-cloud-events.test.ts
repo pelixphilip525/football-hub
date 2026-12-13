@@ -260,7 +260,14 @@ describe("cloud fixture event collection", () => {
     const blocked = recurringGate({ budgetToken: undefined, syncToken: undefined, paused: false, storageAllows: true, footballDataKey: false });
     expect(blocked.executeFootballData).toBe(false);
     expect(blocked.slice.footballDataPerRun).toBe(0);
+    expect(blocked.slice.matchDetailDaily).toBe(8);
     expect(blocked.slice.batchRetrieval).toBe(false);
+    const scores = recurringGate({ budgetToken: undefined, syncToken: "OWNER_FOOTBALL_SYNC_PRODUCTION_OK", paused: false, storageAllows: true, footballDataKey: true });
+    expect(scores.approved).toBe(false);
+    expect(scores.executeFootballData).toBe(true);
+    expect(scores.slice.footballDataPerRun).toBe(8);
+    expect(scores.slice.matchDetailDaily).toBe(8);
+    expect(scores.blockers).toContain("budget_approval_required");
     const open = recurringGate({ budgetToken: "OWNER_COLLECTION_BUDGET_OK", syncToken: "OWNER_FOOTBALL_SYNC_PRODUCTION_OK", paused: false, storageAllows: true, footballDataKey: true });
     expect(open.executeFootballData).toBe(true);
     expect(open.slice.matchDetailRun).toBe(4);
@@ -270,10 +277,13 @@ describe("cloud fixture event collection", () => {
     expect(classifyCollectionWorkload("data_quality", { mediaRequests: 100 }).providerRequests).toBe(0);
   });
 
-  it("treats overlapping completed Football-Data windows as already collected", () => {
-    expect(footballDataRequestSatisfied("football_data:PL:standings:2026")).toBe(true);
-    expect(footballDataRequestSatisfied("football_data:PL:results:2026-11-29:2026-12-27")).toBe(true);
-    expect(footballDataRequestSatisfied("football_data:PL:results:2027-01-01:2027-01-14")).toBe(false);
+  it("refreshes a results window that still includes today", () => {
+    const now = new Date("2026-12-13T12:00:00Z");
+    const closed = ["football_data:PL:results:2026-11-01:2026-11-20"];
+    expect(footballDataRequestSatisfied("football_data:PL:standings:2026", undefined, now)).toBe(true);
+    expect(footballDataRequestSatisfied("football_data:PL:results:2026-11-29:2026-12-27", undefined, now)).toBe(false);
+    expect(footballDataRequestSatisfied("football_data:PL:results:2026-11-05:2026-11-10", closed, now)).toBe(true);
+    expect(footballDataRequestSatisfied("football_data:PL:results:2027-01-01:2027-01-14", undefined, now)).toBe(false);
   });
 
   it("does not request a fixture that was already collected", async () => {
