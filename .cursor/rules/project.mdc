@@ -15,3 +15,4 @@ alwaysApply: true
 - Update `docs/PROGRESS.md` (and touched docs) when status changes.
 - Report blockers and assumptions honestly.
 - After substantive changes: run lint/typecheck (and tests when present).
+- Follow `.cursor/rules/token-optimization.mdc` for terminal execution and token use.

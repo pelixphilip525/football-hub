@@ -2,7 +2,6 @@ import type postgres from "postgres";
 import {
   createApiEngine,
   resolveSecretFromEnv,
-  shouldRetry,
   type ApiManagementStore,
   type CredentialEnvMap,
   type HttpTransport,
@@ -41,7 +40,12 @@ export type CollectionDiagnostic = {
   retryEligible: boolean;
 };
 
-type Checkpoint = { collectedIds?: string[]; chargedIds?: string[] };
+type Checkpoint = { collectedIds?: string[]; chargedIds?: string[]; httpCount?: number };
+
+export function isTransientProviderFailure(errorClass: string, httpStatus: number | null) {
+  if (errorClass === "rate_limited" || errorClass === "unavailable" || errorClass === "timeout" || errorClass === "network") return true;
+  return errorClass === "provider_error" && httpStatus != null && httpStatus >= 500;
+}
 
 function diagnostic(input: Omit<CollectionDiagnostic, "provider" | "endpoint">): CollectionDiagnostic {
   return { provider: "api_football", endpoint: EVENTS_PATH, ...input };
@@ -98,8 +102,9 @@ export async function collectOneMappedFixtureEvents(
   const checkpoint = prior[0]?.checkpoint_json ?? {};
   const collectedIds = checkpoint.collectedIds ?? [];
   const chargedIds = checkpoint.chargedIds ?? [];
+  const httpCount = checkpoint.httpCount ?? 0;
   const spent = new Set([...collectedIds, ...chargedIds]);
-  if (spent.size >= REMAINING_BUDGET) {
+  if (spent.size >= REMAINING_BUDGET || httpCount >= REMAINING_BUDGET) {
     return { providerRequests: 0, imported: false as const, reason: "budget_complete" as const, collected: collectedIds.length };
   }
   const rows = await sql<{ external_id: string; kickoff_at: string | null }[]>`
@@ -146,7 +151,7 @@ export async function collectOneMappedFixtureEvents(
     const errorCategory = result.errorClass;
     const httpStatus = "statusCode" in result ? result.statusCode ?? null : null;
     const quotaReserved = httpStatus != null || errorCategory === "provider_error";
-    const retryEligible = shouldRetry(errorCategory, 0, NO_RETRY);
+    const retryEligible = isTransientProviderFailure(errorCategory, httpStatus);
     if (quotaReserved) {
       await store.upsertJob({
         jobKey: JOB_KEY,
@@ -154,7 +159,8 @@ export async function collectOneMappedFixtureEvents(
         status: "failed",
         checkpointJson: {
           collectedIds,
-          chargedIds: [...chargedIds, externalId],
+          chargedIds: retryEligible ? chargedIds : [...chargedIds, externalId],
+          httpCount: httpCount + 1,
           lastExternalId: externalId,
           providerRequests: 1,
           at: new Date().toISOString(),

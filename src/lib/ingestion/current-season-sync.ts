@@ -153,6 +153,48 @@ function addDays(date: Date, days: number) {
   return new Date(date.getTime() + days * 86_400_000);
 }
 
+/** Request ids confirmed in docs/ops/phase16a5-quota-reconciliation.json. */
+export const COMPLETED_FOOTBALL_DATA_REQUESTS = [
+  "football_data:PL:results:2026-11-27:2026-12-25",
+  "football_data:PL:fixtures:2026-11-28:2026-12-26",
+  "football_data:PL:results:2026-11-28:2026-12-26",
+  "football_data:PL:standings:2026",
+  "football_data:PPL:fixtures:2026-11-28:2026-12-26",
+  "football_data:PPL:results:2026-11-28:2026-12-26",
+  "football_data:PPL:standings:2026",
+  "football_data:PD:fixtures:2026-11-28:2026-12-26",
+  "football_data:PD:results:2026-11-28:2026-12-26",
+  "football_data:PD:standings:2026",
+  "football_data:SA:fixtures:2026-11-28:2026-12-26",
+  "football_data:SA:results:2026-11-28:2026-12-26",
+  "football_data:SA:standings:2026",
+  "football_data:BL1:fixtures:2026-11-28:2026-12-26",
+  "football_data:BL1:results:2026-11-28:2026-12-26",
+  "football_data:BL1:standings:2026",
+  "football_data:FL1:fixtures:2026-11-28:2026-12-26",
+  "football_data:FL1:results:2026-11-28:2026-12-26",
+  "football_data:FL1:standings:2026",
+  "football_data:DED:fixtures:2026-11-28:2026-12-26",
+  "football_data:DED:results:2026-11-28:2026-12-26",
+  "football_data:DED:standings:2026",
+  "football_data:CL:fixtures:2026-11-28:2026-12-26",
+  "football_data:CL:results:2026-11-28:2026-12-26",
+  "football_data:CL:standings:2026",
+];
+
+export function footballDataRequestSatisfied(requestId: string, completed = COMPLETED_FOOTBALL_DATA_REQUESTS) {
+  if (completed.includes(requestId)) return true;
+  const parts = requestId.split(":");
+  if (parts.length !== 5 || parts[0] !== "football_data") return false;
+  const [, code, mode, from, to] = parts;
+  if (mode !== "results" && mode !== "fixtures") return false;
+  return completed.some((id) => {
+    const other = id.split(":");
+    if (other.length !== 5 || other[1] !== code || other[2] !== mode) return false;
+    return from <= other[4]! && other[3]! <= to;
+  });
+}
+
 export function syncWindow(now: Date, from: string | null, to: string | null) {
   return {
     from: from ?? isoDay(addDays(now, -14)),

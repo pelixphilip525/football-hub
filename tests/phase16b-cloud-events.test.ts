@@ -7,6 +7,7 @@ import {
   type HttpTransport,
 } from "@/lib/api-management";
 import { createMockJsonTransport } from "@/lib/providers/shared/mock-transport";
+import { footballDataRequestSatisfied } from "@/lib/ingestion/current-season-sync";
 import {
   collectOneMappedFixtureEvents,
   isFreePlanEventsKickoff,
@@ -194,6 +195,37 @@ describe("cloud fixture event collection", () => {
     expect(urls[0]).toContain("fixture=931906");
     expect(persist).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ fixtureExternalId: "af:931906" }));
     expect(JSON.stringify(result)).not.toContain("secret-value");
+  });
+
+  it("keeps a transient HTTP failure retryable and uncollected", async () => {
+    const store = createMemoryStore();
+    await seed(store);
+    const writes: Array<Record<string, unknown>> = [];
+    const original = store.upsertJob.bind(store);
+    store.upsertJob = async (input) => {
+      writes.push((input.checkpointJson ?? {}) as Record<string, unknown>);
+      return original(input);
+    };
+    const { transport } = eventsTransport(503, { message: "unavailable" });
+    const result = await collectOneMappedFixtureEvents(
+      scriptSql({ checkpoint: null, rows: [{ external_id: "af:931906", kickoff_at: "2022-08-25 16:05:00+00" }] }),
+      store,
+      { env: { API_FOOTBALL_KEY_01: "secret-value" }, transport },
+    );
+    expect(result.providerRequests).toBe(1);
+    expect(result.imported).toBe(false);
+    expect(result.diagnostic?.retryEligible).toBe(true);
+    expect(result.diagnostic?.httpStatus).toBe(503);
+    const checkpoint = writes[0] ?? {};
+    expect(checkpoint.collectedIds ?? []).not.toContain("af:931906");
+    expect(checkpoint.chargedIds ?? []).not.toContain("af:931906");
+    expect(JSON.stringify(result)).not.toContain("secret-value");
+  });
+
+  it("treats overlapping completed Football-Data windows as already collected", () => {
+    expect(footballDataRequestSatisfied("football_data:PL:standings:2026")).toBe(true);
+    expect(footballDataRequestSatisfied("football_data:PL:results:2026-11-29:2026-12-27")).toBe(true);
+    expect(footballDataRequestSatisfied("football_data:PL:results:2027-01-01:2027-01-14")).toBe(false);
   });
 
   it("does not request a fixture that was already collected", async () => {

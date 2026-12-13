@@ -1,6 +1,8 @@
 import { createSqlStore } from "../src/lib/api-management";
 import { openDatabaseTarget } from "../src/lib/db/target-client";
 import { loadLocalEnv } from "../src/lib/env/load-local";
+import { readFileSync } from "node:fs";
+import { buildSyncPlan, footballDataRequestSatisfied } from "../src/lib/ingestion/current-season-sync";
 import { scheduleTick } from "../src/lib/ingestion/schedule-policy";
 import { enqueueWorkload } from "../src/lib/workers/run-cycle";
 
@@ -40,7 +42,25 @@ async function main() {
       await enqueueWorkload(store, plan.workload, `${plan.workload}:schedule`);
       queued.push(plan.workload);
     }
-    console.log(JSON.stringify({ ...decision, queued, providerRequests: 0 }));
+    const now = new Date();
+    const due = (["results", "standings"] as const).map((mode) => {
+      const plan = buildSyncPlan({ mode, now, requestLimit: 1, dryRun: true });
+      const request = plan.requests[0];
+      return {
+        mode,
+        requestId: request?.id ?? null,
+        providerRequests: 0,
+        reason: request && footballDataRequestSatisfied(request.id) ? "already_collected" : request ? "pending_outside_completed_window" : "no_request",
+      };
+    });
+    const media = JSON.parse(readFileSync("docs/ops/phase16a6-media-pass.json", "utf8")) as { requests?: number };
+    console.log(JSON.stringify({
+      ...decision,
+      queued,
+      providerRequests: 0,
+      schedules: due,
+      media: { providerRequests: 0, reason: (media.requests ?? 0) >= 100 ? "media_budget_exhausted" : "media_not_run" },
+    }));
   } finally {
     await primary.end();
   }

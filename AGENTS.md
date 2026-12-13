@@ -58,6 +58,10 @@ See `docs/ROADMAP.md`. Current focus is tracked in `docs/PROGRESS.md`.
 - No duplicate entity creation across providers — canonical IDs only.
 - History/backup R2 buckets remain private.
 
+## Token use
+
+Follow `.cursor/rules/token-optimization.mdc` on every task. Do not run terminal commands unless the owner explicitly authorizes that execution. Give exact PowerShell commands and wait for the output when a result is required.
+
 ## After substantive changes
 
-Run relevant `lint`, `typecheck`, and targeted tests. Report blockers and assumptions honestly.
+The owner runs `lint`, `typecheck`, and tests. Report blockers and assumptions honestly.

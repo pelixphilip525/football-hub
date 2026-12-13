@@ -25,3 +25,10 @@ jobs:
           API_FOOTBALL_KEY_02: ${{ secrets.API_FOOTBALL_KEY_02 }}
           API_FOOTBALL_KEY_03: ${{ secrets.API_FOOTBALL_KEY_03 }}
         run: npx tsx scripts/collection-cloud-once.ts
+      - name: Queue current-results and official-standings
+        if: ${{ !cancelled() }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_DIRECT_URL: ${{ secrets.DATABASE_DIRECT_URL }}
+          OWNER_SCHEDULER_ACTIVATION: ${{ secrets.OWNER_SCHEDULER_ACTIVATION }}
+        run: npx tsx scripts/collection-schedule.ts

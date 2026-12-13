@@ -1,0 +1,22 @@
+---
+description: Minimize Cursor token use and leave terminal execution to the owner
+alwaysApply: true
+---
+
+# Token optimization
+
+Do not run terminal commands unless the owner explicitly authorizes that execution.
+
+Give exact PowerShell commands instead. This includes npm, npx, TypeScript, ESLint, Vitest, production builds, migrations, backups, collection, git, GitHub CLI, GitHub Actions, Vercel, infrastructure checks, environment configuration, and worker or scheduler execution.
+
+Wait for the owner's output when a later change depends on it.
+
+Use Cursor to read code, implement changes, fix bugs, write tests, review pasted results, and prepare commands. Do not watch long-running processes.
+
+For every manual batch, state the working directory, exact commands, order, required environment variable names, the successful result, the output to paste back, and production risks. Do not print secret values.
+
+Group independent commands. Separate commands that depend on an earlier success.
+
+Do not re-read unchanged files, re-analyze finished work, or repeat completed provider requests. Prefer targeted tests while developing. Run the full suite only at an integration milestone, and only when the owner runs it.
+
+Do not trigger production collection, migrations, deployments, or external API requests automatically. Preserve quota, permission, and recovery gates.
