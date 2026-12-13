@@ -7,6 +7,7 @@ import { assertIsolatedTestBranchGate, getTestBranchUrls } from "../src/lib/db/t
 import { openNeonWebsocketSql } from "../src/lib/db/neon-websocket-sql";
 import { loadLocalEnv } from "../src/lib/env/load-local";
 import { persistResolvedFixture } from "../src/lib/ingestion/persistence/resolved-fixture";
+import { collectOneMappedFixtureEvents } from "../src/lib/workers/bounded-events";
 import { workerTick } from "../src/lib/workers/collection-cycle";
 import { enqueueWorkload, runCollectionCycle } from "../src/lib/workers/run-cycle";
 
@@ -26,8 +27,11 @@ function loadPayload(name: string) {
   return JSON.parse(readFileSync(file, "utf8")).payload as unknown;
 }
 
-function handlers(sql: postgres.Sql) {
+function handlers(sql: postgres.Sql, store: ReturnType<typeof createSqlStore>, allowHttp: boolean) {
   return Object.fromEntries(KNOWN.map((workload) => [workload, async () => {
+    if (workload === "events_lineups_statistics" && allowHttp) {
+      return { checkpoint: await collectOneMappedFixtureEvents(sql, store) };
+    }
     if (workload !== "events_lineups_statistics") {
       return { checkpoint: { providerRequests: 0, productionWrites: false, skipped: workload } };
     }
@@ -49,7 +53,7 @@ function handlers(sql: postgres.Sql) {
   }]));
 }
 
-async function runOnce(sql: postgres.Sql, workload: string | null) {
+async function runOnce(sql: postgres.Sql, workload: string | null, allowHttp: boolean) {
   const store = createSqlStore(sql);
   if (workload) {
     if (!KNOWN.includes(workload)) throw new Error("unknown_workload");
@@ -67,7 +71,7 @@ async function runOnce(sql: postgres.Sql, workload: string | null) {
     storageOk: true,
     shuttingDown,
     workloads: workload ? [workload] : undefined,
-    handlers: handlers(sql),
+    handlers: handlers(sql, store, allowHttp),
   });
 }
 
@@ -88,7 +92,7 @@ async function main() {
     try {
       const host = primary.identity.hostFingerprint.replace("-pooler", "");
       if (!host.startsWith("ep-blue-frog-bi1rmaxd") || primary.identity.databaseName !== "neondb") process.exit(2);
-      const result = await runOnce(primary.sql, workload);
+      const result = await runOnce(primary.sql, workload, true);
       console.log(JSON.stringify({ ...result, providerRequests: 0, database: "neondb" }));
     } finally {
       await primary.end();
@@ -103,7 +107,7 @@ async function main() {
   const urls = getTestBranchUrls();
   const sql = openNeonWebsocketSql(urls.pooled);
   try {
-    const result = await runOnce(sql, workload);
+    const result = await runOnce(sql, workload, false);
     console.log(JSON.stringify({ ...result, providerRequests: 0, productionWrites: false, database: gate.testDirect.databaseName }));
   } finally {
     await sql.end();
