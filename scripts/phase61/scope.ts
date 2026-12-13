@@ -12,7 +12,7 @@ export const APPROVED_COUNTRIES = [
   { iso2: "NL", iso3: "NLD", name: "Netherlands" },
   { iso2: "TR", iso3: "TUR", name: "Türkiye" },
   { iso2: "BE", iso3: "BEL", name: "Belgium" },
-  { iso2: "AT", iso3: "AUT", name: "Austria" },asdf
+  { iso2: "AT", iso3: "AUT", name: "Austria" },
 ] as const;
 
 /** Football associations — regions under GB; do not invent ISO codes. */
