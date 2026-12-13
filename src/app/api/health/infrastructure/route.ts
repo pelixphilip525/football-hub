@@ -19,7 +19,7 @@ function isAuthorizedDeepProbe(request: NextRequest) {
   const alt = request.headers.get("x-football-hub-worker-secret");
   return alt === expected;
 }
-sad
+
 /**
  * Non-secret infrastructure summary.
  * Default response is cheap config booleans only.
