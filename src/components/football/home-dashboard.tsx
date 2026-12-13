@@ -7,12 +7,6 @@ function number(value: number) {
   return value.toLocaleString("en-GB");
 }
 
-function shiftDay(isoDate: string, days: number) {
-  const parsed = new Date(`${isoDate}T00:00:00.000Z`);
-  parsed.setUTCDate(parsed.getUTCDate() + days);
-  return parsed.toISOString().slice(0, 10);
-}
-
 function MatchRow({ match, today }: { match: DashboardMatch; today: string }) {
   const stale = match.status === "scheduled" && match.date != null && match.date < today;
   const score = match.score ?? (match.time ? match.time : "–");
@@ -59,18 +53,7 @@ export function HomeDashboard({
   data: Awaited<ReturnType<typeof import("@/lib/football/homepage").loadHomepage>>;
 }) {
   const today = data.today;
-  const tomorrow = shiftDay(today, 1);
-  const weekEnd = shiftDay(today, 7);
-  const rows = [...data.live, ...data.matchdayMatches, ...data.upcoming, ...data.recent].filter(
-    (match, index, all) => all.findIndex((item) => item.id === match.id) === index,
-  );
-  const groups = [
-    ["Live", rows.filter((match) => match.live)],
-    ["Today", rows.filter((match) => match.date === today && !match.live)],
-    ["Tomorrow", rows.filter((match) => match.date === tomorrow)],
-    ["This week", rows.filter((match) => match.date != null && match.date > tomorrow && match.date <= weekEnd)],
-  ] as const;
-  const visible = groups.find(([, matches]) => matches.length > 0) ?? ["Today", []] as const;
+  const selected = data.matchdayMatches.filter((match) => match.date === data.matchday);
   const counts = [
     ["Competitions", data.archive.competitions, "/competitions"],
     ["Clubs", data.archive.clubs, "/clubs"],
@@ -105,7 +88,7 @@ export function HomeDashboard({
       <div className="grid gap-4 xl:grid-cols-12">
         <section className="rounded-2xl border border-border bg-card xl:col-span-7">
           <div className="flex items-center justify-between px-4 py-3">
-            <h2 className="text-lg font-semibold">Live & today&apos;s matches</h2>
+            <h2 className="text-lg font-semibold">{data.matchday === today ? "Live & today's matches" : "Matches"}</h2>
             <Link href="/matches" className="text-sm text-primary">View all</Link>
           </div>
           <div className="flex gap-2 overflow-x-auto px-4 pb-3">
@@ -116,7 +99,7 @@ export function HomeDashboard({
             ))}
           </div>
           <p className="px-4 pb-2 text-xs text-muted">{data.matchday ? `${formatUtcDay(data.matchday, "long")} · UTC` : "No match day is stored"}{data.archive.live === 0 ? " · No live match is stored" : ""}</p>
-          {visible[1].length > 0 ? visible[1].map((match) => <MatchRow key={match.id} match={match} today={today} />) : <p className="px-4 py-6 text-sm text-muted">No stored fixture for this selection. Past fixtures still marked scheduled are not shown as upcoming.</p>}
+          {selected.length > 0 ? selected.map((match) => <MatchRow key={match.id} match={match} today={today} />) : <p className="px-4 py-6 text-sm text-muted">No stored fixture for this selection. Past fixtures still marked scheduled are not shown as upcoming.</p>}
           {data.archive.pastScheduled > 0 ? <p className="px-4 py-3 text-xs text-muted">{number(data.archive.pastScheduled)} past fixtures are still marked scheduled. Their results are not stored.</p> : null}
         </section>
 
